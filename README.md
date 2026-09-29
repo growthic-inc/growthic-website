@@ -2,25 +2,31 @@
 
 Converted directly from the Framer design: [thetesting-grw.framer.website/d3](https://thetesting-grw.framer.website/d3).
 
-Built with **Next.js (App Router)**, **Tailwind CSS**, **Framer Motion**, and a modular **Headless WordPress** data connector.
+Built with **Next.js (App Router)**, **Tailwind CSS**, **Framer Motion**, and a fault-tolerant **Headless WordPress** data connector.
 
 ---
 
 ## 🚀 Quick Start
 
 ```bash
-# 1. Navigate to the project
-cd /Users/yuganshchokra/.gemini/antigravity/scratch/growthic-web-live
+# 1. Clone repository
+git clone https://github.com/growthic-inc/growthic-website.git
+cd growthic-website
 
-# 2. Run the development server
+# 2. Install dependencies
+npm install
+
+# 3. Run the development server (runs with --webpack)
 npm run dev
 
-# 3. Or build and serve production
+# 4. Or build and serve production
 npm run build
 npm run start
 ```
 
 Open [http://localhost:3000](http://localhost:3000) to view the live website in your browser.
+
+> **Note**: Always use `npm run dev` or `npm run build` as they are pre-configured to use the `--webpack` compiler flag.
 
 ---
 
@@ -28,7 +34,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the live website in 
 
 | Route | File Location | Description |
 | :--- | :--- | :--- |
-| **/** | `src/app/page.tsx` | **Home**: Hero, Stats, Brand Pillars, Why Choose Us, Services Preview, Case Studies (Archin, Vntnr, Init), Testimonials, FAQ Accordion, CTA. |
+| **/** | `src/app/page.tsx` | **Home**: Hero with 3D Ring, Stats, Brand Pillars, Why Choose Us, Services Preview, Case Studies (Archin, Vntnr, Init), Testimonials, FAQ Accordion, CTA. |
 | **/about** | `src/app/about/page.tsx` | **About Us**: Mission, Story, Key Metrics (250+ systems, 100M+ views), Leadership team. |
 | **/culture** | `src/app/culture/page.tsx` | **Culture & Values**: Craft over Speed, Radical Candor, Async Operating System. |
 | **/services** | `src/app/services/page.tsx` | **Services Overview**: Turnkey capabilities and deliverables. |
@@ -41,22 +47,27 @@ Open [http://localhost:3000](http://localhost:3000) to view the live website in 
 
 ## 🔌 Headless WordPress Integration
 
-This codebase includes an active adapter at `src/lib/wordpress.ts`.
+For full technical specifications, Custom Post Type (CPT) schemas, and ACF field mappings, see [WORDPRESS_GUIDE.md](./WORDPRESS_GUIDE.md).
 
-- By default, it uses high-fidelity mock data matching your Framer design.
-- When you are ready to connect your live WordPress backend, simply edit `.env.local`:
+- **Data Connector**: `src/lib/wordpress.ts`
+- **TypeScript Schemas**: `src/lib/types.ts`
+- **Fallback Mock Data**: `src/lib/mockData.ts`
+
+When you are ready to connect your live WordPress backend, copy `.env.local.example` to `.env.local`:
 
 ```env
 WORDPRESS_API_URL=https://your-wordpress-domain.com
 NEXT_PUBLIC_WORDPRESS_URL=https://your-wordpress-domain.com
+WORDPRESS_PREVIEW_SECRET=your-secret-token
 ```
 
-The fetcher automatically switches to querying `/wp-json/wp/v2/posts` (or WPGraphQL) with fallback protection so your site will never crash if the CMS is unreachable.
+The fetcher automatically switches to querying WordPress with fallback protection so your site will never crash if the CMS is unreachable.
 
 ---
 
-## 🎨 Design Tokens & Assets
+## 🎨 Design Tokens & Components
 
 - **Colors**: Deep dark luxury theme (`#040409` background, `#070810` section alternates, `#2e5ef0` electric blue, `#bae64b` neon lime highlight).
-- **Typography**: Responsive scale matching the Framer layout.
-- **Micro-Interactions**: Framer Motion entrance animations, spring physics, and hover scale transitions.
+- **Typography**: Responsive scale matching the original Framer design.
+- **Hero & 3D Ring**: `src/components/Hero.tsx` runs a single-canvas `h-[240vh]` sticky viewport featuring a 3D revolving portfolio ring and smooth scrollytelling transition.
+- **Client Showcase**: `src/components/GrowthShowcaseSection.tsx` features large client logos and semantic scrub counter statistics.

@@ -7,3 +7,45 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+# Growthic Web Live — Agent Operating Instructions
+
+Welcome to the **Growthic Web Live** repository. This is a Next.js (App Router) + Tailwind CSS + Framer Motion production website designed to connect to a Headless WordPress backend.
+
+---
+
+## 🛠 Critical Execution Rules
+
+1. **Always use Webpack flag with Next.js**:
+   - Run dev: `npm run dev` (configured to run `next dev --webpack`)
+   - Build: `npm run build` (configured to run `next build --webpack`)
+   - Do NOT run bare `next dev` without `--webpack` because native Turbopack in this version has module resolution issues with certain CSS/motion dependencies.
+
+2. **Hydration Warning Suppression**:
+   - `src/app/layout.tsx` has `suppressHydrationWarning` on `<body>` to prevent browser extension injections (e.g. Grammarly) from throwing console errors. Keep this attribute intact.
+
+3. **Hero & Scrollytelling Architecture (DO NOT BREAK)**:
+   - File: `src/components/Hero.tsx`
+   - The hero uses a **single continuous viewport** inside a `h-[240vh]` runway (`sticky top-0 h-screen`).
+   - DO NOT split the Hero into two separate HTML sections (it causes a horizontal color seam).
+   - Headline scrolls up and cleanly switches to `display: "none"` at scroll progress `0.18`.
+   - The 3D portfolio ring starts lower at scroll 0, centers up, and smoothly revolves 360 degrees as the user scrolls into the client metrics section (`GrowthShowcaseSection.tsx`).
+
+---
+
+## 🔌 Headless WordPress Architecture
+
+- **Fetcher file**: `src/lib/wordpress.ts`
+- **Type definitions**: `src/lib/types.ts`
+- **Fallback data**: `src/lib/mockData.ts`
+- **Full Guide**: See `WORDPRESS_GUIDE.md` for CPT schema, ACF definitions, and API mapping.
+
+### Key WordPress Development Invariant:
+All data fetchers in `src/lib/wordpress.ts` MUST implement graceful fallback to `mockData.ts` using `try/catch` and checking `WORDPRESS_API_URL`. If the WordPress instance is not yet deployed, temporarily offline, or unauthenticated, the application must NEVER crash and must render mock data cleanly.
+
+### Content Mapping:
+- **Blog Posts**: `/wp-json/wp/v2/posts?_embed` ➔ `src/app/blogs/page.tsx` & `src/app/blogs/[slug]/page.tsx`
+- **Services**: `/wp-json/wp/v2/services` ➔ `src/app/services/page.tsx` & `src/components/ServicesSection.tsx`
+- **Case Studies**: `/wp-json/wp/v2/case-studies` ➔ `src/components/CaseStudies.tsx`
+- **Testimonials**: `/wp-json/wp/v2/testimonials` ➔ `src/components/Testimonials.tsx`
+- **FAQs**: `/wp-json/wp/v2/faqs` ➔ `src/components/FaqAccordion.tsx`
