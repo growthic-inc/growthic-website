@@ -1,0 +1,53 @@
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inria+Serif:ital,wght@1,700&family=Inter:wght@400;500;600;700&family=Satoshi:wght@500;700&family=Sora:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 255 255 255;
+    --foreground: 17 17 17;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #111111;
+    font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+.font-inria {
+  font-family: "Inria Serif", serif;
+}
+
+.font-sora {
+  font-family: "Sora", sans-serif;
+}
+
+.font-geist {
+  font-family: "Geist", sans-serif;
+}
+
+/* Testimonials Seamless Marquee */
+@keyframes testimonial-ticker {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-testimonial-ticker {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: testimonial-ticker 38s linear infinite;
+}
+
+.animate-testimonial-ticker:hover,
+.animate-testimonial-ticker[data-paused="true"] {
+  animation-play-state: paused;
+}
