@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import Magnetic from "@/components/Magnetic";
 import WaveShaderCanvas from "@/components/WaveShaderCanvas";
 
 export default function CtaBanner() {
@@ -69,23 +68,39 @@ export default function CtaBanner() {
 
             {/* Action Buttons (framer-chr1kx) */}
             <div className="flex flex-row items-center justify-center gap-3.5">
-              <Magnetic strength={0.25}>
-                <Link
-                  href="/contact"
-                  className="px-7 py-3 rounded-full bg-white text-[#040409] font-medium text-[15px] hover:bg-neutral-100 hover:scale-[1.02] active:scale-[0.98] transition-all shadow-sm block"
-                >
-                  Get Started
-                </Link>
-              </Magnetic>
+              <Link
+                href="/contact"
+                className="group relative inline-flex items-center justify-center px-7 py-3 rounded-full bg-white text-[#040409] font-medium text-[15px] hover:bg-neutral-100 transition-colors shadow-sm select-none"
+              >
+                <span className="relative inline-flex flex-col overflow-hidden">
+                  <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                    Get Started
+                  </span>
+                  <span
+                    className="absolute top-0 left-0 inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-full group-hover:translate-y-0 select-none pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    Get Started
+                  </span>
+                </span>
+              </Link>
 
-              <Magnetic strength={0.25}>
-                <Link
-                  href="/demo"
-                  className="px-7 py-3 rounded-full bg-white/[0.12] hover:bg-white/[0.18] backdrop-blur-md text-white font-medium text-[15px] border border-white/15 hover:scale-[1.02] active:scale-[0.98] transition-all block"
-                >
-                  Watch Demo
-                </Link>
-              </Magnetic>
+              <Link
+                href="/demo"
+                className="group relative inline-flex items-center justify-center px-7 py-3 rounded-full bg-white/[0.12] hover:bg-white/[0.18] backdrop-blur-md text-white font-medium text-[15px] border border-white/15 transition-colors select-none"
+              >
+                <span className="relative inline-flex flex-col overflow-hidden">
+                  <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
+                    Watch Demo
+                  </span>
+                  <span
+                    className="absolute top-0 left-0 inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] translate-y-full group-hover:translate-y-0 select-none pointer-events-none"
+                    aria-hidden="true"
+                  >
+                    Watch Demo
+                  </span>
+                </span>
+              </Link>
             </div>
           </div>
         </motion.div>
