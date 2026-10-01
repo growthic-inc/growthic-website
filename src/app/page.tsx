@@ -1,5 +1,6 @@
 import Hero from "@/components/Hero";
 import GrowthShowcaseSection from "@/components/GrowthShowcaseSection";
+import RealPerformanceMetrics from "@/components/RealPerformanceMetrics";
 import WhyChooseUs from "@/components/WhyChooseUs";
 import MarqueeBanner from "@/components/MarqueeBanner";
 import ServicesSection from "@/components/ServicesSection";
@@ -13,6 +14,7 @@ export default function HomePage() {
     <>
       <Hero />
       <GrowthShowcaseSection />
+      <RealPerformanceMetrics />
       <WhyChooseUs />
       <MarqueeBanner />
       <ServicesSection />

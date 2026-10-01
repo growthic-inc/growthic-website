@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 
 const logos = [
   { id: "celio", src: "https://framerusercontent.com/images/Dzn4ewhT6jzw3eJEuHFcMXX4Po.png?width=1080&height=1080", alt: "celio*" },
@@ -51,56 +51,13 @@ function WordScrub({
   );
 }
 
-// Scroll-linked counter component that animates from 0 to target as user scrolls
-function ScrollCountingNumber({
-  target,
-  prefix = "",
-  suffix = "",
-  progress,
-}: {
-  target: number;
-  prefix?: string;
-  suffix?: string;
-  progress: any;
-}) {
-  const [val, setVal] = useState(0);
-
-  useEffect(() => {
-    return progress.on("change", (latest: number) => {
-      const p = Math.max(0, Math.min(1, latest));
-      const current = Math.round(p * target);
-      setVal(current);
-    });
-  }, [progress, target]);
-
-  return (
-    <span className="tabular-nums font-medium tracking-tight text-[#111111] font-satoshi">
-      {prefix}{val}{suffix}
-    </span>
-  );
-}
-
 export default function GrowthShowcaseSection() {
   const headingContainerRef = useRef<HTMLDivElement>(null);
-  const metricsRef = useRef<HTMLDivElement>(null);
 
-  // 1. Heading scroll-scrub progress
+  // Heading scroll-scrub progress
   const { scrollYProgress: headingProgress } = useScroll({
     target: headingContainerRef,
     offset: ["start 0.85", "center 0.35"],
-  });
-
-  // 2. Metrics count-up loading progress on scroll
-  const { scrollYProgress: metricsScrollProgress } = useScroll({
-    target: metricsRef,
-    offset: ["start 0.95", "center 0.60"],
-  });
-
-  // Spring physics for smooth fluid number counting
-  const smoothMetricsProgress = useSpring(metricsScrollProgress, {
-    stiffness: 80,
-    damping: 24,
-    restDelta: 0.001,
   });
 
   // Calculate total words for smooth progressive scrub across all 6 lines
@@ -163,66 +120,6 @@ export default function GrowthShowcaseSection() {
               ));
             })()}
           </h2>
-        </div>
-
-        {/* 3. Three Metrics with Scroll Loading Animation (0 to X) */}
-        <div ref={metricsRef} className="grid grid-cols-1 sm:grid-cols-3 gap-8 max-w-4xl mx-auto text-center">
-          <div className="space-y-1">
-            <div className="text-5xl sm:text-6xl font-medium tracking-tight text-[#111111] font-satoshi">
-              <ScrollCountingNumber
-                progress={smoothMetricsProgress}
-                target={35}
-                prefix="+"
-                suffix="%"
-              />
-            </div>
-            <div className="text-base text-[#757575] font-satoshi font-normal">
-              CTR Growth
-            </div>
-            {/* Elegant loading accent line */}
-            <motion.div
-              style={{ scaleX: smoothMetricsProgress }}
-              className="h-[2px] bg-gradient-to-r from-blue-500 to-[#1a26ff] rounded-full origin-left w-16 mx-auto mt-2.5 opacity-80"
-            />
-          </div>
-
-          <div className="space-y-1 border-y sm:border-y-0 sm:border-x border-neutral-200/80 py-6 sm:py-0">
-            <div className="text-5xl sm:text-6xl font-medium tracking-tight text-[#111111] font-satoshi">
-              <ScrollCountingNumber
-                progress={smoothMetricsProgress}
-                target={2}
-                prefix=""
-                suffix="X"
-              />
-            </div>
-            <div className="text-base text-[#757575] font-satoshi font-normal">
-              Watch Time Growth
-            </div>
-            {/* Elegant loading accent line */}
-            <motion.div
-              style={{ scaleX: smoothMetricsProgress }}
-              className="h-[2px] bg-gradient-to-r from-blue-500 to-[#1a26ff] rounded-full origin-left w-16 mx-auto mt-2.5 opacity-80"
-            />
-          </div>
-
-          <div className="space-y-1">
-            <div className="text-5xl sm:text-6xl font-medium tracking-tight text-[#111111] font-satoshi">
-              <ScrollCountingNumber
-                progress={smoothMetricsProgress}
-                target={100}
-                prefix="+"
-                suffix="%"
-              />
-            </div>
-            <div className="text-base text-[#757575] font-satoshi font-normal">
-              Consistent Upload System
-            </div>
-            {/* Elegant loading accent line */}
-            <motion.div
-              style={{ scaleX: smoothMetricsProgress }}
-              className="h-[2px] bg-gradient-to-r from-blue-500 to-[#1a26ff] rounded-full origin-left w-16 mx-auto mt-2.5 opacity-80"
-            />
-          </div>
         </div>
       </div>
     </section>
