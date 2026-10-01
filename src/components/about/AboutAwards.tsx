@@ -9,6 +9,7 @@ interface AwardItem {
   title: string;
   year: string;
   image: string;
+  scale?: number;
 }
 
 const awardsData: AwardItem[] = [
@@ -17,24 +18,28 @@ const awardsData: AwardItem[] = [
     title: "Most Promising Content Marketing Company",
     year: "2024",
     image: "/images/about/awards/medal.png",
+    scale: 1,
   },
   {
     id: "award-2",
     title: "Aspiring Startup 2024 at India Mobile Congress",
     year: "2024",
     image: "/images/about/awards/badge_.png",
+    scale: 1,
   },
   {
     id: "award-3",
     title: "Top Content Growth Company",
     year: "2025",
     image: "/images/about/awards/trophy.png",
+    scale: 1.04,
   },
   {
     id: "award-4",
     title: "Certified Best Workplace",
     year: "2026",
     image: "/images/about/awards/star.webp",
+    scale: 1.08,
   },
 ];
 
@@ -104,9 +109,9 @@ export default function AboutAwards() {
           {hoveredAward && (
             <motion.div
               key={hoveredAward.id}
-              initial={{ opacity: 0, scale: 0.85 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.85 }}
+              initial={{ opacity: 0, scale: (hoveredAward.scale ?? 1) * 0.85 }}
+              animate={{ opacity: 1, scale: hoveredAward.scale ?? 1 }}
+              exit={{ opacity: 0, scale: (hoveredAward.scale ?? 1) * 0.85 }}
               transition={{ duration: 0.18, ease: [0.16, 1, 0.3, 1] }}
               className="relative w-full h-full flex items-center justify-center filter drop-shadow-[0_20px_35px_rgba(0,0,0,0.18)]"
             >
