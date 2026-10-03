@@ -15,7 +15,7 @@ export default function Navbar() {
     { label: "Services", href: "/services" },
     { label: "Work", href: "#case-studies" },
     { label: "About", href: "/about" },
-    { label: "Career", href: "/culture" },
+    { label: "Career", href: "/career" },
     { label: "Blogs", href: "/blogs" },
   ];
 

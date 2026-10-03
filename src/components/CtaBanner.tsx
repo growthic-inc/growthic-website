@@ -5,52 +5,33 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import WaveShaderCanvas from "@/components/WaveShaderCanvas";
 
-export default function CtaBanner() {
+interface CtaBannerProps {
+  className?: string;
+  cardClassName?: string;
+}
+
+export default function CtaBanner({
+  className,
+  cardClassName = "",
+}: CtaBannerProps = {}) {
   return (
-    <section className="bg-white pt-6 pb-12">
+    <section className={`bg-white ${className !== undefined ? className : "pt-6 pb-12"}`}>
       <div className="max-w-[1200px] mx-auto px-4">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full h-[500px] rounded-[24px] overflow-hidden flex flex-col items-center justify-center text-center px-6 select-none bg-[#030e2c]"
+          className={`relative w-full h-[500px] rounded-[24px] overflow-hidden flex flex-col items-center justify-center text-center px-6 select-none bg-[#020a22] ${cardClassName}`}
         >
-          {/* Framer CTA Background Container (framer-xjod9v equivalent: inset -392px 0 -393px) */}
-          <div
-            className="absolute pointer-events-none z-0 overflow-hidden"
-            style={{
-              top: "-392px",
-              bottom: "-393px",
-              left: 0,
-              right: 0,
-            }}
-          >
-            {/* Framer Base Smooth Gradient Image */}
-            <img
-              src="https://framerusercontent.com/images/xseooX1Sl3K4zM0FXuFbLzuDtPE.png?width=2896&height=2042"
-              alt="Footer CTA Background"
-              className="absolute inset-0 w-full h-full pointer-events-none select-none"
-              style={{
-                display: "block",
-                objectPosition: "center",
-                objectFit: "fill",
-              }}
-              loading="eager"
-            />
+          {/* Animated High-Contrast Deep Navy Fluid Shader Background */}
+          <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-[#020a22]">
+            {/* CSS base gradient for instant render / zero flash */}
+            <div className="absolute inset-0 bg-gradient-to-br from-[#020a22] via-[#061b4d] to-[#1143b4]" />
 
-            {/* Framer Animated Wave Shader Canvas (framer-13hwc7r-container equivalent) */}
-            <div
-              className="absolute left-0 right-0 pointer-events-none"
-              style={{
-                height: "579px",
-                top: "calc(50.8171% - 289.5px)",
-                opacity: 0.28,
-              }}
-            >
-              <div className="w-full h-full relative overflow-hidden">
-                <WaveShaderCanvas speed={1.2} />
-              </div>
+            {/* High-Performance Continuous Animated Directional Fluid Canvas */}
+            <div className="absolute inset-0 w-full h-full">
+              <WaveShaderCanvas speed={8} />
             </div>
           </div>
 

@@ -146,7 +146,7 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/culture" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                  <Link href="/career" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
                     Careers
                   </Link>
                 </li>

@@ -1,0 +1,121 @@
+"use client";
+
+import React, { useRef, useState, useEffect } from "react";
+import { motion } from "framer-motion";
+
+interface GlowCardProps {
+  image: string;
+  alt: string;
+  index: number;
+}
+
+function GlowCard({ image, alt, index }: GlowCardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [mousePos, setMousePos] = useState({ x: -1000, y: -1000 });
+  const [isHovered, setIsHovered] = useState(false);
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setMousePos({
+      x: e.clientX - rect.left,
+      y: e.clientY - rect.top,
+    });
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      className={`sticky top-20 sm:top-24 lg:top-[120px] w-full aspect-[1287/738] rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.18)] transition-transform duration-300 ${
+        index === 3 ? "mb-0" : "mb-16 sm:mb-20 lg:mb-24"
+      }`}
+      style={{
+        zIndex: index + 1,
+      }}
+    >
+      {/* Outer Glow Border Layer */}
+      <div
+        className="absolute inset-0 rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] pointer-events-none transition-opacity duration-300 z-20"
+        style={{
+          opacity: isHovered ? 1 : 0,
+          background: `radial-gradient(500px circle at ${mousePos.x}px ${mousePos.y}px, rgba(255, 255, 255, 0.25), transparent 70%)`,
+        }}
+      />
+
+      {/* Card Image - Full Bleed edge-to-edge with no dark container border */}
+      <img
+        src={image}
+        alt={alt}
+        draggable={false}
+        className="w-full h-full object-cover object-center select-none block"
+      />
+    </div>
+  );
+}
+
+const socialCards = [
+  {
+    image: "/images/team-and-culture/social-card-1.png",
+    alt: "Growthic Social Responsibility 1",
+  },
+  {
+    image: "/images/team-and-culture/social-card-2.png",
+    alt: "Growthic Social Responsibility 2",
+  },
+  {
+    image: "/images/team-and-culture/social-card-3.png",
+    alt: "Growthic Social Responsibility 3",
+  },
+  {
+    image: "/images/team-and-culture/social-card-4.png",
+    alt: "Growthic Social Responsibility 4",
+  },
+];
+
+export default function SocialResponsibility() {
+  return (
+    <section className="relative w-full pt-20 sm:pt-28 pb-8 sm:pb-10 bg-white">
+      <div className="max-w-[1080px] mx-auto px-6 sm:px-8">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-20 sm:mb-24">
+          <motion.h2
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-4xl sm:text-5xl lg:text-[52px] font-semibold tracking-tight text-[#161616] leading-[1.1]"
+          >
+            Our Social{" "}
+            <span className="font-serif italic font-bold text-[#1A46EF]">
+              Responsibility
+            </span>
+          </motion.h2>
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mt-5 text-base sm:text-lg text-neutral-600 font-normal leading-relaxed"
+          >
+            Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.
+          </motion.p>
+        </div>
+
+        {/* Sticky Stacking Cards Container */}
+        <div className="relative pb-0">
+          {socialCards.map((card, idx) => (
+            <GlowCard
+              key={card.image}
+              image={card.image}
+              alt={card.alt}
+              index={idx}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 
-// WebGL2 Vertex Shader (Framer's exact paper-shaders vertex shader)
+// Fullscreen Quad Vertex Shader (WebGL2)
 const VS_WEBGL2 = `#version 300 es
 layout(location = 0) in vec4 a_position;
 
@@ -11,108 +11,108 @@ void main() {
 }
 `;
 
-// WebGL2 Fragment Shader (Framer's exact Prism procedural wave shader)
+// High-Contrast Directional Fluid Fragment Shader (WebGL2)
 const FS_WEBGL2 = `#version 300 es
 precision highp float;
 
 uniform float u_time;
-uniform float u_pixelRatio;
 uniform vec2 u_resolution;
-
-uniform float u_scale;
-uniform float u_rotation;
-uniform vec4 u_color1;
-uniform vec4 u_color2;
-uniform vec4 u_color3;
-uniform float u_proportion;
-uniform float u_softness;
-uniform float u_shape;
-uniform float u_shapeScale;
-uniform float u_distortion;
-uniform float u_swirl;
-uniform float u_swirlIterations;
+uniform float u_speed;
 
 out vec4 fragColor;
 
-#define TWO_PI 6.28318530718
-#define PI 3.14159265358979323846
-
-vec2 rotate(vec2 uv, float th) {
-  return mat2(cos(th), sin(th), -sin(th), cos(th)) * uv;
-}
-
-float random(vec2 st) {
-  return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
-}
-
-float noise(vec2 st) {
-  vec2 i = floor(st);
-  vec2 f = fract(st);
-  float a = random(i);
-  float b = random(i + vec2(1.0, 0.0));
-  float c = random(i + vec2(0.0, 1.0));
-  float d = random(i + vec2(1.0, 1.0));
-
-  vec2 u = f * f * (3.0 - 2.0 * f);
-
-  float x1 = mix(a, b, u.x);
-  float x2 = mix(c, d, u.x);
-  return mix(x1, x2, u.y);
-}
-
-vec4 blend_colors(vec4 c1, vec4 c2, vec4 c3, float mixer, float edgesWidth, float edge_blur) {
-  vec3 color1 = c1.rgb * c1.a;
-  vec3 color2 = c2.rgb * c2.a;
-  vec3 color3 = c3.rgb * c3.a;
-
-  float r1 = smoothstep(0.0 + 0.35 * edgesWidth, 0.7 - 0.35 * edgesWidth + 0.5 * edge_blur, mixer);
-  float r2 = smoothstep(0.3 + 0.35 * edgesWidth, 1.0 - 0.35 * edgesWidth + edge_blur, mixer);
-
-  vec3 blended_color_2 = mix(color1, color2, r1);
-  float blended_opacity_2 = mix(c1.a, c2.a, r1);
-
-  vec3 c = mix(blended_color_2, color3, r2);
-  float o = mix(blended_opacity_2, c3.a, r2);
-  return vec4(c, o);
-}
-
 void main() {
-  vec2 uv = gl_FragCoord.xy / u_resolution.xy;
-  float t = 0.5 * u_time;
+  // Screen-space coordinates: st.x in [0, 1] (left to right), st.y in [0, 1] (bottom to top)
+  vec2 st = gl_FragCoord.xy / u_resolution.xy;
 
-  float noise_scale = 0.0005 + 0.006 * u_scale;
+  // Normalized screen coords: p.x in [-1, 1] (left to right), p.y in [-1, 1] (top to bottom)
+  vec2 p = vec2(st.x * 2.0 - 1.0, (1.0 - st.y) * 2.0 - 1.0);
 
-  uv -= 0.5;
-  uv *= (noise_scale * u_resolution);
-  uv = rotate(uv, u_rotation * 0.5 * PI);
-  uv /= u_pixelRatio;
-  uv += 0.5;
+  float t = u_time * (u_speed * 0.05);
 
-  float n1 = noise(uv * 1.0 + t);
-  float n2 = noise(uv * 2.0 - t);
-  float angle = n1 * TWO_PI;
-  uv.x += 4.0 * u_distortion * n2 * cos(angle);
-  uv.y += 4.0 * u_distortion * n2 * sin(angle);
+  // Directional angle ~ 34 degrees (0.59 rad)
+  float alpha = 0.59;
+  float cosA = cos(alpha);
+  float sinA = sin(alpha);
 
-  float iterations_number = ceil(clamp(u_swirlIterations, 1.0, 30.0));
-  for (float i = 1.0; i <= iterations_number; i++) {
-    uv.x += clamp(u_swirl, 0.0, 2.0) / i * cos(t + i * 1.5 * uv.y);
-    uv.y += clamp(u_swirl, 0.0, 2.0) / i * cos(t + i * 1.0 * uv.x);
+  float u = p.x * cosA - p.y * sinA;
+  float v = p.x * sinA + p.y * cosA;
+
+  // Fluid domain warping along and across diagonal forms
+  float warp_u = sin(v * 2.0 + t * 0.35) * 0.28 + cos(v * 1.0 - t * 0.22) * 0.16;
+  float warp_v = sin(u * 1.6 + t * 0.28) * 0.16;
+  float u_w = u + warp_u;
+  float v_w = v + warp_v;
+
+  // Distinct diagonal fluid waves (sheer ribbons)
+  // Left diagonal wave
+  float d1 = u_w + 0.40;
+  float r1 = exp(-pow(abs(d1) * 2.5, 2.0)) * 0.85;
+  float crest1 = exp(-pow(abs(d1 - 0.08) * 6.5, 2.0)) * 0.45;
+
+  // Right prominent diagonal wave
+  float d2 = u_w - 0.65;
+  float r2 = exp(-pow(abs(d2) * 2.2, 2.0)) * 0.95;
+  float crest2 = exp(-pow(abs(d2 + 0.1) * 5.5, 2.0)) * 0.45;
+
+  // Far-left accent wave
+  float d0 = u_w + 1.25;
+  float r0 = exp(-pow(abs(d0) * 2.8, 2.0)) * 0.55;
+
+  // Far-right accent wave
+  float d3 = u_w - 1.45;
+  float r3 = exp(-pow(abs(d3) * 2.2, 2.0)) * 0.70;
+
+  // Harmonious body wave and silk caustics
+  float body_wave = pow(0.5 + 0.5 * sin(u_w * 2.4 + t * 0.3), 2.2) * 0.35;
+  float caustics = pow(0.5 + 0.5 * sin(u_w * 5.2 + v_w * 0.6 + t * 0.35), 3.5) * 0.25;
+
+  float fluid_light = r0 + r1 + crest1 + r2 + crest2 + r3 + body_wave + caustics;
+
+  // Vertical modulation (0 at top, 1 at bottom)
+  float v_pos = clamp((p.y + 1.0) * 0.5, 0.0, 1.0);
+  float base_ambient = 0.12 + 0.18 * pow(v_pos, 1.2);
+
+  // Luminous corner flares
+  float flare_bl = exp(-((p.x + 0.85) * (p.x + 0.85) + (p.y - 0.8) * (p.y - 0.8)) / 0.55) * 0.65;
+  float flare_br = exp(-((p.x - 0.85) * (p.x - 0.85) + (p.y - 0.65) * (p.y - 0.65)) / 0.65) * 0.85;
+
+  float total_illum = base_ambient + fluid_light * (0.45 + 0.55 * v_pos) * 0.75 + flare_bl + flare_br;
+
+  // Subtle analog film grain / dithering
+  vec2 grainCoord = gl_FragCoord.xy;
+  float grain = fract(sin(dot(grainCoord, vec2(12.9898, 78.233))) * 43758.5453);
+  total_illum += (grain - 0.5) * 0.01;
+
+  // High-contrast color palette:
+  // col0: Deep royal navy: #020a22
+  // col1: Midnight royal: #061b4d
+  // col2: Vivid ocean blue: #1143b4
+  // col3: Electric sapphire: #2464e8
+  // col4: Silk crest highlight: #64a6ff
+  vec3 col0 = vec3(0.008, 0.039, 0.133); // #020a22
+  vec3 col1 = vec3(0.024, 0.106, 0.302); // #061b4d
+  vec3 col2 = vec3(0.067, 0.263, 0.706); // #1143b4
+  vec3 col3 = vec3(0.141, 0.392, 0.910); // #2464e8
+  vec3 col4 = vec3(0.392, 0.651, 1.000); // #64a6ff
+
+  float val = clamp(total_illum, 0.0, 1.8);
+  vec3 color;
+  if (val < 0.25) {
+    color = mix(col0, col1, val / 0.25);
+  } else if (val < 0.65) {
+    color = mix(col1, col2, (val - 0.25) / 0.40);
+  } else if (val < 1.15) {
+    color = mix(col2, col3, (val - 0.65) / 0.50);
+  } else {
+    color = mix(col3, col4, clamp((val - 1.15) / 0.50, 0.0, 1.0));
   }
 
-  float proportion = clamp(u_proportion, 0.0, 1.0);
-
-  vec2 checks_shape_uv = uv * (0.5 + 3.5 * u_shapeScale);
-  float shape = 0.5 + 0.5 * sin(checks_shape_uv.x) * cos(checks_shape_uv.y);
-  float mixer = shape + 0.48 * sign(proportion - 0.5) * pow(abs(proportion - 0.5), 0.5);
-
-  vec4 color_mix = blend_colors(u_color1, u_color2, u_color3, mixer, 1.0 - clamp(u_softness, 0.0, 1.0), 0.01 + 0.01 * u_scale);
-
-  fragColor = vec4(color_mix.rgb, color_mix.a);
+  fragColor = vec4(color, 1.0);
 }
 `;
 
-// WebGL 1 Fallback Vertex Shader
+// WebGL1 Fallback Vertex Shader
 const VS_WEBGL1 = `
 attribute vec2 a_position;
 void main() {
@@ -120,110 +120,96 @@ void main() {
 }
 `;
 
-// WebGL 1 Fallback Fragment Shader
+// WebGL1 Fallback Fragment Shader
 const FS_WEBGL1 = `
-precision highp float;
+precision mediump float;
 
 uniform float u_time;
-uniform float u_pixelRatio;
 uniform vec2 u_resolution;
-
-uniform float u_scale;
-uniform float u_rotation;
-uniform vec4 u_color1;
-uniform vec4 u_color2;
-uniform vec4 u_color3;
-uniform float u_proportion;
-uniform float u_softness;
-uniform float u_shapeScale;
-uniform float u_distortion;
-uniform float u_swirl;
-
-#define TWO_PI 6.28318530718
-#define PI 3.14159265358979323846
-
-vec2 rotate(vec2 uv, float th) {
-  return mat2(cos(th), sin(th), -sin(th), cos(th)) * uv;
-}
-
-float random(vec2 st) {
-  return fract(sin(dot(st.xy, vec2(12.9898, 78.233))) * 43758.5453123);
-}
-
-float noise(vec2 st) {
-  vec2 i = floor(st);
-  vec2 f = fract(st);
-  float a = random(i);
-  float b = random(i + vec2(1.0, 0.0));
-  float c = random(i + vec2(0.0, 1.0));
-  float d = random(i + vec2(1.0, 1.0));
-
-  vec2 u = f * f * (3.0 - 2.0 * f);
-
-  float x1 = mix(a, b, u.x);
-  float x2 = mix(c, d, u.x);
-  return mix(x1, x2, u.y);
-}
-
-vec4 blend_colors(vec4 c1, vec4 c2, vec4 c3, float mixer, float edgesWidth, float edge_blur) {
-  vec3 color1 = c1.rgb * c1.a;
-  vec3 color2 = c2.rgb * c2.a;
-  vec3 color3 = c3.rgb * c3.a;
-
-  float r1 = smoothstep(0.0 + 0.35 * edgesWidth, 0.7 - 0.35 * edgesWidth + 0.5 * edge_blur, mixer);
-  float r2 = smoothstep(0.3 + 0.35 * edgesWidth, 1.0 - 0.35 * edgesWidth + edge_blur, mixer);
-
-  vec3 blended_color_2 = mix(color1, color2, r1);
-  float blended_opacity_2 = mix(c1.a, c2.a, r1);
-
-  vec3 c = mix(blended_color_2, color3, r2);
-  float o = mix(blended_opacity_2, c3.a, r2);
-  return vec4(c, o);
-}
+uniform float u_speed;
 
 void main() {
-  vec2 uv = gl_FragCoord.xy / u_resolution.xy;
-  float t = 0.5 * u_time;
+  vec2 st = gl_FragCoord.xy / u_resolution.xy;
+  vec2 p = vec2(st.x * 2.0 - 1.0, (1.0 - st.y) * 2.0 - 1.0);
 
-  float noise_scale = 0.0005 + 0.006 * u_scale;
+  float t = u_time * (u_speed * 0.05);
 
-  uv -= 0.5;
-  uv *= (noise_scale * u_resolution);
-  uv = rotate(uv, u_rotation * 0.5 * PI);
-  uv /= (u_pixelRatio > 0.0 ? u_pixelRatio : 1.0);
-  uv += 0.5;
+  float alpha = 0.59;
+  float cosA = cos(alpha);
+  float sinA = sin(alpha);
 
-  float n1 = noise(uv * 1.0 + t);
-  float n2 = noise(uv * 2.0 - t);
-  float angle = n1 * TWO_PI;
-  uv.x += 4.0 * u_distortion * n2 * cos(angle);
-  uv.y += 4.0 * u_distortion * n2 * sin(angle);
+  float u = p.x * cosA - p.y * sinA;
+  float v = p.x * sinA + p.y * cosA;
 
-  for (int i = 1; i <= 16; i++) {
-    float fi = float(i);
-    uv.x += clamp(u_swirl, 0.0, 2.0) / fi * cos(t + fi * 1.5 * uv.y);
-    uv.y += clamp(u_swirl, 0.0, 2.0) / fi * cos(t + fi * 1.0 * uv.x);
+  float warp_u = sin(v * 2.0 + t * 0.35) * 0.28 + cos(v * 1.0 - t * 0.22) * 0.16;
+  float warp_v = sin(u * 1.6 + t * 0.28) * 0.16;
+  float u_w = u + warp_u;
+  float v_w = v + warp_v;
+
+  float d1 = u_w + 0.40;
+  float r1 = exp(-pow(abs(d1) * 2.5, 2.0)) * 0.85;
+  float crest1 = exp(-pow(abs(d1 - 0.08) * 6.5, 2.0)) * 0.45;
+
+  float d2 = u_w - 0.65;
+  float r2 = exp(-pow(abs(d2) * 2.2, 2.0)) * 0.95;
+  float crest2 = exp(-pow(abs(d2 + 0.1) * 5.5, 2.0)) * 0.45;
+
+  float d0 = u_w + 1.25;
+  float r0 = exp(-pow(abs(d0) * 2.8, 2.0)) * 0.55;
+
+  float d3 = u_w - 1.45;
+  float r3 = exp(-pow(abs(d3) * 2.2, 2.0)) * 0.70;
+
+  float body_wave = pow(0.5 + 0.5 * sin(u_w * 2.4 + t * 0.3), 2.2) * 0.35;
+  float caustics = pow(0.5 + 0.5 * sin(u_w * 5.2 + v_w * 0.6 + t * 0.35), 3.5) * 0.25;
+
+  float fluid_light = r0 + r1 + crest1 + r2 + crest2 + r3 + body_wave + caustics;
+
+  float v_pos = clamp((p.y + 1.0) * 0.5, 0.0, 1.0);
+  float base_ambient = 0.12 + 0.18 * pow(v_pos, 1.2);
+
+  float flare_bl = exp(-((p.x + 0.85) * (p.x + 0.85) + (p.y - 0.8) * (p.y - 0.8)) / 0.55) * 0.65;
+  float flare_br = exp(-((p.x - 0.85) * (p.x - 0.85) + (p.y - 0.65) * (p.y - 0.65)) / 0.65) * 0.85;
+
+  float total_illum = base_ambient + fluid_light * (0.45 + 0.55 * v_pos) * 0.75 + flare_bl + flare_br;
+
+  vec2 grainCoord = gl_FragCoord.xy;
+  float grain = fract(sin(dot(grainCoord, vec2(12.9898, 78.233))) * 43758.5453);
+  total_illum += (grain - 0.5) * 0.01;
+
+  vec3 col0 = vec3(0.008, 0.039, 0.133);
+  vec3 col1 = vec3(0.024, 0.106, 0.302);
+  vec3 col2 = vec3(0.067, 0.263, 0.706);
+  vec3 col3 = vec3(0.141, 0.392, 0.910);
+  vec3 col4 = vec3(0.392, 0.651, 1.000);
+
+  float val = clamp(total_illum, 0.0, 1.8);
+  vec3 color;
+  if (val < 0.25) {
+    color = mix(col0, col1, val / 0.25);
+  } else if (val < 0.65) {
+    color = mix(col1, col2, (val - 0.25) / 0.40);
+  } else if (val < 1.15) {
+    color = mix(col2, col3, (val - 0.65) / 0.50);
+  } else {
+    color = mix(col3, col4, clamp((val - 1.15) / 0.50, 0.0, 1.0));
   }
 
-  float proportion = clamp(u_proportion, 0.0, 1.0);
-
-  vec2 checks_shape_uv = uv * (0.5 + 3.5 * u_shapeScale);
-  float shape = 0.5 + 0.5 * sin(checks_shape_uv.x) * cos(checks_shape_uv.y);
-  float mixer = shape + 0.48 * sign(proportion - 0.5) * pow(abs(proportion - 0.5), 0.5);
-
-  vec4 color_mix = blend_colors(u_color1, u_color2, u_color3, mixer, 1.0 - clamp(u_softness, 0.0, 1.0), 0.01 + 0.01 * u_scale);
-
-  gl_FragColor = vec4(color_mix.rgb, color_mix.a);
+  gl_FragColor = vec4(color, 1.0);
 }
 `;
 
-function compileShader(gl: WebGLRenderingContext | WebGL2RenderingContext, type: number, source: string): WebGLShader | null {
+function compileShader(
+  gl: WebGLRenderingContext | WebGL2RenderingContext,
+  type: number,
+  source: string
+): WebGLShader | null {
   const shader = gl.createShader(type);
   if (!shader) return null;
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
   if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
-    console.warn("Shader compilation failed:", gl.getShaderInfoLog(shader));
+    console.error("Shader compilation error:", gl.getShaderInfoLog(shader));
     gl.deleteShader(shader);
     return null;
   }
@@ -247,7 +233,7 @@ function buildProgram(
   gl.linkProgram(program);
 
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-    console.warn("Program link failed:", gl.getProgramInfoLog(program));
+    console.error("Program link error:", gl.getProgramInfoLog(program));
     gl.deleteProgram(program);
     return null;
   }
@@ -257,14 +243,16 @@ function buildProgram(
 interface WaveShaderCanvasProps {
   className?: string;
   speed?: number;
+  distortion?: number;
+  swirl?: number;
 }
 
 export default function WaveShaderCanvas({
   className = "",
-  speed = 1.2,
+  speed = 8,
 }: WaveShaderCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [renderMode, setRenderMode] = useState<"webgl2" | "webgl1" | "canvas2d">("webgl2");
+  const [, setRenderMode] = useState<"webgl2" | "webgl1" | "canvas2d">("webgl2");
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -273,55 +261,91 @@ export default function WaveShaderCanvas({
     let gl: WebGL2RenderingContext | WebGLRenderingContext | null = null;
     let isWebGL2 = false;
 
-    // Try WebGL2 first (standard modern browser support)
+    // Try WebGL2 first
     try {
       gl = canvas.getContext("webgl2", {
-        alpha: true,
-        antialias: true,
+        alpha: false,
+        antialias: false,
         depth: false,
         preserveDrawingBuffer: false,
       });
       if (gl) isWebGL2 = true;
     } catch {
-      // Fall through to WebGL1
+      // Fall through
     }
 
     // Fallback to WebGL1
     if (!gl) {
       try {
         gl =
-          (canvas.getContext("webgl", { alpha: true, antialias: true, depth: false }) as WebGLRenderingContext) ||
-          (canvas.getContext("experimental-webgl", { alpha: true, antialias: true, depth: false }) as WebGLRenderingContext);
+          (canvas.getContext("webgl", {
+            alpha: false,
+            antialias: false,
+            depth: false,
+          }) as WebGLRenderingContext) ||
+          (canvas.getContext("experimental-webgl", {
+            alpha: false,
+            antialias: false,
+            depth: false,
+          }) as WebGLRenderingContext);
       } catch {
-        // Fall through to Canvas2D
+        // Fall through
       }
     }
 
-    // If no WebGL at all, use 2D canvas procedural sine wave fallback
+    // Canvas2D Fallback
     if (!gl) {
       setRenderMode("canvas2d");
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
       let rafId: number;
-      let start = performance.now();
+      const startTime = performance.now();
 
       const render2D = (time: number) => {
-        const dpr = window.devicePixelRatio || 1;
-        const w = (canvas.width = canvas.clientWidth * dpr);
-        const h = (canvas.height = canvas.clientHeight * dpr);
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        const w = (canvas.width = Math.max(
+          1,
+          Math.floor((canvas.clientWidth || 1200) * dpr)
+        ));
+        const h = (canvas.height = Math.max(
+          1,
+          Math.floor((canvas.clientHeight || 500) * dpr)
+        ));
 
-        ctx.clearRect(0, 0, w, h);
-        const elapsed = (time - start) * 0.001 * speed;
+        const elapsed = (time - startTime) * 0.001;
 
-        const grad = ctx.createLinearGradient(0, 0, w, h);
-        const offset = Math.sin(elapsed) * 0.2 + 0.5;
-        grad.addColorStop(0, "rgba(5, 5, 5, 0.95)");
-        grad.addColorStop(Math.max(0, offset - 0.2), "rgba(102, 179, 255, 0.85)");
-        grad.addColorStop(Math.min(1, offset + 0.2), "rgba(255, 255, 255, 0.9)");
-        grad.addColorStop(1, "rgba(5, 5, 5, 0.95)");
+        // Base gradient
+        const bgGrad = ctx.createLinearGradient(0, 0, w * 0.8, h);
+        bgGrad.addColorStop(0, "#020a22");
+        bgGrad.addColorStop(0.5, "#061b4d");
+        bgGrad.addColorStop(1, "#1143b4");
+        ctx.fillStyle = bgGrad;
+        ctx.fillRect(0, 0, w, h);
 
-        ctx.fillStyle = grad;
+        // Diagonal fluid ribbon 1
+        const xOffset1 = w * (0.35 + 0.08 * Math.sin(elapsed * 0.4));
+        const grad1 = ctx.createLinearGradient(xOffset1, 0, xOffset1 + w * 0.35, h);
+        grad1.addColorStop(0, "rgba(6, 27, 77, 0.6)");
+        grad1.addColorStop(0.5, "rgba(36, 100, 232, 0.7)");
+        grad1.addColorStop(1, "rgba(17, 67, 180, 0.3)");
+        ctx.fillStyle = grad1;
+        ctx.fillRect(0, 0, w, h);
+
+        // Diagonal fluid ribbon 2 (right)
+        const xOffset2 = w * (0.65 + 0.06 * Math.cos(elapsed * 0.35));
+        const grad2 = ctx.createLinearGradient(xOffset2 - w * 0.2, 0, xOffset2 + w * 0.25, h);
+        grad2.addColorStop(0, "rgba(17, 67, 180, 0.4)");
+        grad2.addColorStop(0.6, "rgba(36, 100, 232, 0.8)");
+        grad2.addColorStop(1, "rgba(100, 166, 255, 0.5)");
+        ctx.fillStyle = grad2;
+        ctx.fillRect(0, 0, w, h);
+
+        // Bottom-right glow
+        const brGlow = ctx.createRadialGradient(w * 0.9, h * 0.8, 10, w * 0.85, h * 0.8, w * 0.4);
+        brGlow.addColorStop(0, "rgba(36, 100, 232, 0.7)");
+        brGlow.addColorStop(1, "rgba(2, 10, 34, 0)");
+        ctx.fillStyle = brGlow;
         ctx.fillRect(0, 0, w, h);
 
         rafId = requestAnimationFrame(render2D);
@@ -331,20 +355,27 @@ export default function WaveShaderCanvas({
       return () => cancelAnimationFrame(rafId);
     }
 
-    // Compile WebGL Program
-    const vsSource = isWebGL2 ? VS_WEBGL2 : VS_WEBGL1;
-    const fsSource = isWebGL2 ? FS_WEBGL2 : FS_WEBGL1;
-
-    const program = buildProgram(gl, vsSource, fsSource);
-    if (!program) {
-      console.warn("WaveShaderCanvas: shader compilation failed, switching to Canvas2D");
-      setRenderMode("canvas2d");
-      return;
-    }
-
     setRenderMode(isWebGL2 ? "webgl2" : "webgl1");
 
-    // Quad Buffer
+    // Build WebGL program
+    const program = isWebGL2
+      ? buildProgram(gl, VS_WEBGL2, FS_WEBGL2)
+      : buildProgram(gl, VS_WEBGL1, FS_WEBGL1);
+
+    if (!program) return;
+
+    gl.useProgram(program);
+
+    // In WebGL2, bind a Vertex Array Object (VAO) to ensure OpenGL ES 3.0 compliance
+    let vao: WebGLVertexArrayObject | null = null;
+    if (isWebGL2) {
+      vao = (gl as WebGL2RenderingContext).createVertexArray();
+      if (vao) {
+        (gl as WebGL2RenderingContext).bindVertexArray(vao);
+      }
+    }
+
+    // Fullscreen quad buffer
     const positionBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
     gl.bufferData(
@@ -353,103 +384,80 @@ export default function WaveShaderCanvas({
       gl.STATIC_DRAW
     );
 
-    const aPosition = isWebGL2 ? 0 : gl.getAttribLocation(program, "a_position");
-    gl.enableVertexAttribArray(aPosition);
-    gl.vertexAttribPointer(aPosition, 2, gl.FLOAT, false, 0, 0);
+    const posAttrLoc = isWebGL2
+      ? 0
+      : gl.getAttribLocation(program, "a_position");
+    gl.enableVertexAttribArray(posAttrLoc);
+    gl.vertexAttribPointer(posAttrLoc, 2, gl.FLOAT, false, 0, 0);
 
-    gl.useProgram(program);
+    // Uniform locations
+    const uTimeLoc = gl.getUniformLocation(program, "u_time");
+    const uResLoc = gl.getUniformLocation(program, "u_resolution");
+    const uSpeedLoc = gl.getUniformLocation(program, "u_speed");
 
-    // Uniform Locations
-    const uTime = gl.getUniformLocation(program, "u_time");
-    const uPixelRatio = gl.getUniformLocation(program, "u_pixelRatio");
-    const uResolution = gl.getUniformLocation(program, "u_resolution");
-    const uScale = gl.getUniformLocation(program, "u_scale");
-    const uRotation = gl.getUniformLocation(program, "u_rotation");
-    const uColor1 = gl.getUniformLocation(program, "u_color1");
-    const uColor2 = gl.getUniformLocation(program, "u_color2");
-    const uColor3 = gl.getUniformLocation(program, "u_color3");
-    const uProportion = gl.getUniformLocation(program, "u_proportion");
-    const uSoftness = gl.getUniformLocation(program, "u_softness");
-    const uShape = isWebGL2 ? gl.getUniformLocation(program, "u_shape") : null;
-    const uShapeScale = gl.getUniformLocation(program, "u_shapeScale");
-    const uDistortion = gl.getUniformLocation(program, "u_distortion");
-    const uSwirl = gl.getUniformLocation(program, "u_swirl");
-    const uSwirlIterations = isWebGL2 ? gl.getUniformLocation(program, "u_swirlIterations") : null;
+    let animId: number;
+    const startTime = performance.now();
 
-    // Framer's exact Prism configuration values:
-    // color1: #050505 -> [5/255, 5/255, 5/255, 1.0]
-    // color2: #66B3FF -> [102/255, 179/255, 255/255, 1.0]
-    // color3: #FFFFFF -> [1.0, 1.0, 1.0, 1.0]
-    // rotation: -50 deg -> -50 * Math.PI / 180
-    // proportion: 1 / 100 = 0.01
-    // scale: 0.01
-    // distortion: 0.0
-    // swirl: 50 / 100 = 0.5
-    // swirlIterations: 16
-    // softness: 47 / 100 = 0.47
-    // shape: Checks (0)
-    // shapeScale: 45 / 100 = 0.45
-    // offset: -299 -> seed = -2990
-    gl.uniform4fv(uColor1, [5 / 255, 5 / 255, 5 / 255, 1.0]);
-    gl.uniform4fv(uColor2, [102 / 255, 179 / 255, 255 / 255, 1.0]);
-    gl.uniform4fv(uColor3, [1.0, 1.0, 1.0, 1.0]);
-    gl.uniform1f(uScale, 0.01);
-    gl.uniform1f(uRotation, (-50 * Math.PI) / 180);
-    gl.uniform1f(uProportion, 0.01);
-    gl.uniform1f(uDistortion, 0.0);
-    gl.uniform1f(uSwirl, 0.5);
-    if (uSwirlIterations) gl.uniform1f(uSwirlIterations, 16.0);
-    gl.uniform1f(uSoftness, 0.47);
-    if (uShape) gl.uniform1f(uShape, 0.0);
-    gl.uniform1f(uShapeScale, 0.45);
-
-    let totalAnimationTime = -2990 * 8.333333333333334;
-    let lastTime = performance.now();
-    let rafId: number | null = null;
-
-    const resize = () => {
+    // Responsive Canvas Resize Logic
+    const updateSize = () => {
       if (!canvas || !gl) return;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = Math.max(1, Math.floor(canvas.clientWidth * dpr));
-      const height = Math.max(1, Math.floor(canvas.clientHeight * dpr));
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      const width = Math.max(1, Math.floor((canvas.clientWidth || canvas.parentElement?.clientWidth || 1200) * dpr));
+      const height = Math.max(1, Math.floor((canvas.clientHeight || canvas.parentElement?.clientHeight || 500) * dpr));
 
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
         canvas.height = height;
         gl.viewport(0, 0, width, height);
-        gl.useProgram(program);
-        gl.uniform2f(uResolution, width, height);
-        gl.uniform1f(uPixelRatio, dpr);
       }
     };
 
-    const resizeObserver = new ResizeObserver(() => resize());
+    updateSize();
+    const resizeObserver = new ResizeObserver(() => updateSize());
     resizeObserver.observe(canvas);
-    resize();
+    window.addEventListener("resize", updateSize);
 
-    const render = (now: number) => {
-      if (!gl || !canvas) return;
+    // Continuous Animation Render Loop
+    const render = (time: number) => {
+      if (gl) {
+        // Continuous sizing check prevents any 1x1 initial mount stall
+        const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+        const curW = Math.max(1, Math.floor((canvas.clientWidth || canvas.parentElement?.clientWidth || 1200) * dpr));
+        const curH = Math.max(1, Math.floor((canvas.clientHeight || canvas.parentElement?.clientHeight || 500) * dpr));
+        if (canvas.width !== curW || canvas.height !== curH) {
+          canvas.width = curW;
+          canvas.height = curH;
+          gl.viewport(0, 0, curW, curH);
+        }
 
-      const dt = now - lastTime;
-      lastTime = now;
-      totalAnimationTime += dt * speed;
+        const elapsed = (time - startTime) * 0.001;
 
-      gl.useProgram(program);
-      gl.uniform1f(uTime, totalAnimationTime * 0.001);
+        gl.useProgram(program);
+        if (isWebGL2 && vao) {
+          (gl as WebGL2RenderingContext).bindVertexArray(vao);
+        }
+        if (uTimeLoc) gl.uniform1f(uTimeLoc, elapsed);
+        if (uSpeedLoc) gl.uniform1f(uSpeedLoc, speed);
+        if (uResLoc) gl.uniform2f(uResLoc, canvas.width, canvas.height);
 
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+        gl.drawArrays(gl.TRIANGLES, 0, 6);
+      }
 
-      rafId = requestAnimationFrame(render);
+      animId = requestAnimationFrame(render);
     };
 
-    rafId = requestAnimationFrame(render);
+    animId = requestAnimationFrame(render);
 
     return () => {
-      if (rafId) cancelAnimationFrame(rafId);
+      cancelAnimationFrame(animId);
       resizeObserver.disconnect();
-      if (gl && program) {
-        gl.deleteBuffer(positionBuffer);
-        gl.deleteProgram(program);
+      window.removeEventListener("resize", updateSize);
+      if (gl) {
+        if (positionBuffer) gl.deleteBuffer(positionBuffer);
+        if (isWebGL2 && vao) {
+          (gl as WebGL2RenderingContext).deleteVertexArray(vao);
+        }
+        if (program) gl.deleteProgram(program);
       }
     };
   }, [speed]);
@@ -457,11 +465,9 @@ export default function WaveShaderCanvas({
   return (
     <canvas
       ref={canvasRef}
+      data-paper-shaders="true"
       className={`w-full h-full block ${className}`}
-      style={{
-        pointerEvents: "none",
-        display: "block",
-      }}
+      style={{ display: "block", width: "100%", height: "100%" }}
     />
   );
 }
