@@ -10,10 +10,10 @@ import Magnetic from "@/components/Magnetic";
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
-
+  const isHome = pathname === "/";
   const links = [
     { label: "Services", href: "/services" },
-    { label: "Work", href: "#case-studies" },
+    { label: "Work", href: isHome ? "#case-studies" : "/case-study" },
     { label: "About", href: "/about" },
     { label: "Career", href: "/career" },
     { label: "Blogs", href: "/blogs" },
@@ -39,7 +39,12 @@ export default function Navbar() {
           {/* Desktop Navigation Links */}
           <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-[15px] font-medium text-neutral-800">
             {links.map((link) => {
-              const isActive = pathname === link.href;
+              const isActive =
+                link.label === "Work"
+                  ? pathname === "/case-study" ||
+                    pathname === "/work" ||
+                    pathname === "/case-studies"
+                  : pathname === link.href;
               return (
                 <Link
                   key={link.label}

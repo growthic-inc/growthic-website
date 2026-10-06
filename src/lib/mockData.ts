@@ -224,13 +224,155 @@ export const faqsData: FaqItem[] = [
 
 export const blogPostsData: BlogPost[] = [
   {
+    id: "post-how-designers-collaborate",
+    title: "How designers and developers can actually collaborate.",
+    slug: "how-designers-and-developers-can-actually-collaborate",
+    excerpt:
+      "Discover proven strategies to bridge the designer-developer gap. Learn how top teams eliminate handoff friction and ship better products faster through true collaboration.",
+    content: `## The handoff from hell
+
+Sarah spent three weeks perfecting the micro-interactions. Every animation curve, every state change, every pixel pushed to create the perfect user experience. She annotated everything, wrote detailed specs, and delivered a pristine Figma file. Two weeks later, she saw the implementation. It looked like her design's distant cousin who'd been in a bar fight.
+
+"That's not technically feasible," the developer explained. "These animations would tank performance. This layout breaks on mobile. That component doesn't exist in our system."
+
+Sarah's story repeats daily across thousands of companies. The designer-developer gap remains one of tech's most persistent problems, surviving countless process improvements, tools, and methodologies. It's not about personalities or skill—it's about fundamentally different ways of seeing the world.
+
+### The two cultures problem
+
+Designers and developers might work on the same products, but they inhabit different universes. Designers think in possibilities, developers in constraints. Designers optimize for delight, developers for performance. Designers see fluid experiences, developers see state machines. Neither perspective is wrong—both are essential. The tragedy occurs when they never truly merge.
+
+This divide runs deeper than job functions. Design education emphasizes exploration, critique, and endless iteration. Engineering education rewards efficiency, precision, and definitive solutions. By the time they meet in the workplace, they're speaking different languages about different values using different tools.
+
+### Why traditional handoffs fail
+
+The traditional workflow—designers design, developers develop—assumes a clean boundary that doesn't exist. Modern products are too complex for waterfall handoffs. Edge cases multiply exponentially. Platform differences compound. Performance requirements conflict with aesthetic goals. No specification document can capture every nuance.
+
+Static mockups lie by omission. They show happy paths, not error states. They assume ideal content, not real-world messiness. They present desktop perfection while hiding mobile complexity. Developers fill these gaps with assumptions, usually wrong ones from a design perspective.
+
+Even the best documentation falls short. Designers document what they think developers need. Developers need what designers never thought to document. The gap between intention and implementation widens with each assumption.
+
+### The collaboration revolution
+
+Forward-thinking teams are abandoning handoffs for true collaboration. This isn't just "developers in design reviews" or "designers learning to code." It's fundamental integration throughout the process.
+
+At Stripe, designers and developers pair from project inception. They sketch together, prototype together, and solve problems together. There's no handoff because there's no separation. This approach initially feels inefficient—two people doing one job—but eliminates the waste of misunderstanding and rework.
+
+Linear takes this further with "design engineering" roles—hybrids who think like designers but implement like developers. They bridge the gap by being the gap. Their prototypes aren't throwaway explorations but production-ready foundations. They speak both languages fluently, translating between worlds.
+
+### Tools that actually help
+
+The tools revolution promised to solve collaboration but often made it worse. Designers gained powerful tools that developers couldn't access. Developers built systems designers couldn't influence. More tools meant more silos.
+
+The new generation of tools breaks these barriers. Figma's developer handoff features go beyond measurements to show actual code. Design tokens create shared languages for design decisions. Component libraries synchronize design and code. But tools alone don't bridge gaps—they just make bridging possible.
+
+The most impactful tool isn't software—it's shared understanding. When designers understand technical constraints and developers understand design principles, collaboration becomes natural. This requires investment in cross-functional education, not just better handoff tools.
+
+### The psychology of collaboration
+
+The deepest barriers aren't technical—they're psychological. Designers fear developers will compromise their vision. Developers fear designers will demand the impossible. Both fear being misunderstood, undervalued, or blamed when things go wrong.
+
+Breaking these barriers requires vulnerability. Designers must admit when they don't understand technical constraints. Developers must acknowledge when they don't grasp design nuances. Both must embrace being beginners in each other's domains.
+
+> "The breakthrough came when we stopped trying to be right and started trying to understand. Once developers felt heard about technical constraints and designers felt respected about user needs, solutions emerged naturally."
+> — Alex Kim, Director of Product Design at SaaS Startup
+
+Successful teams develop collaborative patterns that replace traditional handoffs. Design pairing sessions where designers and developers work simultaneously—designer in Figma, developer in code, both solving the same problem. Technical design reviews where developers join early design explorations, flagging constraints before they become conflicts.
+
+Prototype-driven development uses high-fidelity prototypes as specifications. Instead of static mockups, designers create interactive prototypes that demonstrate behavior. Developers implement against these living specs, reducing ambiguity.
+
+Component co-creation involves designers and developers building design systems together. Each component gets designed and coded simultaneously, ensuring feasibility and fidelity. The result: components that are both beautiful and buildable.`,
+    coverImage: "/images/blogs/how-designers-collaborate-hero.png",
+    author: "Joseph Alexander",
+    date: "March 28, 2024",
+    readTime: "6 min read",
+    category: "Process",
+  },
+  {
+    id: "post-why-faster",
+    title: "Why faster isn't always better.",
+    slug: "why-faster-isnt-always-better",
+    excerpt:
+      "Speed is prized in modern innovation, but velocity without alignment breaks products. Here is how leading teams balance pacing with intentional craft.",
+    content: `Velocity without alignment breaks products. Here is how leading teams balance pacing with intentional craft. Moving quickly is an asset only when the destination is clear. When product teams move fast in the wrong direction, rework compounds and technical debt mounts.\n\nGreat teams slow down at the problem definition stage so they can accelerate during execution.`,
+    coverImage: "/images/blogs/why-faster.jpg",
+    author: "Joseph Alexander",
+    date: "March 2024",
+    readTime: "4 min read",
+    category: "Process",
+  },
+  {
+    id: "post-human-connection",
+    title: "Designing for human connection.",
+    slug: "designing-for-human-connection",
+    excerpt:
+      "In an era of automated interface delivery, emotional resonance is the real differentiator. Explore how empathy-first design drives retention.",
+    content: `In an era of automated interface delivery, emotional resonance is the real differentiator. Explore how empathy-first design drives retention.\n\nWhen interfaces feel tactile, respectful, and thoughtfully paced, users form an emotional bond with the software that utility alone cannot create.`,
+    coverImage: "/images/blogs/human-connection.jpg",
+    author: "Sarah Jenkins",
+    date: "March 2024",
+    readTime: "6 min read",
+    category: "Trends",
+  },
+  {
+    id: "post-beyond-minimalism",
+    title: "Beyond minimalism: what's next in web design.",
+    slug: "beyond-minimalism-whats-next-in-web-design",
+    excerpt:
+      "After a decade of flat minimalism, web design is evolving again. Discover the emergent trends in bespoke typography, spatial depth, and tactile UI.",
+    content: `After a decade of flat minimalism, web design is evolving again. Discover the emergent trends in bespoke typography, spatial depth, and tactile UI.\n\nDepth, lighting, physical affordances, and custom typography are returning to web experiences as browsers become powerful enough to render real-time fluid shaders and micro-interactions.`,
+    coverImage: "/images/blogs/beyond-minimalism.jpg",
+    author: "Douglas Miller",
+    date: "March 2024",
+    readTime: "5 min read",
+    category: "Trends",
+  },
+  {
+    id: "post-when-to-rebrand",
+    title: "When to rebrand: signs your identity is holding you back.",
+    slug: "when-to-rebrand-signs-your-identity-is-holding-you-back",
+    excerpt:
+      "Brand equity is hard-earned, but legacy visual systems can restrict new market opportunities. Here are the core indicators that it is time to evolve.",
+    content: `Brand equity is hard-earned, but legacy visual systems can restrict new market opportunities. Here are the core indicators that it is time to evolve.\n\nWhen your product outgrows your positioning, enterprise buyers notice the mismatch. A modern rebrand aligns your visual presence with your true market value.`,
+    coverImage: "/images/blogs/when-to-rebrand.jpg",
+    author: "Elena Rostova",
+    date: "March 2024",
+    readTime: "7 min read",
+    category: "Strategy",
+  },
+  {
+    id: "post-design-subscription",
+    title: "The design subscription model - why make the switch?",
+    slug: "the-design-subscription-model-why-make-the-switch",
+    excerpt:
+      "Design subscriptions are replacing traditional agency retainers and unpredictable project contracts. Learn why high-growth startups are switching.",
+    content: `Design subscriptions are replacing traditional agency retainers and unpredictable project contracts. Learn why high-growth startups are switching.\n\nPredictable monthly spend, asynchronous Slack/Figma communication, and pause-at-any-time flexibility provide the leverage of an in-house design team without the hiring overhead.`,
+    coverImage: "/images/blogs/design-subscription.jpg",
+    author: "Joseph Gautier",
+    date: "March 2024",
+    readTime: "4 min read",
+    category: "Strategy",
+  },
+  {
+    id: "post-building-brands",
+    title: "Building brands that scale.",
+    slug: "building-brands-that-scale",
+    excerpt:
+      "Consistency across 100+ touchpoints requires more than a brand guidelines PDF. Discover how living design systems scale alongside your business.",
+    content: `Consistency across 100+ touchpoints requires more than a brand guidelines PDF. Discover how living design systems scale alongside your business.\n\nA living design system bridges Figma components with production React code, ensuring brand coherence from marketing landing pages to product dashboards.`,
+    coverImage: "/images/blogs/building-brands.jpg",
+    author: "Jason Warnecke",
+    date: "March 2024",
+    readTime: "6 min read",
+    category: "Strategy",
+  },
+  {
     id: "post-1",
     title: "The Death of Generic B2B Marketing: Why Founder-Led Content Wins",
     slug: "death-of-generic-b2b-marketing",
     excerpt:
       "Why corporate jargon is failing and how leading tech executives are using transparent personal branding to drive 10x more inbound pipeline.",
     content:
-      "In 2026, buyers don\x27t trust faceless corporate logos. They trust people. The highest-converting channels are no longer gated whitepapers or soulless LinkedIn company pages—they are founder-led narratives.\n\nWhen founders share the messy middle—the architecture decisions, the product pivots, and the real lessons—audiences pay attention. Attention compounds into trust, and trust compounds into enterprise contracts.\n\nThree Rules for Modern Founder Branding:\n1. Never delegate your perspective\n2. Optimize for resonance over vanity reach\n3. Build systems, not one-off posts.",
+      "In 2026, buyers don't trust faceless corporate logos. They trust people. The highest-converting channels are no longer gated whitepapers or soulless LinkedIn company pages—they are founder-led narratives.\n\nWhen founders share the messy middle—the architecture decisions, the product pivots, and the real lessons—audiences pay attention. Attention compounds into trust, and trust compounds into enterprise contracts.\n\nThree Rules for Modern Founder Branding:\n1. Never delegate your perspective\n2. Optimize for resonance over vanity reach\n3. Build systems, not one-off posts.",
     coverImage: "https://framerusercontent.com/images/l3Izv6WZLn9zodZjq0rIFfkkZA.png?width=1264&height=679",
     author: "Yugansh C.",
     date: "Sep 20, 2026",
