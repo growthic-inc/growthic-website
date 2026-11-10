@@ -1,0 +1,64 @@
+import { NextRequest, NextResponse } from "next/server";
+import { revalidateTag, revalidatePath } from "next/cache";
+
+export async function POST(req: NextRequest) {
+  try {
+    const secret = req.nextUrl.searchParams.get("secret");
+    const configuredSecret =
+      process.env.WORDPRESS_PREVIEW_SECRET || "growthic_secure_reval_token_2026";
+
+    // Verify secret authentication
+    if (secret !== configuredSecret) {
+      return NextResponse.json(
+        { message: "Invalid revalidation secret token" },
+        { status: 401 }
+      );
+    }
+
+    const tag = req.nextUrl.searchParams.get("tag");
+    const path = req.nextUrl.searchParams.get("path");
+
+    // Revalidate by Next.js cache tag if provided
+    if (tag) {
+      (revalidateTag as any)(tag);
+    }
+
+    // Revalidate by route path if provided
+    if (path) {
+      revalidatePath(path);
+    }
+
+    // Auto-refresh homepage if case-studies, testimonials, or services change
+    if (tag === "case-studies" || tag === "testimonials" || tag === "services") {
+      revalidatePath("/");
+    }
+
+    // Default revalidate core pages if neither provided
+    if (!tag && !path) {
+      revalidatePath("/");
+      revalidatePath("/services");
+      revalidatePath("/blogs");
+    }
+
+    return NextResponse.json({
+      revalidated: true,
+      tag: tag || null,
+      path: path || null,
+      timestamp: new Date().toISOString(),
+    });
+  } catch (err: any) {
+    return NextResponse.json(
+      { message: "Revalidation failed", error: err.message },
+      { status: 500 }
+    );
+  }
+}
+
+// Allow GET test endpoint for health check
+export async function GET() {
+  return NextResponse.json({
+    status: "active",
+    endpoint: "/api/revalidate",
+    usage: "POST /api/revalidate?secret=YOUR_SECRET&tag=services&path=/services",
+  });
+}

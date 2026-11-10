@@ -1,12 +1,59 @@
 import React from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import type { Metadata } from "next";
 import { getServiceBySlug, getServices } from "@/lib/wordpress";
+import { buildPageMetadata } from "@/lib/seo";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Sparkles } from "lucide-react";
+import ContentEnginePageClient from "@/components/services/content-engine/ContentEnginePageClient";
+import EmployerBrandingPageClient from "@/components/services/employer-branding/EmployerBrandingPageClient";
+import AuthorityBuildingPageClient from "@/components/services/authority-building/AuthorityBuildingPageClient";
+import DigitalPresencePageClient from "@/components/services/digital-presence/DigitalPresencePageClient";
+import DemandAccelerationPageClient from "@/components/services/demand-acceleration/DemandAccelerationPageClient";
 
 export async function generateStaticParams() {
   const services = await getServices();
-  return services.map((s) => ({ slug: s.slug }));
+  const slugs = services.map((s) => ({ slug: s.slug }));
+  if (!slugs.some((s) => s.slug === "content-engine")) {
+    slugs.push({ slug: "content-engine" });
+  }
+  if (!slugs.some((s) => s.slug === "employer-branding")) {
+    slugs.push({ slug: "employer-branding" });
+  }
+  if (!slugs.some((s) => s.slug === "authority-building")) {
+    slugs.push({ slug: "authority-building" });
+  }
+  if (!slugs.some((s) => s.slug === "digital-presence")) {
+    slugs.push({ slug: "digital-presence" });
+  }
+  if (!slugs.some((s) => s.slug === "digital-presence-2")) {
+    slugs.push({ slug: "digital-presence-2" });
+  }
+  if (!slugs.some((s) => s.slug === "demand-acceleration")) {
+    slugs.push({ slug: "demand-acceleration" });
+  }
+  return slugs;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const service = await getServiceBySlug(slug);
+
+  const title = service ? `${service.title} | Growthic Services` : "Service | Growthic";
+  const description =
+    service?.tagline ||
+    service?.description ||
+    "High-impact personal branding, content engineering, and growth architecture services by Growthic.";
+
+  return buildPageMetadata({
+    title,
+    description,
+    path: `/services/${slug}`,
+  });
 }
 
 export default async function ServiceDetailPage({
@@ -15,6 +62,30 @@ export default async function ServiceDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const resolvedParams = await params;
+
+  if (resolvedParams.slug === "content-engine") {
+    return <ContentEnginePageClient />;
+  }
+
+  if (resolvedParams.slug === "employer-branding") {
+    return <EmployerBrandingPageClient />;
+  }
+
+  if (resolvedParams.slug === "authority-building") {
+    return <AuthorityBuildingPageClient />;
+  }
+
+  if (
+    resolvedParams.slug === "digital-presence" ||
+    resolvedParams.slug === "digital-presence-2"
+  ) {
+    return <DigitalPresencePageClient />;
+  }
+
+  if (resolvedParams.slug === "demand-acceleration") {
+    return <DemandAccelerationPageClient />;
+  }
+
   const service = await getServiceBySlug(resolvedParams.slug);
 
   if (!service) {

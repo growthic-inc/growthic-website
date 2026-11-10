@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import { Search, ArrowUpRight } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -75,12 +76,18 @@ const JOB_POSTINGS: JobPosting[] = [
   },
 ];
 
-export default function CareerOpenings() {
+export default function CareerOpenings({
+  initialJobs,
+}: {
+  initialJobs?: JobPosting[];
+}) {
   const [selectedCategory, setSelectedCategory] = useState("All Jobs");
   const [searchQuery, setSearchQuery] = useState("");
 
+  const allJobs = initialJobs && initialJobs.length > 0 ? initialJobs : JOB_POSTINGS;
+
   const filteredJobs = useMemo(() => {
-    return JOB_POSTINGS.filter((job) => {
+    return allJobs.filter((job) => {
       const matchesCategory =
         selectedCategory === "All Jobs" ||
         job.category.toLowerCase() === selectedCategory.toLowerCase();
@@ -171,9 +178,10 @@ export default function CareerOpenings() {
         <div className="flex flex-col gap-4.5 sm:gap-5">
           {filteredJobs.length > 0 ? (
             filteredJobs.map((job) => (
-              <div
+              <Link
                 key={job.id}
-                className="group relative w-full bg-white border border-black/[0.06] hover:border-black/[0.14] rounded-xl p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(0,0,0,0.04)]"
+                href={`/career/${job.id}`}
+                className="group relative block w-full bg-white border border-black/[0.06] hover:border-black/[0.14] rounded-xl p-6 sm:p-7 transition-all duration-200 hover:shadow-[0_8px_30px_rgba(0,0,0,0.04)] cursor-pointer"
               >
                 {/* Title */}
                 <h3 className="text-[22px] sm:text-[26px] lg:text-[28px] font-medium text-[#040404] tracking-tight leading-snug group-hover:text-[#2E5EF0] transition-colors">
@@ -197,13 +205,13 @@ export default function CareerOpenings() {
                     ))}
                   </div>
 
-                  {/* Read More Action */}
-                  <div className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#040404] group-hover:text-[#2E5EF0] transition-colors">
-                    <span>Read More</span>
+                  {/* Read More / Apply Action */}
+                  <div className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#2E5EF0] group-hover:text-[#204ad0] transition-colors">
+                    <span>View & Apply</span>
                     <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                   </div>
                 </div>
-              </div>
+              </Link>
             ))
           ) : (
             <div className="text-center py-16 px-4 bg-[#fafbfa] rounded-xl border border-black/[0.06]">

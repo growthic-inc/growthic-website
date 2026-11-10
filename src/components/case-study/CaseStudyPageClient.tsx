@@ -7,21 +7,32 @@ import CtaBanner from "@/components/CtaBanner";
 import {
   CaseStudyCategory,
   caseStudyProjects,
+  CaseStudyProject,
 } from "@/lib/caseStudyData";
 
-export default function CaseStudyPageClient() {
-  const [activeCategory, setActiveCategory] =
-    useState<CaseStudyCategory>("All projects");
+export default function CaseStudyPageClient({
+  initialProjects,
+}: {
+  initialProjects?: CaseStudyProject[];
+}) {
+  const [activeCategory, setActiveCategory] = useState<string>("All projects");
+
+  const sourceProjects =
+    initialProjects && initialProjects.length > 0
+      ? initialProjects
+      : caseStudyProjects;
 
   // Filter projects based on active category
   const filteredProjects = useMemo(() => {
     if (activeCategory === "All projects") {
-      return caseStudyProjects;
+      return sourceProjects;
     }
-    return caseStudyProjects.filter((project) =>
-      project.categories.includes(activeCategory)
+    return sourceProjects.filter(
+      (project) =>
+        project.categories?.includes(activeCategory as any) ||
+        project.category === activeCategory
     );
-  }, [activeCategory]);
+  }, [activeCategory, sourceProjects]);
 
   return (
     <div className="bg-white min-h-screen text-[#232323] overflow-x-hidden">

@@ -8,8 +8,14 @@ import CaseStudies from "@/components/CaseStudies";
 import Testimonials from "@/components/Testimonials";
 import FaqAccordion from "@/components/FaqAccordion";
 import CtaBanner from "@/components/CtaBanner";
+import { getCaseStudies, getTestimonials } from "@/lib/wordpress";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [caseStudies, testimonials] = await Promise.all([
+    getCaseStudies(),
+    getTestimonials(),
+  ]);
+
   return (
     <>
       <Hero />
@@ -18,8 +24,8 @@ export default function HomePage() {
       <WhyChooseUs />
       <MarqueeBanner />
       <ServicesSection />
-      <CaseStudies />
-      <Testimonials />
+      <CaseStudies items={caseStudies} />
+      <Testimonials items={testimonials} />
       <FaqAccordion />
       <CtaBanner />
     </>

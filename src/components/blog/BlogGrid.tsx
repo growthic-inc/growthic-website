@@ -3,19 +3,24 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { recentPosts, BlogPost } from "@/lib/blogData";
+import { recentPosts as fallbackPosts } from "@/lib/blogData";
+import { BlogPost } from "@/lib/types";
 
 interface BlogGridProps {
+  posts?: BlogPost[];
   selectedCategory: string;
   searchQuery: string;
 }
 
 export default function BlogGrid({
+  posts,
   selectedCategory,
   searchQuery,
 }: BlogGridProps) {
+  const activePosts = posts && posts.length > 0 ? posts : fallbackPosts;
+
   // Filter posts based on category and search query
-  const filteredPosts = recentPosts.filter((post) => {
+  const filteredPosts = activePosts.filter((post) => {
     const matchesCategory =
       selectedCategory === "All" || post.category === selectedCategory;
     const matchesSearch =
@@ -36,8 +41,8 @@ export default function BlogGrid({
             <span className="italic font-serif text-[#1a46ef]">Blogs</span>
           </h2>
           <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-xs leading-relaxed">
-            Lorem ipsum is simply dummy text
-            <br className="hidden sm:inline" /> of the printing and typesetting
+            Thought leadership & tactical breakdowns
+            <br className="hidden sm:inline" /> from our growth engineers
           </p>
         </div>
 

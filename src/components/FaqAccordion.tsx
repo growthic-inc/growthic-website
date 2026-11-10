@@ -43,14 +43,14 @@ export default function FaqAccordion() {
   };
 
   return (
-    <section id="faq-section" className="relative bg-white pt-24 pb-28 overflow-hidden">
+    <section id="faq-section" className="relative bg-white pt-24 sm:pt-[140px] md:pt-[155px] pb-20 sm:pb-[120px] md:pb-[144px] overflow-hidden">
       <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-16 sm:mb-20 space-y-4">
-          <h2 className="text-3xl sm:text-5xl md:text-[48px] font-medium tracking-tight text-[#040409] font-sans leading-[1.18]">
+        <div className="flex flex-col items-center text-center mb-12 sm:mb-16 space-y-3">
+          <h2 className="text-3xl sm:text-5xl md:text-[48px] font-medium tracking-tight text-[#040409] font-sans leading-[1.16]">
             Frequently Asked Question
           </h2>
-          <p className="text-[16px] sm:text-[18px] text-[#696a6e] max-w-xl mx-auto leading-normal font-sans">
+          <p className="text-[16px] sm:text-[18px] text-[#696a6e] max-w-[456px] mx-auto leading-normal font-sans">
             A quick look at how Growthic works, what it connects with, and how it fits into your sales process.
           </p>
         </div>

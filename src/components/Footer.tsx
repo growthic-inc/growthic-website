@@ -78,28 +78,33 @@ export default function Footer() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 sm:gap-16 lg:gap-20">
             {/* Solutions */}
             <div>
-              <p className="text-[14px] font-normal text-[#696a6e] mb-4">
+              <p className="text-[14px] font-semibold text-neutral-900 mb-4 tracking-tight">
                 Solutions
               </p>
               <ul className="space-y-2 text-[14px]">
                 <li>
-                  <Link href="/services" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Text
+                  <Link href="/services/authority-building" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                    Authority Building
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Savings
+                  <Link href="/services/digital-presence" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                    Digital Presence
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Investing
+                  <Link href="/services/content-engine" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                    Content Engine
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Cards
+                  <Link href="/services/demand-acceleration" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                    Demand Acceleration
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/services/employer-branding" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                    Employer Branding
                   </Link>
                 </li>
               </ul>
@@ -107,28 +112,23 @@ export default function Footer() {
 
             {/* Resources */}
             <div>
-              <p className="text-[14px] font-normal text-[#696a6e] mb-4">
+              <p className="text-[14px] font-semibold text-neutral-900 mb-4 tracking-tight">
                 Resources
               </p>
               <ul className="space-y-2 text-[14px]">
                 <li>
-                  <Link href="/blogs" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Help Center
+                  <Link href="/case-studies" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                    Case Studies &amp; Work
                   </Link>
                 </li>
                 <li>
                   <Link href="/blogs" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Financial Guides
+                    Insights &amp; Articles
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blogs" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Customer Stories
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/blogs" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    API Docs
+                  <Link href="/services#faqs" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                    Frequently Asked Questions
                   </Link>
                 </li>
               </ul>
@@ -136,28 +136,28 @@ export default function Footer() {
 
             {/* Company */}
             <div>
-              <p className="text-[14px] font-normal text-[#696a6e] mb-4">
+              <p className="text-[14px] font-semibold text-neutral-900 mb-4 tracking-tight">
                 Company
               </p>
               <ul className="space-y-2 text-[14px]">
                 <li>
                   <Link href="/about" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    About
+                    About Growthic
                   </Link>
                 </li>
                 <li>
                   <Link href="/career" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Careers
+                    Careers &amp; Openings
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/team-and-culture" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
+                    Team &amp; Culture
                   </Link>
                 </li>
                 <li>
                   <Link href="/contact" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Partners
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/contact" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-0.5 block">
-                    Contact
+                    Scoping &amp; Contact
                   </Link>
                 </li>
               </ul>

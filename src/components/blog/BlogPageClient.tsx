@@ -5,10 +5,18 @@ import BlogHero from "@/components/blog/BlogHero";
 import BlogTrending from "@/components/blog/BlogTrending";
 import BlogGrid from "@/components/blog/BlogGrid";
 import CtaBanner from "@/components/CtaBanner";
+import { BlogPost } from "@/lib/types";
 
-export default function BlogPageClient() {
+interface BlogPageClientProps {
+  posts?: BlogPost[];
+}
+
+export default function BlogPageClient({ posts = [] }: BlogPageClientProps) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
+
+  const trendingPost = posts.length > 0 ? posts[0] : undefined;
+  const gridPosts = posts.length > 1 ? posts.slice(1) : posts;
 
   return (
     <div className="bg-white min-h-screen">
@@ -21,10 +29,11 @@ export default function BlogPageClient() {
       />
 
       {/* 2. Most Trending Featured Article Section */}
-      <BlogTrending />
+      <BlogTrending post={trendingPost} />
 
       {/* 3. Recent Blogs 2-Column Responsive Card Grid */}
       <BlogGrid
+        posts={gridPosts}
         selectedCategory={selectedCategory}
         searchQuery={searchQuery}
       />

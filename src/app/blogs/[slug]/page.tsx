@@ -3,6 +3,8 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getBlogPostBySlug, getBlogPosts } from "@/lib/wordpress";
 import ArticleDetail from "@/components/blog/ArticleDetail";
+import { mapYoastToMetadata } from "@/lib/seo";
+import YoastSchema from "@/components/seo/YoastSchema";
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -23,22 +25,15 @@ export async function generateMetadata({
     };
   }
 
-  return {
+  return mapYoastToMetadata(post.yoast, {
     title: `${post.title} | Growthic`,
     description: post.excerpt,
-    openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: [
-        {
-          url: post.coverImage,
-          width: 1200,
-          height: 630,
-          alt: post.title,
-        },
-      ],
-    },
-  };
+    path: `/blogs/${resolvedParams.slug}`,
+    image: post.coverImage,
+    type: "article",
+    publishedTime: post.date,
+    author: post.author,
+  });
 }
 
 export default async function BlogPostPage({
@@ -53,5 +48,10 @@ export default async function BlogPostPage({
     notFound();
   }
 
-  return <ArticleDetail post={post} />;
+  return (
+    <>
+      <YoastSchema yoast={post.yoast} />
+      <ArticleDetail post={post} />
+    </>
+  );
 }

@@ -6,6 +6,7 @@ import CareerOpenings from "@/components/career/CareerOpenings";
 import CareerOpenApplication from "@/components/career/CareerOpenApplication";
 import CareerTeamOrbit from "@/components/career/CareerTeamOrbit";
 import CtaBanner from "@/components/CtaBanner";
+import { getJobOpenings } from "@/lib/wordpress";
 
 export const metadata = {
   title: "Career",
@@ -13,7 +14,9 @@ export const metadata = {
     "Join the creative tribe at Growthic. Explore current job openings, our culture, and company perks.",
 };
 
-export default function CareerPage() {
+export default async function CareerPage() {
+  const jobs = await getJobOpenings();
+
   return (
     <div className="bg-white min-h-screen">
       {/* 1. Hero Section: Sky Atmosphere Gradient & Headline */}
@@ -26,7 +29,7 @@ export default function CareerPage() {
       <CareerCulture />
 
       {/* 4. Current Openings: Search & Filter Tabs + Job Postings Cards */}
-      <CareerOpenings />
+      <CareerOpenings initialJobs={jobs} />
 
       {/* 5. Open Application Callout */}
       <CareerOpenApplication />

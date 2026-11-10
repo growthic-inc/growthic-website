@@ -11,7 +11,34 @@ const nextConfig = {
         protocol: "https",
         hostname: "images.unsplash.com",
       },
+      {
+        protocol: "https",
+        hostname: "*.hostingersite.com",
+      },
+      {
+        protocol: "https",
+        hostname: "thegrowthic.com",
+      },
     ],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/home",
+        destination: "/",
+        permanent: true,
+      },
+      {
+        source: "/case-study",
+        destination: "/case-studies",
+        permanent: true,
+      },
+      {
+        source: "/work",
+        destination: "/case-studies",
+        permanent: true,
+      },
+    ];
   },
 };
 

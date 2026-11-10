@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   CaseStudyCategory,
@@ -9,28 +10,17 @@ import {
 } from "@/lib/caseStudyData";
 
 interface CaseStudyGridProps {
-  activeCategory: CaseStudyCategory;
-  onSelectCategory: (category: CaseStudyCategory) => void;
+  activeCategory: string;
+  onSelectCategory: (category: string) => void;
   projects: CaseStudyProject[];
 }
 
 function ProjectCard({ project }: { project: CaseStudyProject }) {
   const [isHovered, setIsHovered] = useState(false);
+  const isInternal = project.link.startsWith("/");
 
-  return (
-    <motion.a
-      href={project.link}
-      target="_blank"
-      rel="noopener noreferrer"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
-      layout
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, scale: 0.95 }}
-      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="group flex flex-col w-full text-decoration-none select-none cursor-pointer"
-    >
+  const cardInner = (
+    <>
       {/* 1. Image Wrap (framer-yzbhwz) */}
       <div className="w-full bg-white rounded-[16px] p-1 border border-neutral-200/60 shadow-[0_4px_16px_rgba(0,0,0,0.04)] overflow-hidden transition-shadow duration-300 group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
         <div className="relative w-full aspect-[1.31646] rounded-[12px] overflow-hidden bg-neutral-100">
@@ -40,12 +30,21 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
             loading="lazy"
             className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.03]"
           />
+          {project.highlight && (
+            <div className="absolute top-3 left-3 px-3 py-1 bg-black/80 backdrop-blur-md rounded-full text-[11px] font-semibold text-white tracking-wide">
+              {project.highlight}
+            </div>
+          )}
+          {project.client && (
+            <div className="absolute bottom-3 left-3 px-3 py-1 bg-white/95 backdrop-blur-md rounded-md text-[12px] font-medium text-neutral-900 shadow-sm">
+              {project.client}
+            </div>
+          )}
         </div>
       </div>
 
-      {/* 2. Content Bar (framer-1ocxdf2) with Rolling Title & Sliding Arrow */}
+      {/* 2. Content Bar with Rolling Title & Sliding Arrow */}
       <div className="w-full bg-white rounded-[16px] px-5 py-2.5 mt-2.5 border border-neutral-200/60 shadow-[0_4px_16px_rgba(0,0,0,0.04)] flex items-center justify-between transition-shadow duration-300 group-hover:shadow-[0_8px_24px_rgba(0,0,0,0.08)]">
-        {/* Rolling Title (framer-17buew0) */}
         <div className="relative h-[30px] overflow-hidden flex flex-col justify-start">
           <motion.div
             animate={{ y: isHovered ? -30 : 0 }}
@@ -61,7 +60,6 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
           </motion.div>
         </div>
 
-        {/* Sliding Arrow Icon (framer-jagudr) */}
         <div className="w-[30px] h-[30px] overflow-hidden relative flex items-center justify-center shrink-0">
           <motion.div
             animate={{
@@ -86,7 +84,33 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
           </motion.div>
         </div>
       </div>
-    </motion.a>
+    </>
+  );
+
+  const wrapperProps = {
+    onMouseEnter: () => setIsHovered(true),
+    onMouseLeave: () => setIsHovered(false),
+    className: "group flex flex-col w-full text-decoration-none select-none cursor-pointer",
+  };
+
+  return (
+    <motion.div
+      layout
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+    >
+      {isInternal ? (
+        <Link href={project.link} {...wrapperProps}>
+          {cardInner}
+        </Link>
+      ) : (
+        <a href={project.link} target="_blank" rel="noopener noreferrer" {...wrapperProps}>
+          {cardInner}
+        </a>
+      )}
+    </motion.div>
   );
 }
 
@@ -99,13 +123,22 @@ export default function CaseStudyGrid({
   const displayedProjects = projects.slice(0, visibleCount);
   const hasMore = visibleCount < projects.length;
 
+  const categories = useMemo(() => {
+    const set = new Set<string>(["All projects"]);
+    projects.forEach((p) => {
+      if (p.category) set.add(p.category);
+    });
+    caseStudyCategories.forEach((c) => set.add(c));
+    return Array.from(set);
+  }, [projects]);
+
   return (
     <section className="relative w-full pt-12 sm:pt-14 pb-24 sm:pb-32 bg-white overflow-hidden">
       <div className="max-w-[982px] mx-auto px-4 sm:px-6 flex flex-col items-center">
         {/* ================= TABS COMPONENT (framer-1fbrszy & framer-vwe9k8) ================= */}
         <div className="w-full flex justify-center mb-10 sm:mb-12">
           <div className="flex flex-wrap items-center justify-center gap-2 p-0 max-w-full select-none">
-            {caseStudyCategories.map((cat) => {
+            {categories.map((cat) => {
               const isActive = activeCategory === cat;
 
               return (

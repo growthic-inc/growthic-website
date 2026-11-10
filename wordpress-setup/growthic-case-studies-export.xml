@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0"
+	xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:wp="http://wordpress.org/export/1.2/"
+>
+<channel>
+	<title>Growthic</title>
+	<link>https://thegrowthic.com</link>
+	<description>Growthic Headless WordPress</description>
+	<pubDate>Tue, 04 Nov 2026 10:00:00 +0000</pubDate>
+	<language>en-US</language>
+	<wp:wxr_version>1.2</wp:wxr_version>
+	<wp:base_site_url>https://thegrowthic.com</wp:base_site_url>
+	<wp:base_blog_url>https://thegrowthic.com</wp:base_blog_url>
+
+	<item>
+		<title><![CDATA[Ankur Aggarwal — Crystal Crop Protection]]></title>
+		<link>https://thegrowthic.com/case-studies/ankur-aggarwal/</link>
+		<pubDate>Tue, 04 Nov 2026 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://thegrowthic.com/?post_type=case-studies&#038;p=101</guid>
+		<description></description>
+		<content:encoded><![CDATA[Despite being a senior leader in agribusiness, his LinkedIn profile did not reflect his experience or perspective. The profile had 1,880 followers, with no consistent content or clear direction. As a result, he remained largely undiscovered by talent, peers, and industry stakeholders.]]></content:encoded>
+		<excerpt:encoded><![CDATA[From Limited Presence to Industry Authority]]></excerpt:encoded>
+		<wp:post_id>101</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-04 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-04 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[ankur-aggarwal]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[case-studies]]></wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[headline]]></wp:meta_key>
+			<wp:meta_value><![CDATA[From Limited Presence to Industry Authority]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[subtitle]]></wp:meta_key>
+			<wp:meta_value><![CDATA[How Growthic helped Ankur Aggarwal, MD of Crystal Crop Protection, build a consistent voice on LinkedIn.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[hero_metric]]></wp:meta_key>
+			<wp:meta_value><![CDATA[30x]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[hero_metric_label]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Total Follower Growth (1,880 → 55,968)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_name]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Ankur Aggarwal]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Managing Director]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_company]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Crystal Crop Protection]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[category]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Authority Building]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[quote]]></wp:meta_key>
+			<wp:meta_value><![CDATA[A credible industry leader with strong offline authority, now building a powerful digital legacy.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[30+ Year]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Legacy]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[₹3,000+ Cr]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Portfolio Worth]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[70+]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Brands Across Segments]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Credibility vs. Visibility Gap]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Despite being a senior leader in agribusiness, his LinkedIn profile did not reflect his experience or perspective. The profile had 1,880 followers, with no consistent content or clear direction. As a result, he remained largely undiscovered by talent, peers, and industry stakeholders.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[1,880]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Starting Followers]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Irregular]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Content Cadence]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Minimal]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Employer Branding]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Positioning as Agribusiness Thought Leader]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[solution]]></wp:meta_key>
+			<wp:meta_value><![CDATA[To position Ankur Aggarwal as a leading voice in Indian agribusiness through a compounding content engine.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_1]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Attract top leadership and agronomy talent to Crystal.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_2]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Strengthen credibility with investors, partners, and media.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_3]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Give the enterprise a visible, authentic human face online.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[approach_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Growthic's 4-Pillar Approach]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_1_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Profile Optimisation]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_1_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Rebuilt Ankur's LinkedIn profile to reflect his leadership positioning with a compelling narrative.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_2_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Consistent Content Cadence]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_2_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Introduced a fixed rhythm of around 8 posts per month, building audience familiarity and compounding reach.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_3_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Defined Content Buckets]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_3_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Created 4 core pillars: Industry Insights, Entrepreneurship, Personal Reflections, and Topical moments.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_4_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Distinct Content Format (Thought Diary)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_4_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Built a recurring format combining personal reflections with high-level business lessons.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[30x]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Total Follower Growth]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[1,880 → 55,968 Followers]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2.31M]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Total Impressions]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Compounding reach across India]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2.6L]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Members Reached]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Verified decision makers & peers]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[+739%]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Increase in Engagement]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Active likes, comments & shares]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_5_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Top 1%]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_5_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Industry SSI Score]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_5_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Recognised thought leader benchmark]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_6_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[61K]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_6_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Total Engagements]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_6_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Direct peer interactions]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[analytics_screenshot]]></wp:meta_key>
+			<wp:meta_value><![CDATA[https://framerusercontent.com/images/FPw6RLkNIufGSHAl0mHWDmHkg.png?width=1264&height=679]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[chart_data_json]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Month 1: 1880
+Month 2: 4500
+Month 3: 9200
+Month 4: 18400 (Cadence Lock)
+Month 5: 29000
+Month 6: 41500
+Month 7: 50200
+Month 8: 55968 (30x Inflection)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[testimonial_quote]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Top management spending time with field teams always strengthens the bond. The digital authority Growthic created transformed our talent attraction.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[testimonial_author]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Ankur Aggarwal, Managing Director]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[Arjun Vaidya — V3 Ventures / Dr. Vaidya's]]></title>
+		<link>https://thegrowthic.com/case-studies/arjun-vaidya/</link>
+		<pubDate>Tue, 04 Nov 2026 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://thegrowthic.com/?post_type=case-studies&#038;p=102</guid>
+		<description></description>
+		<content:encoded><![CDATA[Arjun was already creating content, but the core problem was lack of consistent, strategic audience growth. Multiple agencies were tried before Growthic, but he had no defined content buckets or system to consistently unlock his best stories.]]></content:encoded>
+		<excerpt:encoded><![CDATA[From Stagnant Audience to 2.48M Decision Makers Reached]]></excerpt:encoded>
+		<wp:post_id>102</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-04 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-04 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[arjun-vaidya]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[case-studies]]></wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[headline]]></wp:meta_key>
+			<wp:meta_value><![CDATA[From Stagnant Audience to 2.48M Decision Makers Reached]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[subtitle]]></wp:meta_key>
+			<wp:meta_value><![CDATA[How Growthic helped Arjun Vaidya, Co-Founder @ V3 Ventures, build a high-impact content engine on LinkedIn.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[hero_metric]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2.48M]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[hero_metric_label]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Decision Makers Reached (49K People Engaged)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_name]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Arjun Vaidya]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Co-Founder @ V3 Ventures | Founder @ Dr. Vaidya's]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_company]]></wp:meta_key>
+			<wp:meta_value><![CDATA[V3 Ventures]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[category]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Content Engine]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[quote]]></wp:meta_key>
+			<wp:meta_value><![CDATA[The potential was always there. What was missing was the system to unlock it.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2M+]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Customers Scaled]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[80+]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Products Launched]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Forbes 30U30]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Healthcare & Science]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[The Strategy Gap]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Arjun was already creating content, but the core problem was lack of consistent, strategic audience growth. Multiple agencies were tried before Growthic, but he had no defined content buckets or system to consistently unlock his best stories.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Multiple]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Agencies Tried Before Growthic]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[No Defined]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Content Buckets]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Untapped]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Founder Story Depth]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Leading Voice in D2C & Early Stage Venture]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[solution]]></wp:meta_key>
+			<wp:meta_value><![CDATA[To position Arjun Vaidya as a premier thought leader for founders, angels, and D2C entrepreneurs in India.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_1]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Establish him as the go-to authority for consumer brand builders.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_2]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Attract top venture deal flow and high-potential co-investors.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_3]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Give his unique founder story the digital reach it deserved.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[approach_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[The Founder Content Engine]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_1_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Viral Story Mining]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_1_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Bi-weekly structured interviews to extract raw lessons and high-converting founder anecdotes.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_2_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Consistent Content Cadence]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_2_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Fixed weekly publishing calendar ensuring constant feed dominance without founder burnout.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_3_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Defined Content Buckets]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_3_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Founder Journey, D2C Playbooks, Personal Reflections, and Topical News Analysis.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_4_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Agile Trend Hijacking]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_4_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Rapid-response commentary on macroeconomic shifts and Indian startup developments.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[2.48M]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Decision Makers Reached]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[High-value D2C founders & investors]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[49K]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[People Engaged]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Direct active community interaction]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[8 Months]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[To Build Engine]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Compounding audience asset]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[5,621]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Highest Single Post Likes]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Breakout viral founder post]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_5_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[435]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_5_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Most Comments on Post]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_5_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Deep peer & investor discourse]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_6_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[~1,300]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_6_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Avg Reactions / Post]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_6_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Scaled up from ~360 baseline]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[analytics_screenshot]]></wp:meta_key>
+			<wp:meta_value><![CDATA[https://framerusercontent.com/images/ktcimUvwboXOgQi2AvOrS6Bj760.jpg?width=1600&height=1200]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[chart_data_json]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Month 1: 400 (Baseline)
+Month 2: 360
+Month 3: 400
+Month 4: 880 (Story Mining Unlock)
+Month 5: 760
+Month 6: 1250 (Breakout Scale)
+Month 7: 1150
+Month 8: 1300]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[testimonial_quote]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Growthic unlocked stories from my founder journey that I would have never thought to share. The inbound flow has been incredible.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[testimonial_author]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Arjun Vaidya, Co-Founder @ V3 Ventures]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+
+	<item>
+		<title><![CDATA[Crystal Crop Protection — Corporate Brand Engine]]></title>
+		<link>https://thegrowthic.com/case-studies/crystal-crop-protection/</link>
+		<pubDate>Tue, 04 Nov 2026 10:00:00 +0000</pubDate>
+		<dc:creator><![CDATA[admin]]></dc:creator>
+		<guid isPermaLink="false">https://thegrowthic.com/?post_type=case-studies&#038;p=103</guid>
+		<description></description>
+		<content:encoded><![CDATA[Crystal had a 30+ year legacy and 70+ brands, but its digital presence was virtually dormant. Posts were infrequent, engagement was minimal, and premier agronomy talent was unaware of the progressive workplace culture.]]></content:encoded>
+		<excerpt:encoded><![CDATA[Building an Employer Brand for a 30+ Year Legacy Giant]]></excerpt:encoded>
+		<wp:post_id>103</wp:post_id>
+		<wp:post_date><![CDATA[2026-11-04 10:00:00]]></wp:post_date>
+		<wp:post_date_gmt><![CDATA[2026-11-04 10:00:00]]></wp:post_date_gmt>
+		<wp:comment_status><![CDATA[closed]]></wp:comment_status>
+		<wp:ping_status><![CDATA[closed]]></wp:ping_status>
+		<wp:post_name><![CDATA[crystal-crop-protection]]></wp:post_name>
+		<wp:status><![CDATA[publish]]></wp:status>
+		<wp:post_parent>0</wp:post_parent>
+		<wp:menu_order>0</wp:menu_order>
+		<wp:post_type><![CDATA[case-studies]]></wp:post_type>
+		<wp:is_sticky>0</wp:is_sticky>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[headline]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Building an Employer Brand for a 30+ Year Legacy Giant]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[subtitle]]></wp:meta_key>
+			<wp:meta_value><![CDATA[How Growthic built a corporate employer branding engine for one of India's largest agribusiness enterprises.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[hero_metric]]></wp:meta_key>
+			<wp:meta_value><![CDATA[+233.3%]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[hero_metric_label]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Follower Growth (12,000 → 40,000+ Followers)]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_name]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Crystal Crop Protection]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_role]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Corporate Brand & Talent Strategy]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[client_company]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Crystal Crop Protection Ltd.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[category]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Employer Branding]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[quote]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Transforming a ₹3,000+ Cr enterprise reputation into a talent magnet.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[30+ Years]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Industry Standing]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[₹3,000+ Cr]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Annual Scale]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[70+ Brands]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[legacy_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Agronomy Products]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Offline Legacy vs. Digital Invisibility]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Crystal had a 30+ year legacy and 70+ brands, but its digital presence was virtually dormant. Posts were infrequent, engagement was minimal, and premier agronomy talent was unaware of the progressive workplace culture.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[12,000]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Starting Following]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Low]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Talent Inbound]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Dormant]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[challenge_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Company Social Page]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Corporate Employer Brand & Culture Engine]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[solution]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Establish Crystal Crop Protection as an employer of choice in modern agriculture.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_1]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Showcase employee innovations, workplace culture, and R&D.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_2]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Amplify leadership voices across agronomy and supply chain.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[objective_bullet_3]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Drive qualified campus and lateral talent inbound.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[approach_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[The Corporate Engine Strategy]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_1_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Culture & People Spotlight]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_1_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Humanizing the enterprise by celebrating scientists, field agronomists, and leadership teams.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_2_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Innovation & R&D Stories]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_2_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Highlighting modern agricultural technology, sustainability initiatives, and field trials.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_3_title]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Cadence Transformation]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[pillar_3_desc]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Moving from irregular sporadic updates to a high-retention 3x/week editorial publication pipeline.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[+233.3%]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Follower Growth]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_1_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[12,000 → 40,000+ Followers]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[3.4M]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Corporate Reach]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_2_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Across agronomy students and leaders]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[4.2x]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Job Application Surge]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_3_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Inbound resumes for technical roles]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_val]]></wp:meta_key>
+			<wp:meta_value><![CDATA[+510%]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_lbl]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Engagement Rate]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[result_stat_4_sub]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Active comments and shares]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[analytics_screenshot]]></wp:meta_key>
+			<wp:meta_value><![CDATA[https://framerusercontent.com/images/cI1qWOyaYaQqH9R3P41ahyWJwo.png?width=1264&height=679]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[chart_data_json]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Month 1: 12000
+Month 2: 15400
+Month 3: 20200
+Month 4: 26000
+Month 5: 32500
+Month 6: 40000]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[testimonial_quote]]></wp:meta_key>
+			<wp:meta_value><![CDATA[We saw candidate inbound for senior agronomy and management positions jump significantly within 6 months of launching the corporate engine.]]></wp:meta_value>
+		</wp:postmeta>
+		<wp:postmeta>
+			<wp:meta_key><![CDATA[testimonial_author]]></wp:meta_key>
+			<wp:meta_value><![CDATA[Corporate Communications Team, Crystal Crop Protection]]></wp:meta_value>
+		</wp:postmeta>
+	</item>
+</channel>
+</rss>

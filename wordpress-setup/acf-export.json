@@ -1,0 +1,391 @@
+[
+  {
+    "key": "group_growthic_services",
+    "title": "Growthic Service Specifications",
+    "fields": [
+      {
+        "key": "field_svc_number",
+        "label": "Service Number",
+        "name": "service_number",
+        "type": "text",
+        "instructions": "Two-digit number format (e.g. 01, 02, 03)",
+        "required": 1,
+        "default_value": "01"
+      },
+      {
+        "key": "field_svc_category",
+        "label": "Service Category",
+        "name": "category",
+        "type": "select",
+        "instructions": "Select corresponding catalog filter category",
+        "required": 1,
+        "choices": {
+          "Strategy": "Strategy",
+          "Digital": "Digital",
+          "Creative": "Creative",
+          "Growth": "Growth"
+        },
+        "default_value": "Strategy"
+      },
+      {
+        "key": "field_svc_status",
+        "label": "Live Status Badge",
+        "name": "status_badge",
+        "type": "text",
+        "instructions": "e.g. 'Brand Strategy', 'Digital Experience', 'Performance Marketing'",
+        "required": 1,
+        "default_value": "Brand Strategy"
+      },
+      {
+        "key": "field_svc_best_for",
+        "label": "Best For Target Audience",
+        "name": "best_for",
+        "type": "text",
+        "instructions": "e.g. 'Founders, leaders and industry experts'",
+        "required": 1,
+        "default_value": "Founders, leaders and industry experts"
+      },
+      {
+        "key": "field_svc_color",
+        "label": "Pastel Accent Background Color",
+        "name": "service_color",
+        "type": "color_picker",
+        "instructions": "e.g. #DDEBFA for Authority, #E3E9FF for Digital, #DDF2F0 for Content, #F6E9DC for Demand, #E9E5FF for Employer",
+        "default_value": "#DDEBFA"
+      },
+      {
+        "key": "field_svc_bento",
+        "label": "What We Build for You (3 Bento Deliverables)",
+        "name": "bento_cards",
+        "type": "repeater",
+        "instructions": "Three bento cards describing core service deliverables",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Deliverable Card",
+        "sub_fields": [
+          {
+            "key": "field_bento_title",
+            "label": "Card Title",
+            "name": "title",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_bento_badge",
+            "label": "Card Badge / Tag",
+            "name": "badge",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_bento_desc",
+            "label": "Card Description",
+            "name": "description",
+            "type": "textarea",
+            "rows": 3,
+            "required": 1
+          },
+          {
+            "key": "field_bento_sticker",
+            "label": "Cursor Sticker / Icon Label",
+            "name": "sticker_label",
+            "type": "text",
+            "required": 0
+          }
+        ]
+      },
+      {
+        "key": "field_svc_outcomes",
+        "label": "What This Delivers (Outcome Marquee)",
+        "name": "unlock_outcomes",
+        "type": "repeater",
+        "instructions": "Key business outcomes scrolling in the outcome ticker",
+        "min": 1,
+        "max": 10,
+        "layout": "table",
+        "button_label": "Add Outcome",
+        "sub_fields": [
+          {
+            "key": "field_outcome_text",
+            "label": "Outcome Text",
+            "name": "outcome_text",
+            "type": "text",
+            "required": 1
+          }
+        ]
+      },
+      {
+        "key": "field_svc_metrics",
+        "label": "Performance Statistics Bar",
+        "name": "performance_metrics",
+        "type": "repeater",
+        "instructions": "4 quantitative metrics displayed in the royal blue bar",
+        "min": 2,
+        "max": 6,
+        "layout": "table",
+        "button_label": "Add Metric",
+        "sub_fields": [
+          {
+            "key": "field_metric_value",
+            "label": "Metric Value (e.g. 3.1x, 42%)",
+            "name": "metric_value",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_metric_label",
+            "label": "Metric Label",
+            "name": "metric_label",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_metric_subtext",
+            "label": "Subtext / Context",
+            "name": "subtext",
+            "type": "text",
+            "required": 0
+          }
+        ]
+      },
+      {
+        "key": "field_svc_workflow",
+        "label": "How We Build (4-Step Process Workflow)",
+        "name": "workflow_steps",
+        "type": "repeater",
+        "instructions": "Step-by-step methodology blueprint",
+        "min": 1,
+        "max": 6,
+        "layout": "block",
+        "button_label": "Add Workflow Step",
+        "sub_fields": [
+          {
+            "key": "field_step_num",
+            "label": "Step Number (e.g. 01, 02)",
+            "name": "step_number",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_step_title",
+            "label": "Step Title",
+            "name": "step_title",
+            "type": "text",
+            "required": 1
+          },
+          {
+            "key": "field_step_duration",
+            "label": "Timeline / Duration (e.g. Wk 1-2)",
+            "name": "duration",
+            "type": "text",
+            "required": 0
+          },
+          {
+            "key": "field_step_desc",
+            "label": "Step Description",
+            "name": "description",
+            "type": "textarea",
+            "rows": 3,
+            "required": 1
+          }
+        ]
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "services"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "instruction_placement": "label",
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_growthic_case_studies",
+    "title": "Case Study Portfolio Metadata",
+    "fields": [
+      {
+        "key": "field_cs_client",
+        "label": "Client Name",
+        "name": "client_name",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_cs_metric",
+        "label": "Primary ROI Highlight (e.g. +310% Inbound Leads)",
+        "name": "hero_metric",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_cs_category",
+        "label": "Industry / Category Tag",
+        "name": "category",
+        "type": "text",
+        "default_value": "Brand & Performance"
+      },
+      {
+        "key": "field_cs_challenge",
+        "label": "Client Challenge",
+        "name": "challenge",
+        "type": "textarea",
+        "rows": 4
+      },
+      {
+        "key": "field_cs_solution",
+        "label": "Growthic Solution Architecture",
+        "name": "solution",
+        "type": "textarea",
+        "rows": 4
+      },
+      {
+        "key": "field_cs_quote",
+        "label": "Executive Testimonial Quote",
+        "name": "testimonial_quote",
+        "type": "textarea",
+        "rows": 3
+      },
+      {
+        "key": "field_cs_author",
+        "label": "Testimonial Author Name & Role",
+        "name": "testimonial_author",
+        "type": "text"
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "case-studies"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_growthic_testimonials",
+    "title": "Client Endorsement & Testimonials",
+    "fields": [
+      {
+        "key": "field_test_quote",
+        "label": "Testimonial Quote",
+        "name": "quote",
+        "type": "textarea",
+        "required": 1,
+        "rows": 4
+      },
+      {
+        "key": "field_test_author",
+        "label": "Author Name",
+        "name": "author_name",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_test_role",
+        "label": "Author Role / Title",
+        "name": "author_role",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_test_company",
+        "label": "Company Name",
+        "name": "company",
+        "type": "text"
+      },
+      {
+        "key": "field_test_rating",
+        "label": "Rating (1 to 5 Stars)",
+        "name": "rating",
+        "type": "number",
+        "default_value": 5,
+        "min": 1,
+        "max": 5
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "testimonials"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "show_in_rest": 1
+  },
+  {
+    "key": "group_growthic_faqs",
+    "title": "Frequently Asked Questions",
+    "fields": [
+      {
+        "key": "field_faq_question",
+        "label": "Question",
+        "name": "question",
+        "type": "text",
+        "required": 1
+      },
+      {
+        "key": "field_faq_answer",
+        "label": "Answer",
+        "name": "answer",
+        "type": "textarea",
+        "required": 1,
+        "rows": 4
+      },
+      {
+        "key": "field_faq_category",
+        "label": "Category",
+        "name": "category",
+        "type": "select",
+        "choices": {
+          "General": "General",
+          "Services": "Services",
+          "Pricing": "Pricing",
+          "Security": "Security"
+        },
+        "default_value": "General"
+      },
+      {
+        "key": "field_faq_order",
+        "label": "Display Order Index",
+        "name": "order_index",
+        "type": "number",
+        "default_value": 1
+      }
+    ],
+    "location": [
+      [
+        {
+          "param": "post_type",
+          "operator": "==",
+          "value": "faqs"
+        }
+      ]
+    ],
+    "menu_order": 0,
+    "position": "normal",
+    "style": "default",
+    "label_placement": "top",
+    "show_in_rest": 1
+  }
+]

@@ -13,7 +13,7 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const links = [
     { label: "Services", href: "/services" },
-    { label: "Work", href: isHome ? "#case-studies" : "/case-study" },
+    { label: "Work", href: "/case-studies" },
     { label: "About", href: "/about" },
     { label: "Career", href: "/career" },
     { label: "Blogs", href: "/blogs" },
@@ -41,9 +41,13 @@ export default function Navbar() {
             {links.map((link) => {
               const isActive =
                 link.label === "Work"
-                  ? pathname === "/case-study" ||
-                    pathname === "/work" ||
-                    pathname === "/case-studies"
+                  ? pathname.startsWith("/case-stud") || pathname.startsWith("/work")
+                  : link.href === "/blogs"
+                  ? pathname.startsWith("/blogs") || pathname.startsWith("/blog")
+                  : link.href === "/services"
+                  ? pathname.startsWith("/services")
+                  : link.href === "/career"
+                  ? pathname.startsWith("/career")
                   : pathname === link.href;
               return (
                 <Link

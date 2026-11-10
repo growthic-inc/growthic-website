@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useMemo } from "react";
 import { motion } from "framer-motion";
+import { TestimonialItem } from "@/lib/types";
 
 interface Testimonial {
   id: string;
@@ -15,7 +16,7 @@ const testimonialsData: Testimonial[] = [
   {
     id: "amira",
     quote:
-      "“From strategy to execution, Zentro brought clarity and craftsmanship. Every touchpoint they designed felt purposeful. The new branding has completely shifted how customers perceive us.”",
+      "“From strategy to execution, Growthic brought clarity and craftsmanship. Every touchpoint they designed felt purposeful. The new branding has completely shifted how customers perceive us.”",
     name: "Amira El-Sayed",
     role: "Head of Brand, Lume",
     avatar:
@@ -24,7 +25,7 @@ const testimonialsData: Testimonial[] = [
   {
     id: "david",
     quote:
-      "“Working with Zentro felt like having an in-house creative team. They understood our product, audience, and vision from day one. The final website helped us triple our demo signups in the first month.”",
+      "“Working with Growthic felt like having an in-house creative team. They understood our product, audience, and vision from day one. The final website helped us triple our demo signups in the first month.”",
     name: "David Chen",
     role: "Founder, NovaTech",
     avatar:
@@ -33,7 +34,7 @@ const testimonialsData: Testimonial[] = [
   {
     id: "jenna",
     quote:
-      "“Zentro didn’t just deliver a visual identity—they captured our mission in every pixel. Their process was collaborative, thoughtful, and creatively sharp. We’ve never felt more confident in our brand.”",
+      "“Growthic didn’t just deliver a visual identity—they captured our mission in every pixel. Their process was collaborative, thoughtful, and creatively sharp. We’ve never felt more confident in our brand.”",
     name: "Jenna Morales",
     role: "Marketing Director",
     avatar:
@@ -41,11 +42,27 @@ const testimonialsData: Testimonial[] = [
   },
 ];
 
-export default function Testimonials() {
+export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
   const [isPaused, setIsPaused] = useState(false);
 
-  // Duplicate items into two identical 6-item sets for a mathematically seamless 50% infinite loop
-  const singleSet = [...testimonialsData, ...testimonialsData];
+  const testimonials = useMemo(() => {
+    if (items && items.length > 0) {
+      return items.map((it, idx) => ({
+        id: it.id || String(idx),
+        quote: it.quote,
+        name: it.author,
+        role: it.company ? `${it.role}, ${it.company}` : it.role,
+        avatar:
+          it.avatar ||
+          testimonialsData[idx % testimonialsData.length]?.avatar ||
+          "https://framerusercontent.com/images/4pZhIvGAm8c5QN9ISgttKOeFoBA.png?width=1200&height=1200",
+      }));
+    }
+    return testimonialsData;
+  }, [items]);
+
+  // Duplicate items into two identical sets for a mathematically seamless infinite loop
+  const singleSet = [...testimonials, ...testimonials];
   const duplicatedList = [...singleSet, ...singleSet];
 
   return (
