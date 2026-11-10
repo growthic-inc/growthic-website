@@ -197,6 +197,16 @@ function parseChartData(raw: any): ChartDataPoint[] {
   return [];
 }
 
+function cleanCaseStudyContent(rawHtml: string): string {
+  if (!rawHtml) return "";
+  // Strip out redundant WordPress Post Title blocks (e.g. <h2 class="wp-block-post-title">...</h2>)
+  let cleaned = rawHtml.replace(/<h[1-6][^>]*class="[^"]*wp-block-post-title[^"]*"[^>]*>.*?<\/h[1-6]>/gi, "");
+  // Strip out empty Gutenberg paragraph blocks
+  cleaned = cleaned.replace(/<p[^>]*class="[^"]*wp-block-paragraph[^"]*"[^>]*>\s*<\/p>/gi, "");
+  cleaned = cleaned.replace(/<p>\s*<\/p>/gi, "");
+  return cleaned.trim();
+}
+
 function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseStudyItem {
   const acf = item.acf || {};
 
@@ -339,7 +349,7 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
     seoDescription: acf.seo_description || undefined,
     seoImage: resolveImageUrl(acf.seo_image, mediaMap) || undefined,
     noindex: !!acf.seo_noindex,
-    content: item.content?.rendered || "",
+    content: cleanCaseStudyContent(item.content?.rendered || ""),
     bgColor: acf.card_bg_color || "#0c287a",
     link: `/case-studies/${item.slug || item.id}`,
   };

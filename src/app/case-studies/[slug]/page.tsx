@@ -128,8 +128,8 @@ export default async function CaseStudyDetailPage({
         </section>
       )}
 
-      {/* Rich WordPress Content Body (if present) */}
-      {cs.content && (
+      {/* Rich WordPress Content Body (if present and non-empty) */}
+      {cs.content && cs.content.trim().length > 0 && (
         <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-12 prose prose-neutral max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-[#2E5EF0]">
           <div dangerouslySetInnerHTML={{ __html: cs.content }} />
         </div>
