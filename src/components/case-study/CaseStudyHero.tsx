@@ -72,7 +72,7 @@ export default function CaseStudyHero() {
           transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           className="mt-4 sm:mt-5 text-base sm:text-[18px] text-[#0A0A0A]/75 font-normal leading-[1.55] max-w-2xl px-2 sm:px-0"
         >
-          A focused collection of Lorem ipsum is simply a dummy text of printing and typesetting industry
+          A documented record of founder authority, distribution systems, and validated pipeline engineered for category leaders.
         </motion.p>
       </div>
     </section>

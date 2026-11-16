@@ -9,9 +9,9 @@ import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 // - revealStart: Keyword or word-sequence ratio where the scroll-linked reveal starts
 //   (Words before this point remain in final dark state; words from this point start dim and reveal on scroll)
 const heroContent = {
-  baseText: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-  accentText: "the industry's standard dummy text",
-  revealStart: "industry.", // matches reference design where reveal begins at "industry."
+  baseText: "In a world of fleeting attention and AI noise, we help ambitious brands build reputation that sticks and",
+  accentText: "stories people cannot forget",
+  revealStart: "build",
 };
 
 const galleryImages = [

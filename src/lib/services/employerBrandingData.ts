@@ -94,7 +94,7 @@ export const employerBrandingData: EmployerBrandingData = {
   badge: "Solutions",
   title: "Employer Branding",
   subtitle:
-    "A focused collection of Lorem ipsum is simply a dummy text of printing and typesetting",
+    "We make your company the place top talent wants to work at.",
   heroVideos: [
     {
       video:
@@ -210,7 +210,7 @@ export const employerBrandingData: EmployerBrandingData = {
     headingHighlight: "delivers",
     headingPart2: "for your business",
     subtitle:
-      "An all-in-one solution—everything you need to bring your vision to life, from start to finish.",
+      "A talent attraction engine turning company milestones into recruitment magnets.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [

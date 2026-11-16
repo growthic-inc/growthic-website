@@ -44,7 +44,7 @@ export default function CtaBanner({
 
             {/* Main Headline */}
             <h3 className="text-3xl sm:text-5xl md:text-[48px] font-medium text-white tracking-[-0.01em] leading-[1.16] mb-8 font-sans">
-              Lorem ippsum is simply dummy text of the printing
+              Turn Your Business Into A Brand People Remember
             </h3>
 
             {/* Action Buttons (framer-chr1kx) */}

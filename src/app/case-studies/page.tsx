@@ -33,6 +33,6 @@ export default async function CaseStudiesPage() {
       : cs.subtitle,
   }));
 
-  // Strictly display only WordPress case studies — no mock or static fallbacks
+  // Strictly display only WordPress case studies - no mock or static fallbacks
   return <CaseStudyPageClient initialProjects={mappedWpProjects} />;
 }

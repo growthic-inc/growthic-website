@@ -41,7 +41,7 @@ export async function generateMetadata({
     return { title: "Case Study | Growthic" };
   }
 
-  const title = cs.seoTitle || `${cs.title} — Case Study | Growthic`;
+  const title = cs.seoTitle || `${cs.title} | Case Study | Growthic`;
   const description =
     cs.seoDescription ||
     cs.subtitle ||

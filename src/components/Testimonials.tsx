@@ -34,7 +34,7 @@ const testimonialsData: Testimonial[] = [
   {
     id: "jenna",
     quote:
-      "“Growthic didn’t just deliver a visual identity—they captured our mission in every pixel. Their process was collaborative, thoughtful, and creatively sharp. We’ve never felt more confident in our brand.”",
+      "“Growthic didn't just deliver a visual identity, they captured our mission in every detail. Their process was collaborative, thoughtful, and creatively sharp. We have never felt more confident in our brand.”",
     name: "Jenna Morales",
     role: "Marketing Director",
     avatar:

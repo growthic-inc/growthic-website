@@ -1,12 +1,14 @@
 import React from "react";
 import ContactSection from "@/components/contact/ContactSection";
 import CtaBanner from "@/components/CtaBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Contact Us",
+export const metadata = buildPageMetadata({
+  title: "Contact Growthic",
   description:
-    "Share your requirements here, and we'll get in touch with you in 48 hours or less – that's a promise!",
-};
+    "Share your company goals and requirements. Our team reviews your positioning and responds within 48 hours.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

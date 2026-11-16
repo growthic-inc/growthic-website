@@ -6,12 +6,14 @@ import SocialResponsibility from "@/components/team-and-culture/SocialResponsibi
 import BeliefsTicker from "@/components/team-and-culture/BeliefsTicker";
 import JoinCultureCta from "@/components/team-and-culture/JoinCultureCta";
 import CtaBanner from "@/components/CtaBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Team & Culture",
+export const metadata = buildPageMetadata({
+  title: "Team and Culture",
   description:
-    "Explore the culture, shared values, and social responsibility at Growthic. Meet our team and discover how we build together.",
-};
+    "Explore the culture, shared operating values, and creative craftsmanship at Growthic. Meet our builders and learn how we work.",
+  path: "/team-and-culture",
+});
 
 export default function TeamAndCulturePage() {
   return (

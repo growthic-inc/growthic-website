@@ -95,7 +95,7 @@ export const digitalPresenceData: DigitalPresenceData = {
   badge: "Solutions",
   title: "Digital Presence",
   subtitle:
-    "A focused collection of Lorem ipsum is simply a dummy text of printing and typesetting",
+    "We build a digital home that makes a stranger trust you in seconds.",
   galleryCards: [
     {
       id: "card-1",
@@ -192,7 +192,7 @@ export const digitalPresenceData: DigitalPresenceData = {
     headingPart1: "What it will",
     headingHighlight: "Unlock",
     subtitle:
-      "An all-in-one solution—everything you need to bring your vision to life, from start to finish.",
+      "A complete digital presence architecture turning passive visitors into qualified inquiries.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [
@@ -299,7 +299,7 @@ export const digitalPresenceData: DigitalPresenceData = {
   },
   cta: {
     badge: "LET'S TALK",
-    heading: "Lorem ippsum is simply dummy text of the printing",
+    heading: "Ready to build your company's digital home?",
     primaryBtn: {
       text: "Get Started",
       href: "/contact",

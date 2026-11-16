@@ -1,12 +1,13 @@
 import { MetadataRoute } from "next";
-import { getCaseStudies, getBlogPosts, getServices } from "@/lib/wordpress";
+import { getCaseStudies, getBlogPosts, getServices, getJobOpenings } from "@/lib/wordpress";
 import { FRONTEND_URL } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [caseStudies, blogs, services] = await Promise.all([
+  const [caseStudies, blogs, services, jobs] = await Promise.all([
     getCaseStudies().catch(() => []),
     getBlogPosts().catch(() => []),
     getServices().catch(() => []),
+    getJobOpenings().catch(() => []),
   ]);
 
   // 1. Static Core Landing Pages
@@ -14,17 +15,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/about",
     "/culture",
-    "/work",
+    "/team-and-culture",
     "/services",
+    "/services/authority-building",
+    "/services/digital-presence",
+    "/services/content-engine",
+    "/services/demand-acceleration",
+    "/services/employer-branding",
     "/case-studies",
     "/blogs",
     "/career",
     "/contact",
+    "/privacy",
+    "/terms",
   ].map((route) => ({
     url: `${FRONTEND_URL}${route}`,
     lastModified: new Date(),
     changeFrequency: route === "" ? ("daily" as const) : ("weekly" as const),
-    priority: route === "" ? 1.0 : 0.8,
+    priority: route === "" ? 1.0 : route.startsWith("/services/") ? 0.9 : 0.8,
   }));
 
   // 2. Dynamic WordPress Case Studies
@@ -53,10 +61,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // 5. Dynamic WordPress Career Openings
+  const jobRoutes: MetadataRoute.Sitemap = jobs.map((job) => ({
+    url: `${FRONTEND_URL}/career/${job.id}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
+
   return [
     ...staticRoutes,
     ...caseStudyRoutes,
     ...blogRoutes,
     ...serviceRoutes,
+    ...jobRoutes,
   ];
 }

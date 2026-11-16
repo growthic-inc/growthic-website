@@ -38,6 +38,16 @@ const nextConfig = {
         destination: "/case-studies",
         permanent: true,
       },
+      {
+        source: "/services-main-page-4",
+        destination: "/services",
+        permanent: true,
+      },
+      {
+        source: "/services-main-page/:path*",
+        destination: "/services",
+        permanent: true,
+      },
     ];
   },
 };

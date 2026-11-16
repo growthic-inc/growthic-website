@@ -226,10 +226,10 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
           {/* Follow Me Card (Matching Reference Design) */}
           <div className="mt-14 p-6 sm:p-7 rounded-[20px] bg-neutral-50/70 border border-neutral-200/80 max-w-sm">
             <h4 className="text-[18px] font-semibold text-[#232323] tracking-tight">
-              Follow me to keep in touch
+              Follow Growthic for insights
             </h4>
             <p className="text-sm text-[#1b1b1b]/60 mt-1.5 mb-5 leading-relaxed">
-              Lorem ipsum is dummy text for collaboration testing my work updates.
+              Tactical playbooks and frameworks on brand architecture, distribution, and authority scaling.
             </p>
             <div className="flex items-center gap-2.5">
               {(["x", "linkedin", "instagram", "dribbble", "behance"] as const).map((platform, i) => (

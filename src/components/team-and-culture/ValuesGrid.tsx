@@ -19,12 +19,12 @@ const values: ValueItem[] = [
   {
     icon: <Heart className="w-6 h-6 text-[#1A46EF]" />,
     title: "Empathy",
-    description: "We move fast — but never at the cost of quality.",
+    description: "We move fast, but never at the expense of craft or quality.",
   },
   {
     icon: <TrendingUp className="w-6 h-6 text-[#1A46EF]" />,
     title: "Growth",
-    description: "Lorem ipsum is simply dummy text",
+    description: "Every campaign, asset, and framework is engineered to compound pipeline over time.",
   },
   {
     icon: <Clock className="w-6 h-6 text-[#1A46EF]" />,

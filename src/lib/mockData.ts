@@ -13,7 +13,7 @@ import {
 
 export const siteConfig = {
   name: "Growthic",
-  title: "Growthic — End-to-End Growth Systems & Digital Experience",
+  title: "Growthic : End-to-End Growth Systems & Digital Experience",
   description:
     "We engineer growth systems, content architectures, and brand identities for high-growth tech companies and modern creators.",
   url: "https://growthic.com",
@@ -137,7 +137,7 @@ export const caseStudiesData: CaseStudyItem[] = [
   {
     id: "ankur-aggarwal",
     slug: "ankur-aggarwal",
-    title: "Ankur Aggarwal — Crystal Crop Protection",
+    title: "Ankur Aggarwal : Crystal Crop Protection",
     headline: "From Limited Presence to Industry Authority",
     subtitle: "How Growthic helped Ankur Aggarwal, MD of Crystal Crop Protection, build a consistent voice on LinkedIn.",
     category: "Authority Building",
@@ -188,7 +188,7 @@ export const caseStudiesData: CaseStudyItem[] = [
       {
         number: "04",
         title: "Built a Distinct Content Format",
-        description: "Introduced a recurring format called 'Thought Diary'—short reflection-based posts combining personal experiences with business insights.",
+        description: "Introduced a recurring format called 'Thought Diary' - short reflection-based posts combining personal experiences with business insights.",
       },
     ],
     postScreenshots: [
@@ -306,7 +306,7 @@ export const caseStudiesData: CaseStudyItem[] = [
   {
     id: "arjun-vaidya",
     slug: "arjun-vaidya",
-    title: "Arjun Vaidya — V3 Ventures / Dr. Vaidya's",
+    title: "Arjun Vaidya : V3 Ventures / Dr. Vaidya's",
     headline: "From Stagnant Audience to 2.48M Decision Makers Reached",
     subtitle: "How Growthic helped Arjun Vaidya, Co-Founder @ V3 Ventures, build a high-impact content engine on LinkedIn.",
     category: "Content Engine",
@@ -430,7 +430,7 @@ export const caseStudiesData: CaseStudyItem[] = [
   {
     id: "crystal-crop-protection",
     slug: "crystal-crop-protection",
-    title: "Crystal Crop Protection — Corporate Brand Engine",
+    title: "Crystal Crop Protection : Corporate Brand Engine",
     headline: "45K to 150K LinkedIn Followers: From Respected Leader to a Brand People Want to Associate With",
     subtitle: "How Growthic helped Crystal Crop Protection transform its LinkedIn presence into an employer branding and talent engine.",
     category: "Employer Branding",
@@ -509,7 +509,7 @@ export const caseStudiesData: CaseStudyItem[] = [
       {
         author: "Chandan Singh Rathore",
         role: "CEO, OnionSpice Private Limited",
-        comment: "This new facility is more than infrastructure—it's a statement of intent. Automation, quality, and farmer-first thinking.",
+        comment: "This new facility is more than infrastructure - it's a statement of intent. Automation, quality, and farmer-first thinking.",
       },
     ],
     bgColor: "#244712",
@@ -537,7 +537,7 @@ export const testimonialsData: TestimonialItem[] = [
   {
     id: "t-3",
     quote:
-      "Growthic didn’t just deliver a visual identity—they captured our mission in every pixel. Their process was collaborative, thoughtful, and creatively sharp. We’ve never felt more confident in our brand.",
+      "Growthic didn't just deliver a visual identity - they captured our mission in every pixel. Their process was collaborative, thoughtful, and creatively sharp. We've never felt more confident in our brand.",
     author: "Jenna Morales",
     role: "Marketing Director",
     company: "Octave Media",
@@ -590,17 +590,17 @@ Sarah spent three weeks perfecting the micro-interactions. Every animation curve
 
 "That's not technically feasible," the developer explained. "These animations would tank performance. This layout breaks on mobile. That component doesn't exist in our system."
 
-Sarah's story repeats daily across thousands of companies. The designer-developer gap remains one of tech's most persistent problems, surviving countless process improvements, tools, and methodologies. It's not about personalities or skill—it's about fundamentally different ways of seeing the world.
+Sarah's story repeats daily across thousands of companies. The designer-developer gap remains one of tech's most persistent problems, surviving countless process improvements, tools, and methodologies. It's not about personalities or skill - it's about fundamentally different ways of seeing the world.
 
 ### The two cultures problem
 
-Designers and developers might work on the same products, but they inhabit different universes. Designers think in possibilities, developers in constraints. Designers optimize for delight, developers for performance. Designers see fluid experiences, developers see state machines. Neither perspective is wrong—both are essential. The tragedy occurs when they never truly merge.
+Designers and developers might work on the same products, but they inhabit different universes. Designers think in possibilities, developers in constraints. Designers optimize for delight, developers for performance. Designers see fluid experiences, developers see state machines. Neither perspective is wrong - both are essential. The tragedy occurs when they never truly merge.
 
 This divide runs deeper than job functions. Design education emphasizes exploration, critique, and endless iteration. Engineering education rewards efficiency, precision, and definitive solutions. By the time they meet in the workplace, they're speaking different languages about different values using different tools.
 
 ### Why traditional handoffs fail
 
-The traditional workflow—designers design, developers develop—assumes a clean boundary that doesn't exist. Modern products are too complex for waterfall handoffs. Edge cases multiply exponentially. Platform differences compound. Performance requirements conflict with aesthetic goals. No specification document can capture every nuance.
+The traditional workflow - designers design, developers develop - assumes a clean boundary that doesn't exist. Modern products are too complex for waterfall handoffs. Edge cases multiply exponentially. Platform differences compound. Performance requirements conflict with aesthetic goals. No specification document can capture every nuance.
 
 Static mockups lie by omission. They show happy paths, not error states. They assume ideal content, not real-world messiness. They present desktop perfection while hiding mobile complexity. Developers fill these gaps with assumptions, usually wrong ones from a design perspective.
 
@@ -610,28 +610,28 @@ Even the best documentation falls short. Designers document what they think deve
 
 Forward-thinking teams are abandoning handoffs for true collaboration. This isn't just "developers in design reviews" or "designers learning to code." It's fundamental integration throughout the process.
 
-At Stripe, designers and developers pair from project inception. They sketch together, prototype together, and solve problems together. There's no handoff because there's no separation. This approach initially feels inefficient—two people doing one job—but eliminates the waste of misunderstanding and rework.
+At Stripe, designers and developers pair from project inception. They sketch together, prototype together, and solve problems together. There's no handoff because there's no separation. This approach initially feels inefficient - two people doing one job - but eliminates the waste of misunderstanding and rework.
 
-Linear takes this further with "design engineering" roles—hybrids who think like designers but implement like developers. They bridge the gap by being the gap. Their prototypes aren't throwaway explorations but production-ready foundations. They speak both languages fluently, translating between worlds.
+Linear takes this further with "design engineering" roles - hybrids who think like designers but implement like developers. They bridge the gap by being the gap. Their prototypes aren't throwaway explorations but production-ready foundations. They speak both languages fluently, translating between worlds.
 
 ### Tools that actually help
 
 The tools revolution promised to solve collaboration but often made it worse. Designers gained powerful tools that developers couldn't access. Developers built systems designers couldn't influence. More tools meant more silos.
 
-The new generation of tools breaks these barriers. Figma's developer handoff features go beyond measurements to show actual code. Design tokens create shared languages for design decisions. Component libraries synchronize design and code. But tools alone don't bridge gaps—they just make bridging possible.
+The new generation of tools breaks these barriers. Figma's developer handoff features go beyond measurements to show actual code. Design tokens create shared languages for design decisions. Component libraries synchronize design and code. But tools alone don't bridge gaps - they just make bridging possible.
 
-The most impactful tool isn't software—it's shared understanding. When designers understand technical constraints and developers understand design principles, collaboration becomes natural. This requires investment in cross-functional education, not just better handoff tools.
+The most impactful tool isn't software - it's shared understanding. When designers understand technical constraints and developers understand design principles, collaboration becomes natural. This requires investment in cross-functional education, not just better handoff tools.
 
 ### The psychology of collaboration
 
-The deepest barriers aren't technical—they're psychological. Designers fear developers will compromise their vision. Developers fear designers will demand the impossible. Both fear being misunderstood, undervalued, or blamed when things go wrong.
+The deepest barriers aren't technical - they're psychological. Designers fear developers will compromise their vision. Developers fear designers will demand the impossible. Both fear being misunderstood, undervalued, or blamed when things go wrong.
 
 Breaking these barriers requires vulnerability. Designers must admit when they don't understand technical constraints. Developers must acknowledge when they don't grasp design nuances. Both must embrace being beginners in each other's domains.
 
 > "The breakthrough came when we stopped trying to be right and started trying to understand. Once developers felt heard about technical constraints and designers felt respected about user needs, solutions emerged naturally."
-> — Alex Kim, Director of Product Design at SaaS Startup
+> Alex Kim, Director of Product Design at SaaS Startup
 
-Successful teams develop collaborative patterns that replace traditional handoffs. Design pairing sessions where designers and developers work simultaneously—designer in Figma, developer in code, both solving the same problem. Technical design reviews where developers join early design explorations, flagging constraints before they become conflicts.
+Successful teams develop collaborative patterns that replace traditional handoffs. Design pairing sessions where designers and developers work simultaneously - designer in Figma, developer in code, both solving the same problem. Technical design reviews where developers join early design explorations, flagging constraints before they become conflicts.
 
 Prototype-driven development uses high-fidelity prototypes as specifications. Instead of static mockups, designers create interactive prototypes that demonstrate behavior. Developers implement against these living specs, reducing ambiguity.
 
@@ -727,7 +727,7 @@ Component co-creation involves designers and developers building design systems 
     excerpt:
       "Why corporate jargon is failing and how leading tech executives are using transparent personal branding to drive 10x more inbound pipeline.",
     content:
-      "In 2026, buyers don't trust faceless corporate logos. They trust people. The highest-converting channels are no longer gated whitepapers or soulless LinkedIn company pages—they are founder-led narratives.\n\nWhen founders share the messy middle—the architecture decisions, the product pivots, and the real lessons—audiences pay attention. Attention compounds into trust, and trust compounds into enterprise contracts.\n\nThree Rules for Modern Founder Branding:\n1. Never delegate your perspective\n2. Optimize for resonance over vanity reach\n3. Build systems, not one-off posts.",
+      "In 2026, buyers don't trust faceless corporate logos. They trust people. The highest-converting channels are no longer gated whitepapers or soulless LinkedIn company pages - they are founder-led narratives.\n\nWhen founders share the messy middle - the architecture decisions, the product pivots, and the real lessons - audiences pay attention. Attention compounds into trust, and trust compounds into enterprise contracts.\n\nThree Rules for Modern Founder Branding:\n1. Never delegate your perspective\n2. Optimize for resonance over vanity reach\n3. Build systems, not one-off posts.",
     coverImage: "https://framerusercontent.com/images/l3Izv6WZLn9zodZjq0rIFfkkZA.png?width=1264&height=679",
     author: "Yugansh C.",
     date: "Sep 20, 2026",

@@ -13,11 +13,11 @@ const logos = [
 
 // Exact 6-line semantic split spread horizontally
 const linesData = [
-  { words: ["End-to-End", "YouTube", "Growth.", "Zero", "Guesswork."], isBlue: false },
-  { words: ["Most", "channels", "fail", "because", "of", "bad", "strategy,"], isBlue: false },
-  { words: ["inconsistent", "execution,", "and", "poor", "optimization."], isBlue: false },
-  { words: ["VIDORA", "fixes", "that."], isBlue: false },
-  { words: ["We", "don’t", "just", "“manage”", "channels—"], isBlue: true },
+  { words: ["End-to-End", "Brand", "Growth.", "Zero", "Guesswork."], isBlue: false },
+  { words: ["Most", "brands", "fail", "because", "of", "scattered", "content,"], isBlue: false },
+  { words: ["inconsistent", "execution,", "and", "weak", "distribution."], isBlue: false },
+  { words: ["Growthic", "fixes", "that."], isBlue: false },
+  { words: ["We", "don’t", "just", "post", "content,"], isBlue: true },
   { words: ["we", "build", "growth", "systems."], isBlue: true },
 ];
 

@@ -53,10 +53,10 @@ export default function WhyChooseUs() {
 
             {/* Headline */}
             <h2 className="text-4xl sm:text-[44px] font-medium tracking-tight text-[#171717] leading-[1.12] font-geist">
-              Lorem Ipsum is a <br />
-              dummy{" "}
+              Content + Systems = <br />
+              Predictable{" "}
               <span className="font-inria italic font-bold text-[#2700ff]">
-                text
+                Scale
               </span>
             </h2>
           </div>
@@ -79,7 +79,7 @@ export default function WhyChooseUs() {
           style={{ y: cardsY, opacity: cardsOpacity }}
           className="grid grid-cols-1 md:grid-cols-3 gap-5"
         >
-          {/* Card 1: Efficiency boost (Deep blue-purple silk gradient + ambient wave animation) */}
+          {/* Card 1: Authority Engine */}
           <motion.div
             style={{ x: card1X }}
             className="relative min-h-[530px] rounded-[14px] overflow-hidden flex flex-col justify-end p-8 bg-[#0b0c26] text-white shadow-sm border border-neutral-800/60 group"
@@ -92,7 +92,7 @@ export default function WhyChooseUs() {
             >
               <img
                 src="https://framerusercontent.com/images/4NcnUGG4BB5O8cBgIYTKohgvTQ.png"
-                alt="Efficiency boost background"
+                alt="Authority Engine background"
                 className="w-full h-full object-cover"
               />
             </motion.div>
@@ -110,17 +110,17 @@ export default function WhyChooseUs() {
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
               <h3 className="text-2xl font-normal font-sora text-white tracking-tight">
-                Efficiency boost
+                Authority Engine
               </h3>
               <p className="text-[14px] leading-[1.5] text-white/90 font-normal">
-                AI-powered automation systems designed to reduce repetitive work and improve operational speed across daily processes.
+                Executive thought leadership and category-defining positioning that turn founder expertise into industry trust.
               </p>
             </div>
           </motion.div>
 
-          {/* Card 2: Task automated (Black card with 3D rotating metallic curved turbine blades) */}
+          {/* Card 2: Distribution Flywheel */}
           <div className="relative min-h-[530px] rounded-[14px] overflow-hidden flex flex-col justify-end p-8 bg-black text-white shadow-sm border border-neutral-900">
-            {/* Rotating 3D Fan / Turbine Graphic: Exact Framer clockwise rotation (rotate: 360, duration: 16s) */}
+            {/* Rotating 3D Fan / Turbine Graphic */}
             <div className="absolute -top-[190px] left-1/2 -translate-x-1/2 w-[400px] h-[442px] pointer-events-none z-0">
               <motion.div
                 animate={{ rotate: 360 }}
@@ -129,7 +129,7 @@ export default function WhyChooseUs() {
               >
                 <img
                   src="https://framerusercontent.com/images/Ro5KnkmWDPEnld3hnFJ9vzXU3xY.png"
-                  alt="Task automated 3D turbine blades"
+                  alt="Distribution Flywheel 3D turbine blades"
                   className="w-full h-full object-contain"
                 />
               </motion.div>
@@ -138,20 +138,20 @@ export default function WhyChooseUs() {
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
               <h3 className="text-2xl font-normal font-sora text-white tracking-tight">
-                Task automated
+                Distribution Flywheel
               </h3>
               <p className="text-[14px] leading-[1.5] text-white/90 font-normal">
-                Scalable AI workflows successfully managing millions of actions with consistent accuracy and real-time execution.
+                Repurposing frameworks turning single insights into dozens of high-performing video clips, visual decks, and newsletters.
               </p>
             </div>
           </div>
 
-          {/* Card 3: Faster scaling (White card with 3D chrome curved loop at top right) */}
+          {/* Card 3: Measurable Pipeline */}
           <motion.div
             style={{ x: card3X }}
             className="relative min-h-[530px] rounded-[14px] overflow-hidden flex flex-col justify-end p-8 bg-white text-[#171717] shadow-sm border border-[#e5e5e5]"
           >
-            {/* Rotating 3D Chrome Curved Loop: Exact Framer counter-clockwise loop (rotate: -360, duration: 16s) */}
+            {/* Rotating 3D Chrome Curved Loop */}
             <div className="absolute -top-[140px] -right-[90px] w-[345px] h-[348px] pointer-events-none z-0">
               <motion.div
                 animate={{ rotate: -360 }}
@@ -160,7 +160,7 @@ export default function WhyChooseUs() {
               >
                 <img
                   src="https://framerusercontent.com/images/pLuUcaj4KkrCFvFJLTXFnuPlFOo.png"
-                  alt="Faster scaling 3D chrome element"
+                  alt="Measurable Pipeline 3D chrome element"
                   className="w-full h-full object-contain"
                 />
               </motion.div>
@@ -169,10 +169,10 @@ export default function WhyChooseUs() {
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
               <h3 className="text-2xl font-normal font-sora text-[#171717] tracking-tight">
-                Faster scaling
+                Measurable Pipeline
               </h3>
               <p className="text-[14px] leading-[1.5] text-[#575757] font-normal">
-                Flexible intelligent systems helping businesses expand faster without increasing manual workload or complexity.
+                Full-funnel demand capture connecting attention directly to inbound inquiries, qualified leads, and brand equity.
               </p>
             </div>
           </motion.div>

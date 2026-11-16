@@ -11,9 +11,9 @@ import ClotheslineCarousel from "./ClotheslineCarousel";
 //   and only words from "been" onward start dim and progressively reveal on scroll.
 const heroContent = {
   baseText:
-    "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-  accentText: "the industry's standard dummy text",
-  revealStartWord: "been",
+    "We are an unconventional collective of writers, designers, and strategists united by obsessive craft and",
+  accentText: "extreme ownership",
+  revealStartWord: "and",
 };
 
 interface WordItem {

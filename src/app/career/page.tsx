@@ -7,12 +7,14 @@ import CareerOpenApplication from "@/components/career/CareerOpenApplication";
 import CareerTeamOrbit from "@/components/career/CareerTeamOrbit";
 import CtaBanner from "@/components/CtaBanner";
 import { getJobOpenings } from "@/lib/wordpress";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "Career",
+export const metadata = buildPageMetadata({
+  title: "Careers at Growthic",
   description:
-    "Join the creative tribe at Growthic. Explore current job openings, our culture, and company perks.",
-};
+    "Join our high-agency team of brand architects, writers, designers, and growth engineers building category leaders.",
+  path: "/career",
+});
 
 export default async function CareerPage() {
   const jobs = await getJobOpenings();

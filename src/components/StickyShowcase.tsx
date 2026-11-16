@@ -24,10 +24,10 @@ export default function StickyShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center pt-16">
           <div className="space-y-6">
             <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white leading-tight">
-              End-to-End YouTube Growth. Zero Guesswork.
+              End-to-End Brand Growth. Zero Guesswork.
             </h2>
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
-              Most channels fail because of bad strategy, inconsistent execution, and poor optimization. VIDORA fixes that. We don’t just “manage” channels—we build growth systems.
+              Most brands fail because of fragmented tactics, inconsistent execution, and weak distribution. Growthic fixes that. We do not just produce content, we build growth systems.
             </p>
           </div>
           <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl">

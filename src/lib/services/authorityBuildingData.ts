@@ -99,7 +99,7 @@ export const authorityBuildingData: AuthorityBuildingData = {
   badge: "Solutions",
   title: "Authority Building",
   subtitle:
-    "A focused collection of Lorem ipsum is simply a dummy text of printing and typesetting",
+    "We turn your expertise into a recognizable name your industry trusts.",
   heroImage: {
     src: "/images/services/authority-building/hero_showcase.png",
     alt: "Mobail phone with hand",
@@ -202,7 +202,7 @@ export const authorityBuildingData: AuthorityBuildingData = {
     headingPart2: "Branding",
     headingHighlight: "Unlocks",
     subtitle:
-      "An all-in-one solution—everything you need to bring your vision to life, from start to finish.",
+      "A comprehensive solution giving you everything needed to build category leadership, from positioning to distribution.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [

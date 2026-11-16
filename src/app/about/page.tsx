@@ -5,11 +5,14 @@ import AboutMetrics from "@/components/about/AboutMetrics";
 import AboutAwards from "@/components/about/AboutAwards";
 import AboutPress from "@/components/about/AboutPress";
 import CtaBanner from "@/components/CtaBanner";
+import { buildPageMetadata } from "@/lib/seo";
 
-export const metadata = {
-  title: "About",
-  description: "Learn about Growthic's journey, milestones, and how we engineer modern growth systems.",
-};
+export const metadata = buildPageMetadata({
+  title: "About Growthic",
+  description:
+    "Learn about Growthic's journey, milestones, and how we engineer modern brand architecture and distribution systems.",
+  path: "/about",
+});
 
 export default function AboutPage() {
   return (

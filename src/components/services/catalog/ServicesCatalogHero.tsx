@@ -72,8 +72,7 @@ export default function ServicesCatalogHero() {
               fontFamily: '"Geist", "Geist Placeholder", sans-serif',
             }}
           >
-            A focused collection of Lorem ipsum is simply a dummy text of printing
-            and typesetting.
+            Five specialized growth systems engineered to turn market obscurity into category leadership and predictable revenue.
           </motion.p>
         </div>
 

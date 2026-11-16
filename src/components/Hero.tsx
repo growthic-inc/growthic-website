@@ -207,8 +207,8 @@ export default function Hero() {
             </h1>
 
             <p className="text-[16px] sm:text-[20px] font-medium leading-[1.38] text-neutral-800 max-w-xl mx-auto">
-              Lorem Ipsum is simply dummy text of the<br className="hidden sm:inline" />
-              {" "}printing and typesetting industry.
+              You run the business. We turn it into a brand<br className="hidden sm:inline" />
+              {" "}with content, distribution, and systems that scale.
             </p>
           </motion.div>
         </motion.div>

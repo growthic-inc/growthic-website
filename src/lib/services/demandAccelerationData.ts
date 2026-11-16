@@ -103,7 +103,7 @@ export const demandAccelerationData: DemandAccelerationData = {
   badge: "Solutions",
   title: "Demand Acceleration",
   subtitle:
-    "A focused collection of Lorem ipsum is simply a dummy text of printing and typesetting",
+    "We turn attention into measurable pipeline, fast.",
   heroVideo: {
     videoSrc:
       "https://framerusercontent.com/assets/DEIyNSvDkCTycSrALdypW3goY.mp4",
@@ -220,7 +220,7 @@ export const demandAccelerationData: DemandAccelerationData = {
     headingPart1: "What this delivers",
     headingHighlight: "for your business",
     subtitle:
-      "An all-in-one solution—everything you need to bring your vision to life, from start to finish.",
+      "Targeted full-funnel distribution that converts brand curiosity into validated sales pipeline.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [
@@ -327,7 +327,7 @@ export const demandAccelerationData: DemandAccelerationData = {
   },
   cta: {
     badge: "LET'S TALK",
-    heading: "Lorem ippsum is simply dummy text of the printing",
+    heading: "Ready to accelerate your inbound pipeline?",
     primaryBtn: {
       text: "Get Started",
       href: "/contact",

@@ -244,8 +244,7 @@ export default function CareerHero() {
 
         {/* Subtitle */}
         <p className="text-[18px] sm:text-[24px] lg:text-[28px] font-medium text-[#444444] mt-6 sm:mt-8 max-w-2xl leading-relaxed">
-          Lorem Ipsum is simply dummy text of the printing and typesetting
-          industry.
+          Build category leaders alongside high-agency writers, designers, and growth strategists.
         </p>
 
         {/* Quick jump to openings button */}

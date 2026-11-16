@@ -84,7 +84,7 @@ export const contentEngineData: ContentEngineData = {
   badge: "Solutions",
   title: "Content Engine",
   subtitle:
-    "A focused collection of Lorem ipsum is simply a dummy text of printing and typesetting",
+    "We turn scattered content into a system that consistently grows and converts.",
   tickerVideos: [
     "https://framerusercontent.com/assets/eeEUZGSEm2IWTc9JyQRuK6Opn1Q.mp4",
     "https://framerusercontent.com/assets/CW2rXTpckdmXlYF2VgrsIJixf4.mp4",
@@ -179,7 +179,7 @@ export const contentEngineData: ContentEngineData = {
     headingPart1: "What it will",
     headingHighlight: "Unlock",
     subtitle:
-      "An all-in-one solution—everything you need to bring your vision to life, from start to finish.",
+      "An end-to-end content production machine, from ideation to multi-platform distribution.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [

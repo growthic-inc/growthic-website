@@ -10,7 +10,7 @@ const NOISE_TEXTURE = "https://framerusercontent.com/images/hiGYz6grmhAHSeZuNKHE
 export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Exclusively use WordPress items — no fake mock cards
+  // Exclusively use WordPress items - no fake mock cards
   const cards = useMemo(() => {
     return (items || []).slice(0, 3);
   }, [items]);

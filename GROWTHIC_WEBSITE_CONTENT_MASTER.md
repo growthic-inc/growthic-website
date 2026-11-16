@@ -89,16 +89,16 @@
   * `"Turn Your Business Into A Brand."`
   * `"Turn Your Business Into A Legacy."`
   * `"Turn Your Business Into A Trusted Voice."`
-* **Subtitle**: `"You run the business. We turn it into a category-defining brand. From LinkedIn authority and video production to high-converting digital homes and demand engines — we engineer growth end-to-end so you don't have to."`
+* **Subtitle**: `"You run the business. We turn it into a category-defining brand. From LinkedIn authority and video production to high-converting digital homes and demand engines : we engineer growth end-to-end so you don't have to."`
 * **CTA Button 1**: `Schedule A Scoping Call` &rarr; `/contact`
 * **CTA Button 2**: `Explore Case Studies` &rarr; `/case-studies`
 * **Social Proof Badge**: `"Trusted by 200+ high-growth tech founders, executives, and scaling brands"`
 
 ### Section 2: Real Performance Metrics Strip
-* **Metric 1**: `500M+` — Total Organic Impressions Delivered
-* **Metric 2**: `200+` — High-Growth Brands & Executives Scaled
-* **Metric 3**: `₹50Cr+` — Pipeline & Revenue Influenced
-* **Metric 4**: `94%` — Client Net Promoter Score (NPS)
+* **Metric 1**: `500M+` : Total Organic Impressions Delivered
+* **Metric 2**: `200+` : High-Growth Brands & Executives Scaled
+* **Metric 3**: `₹50Cr+` : Pipeline & Revenue Influenced
+* **Metric 4**: `94%` : Client Net Promoter Score (NPS)
 
 ### Section 3: Growth Showcase & Video Breakdown
 * **Eyebrow**: `WHAT WE DO & WHAT IT DOES FOR YOU`
@@ -115,9 +115,9 @@
 * **Pillar 4: Speed + Craft**
   * *Description*: We move fast without cutting corners. Rapid turnarounds backed by ironclad processes and obsessive attention to typographic and visual detail.
 * **Pillar 5: 100% In-House Execution**
-  * *Description*: Strategy, copywriting, video editing, UI design, and analytics — all under one roof for seamless cross-functional collaboration.
+  * *Description*: Strategy, copywriting, video editing, UI design, and analytics : all under one roof for seamless cross-functional collaboration.
 * **Pillar 6: Built for Outcomes, Not Just Output**
-  * *Description*: We measure success by qualified leads, brand recall, and executive pipeline — not superficial post vanity metrics.
+  * *Description*: We measure success by qualified leads, brand recall, and executive pipeline : not superficial post vanity metrics.
 
 ### Section 5: Services Overview (The 5 Core Systems)
 1. **Authority Building**: We turn your expertise into a recognizable name your industry trusts.
@@ -127,15 +127,15 @@
 5. **Employer Branding**: We make your company the place top talent wants to work at.
 
 ### Section 6: Verified Client Testimonials
-* **Quote 1 (Devang Jain — Founding Team, Favcy VB)**:
+* **Quote 1 (Devang Jain : Founding Team, Favcy VB)**:
   * `"I’m impressed by Growthic’s unique content creation approach. Their well-researched content resonates perfectly with my target audience, a distinction I haven’t seen in other agencies. The team has met our objectives with excellence."`
-* **Quote 2 (Appurv Gupta — Standup Comedian & Influencer)**:
+* **Quote 2 (Appurv Gupta : Standup Comedian & Influencer)**:
   * `"I was quite active on video platforms, but LinkedIn felt like an unsolved puzzle. The growth hackers at Growthic know LinkedIn inside out. They did wonders for my personal brand and executive visibility."`
-* **Quote 3 (Sovit Manjani — CEO, YUBHA)**:
+* **Quote 3 (Sovit Manjani : CEO, YUBHA)**:
   * `"Despite being industry veterans with top-notch content, we couldn’t scale our student base. After partnering with Growthic, our visibility grew by 90% and page engagement surged by 50% in just one month."`
-* **Quote 4 (Robert Brown — BDM, BlueBox Finance UK)**:
+* **Quote 4 (Robert Brown : BDM, BlueBox Finance UK)**:
   * `"Not only did they produce high-caliber content tailored to our niche, but their distribution strategies for engagement and inbound conversions were phenomenal."`
-* **Quote 5 (Anupam Roongta — Ex PhonePe, Investor Education & Trainer)**:
+* **Quote 5 (Anupam Roongta : Ex PhonePe, Investor Education & Trainer)**:
   * `"We’ve relied on Growthic for over two years. They are creative, dependable, and always willing to go the extra mile. The pipeline results speak for themselves."`
 
 ### Section 7: Frequently Asked Questions (Home / Services)
@@ -144,7 +144,7 @@
 * **Q2: Does Growthic work with founders or whole marketing teams?**
   * *A*: Both. For early-stage and high-growth startups, we act as your complete plug-and-play brand & distribution team. For scaling enterprises, we embed alongside your internal CMO/marketing leaders to run dedicated distribution engines.
 * **Q3: What makes Growthic different from typical digital marketing agencies?**
-  * *A*: Most agencies sell commoditized post counts or generic ads. Growthic builds integrated distribution architecture — connecting founder personal branding, website conversion, video production, and demand capture into one unified growth flywheel.
+  * *A*: Most agencies sell commoditized post counts or generic ads. Growthic builds integrated distribution architecture : connecting founder personal branding, website conversion, video production, and demand capture into one unified growth flywheel.
 * **Q4: How much time does the founder/executive need to commit?**
   * *A*: Less than 60–90 minutes per month. We run efficient monthly briefing and voice-download interviews, extracting your insights and converting them into 30+ multi-format distribution assets.
 
@@ -295,7 +295,7 @@
 
 * **Eyebrow**: `LET'S BUILD SOMETHING THAT LASTS`
 * **Headline**: `The First Step To Category Dominance Starts Here.`
-* **Subtitle**: `"Share your goals and challenges below. We review your current positioning and respond with an actionable strategic framework within 48 hours — guaranteed."`
+* **Subtitle**: `"Share your goals and challenges below. We review your current positioning and respond with an actionable strategic framework within 48 hours : guaranteed."`
 * **Direct Contact Directory**:
   * **Head Office**: `B-1/630, 2nd Floor, Above Maruti Suzuki Showroom, Janakpuri, Delhi - 110089`
   * **Business Development & Partnerships**: `preeti.k@thegrowthic.com` OR `nick.s@thegrowthic.com`

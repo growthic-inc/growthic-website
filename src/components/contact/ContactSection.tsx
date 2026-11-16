@@ -145,11 +145,11 @@ export default function ContactSection() {
               custom={0.4}
               className="text-4xl sm:text-5xl lg:text-[48px] font-medium tracking-[-0.04em] text-[#232323] leading-[1.3]"
             >
-              Lorem ipsum is simply
+              The first step to
               <br />
-              dummy text of printing
+              category dominance
               <br />
-              industry
+              starts here.
             </motion.h1>
 
             {/* 3. Subtitle <p> (delay 0.5s) */}
@@ -160,7 +160,7 @@ export default function ContactSection() {
               custom={0.5}
               className="text-base sm:text-[18px] font-medium text-[#1b1b1b]/60 tracking-[-0.04em] leading-[1.6] max-w-lg"
             >
-              Share your requirements here, and we&apos;ll get in touch with you in 48 hours or less – that&apos;s a promise!
+              Share your goals below and our team will get in touch with you within 48 hours or less. That is our promise.
             </motion.p>
 
             {/* 4. Trust Badges & Ticker */}
