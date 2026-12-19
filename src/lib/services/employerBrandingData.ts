@@ -271,27 +271,25 @@ export const employerBrandingData: EmployerBrandingData = {
   caseStudies: {
     heading: "View Case Studies",
     ctaText: "See all case studies",
-    ctaHref: "/case-study",
+    ctaHref: "/case-studies",
     items: [
       {
-        title: "Marrow & Co",
+        title: "Crystal Crop Protection",
         description:
-          "Reworked onboarding offers and lifecycle creative to lift lifetime value without touching acquisition budget.",
-        metric: "3.1x",
-        metricLabel: "Subscriber LTV",
-        image:
-          "https://framerusercontent.com/images/dRsex27Uk5BDOBx5Gy04GNK83D4.jpg?width=500&height=400",
-        href: "/case-study",
+          "Grew Crystal's corporate LinkedIn page into a people-first channel generating daily applications.",
+        metric: "150K+",
+        metricLabel: "Followers (3x Job Applications)",
+        image: "/images/case-studies/crystal-crop-protection/hero.jpg",
+        href: "/case-studies/crystal-crop-protection",
       },
       {
-        title: "Nordhaus",
+        title: "Ankur Aggarwal (Crystal Crop MD)",
         description:
-          "Launched a net-new paid social program that hit profitable ROAS inside the first 60 days.",
-        metric: "4.6x",
-        metricLabel: "First-order ROAS",
-        image:
-          "https://framerusercontent.com/images/W4kTnPpSGGVMtvzW4tm44FnVUAA.jpg?width=500&height=400",
-        href: "/case-study",
+          "Positioned senior leadership publicly on LinkedIn to strengthen Crystal's talent pull.",
+        metric: "2.31M",
+        metricLabel: "Executive Impressions",
+        image: "/images/case-studies/ankur-aggarwal/hero.png",
+        href: "/case-studies/ankur-aggarwal",
       },
     ],
   },

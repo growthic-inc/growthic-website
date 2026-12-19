@@ -80,6 +80,7 @@ export interface PostScreenshotItem {
   impressions?: string;
   comments?: string;
   reposts?: string;
+  fit?: "cover" | "contain";
 }
 
 export interface TransformationStep {
@@ -106,6 +107,7 @@ export interface SocialComment {
 export interface CaseStudyItem {
   id: string;
   slug: string;
+  aliases?: string[];
   title: string;
   subtitle?: string;
   category: string;
@@ -143,6 +145,8 @@ export interface CaseStudyItem {
   chartSubtitle?: string;
   analyticsScreenshot?: string;
   beforeAfter?: BeforeAfterItem[];
+  beforeAfterImage?: string;
+  beforeAfterCaption?: string;
   transformationSteps?: TransformationStep[];
   speakingPhotos?: string[];
   speakingTitle?: string;

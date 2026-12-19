@@ -28,7 +28,7 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
             src={project.image}
             alt={project.title}
             loading="lazy"
-            className="w-full h-full object-cover object-center transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.03]"
+            className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.03]"
           />
           {project.highlight && (
             <div className="absolute top-3 left-3 px-3 py-1 bg-black/80 backdrop-blur-md rounded-full text-[11px] font-semibold text-white tracking-wide">

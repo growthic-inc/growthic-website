@@ -30,7 +30,7 @@ function CaseStudyStackCard({
         <img
           src={card.image}
           alt={card.title}
-          className="w-full h-full object-cover block transition-transform duration-600 ease-out group-hover:scale-[1.02]"
+          className="w-full h-full object-cover object-[center_20%] block transition-transform duration-600 ease-out group-hover:scale-[1.02]"
           loading="eager"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25 pointer-events-none" />

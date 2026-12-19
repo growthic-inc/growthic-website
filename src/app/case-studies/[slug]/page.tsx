@@ -24,6 +24,9 @@ export async function generateStaticParams() {
   for (const cs of wpCaseStudies) {
     if (cs.slug) slugs.add(cs.slug);
     if (cs.id) slugs.add(cs.id);
+    if (cs.aliases) {
+      for (const alias of cs.aliases) slugs.add(alias);
+    }
     if (cs.clientName) {
       const clientSlug = cs.clientName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-");
       if (clientSlug) slugs.add(clientSlug);

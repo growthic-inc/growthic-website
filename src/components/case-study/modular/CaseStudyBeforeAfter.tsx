@@ -5,12 +5,14 @@ import { ArrowRight } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
 
 export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
-  if (!cs.beforeAfter || cs.beforeAfter.length === 0) return null;
+  const hasTable = cs.beforeAfter && cs.beforeAfter.length > 0;
+  const hasVisual = !!cs.beforeAfterImage;
+  if (!hasTable && !hasVisual) return null;
 
   return (
     <section className="py-16 sm:py-20 bg-[#fafafa] border-t border-neutral-200/60">
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-12">
+        <div className="text-center max-w-2xl mx-auto">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0] mb-2">
             The Transformation Matrix
           </p>
@@ -18,10 +20,29 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
             Before vs. After Growthic
           </h2>
           <p className="text-sm sm:text-base text-neutral-500 mt-2">
-            The difference wasn&apos;t just visual, it was cultural and operational.
+            Measurable operational shifts and visible platform positioning side by side.
           </p>
         </div>
 
+        {hasVisual && (
+          <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden bg-white border border-neutral-200/80 shadow-md">
+            <div className="p-3 sm:p-6 bg-[#f8fafc] flex items-center justify-center">
+              <img
+                src={cs.beforeAfterImage}
+                alt={cs.beforeAfterCaption || `${cs.title} visual evidence`}
+                className="w-full h-auto max-h-[560px] object-contain rounded-xl"
+                loading="lazy"
+              />
+            </div>
+            {cs.beforeAfterCaption && (
+              <p className="px-6 py-4 text-xs sm:text-sm text-neutral-600 border-t border-neutral-100 text-center">
+                {cs.beforeAfterCaption}
+              </p>
+            )}
+          </div>
+        )}
+
+        {hasTable && (
         <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-neutral-200/80 shadow-md overflow-hidden">
           {/* Table Header */}
           <div className="grid grid-cols-12 px-6 sm:px-8 py-4 bg-neutral-900 text-white text-xs font-semibold uppercase tracking-wider">
@@ -33,7 +54,7 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
 
           {/* Table Rows */}
           <div className="divide-y divide-neutral-100">
-            {cs.beforeAfter.map((item, idx) => (
+            {cs.beforeAfter!.map((item, idx) => (
               <div
                 key={idx}
                 className="grid grid-cols-12 px-6 sm:px-8 py-4 sm:py-5 items-center hover:bg-neutral-50/80 transition-colors"
@@ -55,6 +76,7 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
             ))}
           </div>
         </div>
+        )}
       </div>
     </section>
   );

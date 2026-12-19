@@ -45,12 +45,22 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
               </div>
 
               {/* Post Visual Card / Screenshot */}
-              <div className="relative aspect-[16/10] overflow-hidden bg-neutral-100">
+              <div
+                className={`relative overflow-hidden ${
+                  post.fit === "contain"
+                    ? "min-h-[240px] max-h-[420px] bg-[#f8fafc] flex items-center justify-center p-4"
+                    : "aspect-[16/10] bg-neutral-100"
+                }`}
+              >
                 <img
                   src={post.image}
                   alt={post.title}
                   loading="lazy"
-                  className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                  className={
+                    post.fit === "contain"
+                      ? "max-w-full max-h-[380px] w-auto h-auto object-contain rounded-lg shadow-xs border border-neutral-200/60 transition-transform duration-500 group-hover:scale-[1.02]"
+                      : "w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                  }
                 />
               </div>
 

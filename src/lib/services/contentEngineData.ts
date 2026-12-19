@@ -238,27 +238,25 @@ export const contentEngineData: ContentEngineData = {
   caseStudies: {
     heading: "View Case Studies",
     ctaText: "See all case studies",
-    ctaHref: "/case-study",
+    ctaHref: "/case-studies",
     items: [
       {
-        title: "Marrow & Co",
+        title: "Dhoomimal Art Gallery (DMG)",
         description:
-          "Reworked onboarding offers and lifecycle creative to lift lifetime value without touching acquisition budget.",
-        metric: "3.1x",
-        metricLabel: "Subscriber LTV",
-        image:
-          "https://framerusercontent.com/images/dRsex27Uk5BDOBx5Gy04GNK83D4.jpg?width=500&height=400",
-        href: "/case-study",
+          "Rebuilt @dhoomimalgallery as a structured digital exhibition channel on Instagram.",
+        metric: "18x",
+        metricLabel: "Engagement Growth (979,000+ Impressions)",
+        image: "/images/case-studies/dhoomimal-art-gallery/hero.png",
+        href: "/case-studies/dhoomimal-art-gallery",
       },
       {
-        title: "Nordhaus",
+        title: "Arjun Vaidya (V3 Ventures)",
         description:
-          "Launched a net-new paid social program that hit profitable ROAS inside the first 60 days.",
-        metric: "4.6x",
-        metricLabel: "First-order ROAS",
-        image:
-          "https://framerusercontent.com/images/W4kTnPpSGGVMtvzW4tm44FnVUAA.jpg?width=500&height=400",
-        href: "/case-study",
+          "Scaled average reactions per LinkedIn post from ~400 to ~1,300 over eight months.",
+        metric: "~1,300",
+        metricLabel: "Avg Reactions per Post by Month 8",
+        image: "/images/case-studies/arjun-vaidya/hero.png",
+        href: "/case-studies/arjun-vaidya",
       },
     ],
   },

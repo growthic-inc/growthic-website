@@ -275,25 +275,25 @@ export const digitalPresenceData: DigitalPresenceData = {
   caseStudies: {
     heading: "View Case Studies",
     ctaText: "See all case studies",
-    ctaHref: "/work",
+    ctaHref: "/case-studies",
     items: [
       {
-        title: "Marrow & Co",
+        title: "Kiwi",
         description:
-          "Reworked onboarding offers and lifecycle creative to lift lifetime value without touching acquisition budget.",
-        metric: "3.1x",
-        metricLabel: "Subscriber LTV",
-        image: "/images/services/digital-presence/case_marrow.jpg",
-        href: "/work",
+          "Built factual visibility across high-intent credit card threads on Reddit, Quora, and YouTube.",
+        metric: "128,300",
+        metricLabel: "Organic Reddit Views",
+        image: "/images/case-studies/kiwi/hero.png",
+        href: "/case-studies/kiwi",
       },
       {
-        title: "Nordhaus",
+        title: "Dhoomimal Art Gallery (DMG)",
         description:
-          "Launched a net-new paid social program that hit profitable ROAS inside the first 60 days.",
-        metric: "4.6x",
-        metricLabel: "First-order ROAS",
-        image: "/images/services/digital-presence/case_nordhaus.jpg",
-        href: "/work",
+          "Unified exhibition storytelling and feed aesthetics for a 90-year-old art institution.",
+        metric: "979K+",
+        metricLabel: "Total Instagram Impressions",
+        image: "/images/case-studies/dhoomimal-art-gallery/hero.png",
+        href: "/case-studies/dhoomimal-art-gallery",
       },
     ],
   },

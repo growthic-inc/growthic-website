@@ -38,11 +38,11 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                   key={idx}
                   className="rounded-2xl overflow-hidden bg-white border border-neutral-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group"
                 >
-                  <div className="relative aspect-[16/10] overflow-hidden bg-neutral-900">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-[#f4f6fa] flex items-center justify-center p-2">
                     <img
                       src={pod.image}
                       alt={pod.title}
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                      className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500 rounded-lg"
                     />
                     {pod.episode && (
                       <span className="absolute top-3 left-3 px-3 py-1 bg-black/80 backdrop-blur-md rounded-full text-[11px] font-bold text-white tracking-wide">

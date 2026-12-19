@@ -15,24 +15,25 @@ export const metadata = buildPageMetadata({
 export default async function CaseStudiesPage() {
   const wpCaseStudies = await getCaseStudies();
 
-  // Map WordPress case studies to CaseStudyProject format
+  // Map resolved case studies to CaseStudyProject format
   const mappedWpProjects: CaseStudyProject[] = wpCaseStudies.map((cs) => ({
     id: cs.id,
-    title: cs.title,
+    title:
+      cs.clientCompany && cs.clientName && cs.clientCompany !== cs.clientName
+        ? `${cs.clientName} (${cs.clientCompany})`
+        : cs.clientCompany || cs.clientName || cs.title,
     slug: cs.slug,
-    tagline: cs.metrics || cs.subtitle || "Growth Story",
-    category: (cs.category as any) || "Business",
-    categories: [cs.category || "Business", "All projects"] as any,
-    image:
-      cs.image ||
-      "https://framerusercontent.com/images/ktcimUvwboXOgQi2AvOrS6Bj760.jpg?width=1600&height=1200",
+    tagline: cs.headline || cs.subtitle || "Growth Case Study",
+    category: (cs.category as any) || "Personal Branding",
+    categories: (cs.categories && cs.categories.length > 0
+      ? cs.categories
+      : [cs.category || "Personal Branding", "All projects"]) as any,
+    image: cs.image,
     link: `/case-studies/${cs.slug}`,
-    client: cs.clientName || cs.title,
-    year: "2026",
-    highlight: cs.metrics || "3X Growth",
-    description: cs.challenge
-      ? `Challenge: ${cs.challenge}. Solution: ${cs.solution}`
-      : cs.subtitle,
+    client: cs.clientCompany || cs.clientName || cs.title,
+    year: cs.year || "2026",
+    highlight: cs.metrics || "Verified Result",
+    description: cs.subtitle || cs.headline,
   }));
 
   const schemaItems = wpCaseStudies

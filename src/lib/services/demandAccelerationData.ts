@@ -303,25 +303,25 @@ export const demandAccelerationData: DemandAccelerationData = {
   caseStudies: {
     heading: "View Case Studies",
     ctaText: "See all case studies",
-    ctaHref: "/work",
+    ctaHref: "/case-studies",
     items: [
       {
-        title: "Marrow & Co",
+        title: "Sasha Tan",
         description:
-          "Reworked onboarding offers and lifecycle creative to lift lifetime value without touching acquisition budget.",
-        metric: "3.1x",
-        metricLabel: "Subscriber LTV",
-        image: "/images/services/demand-acceleration/case_marrow.jpg",
-        href: "/work",
+          "Overhauled LinkedIn positioning and CTA-led posts to convert reader attention into consulting inquiries.",
+        metric: "370",
+        metricLabel: "Inbound Lead Responses",
+        image: "/images/case-studies/sasha-tan/hero.jpg",
+        href: "/case-studies/sasha-tan",
       },
       {
-        title: "Nordhaus",
+        title: "YUBHA (Sovit Manjani)",
         description:
-          "Launched a net-new paid social program that hit profitable ROAS inside the first 60 days.",
-        metric: "4.6x",
-        metricLabel: "First-order ROAS",
-        image: "/images/services/demand-acceleration/case_nordhaus.jpg",
-        href: "/work",
+          "Paired CEO thought leadership with company-page proof to drive organic CMT inquiries.",
+        metric: "200+",
+        metricLabel: "Qualified Inbound Inquiries",
+        image: "/images/case-studies/yubha/hero.png",
+        href: "/case-studies/yubha",
       },
     ],
   },

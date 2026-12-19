@@ -21,6 +21,7 @@ import {
   faqsData,
   mockJobPostings,
 } from "./mockData";
+import { realCaseStudiesData } from "./caseStudiesRealData";
 
 const RAW_WP_URL =
   process.env.WORDPRESS_API_URL ||
@@ -436,9 +437,12 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
 
 /**
  * 3. Case Studies Fetcher
+ * Returns the 7 verified Growthic case studies with real assets, merging any new
+ * published WordPress case studies beyond legacy placeholder test IDs (51, 61, 65).
  */
 export async function getCaseStudies(): Promise<CaseStudyItem[]> {
-  if (!WP_BASE_URL) return [];
+  const curated = [...realCaseStudiesData];
+  if (!WP_BASE_URL) return curated;
 
   try {
     const isDev = process.env.NODE_ENV === "development";
@@ -454,12 +458,31 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
 
     if (!res.ok) throw new Error(`WP case-studies returned status ${res.status}`);
     const items = await res.json();
-    if (!Array.isArray(items) || items.length === 0) return [];
+    if (!Array.isArray(items) || items.length === 0) return curated;
 
-    return items.map((item) => mapWordPressCaseStudy(item, mediaMap));
+    const legacyTestIds = new Set(["51", "61", "65"]);
+    const knownTokens = new Set<string>();
+    for (const cs of curated) {
+      knownTokens.add(cs.slug.toLowerCase());
+      knownTokens.add(cs.id.toLowerCase());
+      cs.aliases?.forEach((a) => knownTokens.add(a.toLowerCase()));
+    }
+
+    const mappedWp = items
+      .map((item) => mapWordPressCaseStudy(item, mediaMap))
+      .filter((wpCs) => {
+        if (legacyTestIds.has(wpCs.id)) return false;
+        if (knownTokens.has(wpCs.slug.toLowerCase())) return false;
+        if (wpCs.clientName && knownTokens.has(wpCs.clientName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-"))) {
+          return false;
+        }
+        return true;
+      });
+
+    return [...curated, ...mappedWp];
   } catch (err) {
-    console.warn("WordPress getCaseStudies fetch failed, using fallback:", err);
-    return [];
+    console.warn("WordPress getCaseStudies fetch failed, using verified dataset:", err);
+    return curated;
   }
 }
 
@@ -638,10 +661,11 @@ export async function getCaseStudyBySlug(
   const all = await getCaseStudies();
   const normalized = decodeURIComponent(slug).toLowerCase().trim();
 
-  // Search by slug, id, clientName, or title
+  // Search by slug, id, alias, clientName, or title
   const found = all.find((cs) => {
     if (cs.slug.toLowerCase() === normalized) return true;
-    if (cs.id === normalized) return true;
+    if (cs.id.toLowerCase() === normalized) return true;
+    if (cs.aliases?.some((a) => a.toLowerCase() === normalized)) return true;
     if (cs.clientName && cs.clientName.toLowerCase().trim() === normalized) return true;
     if (cs.clientName && cs.clientName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-") === normalized) return true;
     if (cs.title && cs.title.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-") === normalized) return true;
