@@ -78,7 +78,7 @@ const socialCards = [
 export default function SocialResponsibility() {
   return (
     <section className="relative w-full pt-20 sm:pt-28 pb-8 sm:pb-10 bg-white">
-      <div className="max-w-[1080px] mx-auto px-6 sm:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-20 sm:mb-24">
           <motion.h2
@@ -100,7 +100,7 @@ export default function SocialResponsibility() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-5 text-base sm:text-lg text-neutral-600 font-normal leading-relaxed"
           >
-            Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.
+            Growing a company means showing up offline too. We spend time on community drives, food support, and local work outside our regular week.
           </motion.p>
         </div>
 

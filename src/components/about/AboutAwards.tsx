@@ -95,7 +95,7 @@ export default function AboutAwards() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setHoveredId(null)}
-      className="relative w-full py-24 sm:py-32 md:py-40 lg:py-48 overflow-hidden bg-white cursor-default select-none"
+      className="relative z-20 w-full pt-16 pb-14 sm:pt-20 sm:pb-16 md:pt-24 md:pb-20 overflow-x-clip bg-white cursor-default select-none"
     >
       {/* Floating Cursor-Following Image (Framer Hover Image Follow pattern) */}
       <motion.div
@@ -148,50 +148,52 @@ export default function AboutAwards() {
         </div>
       </div>
 
-      {/* Awards Milestone Rows - Edge-to-Edge Full Viewport Width */}
-      <div className="w-full divide-y divide-neutral-200/80 border-t border-b border-neutral-200/80">
-        {awardsData.map((award, index) => {
-          const isHovered = hoveredId === award.id;
+      {/* Awards Milestone Rows - Aligned to Site Horizontal Margins */}
+      <div className="w-full px-5 sm:px-10">
+        <div className="max-w-[1200px] mx-auto divide-y divide-neutral-200/80 border-t border-b border-neutral-200/80">
+          {awardsData.map((award, index) => {
+            const isHovered = hoveredId === award.id;
 
-          return (
-            <motion.div
-              key={award.id}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              onMouseEnter={(e) => {
-                // Instant snap to current cursor position before revealing image
-                snapPositionToCursor(e.clientX, e.clientY);
-                setHoveredId(award.id);
-              }}
-              onMouseLeave={() => {
-                setHoveredId((current) => (current === award.id ? null : current));
-              }}
-              className={`w-full py-8 sm:py-10 md:py-12 lg:py-14 px-6 sm:px-10 md:px-16 lg:px-24 flex items-center justify-between gap-6 cursor-pointer transition-colors duration-250 ${
-                isHovered ? "bg-neutral-50/70" : "bg-transparent"
-              }`}
-            >
-              {/* Award Title: Muted by default, fully visible/dark on hover */}
-              <h3
-                className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tight leading-snug transition-colors duration-250 ${
-                  isHovered ? "text-neutral-950 font-normal" : "text-neutral-400 font-light"
+            return (
+              <motion.div
+                key={award.id}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                onMouseEnter={(e) => {
+                  // Instant snap to current cursor position before revealing image
+                  snapPositionToCursor(e.clientX, e.clientY);
+                  setHoveredId(award.id);
+                }}
+                onMouseLeave={() => {
+                  setHoveredId((current) => (current === award.id ? null : current));
+                }}
+                className={`w-full py-8 sm:py-10 md:py-12 lg:py-14 px-2 sm:px-4 flex items-center justify-between gap-6 cursor-pointer transition-colors duration-250 ${
+                  isHovered ? "bg-neutral-50/70" : "bg-transparent"
                 }`}
               >
-                {award.title}
-              </h3>
+                {/* Award Title: Muted by default, fully visible/dark on hover */}
+                <h3
+                  className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tight leading-snug transition-colors duration-250 ${
+                    isHovered ? "text-neutral-950 font-normal" : "text-neutral-400 font-light"
+                  }`}
+                >
+                  {award.title}
+                </h3>
 
-              {/* Award Year: Muted by default, fully visible/dark on hover */}
-              <span
-                className={`text-base sm:text-lg md:text-xl tabular-nums shrink-0 transition-colors duration-250 ${
-                  isHovered ? "text-neutral-900 font-medium" : "text-neutral-400 font-normal"
-                }`}
-              >
-                {award.year}
-              </span>
-            </motion.div>
-          );
-        })}
+                {/* Award Year: Muted by default, fully visible/dark on hover */}
+                <span
+                  className={`text-base sm:text-lg md:text-xl tabular-nums shrink-0 transition-colors duration-250 ${
+                    isHovered ? "text-neutral-900 font-medium" : "text-neutral-400 font-normal"
+                  }`}
+                >
+                  {award.year}
+                </span>
+              </motion.div>
+            );
+          })}
+        </div>
       </div>
     </section>
   );

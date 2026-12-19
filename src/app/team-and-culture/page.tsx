@@ -6,7 +6,8 @@ import SocialResponsibility from "@/components/team-and-culture/SocialResponsibi
 import BeliefsTicker from "@/components/team-and-culture/BeliefsTicker";
 import JoinCultureCta from "@/components/team-and-culture/JoinCultureCta";
 import CtaBanner from "@/components/CtaBanner";
-import { buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/seo/StructuredData";
+import { buildPageMetadata, getWebPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Team and Culture",
@@ -18,6 +19,15 @@ export const metadata = buildPageMetadata({
 export default function TeamAndCulturePage() {
   return (
     <div className="bg-white min-h-screen">
+      <StructuredData
+        data={getWebPageJsonLd({
+          path: "/team-and-culture",
+          type: "WebPage",
+          name: "Team and Culture at Growthic",
+          description:
+            "Explore the culture, shared operating values, and creative craftsmanship at Growthic. Meet our builders and learn how we work.",
+        })}
+      />
       {/* 1. Hero: Dot grid canvas, blur-reveal headline & hanging clothesline photo carousel */}
       <TeamCultureHero />
 

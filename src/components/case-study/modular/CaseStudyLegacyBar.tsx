@@ -9,7 +9,7 @@ export default function CaseStudyLegacyBar({ cs }: { cs: CaseStudyItem }) {
 
   return (
     <section className="py-12 bg-white">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="rounded-3xl bg-[#091535] text-white p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-2xl">
           {/* Subtle Ambient Glow */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-[#2E5EF0]/20 rounded-full blur-3xl pointer-events-none" />

@@ -153,7 +153,7 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
         {/* Interactive Canvas Dot Grid */}
         <ContactGridBackground />
 
-        <div className="relative z-10 max-w-[1080px] mx-auto px-6">
+        <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           {/* Breadcrumbs */}
           <motion.nav
             initial={{ opacity: 0, y: 15 }}

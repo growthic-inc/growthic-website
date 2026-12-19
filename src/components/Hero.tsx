@@ -1,7 +1,14 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { useRouter } from "next/navigation";
+import {
+  motion,
+  useScroll,
+  useTransform,
+  useSpring,
+  useMotionValue,
+} from "framer-motion";
 
 // Framer's exact 6 showcase images for the 3D cylinder
 const orbitImages = [
@@ -15,42 +22,79 @@ const orbitImages = [
 
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
+  const router = useRouter();
 
-  // Manual rotation via drag
-  const [manualRotation, setManualRotation] = useState(0);
+  // Drag interaction states & MotionValues (zero React re-renders)
   const [isDragging, setIsDragging] = useState(false);
-  const dragRef = useRef({ startX: 0, velocity: 0 });
-
-  // Cursor hover incline tracking (Framer exact: baseTiltAngle: -12deg, mouseTiltIntensity: 10deg)
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
-  const [smoothTilt, setSmoothTilt] = useState({ x: 0, y: 0 });
-
-  // Floating "View" badge following cursor on hover
   const [isHovered, setIsHovered] = useState(false);
-  const [badgePos, setBadgePos] = useState({ x: 0, y: 0 });
-  const [smoothBadgePos, setSmoothBadgePos] = useState({ x: 0, y: 0 });
+  const dragRotation = useMotionValue(0);
+  const dragRef = useRef({ startX: 0, totalMove: 0, velocity: 0 });
 
-  // Scrollytelling Pinned Runway (240vh)
+  // Cursor hover tracking MotionValues (zero React re-renders)
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+  const badgeX = useMotionValue(0);
+  const badgeY = useMotionValue(0);
+
+  // Physics springs for hover tilt & cursor follower badge
+  const springTiltX = useSpring(
+    useTransform(mouseY, (v) => -12 + v * 8),
+    { damping: 24, stiffness: 140 }
+  );
+  const springTiltY = useSpring(
+    useTransform(mouseX, (v) => v * 8),
+    { damping: 24, stiffness: 140 }
+  );
+  const springBadgeX = useSpring(badgeX, { damping: 26, stiffness: 200 });
+  const springBadgeY = useSpring(badgeY, { damping: 26, stiffness: 200 });
+
+  // Scrollytelling Pinned Runway
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end end"],
   });
 
-  // Scrollytelling Transitions:
-  // 1. Headline sits in the middle of the screen at scroll 0, then scrolls completely UP and OFF the viewport (-100vh)
-  const headlineY = useTransform(scrollYProgress, [0, 0.20], ["0vh", "-100vh"]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.12, 0.18], [1, 0.2, 0]);
-  const headlineScale = useTransform(scrollYProgress, [0, 0.20], [1, 0.88]);
-  const headlinePointerEvents = useTransform(scrollYProgress, (p) => (p > 0.15 ? "none" : "auto"));
-  const headlineDisplay = useTransform(scrollYProgress, (p) => (p >= 0.18 ? "none" : "flex"));
+  // 1. Continuous 3D Cylinder Rotation:
+  // Revolves a full crisp turn across the compact 2-3 scroll runway
+  const rawScrollRotateY = useTransform(scrollYProgress, [0, 1], [0, -360], { clamp: true });
+  const smoothScrollRotateY = useSpring(rawScrollRotateY, {
+    damping: 28,
+    stiffness: 150,
+    mass: 0.2,
+  });
 
-  // 2. 3D Ring starts lower down below the centered headline, then glides up to dead center to take the stage
-  const ringY = useTransform(scrollYProgress, [0, 0.25, 0.85, 1], [380, 0, 0, -40]);
+  // Combined rotation: scroll rotation + manual user drag
+  const totalRotateY = useTransform(
+    [smoothScrollRotateY, dragRotation],
+    ([scroll, drag]) => (scroll as number) + (drag as number)
+  );
 
-  // 3. Ring revolves a full 360 degrees while centered on screen
-  const scrollRotateY = useTransform(scrollYProgress, [0.18, 0.88], [0, -360]);
+  // 2. 3D Ring vertical glide:
+  // Starts comfortably below the headline (275px) with zero overlap on load,
+  // waits until the headline clears upward (~0.10-0.18), then glides smoothly to center.
+  const rawRingY = useTransform(
+    scrollYProgress,
+    [0, 0.10, 0.36, 0.86, 1],
+    [275, 250, 0, 0, -36],
+    { clamp: true }
+  );
+  const ringY = useSpring(rawRingY, { damping: 28, stiffness: 130, mass: 0.22 });
 
-  // 4. Atmospheric Dawn-to-Day Multi-Stop Gradient (seamless across the entire hero)
+  // 3. Headline parallax & fade (clears fast upward before the ring rises into center)
+  const headlineY = useTransform(scrollYProgress, [0, 0.20], ["0px", "-70px"], { clamp: true });
+  const headlineOpacity = useTransform(
+    scrollYProgress,
+    (p) => (p <= 0 ? 1 : p >= 0.18 ? 0 : 1 - p / 0.18)
+  );
+  const headlineVisibility = useTransform(scrollYProgress, (p) =>
+    p >= 0.18 ? "hidden" : "visible"
+  );
+  const headlineScale = useTransform(scrollYProgress, [0, 0.20], [1, 0.95], { clamp: true });
+  const headlinePointerEvents = useTransform(scrollYProgress, (p) =>
+    p > 0.16 ? "none" : "auto"
+  );
+
+  // 4. Atmospheric Dawn-to-Day Multi-Stop Gradient
   const bgGradient = useTransform(
     scrollYProgress,
     [0, 0.35, 0.7, 1],
@@ -70,53 +114,44 @@ export default function Hero() {
   // Blueprint Grid & Coordinate Dots
   const gridOpacity = useTransform(scrollYProgress, [0, 0.65], [0.44, 0]);
 
-  // Cursor Hover Incline Tracking
+  // Global mousemove tracking updating MotionValues directly (no React setState re-renders)
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
       const normX = (e.clientX / window.innerWidth) * 2 - 1;
       const normY = -((e.clientY / window.innerHeight) * 2 - 1);
-      setMousePos({ x: normX, y: normY });
-      setBadgePos({ x: e.clientX, y: e.clientY });
+      mouseX.set(normX);
+      mouseY.set(normY);
+      badgeX.set(e.clientX);
+      badgeY.set(e.clientY);
     };
 
-    window.addEventListener("mousemove", handleMouseMove);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, []);
+  }, [mouseX, mouseY, badgeX, badgeY]);
 
-  // Smooth lerp loop for cursor incline and floating badge
-  useEffect(() => {
-    let animId: number;
-    const lerp = () => {
-      setSmoothTilt((prev) => ({
-        x: prev.x + (mousePos.x - prev.x) * 0.08,
-        y: prev.y + (mousePos.y - prev.y) * 0.08,
-      }));
-      setSmoothBadgePos((prev) => ({
-        x: prev.x + (badgePos.x - prev.x) * 0.16,
-        y: prev.y + (badgePos.y - prev.y) * 0.16,
-      }));
-      animId = requestAnimationFrame(lerp);
-    };
-    animId = requestAnimationFrame(lerp);
-    return () => cancelAnimationFrame(animId);
-  }, [mousePos, badgePos]);
-
-  // Pointer drag handling for 3D carousel
+  // Pointer drag handling for 3D carousel (clicks without drag open Case Studies)
   const handlePointerDown = (e: React.PointerEvent) => {
     setIsDragging(true);
     dragRef.current.startX = e.clientX;
+    dragRef.current.totalMove = 0;
+    dragRef.current.velocity = 0;
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
     if (!isDragging) return;
     const deltaX = e.clientX - dragRef.current.startX;
     dragRef.current.startX = e.clientX;
+    dragRef.current.totalMove += Math.abs(deltaX);
     dragRef.current.velocity = deltaX * 0.22;
-    setManualRotation((prev) => prev + deltaX * 0.22);
+    dragRotation.set(dragRotation.get() + deltaX * 0.22);
   };
 
-  const handlePointerUp = () => {
+  const handlePointerUp = (shouldNavigate = false) => {
+    const wasClick = isDragging && dragRef.current.totalMove < 6;
     setIsDragging(false);
+    if (shouldNavigate && wasClick) {
+      router.push("/case-studies");
+    }
   };
 
   // Inertia momentum decay loop after drag release
@@ -124,23 +159,18 @@ export default function Hero() {
     let animId: number;
     const loop = () => {
       if (!isDragging && Math.abs(dragRef.current.velocity) > 0.02) {
-        setManualRotation((prev) => prev + dragRef.current.velocity);
+        dragRotation.set(dragRotation.get() + dragRef.current.velocity);
         dragRef.current.velocity *= 0.92;
       }
       animId = requestAnimationFrame(loop);
     };
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
-  }, [isDragging]);
-
-  // Framer exact 3D tilt calculation:
-  // baseTiltAngle = -12deg, mouseTiltIntensity = 10deg
-  const tiltX = -12 + smoothTilt.y * 10;
-  const tiltYOffset = smoothTilt.x * 10;
+  }, [isDragging, dragRotation]);
 
   return (
-    <div ref={containerRef} className="relative w-full h-[240vh] select-none">
-      {/* Sticky Pinned Viewport (Single unified canvas, zero seams, zero clipping) */}
+    <div ref={containerRef} className="relative w-full h-[155vh] sm:h-[170vh] select-none">
+      {/* Sticky Pinned Viewport */}
       <motion.div
         style={{ background: bgGradient }}
         className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center relative"
@@ -170,32 +200,55 @@ export default function Hero() {
         >
           <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <pattern id="framer-grid-hero-unified" width="60" height="60" patternUnits="userSpaceOnUse">
-                <line x1="0" y1="30" x2="60" y2="30" stroke="rgb(0, 100, 194)" strokeWidth="0.8" opacity="0.12" />
-                <line x1="30" y1="0" x2="30" y2="60" stroke="rgb(0, 100, 194)" strokeWidth="0.8" opacity="0.12" />
-                <circle cx="30" cy="30" r="1.5" fill="rgb(0, 100, 194)" opacity="0.25" />
+              <pattern
+                id="framer-grid-hero-unified"
+                width="60"
+                height="60"
+                patternUnits="userSpaceOnUse"
+              >
+                <line
+                  x1="0"
+                  y1="30"
+                  x2="60"
+                  y2="30"
+                  stroke="rgb(0, 100, 194)"
+                  strokeWidth="0.8"
+                  opacity="0.12"
+                />
+                <line
+                  x1="30"
+                  y1="0"
+                  x2="30"
+                  y2="60"
+                  stroke="rgb(0, 100, 194)"
+                  strokeWidth="0.8"
+                  opacity="0.12"
+                />
+                <circle
+                  cx="30"
+                  cy="30"
+                  r="1.5"
+                  fill="rgb(0, 100, 194)"
+                  opacity="0.25"
+                />
               </pattern>
             </defs>
             <rect width="100%" height="100%" fill="url(#framer-grid-hero-unified)" />
           </svg>
         </motion.div>
 
-        {/* Hero Headline: Positioned in the middle of the screen, smoothly scrolls UP and disappears completely */}
+        {/* Hero Headline: Centered on initial load, slowly fades away and drifts up with zero reflow */}
         <motion.div
           style={{
-            display: headlineDisplay,
             pointerEvents: headlinePointerEvents,
+            opacity: headlineOpacity,
+            visibility: headlineVisibility,
+            y: headlineY,
+            scale: headlineScale,
           }}
-          className="absolute inset-0 flex flex-col items-center justify-center z-10 px-4"
+          className="absolute inset-0 flex flex-col items-center justify-center z-10 px-4 pt-16 pb-[22vh] sm:pt-20 sm:pb-[26vh] will-change-transform"
         >
-          <motion.div
-            style={{
-              y: headlineY,
-              opacity: headlineOpacity,
-              scale: headlineScale,
-            }}
-            className="w-full max-w-4xl px-4 text-center will-change-transform"
-          >
+          <div className="w-full max-w-4xl px-4 text-center">
             <h1 className="text-[54px] sm:text-[76px] md:text-[88px] font-bold text-black tracking-[-0.03em] leading-[1.04] mb-0 font-sans">
               Making
             </h1>
@@ -207,123 +260,127 @@ export default function Hero() {
             </h1>
 
             <p className="text-[16px] sm:text-[20px] font-medium leading-[1.38] text-neutral-800 max-w-xl mx-auto">
-              You run the business. We turn it into a brand<br className="hidden sm:inline" />
-              {" "}with content, distribution, and systems that scale.
+              You run the business. We turn it into a brand
+              <br className="hidden sm:inline" /> with content, distribution,
+              and systems that scale.
             </p>
-          </motion.div>
+          </div>
         </motion.div>
 
         {/* 3D Cylindrical Photo Ring:
-            - Centered in the viewport
-            - Starts slightly lower (ringY = 160px), rises smoothly to center (ringY = 0px) as text disappears
-            - Revolves 360° across the scrollytelling runway
+            - Starts at ringY = 340px (comfortably below the headline, clearly visible, zero overlap)
+            - Glides up to dead center (ringY = 0px) as headline slowly fades away
+            - Keeps revolving continuously with scroll (both scroll down and scroll up)
         */}
         <motion.div
           style={{
             y: ringY,
           }}
-          className="relative w-full max-w-5xl mx-auto h-[242px] sm:h-[286px] flex items-center justify-center [perspective:1400px] z-20 overflow-visible"
+          className="relative w-full max-w-5xl mx-auto h-[180px] sm:h-[286px] flex items-center justify-center [perspective:1100px] sm:[perspective:1400px] z-20 overflow-visible will-change-transform"
         >
           <div
             onPointerDown={handlePointerDown}
             onPointerMove={handlePointerMove}
-            onPointerUp={handlePointerUp}
+            onPointerUp={() => handlePointerUp(true)}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => {
-              handlePointerUp();
+              handlePointerUp(false);
               setIsHovered(false);
             }}
-            className={`w-full h-full flex items-center justify-center overflow-visible ${
+            style={{ touchAction: "pan-y" }}
+            className={`w-full h-full flex items-center justify-center overflow-visible select-none ${
               isDragging ? "cursor-grabbing" : "cursor-grab"
             }`}
           >
             <div className="relative w-full h-full flex items-center justify-center [transform-style:preserve-3d] overflow-visible">
-              {/* Outer tilt frame controlled by real-time cursor hover incline */}
-              <div
+              {/* Outer tilt frame driven by spring-smoothed cursor inclination */}
+              <motion.div
                 style={{
-                  transform: `rotateX(${tiltX}deg) rotateY(${tiltYOffset}deg)`,
+                  rotateX: springTiltX,
+                  rotateY: springTiltY,
                   transformStyle: "preserve-3d",
-                  transition: isDragging ? "none" : "transform 0.12s ease-out",
                 }}
-                className="w-full h-full flex items-center justify-center"
+                className="w-full h-full flex items-center justify-center [transform-style:preserve-3d]"
               >
-                {/* Inner revolving cylinder controlled by scroll & drag */}
+                {/* Inner revolving cylinder driven continuously by scroll + manual drag */}
                 <motion.div
                   style={{
-                    rotateY: scrollRotateY,
+                    rotateY: totalRotateY,
+                    transformStyle: "preserve-3d",
                   }}
-                  className="w-full h-full flex items-center justify-center [transform-style:preserve-3d]"
+                  className="w-full h-full flex items-center justify-center [transform-style:preserve-3d] will-change-transform"
                 >
-                  <div
-                    style={{
-                      transform: `rotateY(${manualRotation}deg)`,
-                      transformStyle: "preserve-3d",
-                    }}
-                    className="w-full h-full flex items-center justify-center"
-                  >
-                    {orbitImages.map((src, idx) => {
-                      const angle = (idx * 360) / orbitImages.length;
-                      return (
+                  {orbitImages.map((src, idx) => {
+                    const angle = (idx * 360) / orbitImages.length;
+                    return (
+                      <div
+                        key={idx}
+                        className="hero-ring-card absolute w-[162px] sm:w-[363px] h-[90px] sm:h-[178px] overflow-hidden bg-black select-none pointer-events-none rounded-[4px] will-change-transform"
+                        style={{
+                          transform: `rotateY(${angle}deg) translateZ(var(--hero-ring-radius))`,
+                          transformStyle: "preserve-3d",
+                          boxShadow: "0 14px 32px -8px rgba(0, 35, 110, 0.22)",
+                        }}
+                      >
+                        {/* Outer Face */}
                         <div
-                          key={idx}
-                          className="absolute w-[248px] sm:w-[363px] h-[123px] sm:h-[178px] overflow-hidden bg-black select-none pointer-events-none rounded-[4px]"
+                          className="absolute inset-0 w-full h-full"
                           style={{
-                            transform: `rotateY(${angle}deg) translateZ(363px)`,
                             transformStyle: "preserve-3d",
-                            boxShadow: "0 14px 32px -8px rgba(0, 35, 110, 0.26)",
+                            backfaceVisibility: "hidden",
                           }}
                         >
-                          {/* Outer Face */}
-                          <div className="absolute inset-0 w-full h-full" style={{ transformStyle: "preserve-3d" }}>
-                            <img
-                              src={src}
-                              alt={`Cylinder Showcase ${idx + 1}`}
-                              className="w-full h-full object-cover pointer-events-none select-none"
-                              loading="eager"
-                            />
-                          </div>
-
-                          {/* Inner Face */}
-                          <div
-                            className="absolute inset-0 w-full h-full"
-                            style={{
-                              transform: "rotateY(180deg)",
-                              transformStyle: "preserve-3d",
-                            }}
-                          >
-                            <img
-                              src={src}
-                              alt={`Cylinder Showcase Back ${idx + 1}`}
-                              className="w-full h-full object-cover pointer-events-none select-none"
-                              loading="eager"
-                            />
-                          </div>
+                          <img
+                            src={src}
+                            alt={`Cylinder Showcase ${idx + 1}`}
+                            className="w-full h-full object-cover pointer-events-none select-none"
+                            loading="eager"
+                            draggable={false}
+                          />
                         </div>
-                      );
-                    })}
-                  </div>
+
+                        {/* Inner Face */}
+                        <div
+                          className="absolute inset-0 w-full h-full"
+                          style={{
+                            transform: "rotateY(180deg)",
+                            transformStyle: "preserve-3d",
+                            backfaceVisibility: "hidden",
+                          }}
+                        >
+                          <img
+                            src={src}
+                            alt={`Cylinder Showcase Back ${idx + 1}`}
+                            className="w-full h-full object-cover pointer-events-none select-none"
+                            loading="eager"
+                            draggable={false}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
                 </motion.div>
-              </div>
+              </motion.div>
             </div>
           </div>
         </motion.div>
 
-        {/* Floating "View" cursor badge */}
-        {isHovered && !isDragging && (
-          <div
-            style={{
-              position: "fixed",
-              left: smoothBadgePos.x,
-              top: smoothBadgePos.y,
-              transform: "translate(-50%, -50%)",
-              pointerEvents: "none",
-              zIndex: 9999,
-            }}
-            className="bg-black text-white text-[12px] font-medium px-3.5 py-1.5 rounded-full shadow-lg transition-opacity duration-200"
-          >
-            View
-          </div>
-        )}
+        {/* Floating "View" cursor badge (desktop hover pointers only) */}
+        <motion.div
+          style={{
+            position: "fixed",
+            left: springBadgeX,
+            top: springBadgeY,
+            x: "-50%",
+            y: "-50%",
+            pointerEvents: "none",
+            zIndex: 9999,
+            opacity: isHovered && !isDragging ? 1 : 0,
+          }}
+          className="hidden md:block bg-black text-white text-[12px] font-medium px-3.5 py-1.5 rounded-full shadow-lg pointer-events-none transition-opacity duration-200"
+        >
+          View
+        </motion.div>
       </motion.div>
     </div>
   );

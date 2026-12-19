@@ -9,7 +9,7 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
 
   return (
     <section className="py-16 sm:py-20 bg-[#f8faff] border-y border-neutral-200/60">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="max-w-2xl mb-12 sm:mb-16">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0] mb-2">
             {cs.postProofEyebrow || "Execution in Action"}

@@ -96,10 +96,11 @@ function BrandLogo({ type }: { type: PressCard["outletType"] }) {
 
 export default function AboutPress() {
   return (
-    <section className="relative w-full py-24 sm:py-32 md:py-40 lg:py-48 bg-white overflow-hidden">
-      <div className="w-full px-6 sm:px-10 md:px-16 lg:px-24">
-        {/* Asymmetrical Bento Grid - Full Width Viewport Coverage */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-10">
+    <section className="relative z-10 w-full pt-4 pb-16 sm:pt-5 sm:pb-20 md:pt-6 md:pb-24 bg-white overflow-hidden">
+      <div className="w-full px-5 sm:px-10">
+        <div className="max-w-[1200px] mx-auto">
+          {/* Asymmetrical Bento Grid - Aligned to Site Horizontal Margins */}
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-10">
           {pressItems.map((item, index) => (
             <motion.article
               key={item.id}
@@ -138,6 +139,7 @@ export default function AboutPress() {
               </div>
             </motion.article>
           ))}
+          </div>
         </div>
       </div>
     </section>

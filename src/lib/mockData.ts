@@ -23,7 +23,7 @@ export const navigationLinks: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: "/services" },
   { label: "About", href: "/about" },
-  { label: "Culture", href: "/culture" },
+  { label: "Team & Culture", href: "/team-and-culture" },
   { label: "Blogs", href: "/blogs" },
   { label: "Contact", href: "/contact" },
 ];
@@ -323,9 +323,9 @@ export const caseStudiesData: CaseStudyItem[] = [
       { value: "80+", label: "Products Launched" },
       { value: "Forbes 30U30", label: "Healthcare & Science" },
     ],
-    quote: "The potential was always there. What was missing was the system to unlock it.",
+    quote: "The potential was always there. What was missing was the system to bring it out.",
     challengeTitle: "The Strategy Gap",
-    challenge: "Arjun was already creating content and building an audience, but the core problem remained unsolved: consistent, strategic audience growth. Multiple agencies were tried before Growthic, but he had no defined content buckets or system to consistently unlock his best stories. As a result, his LinkedIn presence didn't reflect the authority he had built offline.",
+    challenge: "Arjun was already creating content and building an audience, but one gap remained: consistent, strategic audience growth. Several agencies had been tried before Growthic, yet there were no defined content buckets or repeatable ways to draw out his best stories. His LinkedIn presence still trailed the reputation he had built offline.",
     challengeStats: [
       { value: "Multiple", label: "Agencies Tried Before Growthic" },
       { value: "No Defined", label: "Content Buckets" },
@@ -374,7 +374,7 @@ export const caseStudiesData: CaseStudyItem[] = [
       { month: "Month 1", value: 400, label: "Baseline" },
       { month: "Month 2", value: 360 },
       { month: "Month 3", value: 400 },
-      { month: "Month 4", value: 880, label: "Story Mining Unlock" },
+      { month: "Month 4", value: 880, label: "Story Mining Breakthrough" },
       { month: "Month 5", value: 760 },
       { month: "Month 6", value: 1250, label: "Breakout Scale" },
       { month: "Month 7", value: 1150 },
@@ -521,26 +521,65 @@ export const testimonialsData: TestimonialItem[] = [
   {
     id: "t-1",
     quote:
-      "From strategy to execution, Growthic brought clarity and craftsmanship. Every touchpoint they designed felt purposeful. The new branding has completely shifted how customers perceive us.",
-    author: "Amira El-Sayed",
-    role: "Head of Brand, Lume",
-    company: "Lume",
+      "I’m impressed by Growthic’s unique content creation approach. Their well-researched content resonates perfectly with my target audience, a distinction I haven’t seen in other organizations.",
+    author: "Devang Jain",
+    role: "Founding Team",
+    company: "Favcy VB",
+    avatar: "https://thegrowthic.com/wp-content/uploads/2025/08/1707986744417-120x120.jpeg",
   },
   {
     id: "t-2",
     quote:
-      "Working with Growthic felt like having an in-house creative team. They understood our product, audience, and vision from day one. The final website helped us triple our demo signups in the first month.",
-    author: "David Chen",
-    role: "Founder, NovaTech",
-    company: "NovaTech",
+      "After a meeting with Growthic, they grasped our trading nuances and targeted the right audience. In just a month, our LinkedIn visibility rose by 90%, and business page engagements increased by over 50%.",
+    author: "Sovit Manjani",
+    role: "CEO",
+    company: "YUBHA",
+    avatar: "https://thegrowthic.com/wp-content/uploads/2025/08/1679307473931-120x120.jpeg",
   },
   {
     id: "t-3",
     quote:
-      "Growthic didn't just deliver a visual identity - they captured our mission in every pixel. Their process was collaborative, thoughtful, and creatively sharp. We've never felt more confident in our brand.",
-    author: "Jenna Morales",
-    role: "Marketing Director",
-    company: "Octave Media",
+      "The growth hackers at Growthic know LinkedIn in and out. Their work helped me build real momentum on LinkedIn, and if you want to grow your profile there, Growthic is the place to go.",
+    author: "Appurv Gupta",
+    role: "Standup Comedian & Influencer",
+    company: "Independent Creator",
+    avatar: "https://thegrowthic.com/wp-content/uploads/2025/08/1709292965163-120x120.jpeg",
+  },
+  {
+    id: "t-4",
+    quote:
+      "Not only did they come up with content appropriate for our financial advisory business, their strategies for increasing engagement with decision-makers were phenomenal.",
+    author: "Robert Brown",
+    role: "BDM",
+    company: "BlueBox Finance UK",
+    avatar: "https://thegrowthic.com/wp-content/uploads/2025/07/Robert-Brown-Testimonial-Growthic.jpeg",
+  },
+  {
+    id: "t-5",
+    quote:
+      "We have been using content services from Growthic for over two years now and we are very happy with the service. Creative, hardworking, and dependable with visible results.",
+    author: "Anupam Roongta",
+    role: "Investor Education & Trainer",
+    company: "Ex PhonePe",
+    avatar: "https://thegrowthic.com/wp-content/uploads/2025/07/Anupam-Roongta-SEBI-Registered-Research-Analyst-120x120.png",
+  },
+  {
+    id: "t-6",
+    quote:
+      "Team Growthic can effectively convey the strongest of sentiment with the mildest of words and the greatest punch. Their enthusiasm is infectious.",
+    author: "Anu Lall",
+    role: "Founder",
+    company: "YogaSmith",
+    avatar: "https://thegrowthic.com/wp-content/uploads/2025/07/41eldNldBL-120x120.jpg",
+  },
+  {
+    id: "t-7",
+    quote:
+      "Growthic’s team is exceptional. Their advice is relevant, straightforward, and shows immediate results if you are looking to level up your presence on LinkedIn.",
+    author: "Gauhar Junnarkar",
+    role: "Principal Program Manager",
+    company: "Microsoft",
+    avatar: "https://thegrowthic.com/wp-content/uploads/2025/07/Gauhar-Testimonial-Growthic.webp",
   },
 ];
 
@@ -548,32 +587,32 @@ export const faqsData: FaqItem[] = [
   {
     question: "What does Growthic do?",
     answer:
-      "Growthic connects strategy, content production, brand design, and organic growth automation into one unified ecosystem. We build self-sustaining growth engines that consistently scale your brand.",
+      "Growthic unites brand storytelling, founder authority, content production, PR, web experiences, and performance distribution into one cohesive growth engine that turns attention into pipeline.",
   },
   {
     question: "How do your growth systems integrate with our current team?",
     answer:
-      "We operate as an embedded growth partner. You get direct Slack access, weekly review sprints, and collaborative Figma/Notion boards. We can either lead end-to-end or empower your internal marketing team.",
+      "We work as an embedded extension of your team, with dedicated strategists, writers, editors, and designers running weekly sprints alongside direct Slack or chat channels.",
   },
   {
-    question: "How accurate are the performance forecasts?",
+    question: "What kind of results have you delivered for clients?",
     answer:
-      "Our predictive models use real historical metrics across over 250+ launched campaigns. Foundational benchmarks for retention, click-through-rates, and follower conversion are consistently within a 5-10% variance.",
+      "Across 200+ brands and leaders, our systems have driven over 150M+ organic reach, 2.2M+ followers added for founders and companies, and compounding inbound revenue impact.",
   },
   {
     question: "What industries do you cater to?",
     answer:
-      "We specialize in B2B SaaS, AI & developer infrastructure, founder-led personal brands, venture capital funds, and high-growth consumer technology companies.",
+      "We partner with ambitious tech startups, B2B enterprises, venture funds, fintech and advisory leaders, consumer brands, and founder-led companies building category authority.",
   },
   {
-    question: "Is our content and financial data secure?",
+    question: "Is our content and brand strategy kept confidential?",
     answer:
-      "Yes. All intellectual property, pre-release assets, and sensitive company materials are protected under strict NDAs and enterprise-grade encrypted cloud infrastructure.",
+      "Yes. All executive interviews, pre-release announcements, brand playbooks, and campaign analytics are protected under strict NDAs and encrypted cloud workflows.",
   },
   {
-    question: "Can we customize our retainer to our business needs?",
+    question: "Can we customize our engagement to our current stage?",
     answer:
-      "Absolutely. Whether you need full-stack creative production, an intensive 6-week brand sprint, or an ongoing organic syndication retainer, we tailor our scope precisely to your milestones.",
+      "Absolutely. Whether you need founder authority on LinkedIn, an end-to-end content and video engine, a conversion-ready website, or multi-channel demand acceleration, we scope specifically around your growth goals.",
   },
 ];
 
@@ -590,7 +629,7 @@ Sarah spent three weeks perfecting the micro-interactions. Every animation curve
 
 "That's not technically feasible," the developer explained. "These animations would tank performance. This layout breaks on mobile. That component doesn't exist in our system."
 
-Sarah's story repeats daily across thousands of companies. The designer-developer gap remains one of tech's most persistent problems, surviving countless process improvements, tools, and methodologies. It's not about personalities or skill - it's about fundamentally different ways of seeing the world.
+Sarah's story happens every week across product teams. The handoff gap sticks around despite better tools and tighter sprints because designers and engineers approach the same screen from completely different angles.
 
 ### The two cultures problem
 
@@ -673,8 +712,8 @@ Component co-creation involves designers and developers building design systems 
     title: "Beyond minimalism: what's next in web design.",
     slug: "beyond-minimalism-whats-next-in-web-design",
     excerpt:
-      "After a decade of flat minimalism, web design is evolving again. Discover the emergent trends in bespoke typography, spatial depth, and tactile UI.",
-    content: `After a decade of flat minimalism, web design is evolving again. Discover the emergent trends in bespoke typography, spatial depth, and tactile UI.\n\nDepth, lighting, physical affordances, and custom typography are returning to web experiences as browsers become powerful enough to render real-time fluid shaders and micro-interactions.`,
+      "Flat minimalism ran its course over the past decade. Custom typography, subtle depth, and tactile layouts are taking its place.",
+    content: `Flat minimalism ran its course over the past decade. Custom typography, subtle depth, and tactile layouts are taking its place.\n\nDepth, lighting, physical affordances, and custom typography are returning to web experiences as browsers handle real-time shaders and smooth motion with ease.`,
     coverImage: "/images/blogs/beyond-minimalism.jpg",
     author: "Douglas Miller",
     date: "March 2024",
@@ -686,8 +725,8 @@ Component co-creation involves designers and developers building design systems 
     title: "When to rebrand: signs your identity is holding you back.",
     slug: "when-to-rebrand-signs-your-identity-is-holding-you-back",
     excerpt:
-      "Brand equity is hard-earned, but legacy visual systems can restrict new market opportunities. Here are the core indicators that it is time to evolve.",
-    content: `Brand equity is hard-earned, but legacy visual systems can restrict new market opportunities. Here are the core indicators that it is time to evolve.\n\nWhen your product outgrows your positioning, enterprise buyers notice the mismatch. A modern rebrand aligns your visual presence with your true market value.`,
+      "Brand equity takes years to earn, but an outdated visual identity can hold back your next stage of growth. Here are the signs it is time for a refresh.",
+    content: `Brand equity takes years to earn, but an outdated visual identity can hold back your next stage of growth. Here are the signs it is time for a refresh.\n\nWhen your product outgrows its early positioning, buyers notice the mismatch. Updating your identity brings your public presence in line with the company you are today.`,
     coverImage: "/images/blogs/when-to-rebrand.jpg",
     author: "Elena Rostova",
     date: "March 2024",

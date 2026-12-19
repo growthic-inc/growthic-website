@@ -55,7 +55,7 @@ export default function CaseStudyHero() {
         <motion.h1
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ type: "spring", bounce: 0, duration: 0.9, delay: 0.15 }}
           className="text-4xl sm:text-6xl lg:text-[64px] font-medium tracking-[-0.03em] text-[#0A0A0A] leading-[1.14] max-w-4xl"
         >
           Selected{" "}
@@ -69,7 +69,7 @@ export default function CaseStudyHero() {
         <motion.p
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ type: "spring", bounce: 0, duration: 0.9, delay: 0.3 }}
           className="mt-4 sm:mt-5 text-base sm:text-[18px] text-[#0A0A0A]/75 font-normal leading-[1.55] max-w-2xl px-2 sm:px-0"
         >
           A documented record of founder authority, distribution systems, and validated pipeline engineered for category leaders.

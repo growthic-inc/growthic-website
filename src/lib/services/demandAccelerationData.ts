@@ -141,7 +141,7 @@ export const demandAccelerationData: DemandAccelerationData = {
   ],
   hookHeading: "For businesses that need pipeline now, not eventually.",
   hookParagraph:
-    "We convert attention into measurable demand, performance campaigns, OTT/TV placements, and outdoor advertising, backed by creative (including in-house UGC) built to perform, not just look good.",
+    "We turn audience attention into measurable demand through performance campaigns, OTT/TV placements, outdoor ads, and in-house UGC creative built to convert.",
   categoryPills: [
     {
       label: "Performance Marketing",
@@ -173,7 +173,7 @@ export const demandAccelerationData: DemandAccelerationData = {
     headingHighlight: "Build",
     headingPart2: "for You",
     subtitle:
-      "Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.",
+      "Full-funnel campaign creative, distribution, and conversion infrastructure built to turn attention into pipeline.",
     cards: [
       {
         title: "Monthly Content Calendar",
@@ -181,7 +181,7 @@ export const demandAccelerationData: DemandAccelerationData = {
           "Pre-planned, ready-to-publish content schedules so you never miss a beat and high quality content",
         span: 2,
         sticker: "/images/services/demand-acceleration/stickers/calendar.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(224, 248, 255)",
       },
       {
         title: "Community Engagement",
@@ -189,7 +189,7 @@ export const demandAccelerationData: DemandAccelerationData = {
           "Real-time audience interaction to spark conversations and loyalty.",
         span: 1,
         sticker: "/images/services/demand-acceleration/stickers/community.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(230, 255, 242)",
       },
       {
         title: "Content Strategy",
@@ -197,14 +197,14 @@ export const demandAccelerationData: DemandAccelerationData = {
           "Structured planning built to drive consistent growth.",
         span: 1,
         sticker: "/images/services/demand-acceleration/stickers/strategy.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(250, 240, 255)",
       },
       {
         title: "SEO Audit + Strategy",
         description: "Content audit + keyword roadmap to rank smarter",
         span: 1,
         sticker: "/images/services/demand-acceleration/stickers/seo.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(255, 248, 240)",
       },
       {
         title: "Reels & Shorts",
@@ -212,7 +212,7 @@ export const demandAccelerationData: DemandAccelerationData = {
           "Instagram Reels, YouTube Shorts, LinkedIn snippets built for virality",
         span: 1,
         sticker: "/images/services/demand-acceleration/stickers/reels.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(227, 244, 255)",
       },
     ],
   },
@@ -220,41 +220,41 @@ export const demandAccelerationData: DemandAccelerationData = {
     headingPart1: "What this delivers",
     headingHighlight: "for your business",
     subtitle:
-      "Targeted full-funnel distribution that converts brand curiosity into validated sales pipeline.",
+      "Focused paid and multi-channel campaigns that turn audience interest into qualified pipeline.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [
       {
         id: "unlock-1",
-        title: "Competitive edge in your category",
+        title: "Lower cost per qualified lead",
       },
       {
         id: "unlock-2",
-        title: "Competitive advantage in your category",
+        title: "Clear attribution across paid channels",
       },
       {
         id: "unlock-3",
-        title: "Faster go-to-market execution",
+        title: "Higher conversion rates on landing pages",
       },
       {
         id: "unlock-4",
-        title: "Real-time performance insights",
+        title: "Steady pipeline alongside organic content",
       },
       {
         id: "unlock-5",
-        title: "Lower cost per acquisition",
+        title: "Fast creative testing without wasted spend",
       },
       {
         id: "unlock-6",
-        title: "Better quality leads",
+        title: "Broader reach across OTT and outdoor placements",
       },
       {
         id: "unlock-7",
-        title: "Stronger market presence",
+        title: "Higher return on ad spend",
       },
       {
         id: "unlock-8",
-        title: "Higher ad ROI",
+        title: "Closer feedback between sales and creative",
       },
     ],
   },
@@ -333,7 +333,7 @@ export const demandAccelerationData: DemandAccelerationData = {
       href: "/contact",
     },
     secondaryBtn: {
-      text: "Watch Demo",
+      text: "Let's make it happen",
       href: "/contact",
     },
   },

@@ -13,7 +13,7 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
 
   return (
     <section className="py-16 sm:py-24 bg-white">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-12 sm:space-y-16">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-12 sm:space-y-16">
         {/* Header */}
         <div className="max-w-2xl">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0] mb-2">

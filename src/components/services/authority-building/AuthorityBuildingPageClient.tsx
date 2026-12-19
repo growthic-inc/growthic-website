@@ -2,35 +2,74 @@
 
 import React from "react";
 import AuthorityBuildingHero from "./AuthorityBuildingHero";
-import AuthorityBuildingDeliverables from "./AuthorityBuildingDeliverables";
-import AuthorityBuildingUnlock from "./AuthorityBuildingUnlock";
-import AuthorityBuildingStatsBar from "./AuthorityBuildingStatsBar";
-import AuthorityBuildingWorkflow from "./AuthorityBuildingWorkflow";
-import AuthorityBuildingCaseStudies from "./AuthorityBuildingCaseStudies";
+import ServiceDeliverables from "../ServiceDeliverables";
+import ServiceUnlock from "../ServiceUnlock";
+import ServiceStatsBar from "../ServiceStatsBar";
+import ServiceWorkflow from "../ServiceWorkflow";
+import ServiceCaseStudies from "../ServiceCaseStudies";
+import ServiceFaqSection from "../ServiceFaqSection";
 import CtaBanner from "@/components/CtaBanner";
+import { authorityBuildingData } from "@/lib/services/authorityBuildingData";
+import { FaqItem, ServiceCaseStudyCard } from "@/lib/types";
 
-export default function AuthorityBuildingPageClient() {
+interface AuthorityBuildingPageClientProps {
+  caseStudies?: ServiceCaseStudyCard[];
+  aeoSummary?: string;
+  faqs?: FaqItem[];
+}
+
+export default function AuthorityBuildingPageClient({
+  caseStudies,
+  aeoSummary,
+  faqs,
+}: AuthorityBuildingPageClientProps) {
+  const { deliverables, unlock, stats, workflow, caseStudies: csConfig } =
+    authorityBuildingData;
+
   return (
-    <div className="bg-white min-h-screen text-[#111111] overflow-x-hidden">
-      {/* 1. Hero with Atmosphere Gradient, Hand Phone Mockup & Floating Cards */}
+    <div className="bg-white min-h-screen text-[#111111] overflow-x-clip">
       <AuthorityBuildingHero />
 
-      {/* 2. What We Build for You Bento Cards with Custom Cursor Stickers */}
-      <AuthorityBuildingDeliverables />
+      <ServiceDeliverables
+        headingVariant="authority"
+        headingHighlight={deliverables.headingHighlight}
+        headingPart2={deliverables.headingPart2}
+        subtitle={deliverables.subtitle}
+        cards={deliverables.cards}
+      />
 
-      {/* 3. What Authority Branding Unlocks */}
-      <AuthorityBuildingUnlock />
+      <ServiceUnlock
+        headingPart1={unlock.headingPart1}
+        headingPart2={unlock.headingPart2}
+        headingHighlight={unlock.headingHighlight}
+        subtitle={unlock.subtitle}
+        ctaText={unlock.ctaText}
+        ctaHref={unlock.ctaHref}
+        items={unlock.items}
+      />
 
-      {/* 4. Royal Blue Performance Stats Bar */}
-      <AuthorityBuildingStatsBar />
+      <ServiceStatsBar stats={stats} />
 
-      {/* 5. How We Build Your Authority Brand 4-Step Process */}
-      <AuthorityBuildingWorkflow />
+      <ServiceWorkflow
+        headingHighlight={workflow.headingHighlight}
+        headingPart2={workflow.headingPart2}
+        subtitle={workflow.subtitle}
+        steps={workflow.steps}
+      />
 
-      {/* 6. View Case Studies Section */}
-      <AuthorityBuildingCaseStudies />
+      <ServiceCaseStudies
+        heading={csConfig.heading}
+        ctaText={csConfig.ctaText}
+        ctaHref="/case-studies"
+        items={caseStudies ?? csConfig.items}
+      />
 
-      {/* 7. Site-wide Animated Wave Shader CTA Banner */}
+      <ServiceFaqSection
+        serviceName={authorityBuildingData.title}
+        aeoSummary={aeoSummary}
+        faqs={faqs}
+      />
+
       <CtaBanner className="pt-0 pb-16 sm:pb-24" />
     </div>
   );

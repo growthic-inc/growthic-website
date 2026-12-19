@@ -13,7 +13,7 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
       {/* Background Atmosphere */}
       <div className="absolute top-0 inset-x-0 h-[600px] bg-gradient-to-b from-[#eaf2ff] via-[#f5f8ff] to-white pointer-events-none -z-10" />
 
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Breadcrumb Navigation */}
         <div className="mb-8">
           <Link

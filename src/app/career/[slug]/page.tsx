@@ -6,6 +6,8 @@ import { ArrowLeft, MapPin, Briefcase, Clock, Sparkles } from "lucide-react";
 import { getJobOpenings, getJobBySlug } from "@/lib/wordpress";
 import JobApplicationForm from "@/components/career/JobApplicationForm";
 import CtaBanner from "@/components/CtaBanner";
+import StructuredData from "@/components/seo/StructuredData";
+import { buildPageMetadata, getJobPostingJsonLd } from "@/lib/seo";
 
 export async function generateStaticParams() {
   const jobs = await getJobOpenings();
@@ -26,10 +28,11 @@ export async function generateMetadata({
     };
   }
 
-  return {
+  return buildPageMetadata({
     title: `${job.title} | Careers at Growthic`,
-    description: `Explore and apply for the ${job.title} position at Growthic. Join our growth and creative engineering team.`,
-  };
+    description: `Explore and apply for the ${job.title} position at Growthic. Join our high-agency growth, content, and brand engineering team.`,
+    path: `/career/${resolvedParams.slug}`,
+  });
 }
 
 export default async function JobDetailPage({
@@ -44,11 +47,23 @@ export default async function JobDetailPage({
     notFound();
   }
 
+  const jobDescriptionText = job.description
+    ? job.description.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+    : `Apply for ${job.title} (${job.experience}) in ${job.category} at Growthic.`;
+
   return (
     <div className="bg-[#fafafa] min-h-screen text-[#111111]">
+      <StructuredData
+        data={getJobPostingJsonLd({
+          id: resolvedParams.slug,
+          title: job.title,
+          description: jobDescriptionText,
+          category: job.category,
+        })}
+      />
       {/* Top Banner / Sky Atmosphere */}
       <section className="relative w-full pt-28 sm:pt-36 pb-12 sm:pb-16 bg-white border-b border-black/[0.06] overflow-hidden">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           {/* Back Navigation */}
           <Link
             href="/career#current-openings"
@@ -100,7 +115,7 @@ export default async function JobDetailPage({
 
       {/* Main Content & Application Section */}
       <section className="w-full py-12 sm:py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
             {/* Left Column: Job Description & Overview */}
             <div className="lg:col-span-7 bg-white border border-black/[0.06] rounded-2xl p-6 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">

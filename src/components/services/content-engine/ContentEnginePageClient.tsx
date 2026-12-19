@@ -2,35 +2,73 @@
 
 import React from "react";
 import ContentEngineHero from "./ContentEngineHero";
-import ContentEngineDeliverables from "./ContentEngineDeliverables";
-import ContentEngineUnlock from "./ContentEngineUnlock";
-import ContentEngineStatsBar from "./ContentEngineStatsBar";
-import ContentEngineWorkflow from "./ContentEngineWorkflow";
-import ContentEngineCaseStudies from "./ContentEngineCaseStudies";
+import ServiceDeliverables from "../ServiceDeliverables";
+import ServiceUnlock from "../ServiceUnlock";
+import ServiceStatsBar from "../ServiceStatsBar";
+import ServiceWorkflow from "../ServiceWorkflow";
+import ServiceCaseStudies from "../ServiceCaseStudies";
+import ServiceFaqSection from "../ServiceFaqSection";
 import CtaBanner from "@/components/CtaBanner";
+import { contentEngineData } from "@/lib/services/contentEngineData";
+import { FaqItem, ServiceCaseStudyCard } from "@/lib/types";
 
-export default function ContentEnginePageClient() {
+interface ContentEnginePageClientProps {
+  caseStudies?: ServiceCaseStudyCard[];
+  aeoSummary?: string;
+  faqs?: FaqItem[];
+}
+
+export default function ContentEnginePageClient({
+  caseStudies,
+  aeoSummary,
+  faqs,
+}: ContentEnginePageClientProps) {
+  const { deliverables, unlock, stats, workflow, caseStudies: csConfig } =
+    contentEngineData;
+
   return (
-    <div className="bg-white min-h-screen text-[#111111] overflow-x-hidden">
-      {/* 1. Hero with Atmosphere Gradient, Video Ticker & Phone Mockup */}
+    <div className="bg-white min-h-screen text-[#111111] overflow-x-clip">
       <ContentEngineHero />
 
-      {/* 2. What We Build for You Bento Cards */}
-      <ContentEngineDeliverables />
+      <ServiceDeliverables
+        headingPart1={deliverables.headingPart1}
+        headingHighlight={deliverables.headingHighlight}
+        headingPart2={deliverables.headingPart2}
+        subtitle={deliverables.subtitle}
+        cards={deliverables.cards}
+      />
 
-      {/* 3. What it will Unlock 2-Column Section */}
-      <ContentEngineUnlock />
+      <ServiceUnlock
+        headingPart1={unlock.headingPart1}
+        headingHighlight={unlock.headingHighlight}
+        subtitle={unlock.subtitle}
+        ctaText={unlock.ctaText}
+        ctaHref={unlock.ctaHref}
+        items={unlock.items}
+      />
 
-      {/* 4. Royal Blue Performance Stats Bar */}
-      <ContentEngineStatsBar />
+      <ServiceStatsBar stats={stats} />
 
-      {/* 5. How We Build Your Content 4-Step Process */}
-      <ContentEngineWorkflow />
+      <ServiceWorkflow
+        headingHighlight={workflow.headingHighlight}
+        headingPart2={workflow.headingPart2}
+        subtitle={workflow.subtitle}
+        steps={workflow.steps}
+      />
 
-      {/* 6. View Case Studies Section */}
-      <ContentEngineCaseStudies />
+      <ServiceCaseStudies
+        heading={csConfig.heading}
+        ctaText={csConfig.ctaText}
+        ctaHref="/case-studies"
+        items={caseStudies ?? csConfig.items}
+      />
 
-      {/* 7. Site-wide Animated Wave Shader CTA Banner */}
+      <ServiceFaqSection
+        serviceName={contentEngineData.title}
+        aeoSummary={aeoSummary}
+        faqs={faqs}
+      />
+
       <CtaBanner className="pt-0 pb-16 sm:pb-24" />
     </div>
   );

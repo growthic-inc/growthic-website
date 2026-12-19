@@ -43,7 +43,7 @@ export default function ServicesCatalogGrid({
       : CATALOG_SERVICES.filter((svc) => svc.category === activeCategory);
 
   return (
-    <div className="w-full relative z-10 max-w-[1200px] mx-auto px-4 sm:px-6">
+    <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
       {/* Category Filter Toolbar - Centered below subtitle */}
       <div className="flex items-center justify-center gap-2 flex-wrap mb-6 sm:mb-8">
         {CATALOG_CATEGORIES.map((cat) => {

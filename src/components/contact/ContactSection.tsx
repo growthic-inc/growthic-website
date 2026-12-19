@@ -5,65 +5,39 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Star, CheckCircle2, Loader2 } from "lucide-react";
 import ContactGridBackground from "./ContactGridBackground";
+import RollingText from "@/components/ui/RollingText";
 
-// Reusable character-by-character Rolling Text animation matching Framer
-function RollingText({
-  text,
-  className = "",
-  isHovered,
-}: {
-  text: string;
-  className?: string;
-  isHovered: boolean;
-}) {
-  const chars = Array.from(text);
-  const duration = 0.35;
-
-  return (
-    <span className={`relative inline-flex overflow-hidden leading-[1.5em] select-none ${className}`}>
-      <span className="inline-flex">
-        {chars.map((char, i) => {
-          const delay = (duration / Math.max(chars.length, 1)) * i * 0.4;
-          return (
-            <motion.span
-              key={i}
-              initial={{ y: "0%" }}
-              animate={{ y: isHovered ? "-100%" : "0%" }}
-              transition={{ duration: 0.32, delay, ease: [0.33, 1, 0.68, 1] }}
-              className="inline-block relative"
-            >
-              <span className="inline-block">{char === " " ? "\u00A0" : char}</span>
-              <span
-                className="absolute top-full left-0 inline-block"
-                aria-hidden="true"
-              >
-                {char === " " ? "\u00A0" : char}
-              </span>
-            </motion.span>
-          );
-        })}
-      </span>
-    </span>
-  );
-}
-
-// Client avatar assets
+// Real Growthic client avatars from thegrowthic.com
 const clientAvatars = [
-  { src: "/images/contact/avatars/avatar-1.png", alt: "Client 1" },
-  { src: "/images/contact/avatars/avatar-2.png", alt: "Client 2" },
-  { src: "/images/contact/avatars/avatar-3.png", alt: "Client 3" },
-  { src: "/images/contact/avatars/avatar-4.jpg", alt: "Client 4" },
-  { src: "/images/contact/avatars/avatar-5.jpg", alt: "Client 5" },
+  {
+    src: "https://thegrowthic.com/wp-content/uploads/2025/08/1707986744417-120x120.jpeg",
+    alt: "Devang Jain, Favcy VB",
+  },
+  {
+    src: "https://thegrowthic.com/wp-content/uploads/2025/08/1679307473931-120x120.jpeg",
+    alt: "Sovit Manjani, YUBHA",
+  },
+  {
+    src: "https://thegrowthic.com/wp-content/uploads/2025/07/Robert-Brown-Testimonial-Growthic.jpeg",
+    alt: "Robert Brown, BlueBox Finance UK",
+  },
+  {
+    src: "https://thegrowthic.com/wp-content/uploads/2025/07/Anupam-Roongta-SEBI-Registered-Research-Analyst-120x120.png",
+    alt: "Anupam Roongta, Ex PhonePe",
+  },
+  {
+    src: "https://thegrowthic.com/wp-content/uploads/2025/07/Gauhar-Testimonial-Growthic.webp",
+    alt: "Gauhar Junnarkar, Microsoft",
+  },
 ];
 
-// Client brand SVG logos extracted directly from Framer
+// Real Growthic client logos matching the homepage trusted marquee
 const clientLogos = [
-  { src: "/images/contact/logos/logo-1.svg", alt: "Client Logo 1" },
-  { src: "/images/contact/logos/logo-2.svg", alt: "Client Logo 2" },
-  { src: "/images/contact/logos/logo-3.svg", alt: "Client Logo 3" },
-  { src: "/images/contact/logos/logo-4.svg", alt: "Client Logo 4" },
-  { src: "/images/contact/logos/logo-5.svg", alt: "Client Logo 5" },
-  { src: "/images/contact/logos/logo-6.svg", alt: "Client Logo 6" },
+  { src: "https://framerusercontent.com/images/Dzn4ewhT6jzw3eJEuHFcMXX4Po.png?width=1080&height=1080", alt: "celio*" },
+  { src: "https://framerusercontent.com/images/nuW3YVrj8AsLmtyB5BQpqIUVnTk.png?width=1080&height=1080", alt: "JPMorgan" },
+  { src: "https://framerusercontent.com/images/ZBuHIhkEDBNKSSL5AqQ8dTUPM.png?width=1080&height=1080", alt: "upGrad" },
+  { src: "https://framerusercontent.com/images/IH0JNRIZGeXrfaSuHOh0bYrvM.png?width=1080&height=1080", alt: "paytm" },
+  { src: "https://framerusercontent.com/images/b5EmGgKdpGcU3ePlPE7ufhWuS0o.png?width=1080&height=1080", alt: "CRYSTAL" },
 ];
 
 // Exact spring transition parameters extracted from Framer
@@ -113,7 +87,7 @@ export default function ContactSection() {
 
   return (
     <section
-      className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-hidden"
+      className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-x-clip"
       style={{
         background:
           "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.74) 48.56%, rgb(255, 255, 255) 100%)",
@@ -122,7 +96,7 @@ export default function ContactSection() {
       {/* Interactive Canvas Dot-Matrix Grid with Mouse Proximity Effect matching Framer Dots_1 */}
       <ContactGridBackground />
 
-      <div className="relative z-10 max-w-[1200px] mx-auto px-6 sm:px-8">
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-14">
           {/* ================= LEFT COLUMN (STICKY) ================= */}
           <div className="w-full lg:w-1/2 flex flex-col items-start gap-7 lg:sticky lg:top-[120px]">
@@ -244,21 +218,19 @@ export default function ContactSection() {
               </motion.div>
             </div>
 
-            {/* 5. Book Call Button (delay 0.8s) with Rolling Text */}
+            {/* 5. Direct Call / Scoping Email + Official Channels (delay 0.8s) */}
             <motion.div
               variants={springVariants}
               initial="hidden"
               animate="visible"
               custom={0.8}
-              className="pt-2"
+              className="pt-2 space-y-5 w-full"
             >
               <a
-                href="https://cal.com"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="mailto:contact@thegrowthic.com?subject=15-Min%20Discovery%20Call%20with%20Growthic"
                 onMouseEnter={() => setIsBookHovered(true)}
                 onMouseLeave={() => setIsBookHovered(false)}
-                className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#2E5EF0] hover:bg-[#1A46EF] text-[#F5F5F5] font-medium text-[16px] tracking-[-0.04em] transition-all duration-300 shadow-sm hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
+                className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#2E5EF0] hover:bg-[#1A46EF] hover:opacity-90 text-[#F5F5F5] font-medium text-[16px] tracking-[-0.04em] transition-all duration-300 shadow-sm hover:shadow-xl active:scale-[0.98]"
               >
                 <RollingText
                   text="Book 15-Mins Call"
@@ -266,6 +238,37 @@ export default function ContactSection() {
                   className="text-[#F5F5F5]"
                 />
               </a>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-[#1b1b1b]/70 border-t border-black/[0.06] max-w-lg">
+                <div>
+                  <span className="font-semibold text-[#232323] block">General &amp; Inquiries</span>
+                  <a href="mailto:contact@thegrowthic.com" className="inline-flex items-center min-h-[40px] py-2 hover:text-[#1A46EF] transition-colors">
+                    contact@thegrowthic.com
+                  </a>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#232323] block">Business Development</span>
+                  <div className="flex flex-wrap items-center gap-x-2">
+                    <a href="mailto:preeti.k@thegrowthic.com" className="inline-flex items-center min-h-[40px] py-2 hover:text-[#1A46EF] transition-colors">
+                      preeti.k@thegrowthic.com
+                    </a>
+                    <span aria-hidden="true">&middot;</span>
+                    <a href="mailto:nick.s@thegrowthic.com" className="inline-flex items-center min-h-[40px] py-2 hover:text-[#1A46EF] transition-colors">
+                      nick.s@thegrowthic.com
+                    </a>
+                  </div>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#232323] block">Careers &amp; Talent</span>
+                  <a href="mailto:hr@thegrowthic.com" className="inline-flex items-center min-h-[40px] py-2 hover:text-[#1A46EF] transition-colors">
+                    hr@thegrowthic.com
+                  </a>
+                </div>
+                <div>
+                  <span className="font-semibold text-[#232323] block">Head Office</span>
+                  <span className="inline-block py-2">B-1/630, 2nd Floor, Janakpuri, New Delhi - 110058</span>
+                </div>
+              </div>
             </motion.div>
           </div>
 
@@ -406,11 +409,11 @@ export default function ContactSection() {
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
                       <p className="text-[14px] font-medium text-[#1b1b1b]/60 tracking-[-0.04em] leading-[1.6] max-w-xs">
                         By submitting you agree to our{" "}
-                        <Link href="/terms" className="underline hover:text-[#232323] transition-colors">
+                        <Link href="/terms" className="inline-block py-1.5 underline hover:text-[#232323] transition-colors">
                           Terms of Service
                         </Link>{" "}
                         and{" "}
-                        <Link href="/privacy" className="underline hover:text-[#232323] transition-colors">
+                        <Link href="/privacy" className="inline-block py-1.5 underline hover:text-[#232323] transition-colors">
                           Privacy Policy
                         </Link>
                       </p>
@@ -420,7 +423,7 @@ export default function ContactSection() {
                         disabled={loading}
                         onMouseEnter={() => setIsSubmitHovered(true)}
                         onMouseLeave={() => setIsSubmitHovered(false)}
-                        className="w-full sm:w-auto min-w-[120px] px-8 py-3 rounded-full bg-[#2E5EF0] hover:bg-[#1A46EF] text-[#F5F5F5] font-medium text-[14px] tracking-[-0.04em] transition-all duration-300 shadow-sm hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] shrink-0 flex items-center justify-center disabled:opacity-70"
+                        className="w-full sm:w-auto min-w-[120px] px-8 py-3 rounded-full bg-[#2E5EF0] hover:bg-[#1A46EF] hover:opacity-90 text-[#F5F5F5] font-medium text-[14px] tracking-[-0.04em] transition-all duration-300 shadow-sm hover:shadow-lg active:scale-[0.98] shrink-0 flex items-center justify-center disabled:opacity-70 cursor-pointer"
                       >
                         {loading ? (
                           <Loader2 className="w-5 h-5 animate-spin text-white" />

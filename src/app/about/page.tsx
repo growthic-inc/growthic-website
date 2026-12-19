@@ -5,7 +5,8 @@ import AboutMetrics from "@/components/about/AboutMetrics";
 import AboutAwards from "@/components/about/AboutAwards";
 import AboutPress from "@/components/about/AboutPress";
 import CtaBanner from "@/components/CtaBanner";
-import { buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/seo/StructuredData";
+import { buildPageMetadata, getWebPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "About Growthic",
@@ -17,6 +18,15 @@ export const metadata = buildPageMetadata({
 export default function AboutPage() {
   return (
     <div className="bg-white min-h-screen">
+      <StructuredData
+        data={getWebPageJsonLd({
+          path: "/about",
+          type: "AboutPage",
+          name: "About Growthic",
+          description:
+            "Learn about Growthic's journey, milestones, and how we engineer modern brand architecture and distribution systems.",
+        })}
+      />
       {/* 1. Hero Section with Atmosphere Gradient & Culture Photo Strip */}
       <AboutHero />
 

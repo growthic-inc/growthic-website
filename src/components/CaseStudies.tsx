@@ -5,7 +5,64 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CaseStudyItem } from "@/lib/types";
 
-const NOISE_TEXTURE = "https://framerusercontent.com/images/hiGYz6grmhAHSeZuNKHEuchTGTw.png?width=2848&height=1588";
+const NOISE_TEXTURE =
+  "https://framerusercontent.com/images/hiGYz6grmhAHSeZuNKHEuchTGTw.png?width=2848&height=1588";
+
+function CaseStudyStackCard({
+  card,
+  defaultBg,
+}: {
+  card: CaseStudyItem;
+  defaultBg: string;
+}) {
+  const bg = card.bgColor || defaultBg;
+  return (
+    <motion.div
+      whileHover={{ scale: 1.012, y: -4 }}
+      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+      style={{ backgroundColor: bg }}
+      className="w-full h-full rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-2xl relative group cursor-pointer border border-black/10 hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.4)] transition-shadow duration-300"
+    >
+      <Link
+        href={card.link || `/case-studies/${card.slug}`}
+        className="block w-full h-full relative"
+      >
+        <img
+          src={card.image}
+          alt={card.title}
+          className="w-full h-full object-cover block transition-transform duration-600 ease-out group-hover:scale-[1.02]"
+          loading="eager"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25 pointer-events-none" />
+        <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2">
+            <span className="px-3.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-xs font-semibold shadow">
+              {card.title}
+            </span>
+            {card.metrics && (
+              <span
+                style={{ color: bg }}
+                className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-xs font-bold shadow"
+              >
+                {card.metrics}
+              </span>
+            )}
+          </div>
+          {card.category && (
+            <span className="hidden sm:inline-block text-[13px] font-medium text-white/90 drop-shadow">
+              {card.category}
+            </span>
+          )}
+        </div>
+        <div
+          className="absolute inset-0 pointer-events-none opacity-[0.18] mix-blend-overlay bg-cover bg-center"
+          style={{ backgroundImage: `url('${NOISE_TEXTURE}')` }}
+        />
+        <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-white/[0.04] via-transparent to-white/[0.08]" />
+      </Link>
+    </motion.div>
+  );
+}
 
 export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -15,9 +72,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
     return (items || []).slice(0, 3);
   }, [items]);
 
-  if (cards.length === 0) return null;
-
-  const card1 = cards[0];
+  const card1 = cards[0] || null;
   const card2 = cards[1] || null;
   const card3 = cards[2] || null;
   const hasMultiple = cards.length >= 2;
@@ -43,36 +98,51 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
   const card3Y = useTransform(scrollYProgress, [0, 0.52, 0.82, 1], ["130%", "130%", "0%", "0%"]);
   const card3Opacity = useTransform(scrollYProgress, [0, 0.51, 0.57, 1], [0, 0, 1, 1]);
 
+  if (!card1) return null;
+
   return (
     <section
       id="case-studies"
       ref={containerRef}
       className={hasMultiple ? "relative bg-white h-[320vh]" : "relative bg-white py-24 sm:py-32"}
     >
-      {/* Pinned Viewport Container */}
-      <div className={hasMultiple ? "sticky top-0 h-screen w-full flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 overflow-hidden" : "w-full flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 overflow-hidden"}>
+      {/* Pinned Viewport Container: Locks to screen so cards overlap the bottom fade of Case Study watermark */}
+      <div
+        className={
+          hasMultiple
+            ? "sticky top-0 h-screen w-full flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 overflow-hidden"
+            : "w-full flex flex-col justify-center items-center px-4 sm:px-6 lg:px-8 overflow-hidden"
+        }
+      >
         {/* Header Container */}
-        <div className="w-full max-w-[1240px] text-center mb-6 sm:mb-8 shrink-0">
-          <p className="text-[14px] sm:text-[15px] font-medium tracking-tight text-[#1a46ef] mb-2 uppercase">
-            Proof of Execution
+        <div className="text-center relative z-0 mb-[-18px] sm:mb-[-38px] lg:mb-[-48px] shrink-0 pointer-events-none select-none">
+          {/* Subtitle "Our Recent Work" */}
+          <p className="text-[17px] sm:text-[21px] md:text-[24px] font-normal text-[#5c5c5c] tracking-[-0.14px] leading-tight mb-2 font-sans">
+            Our Recent Work
           </p>
+
+          {/* Giant Faded Watermark Headline "Case Study" */}
           <h2
-            className="text-[42px] sm:text-[56px] md:text-[68px] font-bold tracking-tight text-neutral-900 leading-none select-none"
+            className="text-[58px] sm:text-[98px] md:text-[146px] lg:text-[180px] font-bold tracking-tight leading-[0.88] text-center font-sora"
             style={{
-              background:
-                "linear-gradient(180deg, #111115 0%, rgba(17,17,21,0.7) 100%)",
+              backgroundImage:
+                "linear-gradient(180deg, rgba(20, 20, 20, 0.28) 0%, rgba(20, 20, 20, 0.08) 55%, rgba(0, 0, 0, 0) 90%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
+              maskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 95%)",
+              WebkitMaskImage:
+                "linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 95%)",
             }}
           >
-            Case Studies
+            Case Study
           </h2>
         </div>
 
         {/* Center Cards Stacking Stage */}
         <div
-          style={{ maxWidth: "min(1092px, calc((100vh - 170px) * 1.8615))" }}
-          className="relative w-full aspect-[1264/679] shrink-0 flex items-center justify-center"
+          style={{ maxWidth: "min(1092px, calc((100vh - 230px) * 1.8615))" }}
+          className="relative z-10 w-full aspect-[1264/679] shrink-0 flex items-center justify-center"
         >
           {/* CARD 1 */}
           <motion.div
@@ -83,36 +153,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
             }}
             className="absolute inset-0 z-10"
           >
-            <motion.div
-              whileHover={{ scale: 1.012, y: -4 }}
-              transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-              style={{ backgroundColor: card1.bgColor || "#0c287a" }}
-              className="w-full h-full rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-2xl relative group cursor-pointer border border-black/10 hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.4)] transition-shadow duration-300"
-            >
-              <Link href={card1.link || `/case-studies/${card1.slug}`} className="block w-full h-full relative">
-                <img
-                  src={card1.image}
-                  alt={card1.title}
-                  className="w-full h-full object-contain block transition-transform duration-600 ease-out group-hover:scale-[1.02]"
-                  loading="eager"
-                />
-                <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20 flex items-center gap-2">
-                  <span className="px-3.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-xs font-semibold shadow">
-                    {card1.title}
-                  </span>
-                  {card1.metrics && (
-                    <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#0c287a] text-xs font-bold shadow">
-                      {card1.metrics}
-                    </span>
-                  )}
-                </div>
-                <div
-                  className="absolute inset-0 pointer-events-none opacity-[0.18] mix-blend-overlay bg-cover bg-center"
-                  style={{ backgroundImage: `url('${NOISE_TEXTURE}')` }}
-                />
-                <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-white/[0.04] via-transparent to-white/[0.08]" />
-              </Link>
-            </motion.div>
+            <CaseStudyStackCard card={card1} defaultBg="#0c287a" />
           </motion.div>
 
           {/* CARD 2 */}
@@ -133,36 +174,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
                 }}
                 className="w-full h-full"
               >
-                <motion.div
-                  whileHover={{ scale: 1.012, y: -4 }}
-                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                  style={{ backgroundColor: card2.bgColor || "#244712" }}
-                  className="w-full h-full rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-2xl relative group cursor-pointer border border-black/10 hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.4)] transition-shadow duration-300"
-                >
-                  <Link href={card2.link || `/case-studies/${card2.slug}`} className="block w-full h-full relative">
-                    <img
-                      src={card2.image}
-                      alt={card2.title}
-                      className="w-full h-full object-contain block transition-transform duration-600 ease-out group-hover:scale-[1.02]"
-                      loading="eager"
-                    />
-                    <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20 flex items-center gap-2">
-                      <span className="px-3.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-xs font-semibold shadow">
-                        {card2.title}
-                      </span>
-                      {card2.metrics && (
-                        <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#244712] text-xs font-bold shadow">
-                          {card2.metrics}
-                        </span>
-                      )}
-                    </div>
-                    <div
-                      className="absolute inset-0 pointer-events-none opacity-[0.18] mix-blend-overlay bg-cover bg-center"
-                      style={{ backgroundImage: `url('${NOISE_TEXTURE}')` }}
-                    />
-                    <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-white/[0.04] via-transparent to-white/[0.08]" />
-                  </Link>
-                </motion.div>
+                <CaseStudyStackCard card={card2} defaultBg="#244712" />
               </motion.div>
             </motion.div>
           )}
@@ -177,36 +189,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
               }}
               className="absolute inset-0 z-30"
             >
-              <motion.div
-                whileHover={{ scale: 1.012, y: -4 }}
-                transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                style={{ backgroundColor: card3.bgColor || "#381e12" }}
-                className="w-full h-full rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-2xl relative group cursor-pointer border border-black/10 hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.4)] transition-shadow duration-300"
-              >
-                <Link href={card3.link || `/case-studies/${card3.slug}`} className="block w-full h-full relative">
-                  <img
-                    src={card3.image}
-                    alt={card3.title}
-                    className="w-full h-full object-contain block transition-transform duration-600 ease-out group-hover:scale-[1.02]"
-                    loading="eager"
-                  />
-                  <div className="absolute top-4 sm:top-6 left-4 sm:left-6 z-20 flex items-center gap-2">
-                    <span className="px-3.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-xs font-semibold shadow">
-                      {card3.title}
-                    </span>
-                    {card3.metrics && (
-                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#381e12] text-xs font-bold shadow">
-                        {card3.metrics}
-                      </span>
-                    )}
-                  </div>
-                  <div
-                    className="absolute inset-0 pointer-events-none opacity-[0.18] mix-blend-overlay bg-cover bg-center"
-                    style={{ backgroundImage: `url('${NOISE_TEXTURE}')` }}
-                  />
-                  <div className="absolute inset-0 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-white/[0.04] via-transparent to-white/[0.08]" />
-                </Link>
-              </motion.div>
+              <CaseStudyStackCard card={card3} defaultBg="#381e12" />
             </motion.div>
           )}
         </div>

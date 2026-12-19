@@ -7,7 +7,7 @@ export default function StickyShowcase() {
 
   return (
     <section className="py-20 bg-[#040409] text-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Horizontal Ticker */}
         <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-10 pb-16 border-b border-white/10">
           {pillars.map((p, idx) => (
@@ -27,7 +27,7 @@ export default function StickyShowcase() {
               End-to-End Brand Growth. Zero Guesswork.
             </h2>
             <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
-              Most brands fail because of fragmented tactics, inconsistent execution, and weak distribution. Growthic fixes that. We do not just produce content, we build growth systems.
+              Most brands stall because of scattered tactics, irregular publishing, and weak distribution. Growthic puts a clear content and growth system behind your team.
             </p>
           </div>
           <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl">

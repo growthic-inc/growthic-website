@@ -107,7 +107,7 @@ export default function CareerOpenings({
 
   return (
     <section id="current-openings" className="w-full py-24 sm:py-32 bg-white">
-      <div className="max-w-[920px] mx-auto px-4 sm:px-6">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Heading: Scroll-triggered subtle upward reveal */}
         <motion.div
           initial={{ opacity: 0, y: 32 }}
@@ -160,7 +160,7 @@ export default function CareerOpenings({
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-[6px] text-[14px] font-medium transition-all duration-200 cursor-pointer ${
+                    className={`px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center rounded-[6px] text-[14px] font-medium transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "bg-[#2E5EF0] text-white shadow-sm"
                         : "bg-[#f5f5f4] text-[#222222] hover:bg-[#eaeaea]"

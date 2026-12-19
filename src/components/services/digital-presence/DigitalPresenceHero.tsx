@@ -110,9 +110,9 @@ export default function DigitalPresenceHero() {
 
           {/* Headline: Inria Serif Italic 76px Brand Blue */}
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
             className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.08em] text-[#2E5EF0]"
           >
             {title}
@@ -120,9 +120,9 @@ export default function DigitalPresenceHero() {
 
           {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", bounce: 0, delay: 0.6, duration: 1 }}
             className="mt-4 sm:mt-5 text-base sm:text-[18px] text-[#0A0A0A]/85 max-w-2xl leading-[1.5em]"
           >
             {subtitle}
@@ -176,7 +176,7 @@ export default function DigitalPresenceHero() {
         </div>
 
         {/* Centered White Card (Hook / Value Prop - Sits Cleanly Below Gallery with Gap) */}
-        <div className="relative z-20 w-full max-w-[1200px] mx-auto px-4 sm:px-6">
+        <div className="relative z-20 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -185,9 +185,9 @@ export default function DigitalPresenceHero() {
             className="w-full bg-white rounded-[16px] px-6 py-10 sm:px-10 sm:py-14 md:px-14 md:py-16 border-0 outline-none flex flex-col items-center text-center gap-6 sm:gap-8 shadow-[0_4px_30px_rgba(0,0,0,0.04)]"
           >
             {/* Heading */}
-            <h5 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl">
+            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl">
               For brands whose website undersells everything else they&apos;re great at.
-            </h5>
+            </h2>
 
             {/* Description */}
             <p className="text-base sm:text-[19px] text-[#575757] max-w-3xl leading-[1.5em] font-normal">
@@ -197,17 +197,19 @@ export default function DigitalPresenceHero() {
             {/* Category Tags in horizontal row */}
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-1 sm:mt-2">
               {categoryPills.map((pill, idx) => (
-                <span
+                <motion.span
                   key={idx}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                   style={{
                     backgroundColor: pill.bgColor,
                     borderColor: pill.borderColor,
                     color: pill.textColor,
                   }}
-                  className="px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-[14px] font-medium transition-all duration-200 select-none shadow-2xs hover:scale-105"
+                  className="inline-block px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-[14px] font-medium select-none shadow-2xs cursor-default"
                 >
                   {pill.label}
-                </span>
+                </motion.span>
               ))}
             </div>
           </motion.div>

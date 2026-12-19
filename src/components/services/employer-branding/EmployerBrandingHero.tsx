@@ -1,7 +1,7 @@
 "use client";
 
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { employerBrandingData } from "@/lib/services/employerBrandingData";
 
 export default function EmployerBrandingHero() {
@@ -17,6 +17,31 @@ export default function EmployerBrandingHero() {
     hookParagraph2,
     categoryPills,
   } = employerBrandingData;
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [stageScale, setStageScale] = useState(1);
+
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const updateScale = () => {
+      const available = el.clientWidth;
+      if (available > 0) {
+        setStageScale(Math.min(1, available / 840));
+      }
+    };
+    updateScale();
+    const ro = new ResizeObserver(updateScale);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start end", "end start"],
+  });
+  const phoneParallaxY = useTransform(scrollYProgress, [0, 1], [16, -24]);
+  const badgeParallaxY = useTransform(scrollYProgress, [0, 1], [10, -18]);
 
   // Duplicate ticker items for seamless infinite marquee loop
   const marqueeItems = [
@@ -117,9 +142,9 @@ export default function EmployerBrandingHero() {
 
           {/* Headline: Inria Serif Italic 76px Brand Blue */}
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
             className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.08em] text-[#2E5EF0]"
           >
             {title}
@@ -127,9 +152,9 @@ export default function EmployerBrandingHero() {
 
           {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", bounce: 0, delay: 0.6, duration: 1 }}
             className="mt-4 sm:mt-5 text-base sm:text-[18px] text-[#0A0A0A]/85 max-w-2xl leading-[1.5em]"
           >
             {subtitle}
@@ -137,10 +162,19 @@ export default function EmployerBrandingHero() {
         </div>
 
         {/* Video & Phone Mockup Showcase Box */}
-        <div className="w-full max-w-[1050px] flex flex-col items-center mt-12 sm:mt-16 lg:mt-20 px-4">
-          {/* Exact Composition Stage with proportional responsive scaling */}
-          <div className="relative w-full max-w-[840px] h-[330px] xs:h-[400px] sm:h-[490px] md:h-[550px] flex justify-center">
-            <div className="relative w-[840px] h-[550px] flex-shrink-0 origin-top scale-[0.58] xs:scale-[0.72] sm:scale-[0.88] md:scale-100">
+        <div
+          ref={stageRef}
+          className="w-full max-w-[1050px] flex flex-col items-center mt-12 sm:mt-16 lg:mt-20 px-4"
+        >
+          {/* Exact Composition Stage with dynamic proportional scaling */}
+          <div
+            className="relative w-full max-w-[840px] flex justify-center overflow-hidden"
+            style={{ height: `${550 * stageScale}px` }}
+          >
+            <div
+              className="relative w-[840px] h-[550px] flex-shrink-0 origin-top"
+              style={{ transform: `scale(${stageScale})` }}
+            >
               {/* Shared Phone Composition Container with UNIFIED continuous bottom gradient mask */}
               <div
                 className="relative w-full h-[550px]"
@@ -152,12 +186,15 @@ export default function EmployerBrandingHero() {
                 }}
               >
                 {/* Left Angled Phone - Tight fan shape, tucked behind center phone */}
-                <div
+                <motion.div
+                  initial={{ opacity: 0.001, y: 20, rotate: 0 }}
+                  animate={{ opacity: 1, y: 0, rotate: -8 }}
+                  transition={{ type: "spring", bounce: 0.2, delay: 0.3, duration: 0.6 }}
                   style={{
                     position: "absolute",
                     top: 48,
                     left: 185,
-                    transform: "rotate(-7.5deg)",
+                    y: phoneParallaxY,
                     transformOrigin: "65% 90%",
                     zIndex: 10,
                   }}
@@ -170,15 +207,18 @@ export default function EmployerBrandingHero() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Right Angled Phone - Tight fan shape, tucked behind center phone with balanced overlap */}
-                <div
+                <motion.div
+                  initial={{ opacity: 0.001, y: 20, rotate: 0 }}
+                  animate={{ opacity: 1, y: 0, rotate: 10 }}
+                  transition={{ type: "spring", bounce: 0.2, delay: 0.3, duration: 0.6 }}
                   style={{
                     position: "absolute",
                     top: 48,
                     left: 390,
-                    transform: "rotate(7.5deg)",
+                    y: phoneParallaxY,
                     transformOrigin: "35% 90%",
                     zIndex: 10,
                   }}
@@ -191,15 +231,18 @@ export default function EmployerBrandingHero() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Center Phone - Foreground focal point */}
-                <div
+                <motion.div
+                  initial={{ opacity: 0.001, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ type: "spring", bounce: 0.2, delay: 0.2, duration: 0.6 }}
                   style={{
                     position: "absolute",
                     top: 10,
                     left: "50%",
-                    transform: "translateX(-50%)",
+                    x: "-50%",
                     zIndex: 20,
                   }}
                   className="w-[265px] h-[510px] rounded-[52px] bg-[#18181b] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.22)] select-none"
@@ -218,7 +261,7 @@ export default function EmployerBrandingHero() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                </div>
+                </motion.div>
 
                 {/* Smooth light-blue gradient wash at bottom to eliminate dark grey haze */}
                 <div
@@ -231,12 +274,15 @@ export default function EmployerBrandingHero() {
               </div>
 
               {/* Floating Reaction Badge 1: 20K+ Likes */}
-              <div
+              <motion.div
+                initial={{ opacity: 0.001, y: 20, rotate: 0 }}
+                animate={{ opacity: 1, y: 0, rotate: 7 }}
+                transition={{ type: "spring", bounce: 0.2, delay: 0.4, duration: 0.4 }}
                 style={{
                   position: "absolute",
                   top: 24,
                   left: 220,
-                  transform: "rotate(6deg)",
+                  y: badgeParallaxY,
                   zIndex: 30,
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/5 shadow-[0_12px_28px_rgba(0,0,0,0.12)] select-none"
@@ -249,15 +295,18 @@ export default function EmployerBrandingHero() {
                 <span className="text-sm font-semibold text-[#111111] tracking-tight font-geist">
                   {floatingBadges[0]?.text}
                 </span>
-              </div>
+              </motion.div>
 
               {/* Floating Reaction Badge 2: 2.2M Reach */}
-              <div
+              <motion.div
+                initial={{ opacity: 0.001, y: 20, rotate: 0 }}
+                animate={{ opacity: 1, y: 0, rotate: -10 }}
+                transition={{ type: "spring", bounce: 0.2, delay: 0.4, duration: 0.4 }}
                 style={{
                   position: "absolute",
                   top: 30,
                   left: 470,
-                  transform: "rotate(-8deg)",
+                  y: badgeParallaxY,
                   zIndex: 30,
                 }}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/5 shadow-[0_12px_28px_rgba(0,0,0,0.12)] select-none"
@@ -272,7 +321,7 @@ export default function EmployerBrandingHero() {
                 <span className="text-sm font-semibold text-[#111111] tracking-tight font-geist">
                   {floatingBadges[1]?.text}
                 </span>
-              </div>
+              </motion.div>
 
             </div>
           </div>
@@ -327,7 +376,7 @@ export default function EmployerBrandingHero() {
         </div>
 
         {/* Centered White Card (Hook / Value Prop - framer-1cf1n90 / framer-xe5vma) */}
-        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-4 sm:px-6 mt-16 sm:mt-24 lg:mt-28">
+        <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10 mt-16 sm:mt-24 lg:mt-28">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -336,9 +385,9 @@ export default function EmployerBrandingHero() {
             className="w-full bg-white rounded-[20px] sm:rounded-[24px] px-6 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16 shadow-[0_20px_60px_rgba(46,94,240,0.06)] border border-neutral-100 flex flex-col items-center text-center"
           >
             {/* Heading */}
-            <h3 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl">
+            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl">
               {hookHeading}
-            </h3>
+            </h2>
 
             {/* Description */}
             <p className="mt-4 sm:mt-5 text-base sm:text-[19px] text-[#262626]/80 max-w-3xl leading-[1.5em] font-normal">
@@ -349,17 +398,19 @@ export default function EmployerBrandingHero() {
             {/* Category Tags in horizontal row */}
             <div className="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 mt-7 sm:mt-9">
               {categoryPills.map((pill, idx) => (
-                <span
+                <motion.span
                   key={idx}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                   style={{
                     backgroundColor: pill.bgColor,
                     borderColor: pill.borderColor,
                     color: pill.textColor,
                   }}
-                  className="px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-[14px] font-medium transition-all duration-200 select-none shadow-2xs hover:scale-105"
+                  className="inline-block px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-[14px] font-medium select-none shadow-2xs cursor-default"
                 >
                   {pill.label}
-                </span>
+                </motion.span>
               ))}
             </div>
           </motion.div>

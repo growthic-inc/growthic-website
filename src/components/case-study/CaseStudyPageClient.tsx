@@ -35,7 +35,7 @@ export default function CaseStudyPageClient({
   }, [activeCategory, sourceProjects]);
 
   return (
-    <div className="bg-white min-h-screen text-[#232323] overflow-x-hidden">
+    <div className="bg-white min-h-screen text-[#232323] overflow-x-clip">
       {/* 1. Hero with Atmosphere Gradient & Blueprint Lines */}
       <CaseStudyHero />
 

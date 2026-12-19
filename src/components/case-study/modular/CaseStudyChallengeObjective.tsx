@@ -13,7 +13,7 @@ export default function CaseStudyChallengeObjective({
 
   return (
     <section className="py-14 sm:py-20 bg-[#fafbfe]">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0] mb-2">
             The Diagnosis &amp; Strategic Goal

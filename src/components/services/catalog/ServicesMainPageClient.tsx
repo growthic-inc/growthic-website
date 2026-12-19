@@ -4,6 +4,7 @@ import React from "react";
 import ServicesCatalogHero from "./ServicesCatalogHero";
 import FaqAccordion from "@/components/FaqAccordion";
 import CtaBanner from "@/components/CtaBanner";
+import { SHOW_FAQS } from "@/lib/features";
 
 export default function ServicesMainPageClient() {
   return (
@@ -12,10 +13,10 @@ export default function ServicesMainPageClient() {
       <ServicesCatalogHero />
 
       {/* 2. Frequently Asked Question Accordion */}
-      <FaqAccordion />
+      {SHOW_FAQS && <FaqAccordion />}
 
       {/* 3. Global Animated Wave Shader CTA Banner */}
-      <CtaBanner className="pt-0 pb-16 sm:pb-24" />
+      <CtaBanner className={SHOW_FAQS ? "pt-0 pb-16 sm:pb-24" : "pt-10 sm:pt-14 pb-16 sm:pb-24"} />
     </div>
   );
 }

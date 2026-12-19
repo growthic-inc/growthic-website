@@ -40,13 +40,13 @@ function ColorShiftWord({
   const start = (index / Math.max(1, total)) * (1 - windowSize);
   const end = Math.min(1, start + windowSize);
 
-  // Transition progressively from muted/light color to final dark/blue color based on scroll position
+  // High-contrast readability from initial load, deepening slightly on scroll
   const color = useTransform(
     progress,
     [start, end],
     isAccent
-      ? ["rgba(26, 70, 239, 0.25)", "rgb(26, 70, 239)"]
-      : ["rgba(17, 17, 17, 0.22)", "rgb(17, 17, 17)"]
+      ? ["rgba(26, 70, 239, 0.85)", "rgb(26, 70, 239)"]
+      : ["rgba(17, 17, 17, 0.85)", "rgb(17, 17, 17)"]
   );
 
   return (
@@ -109,8 +109,8 @@ export default function BlogHero({
 
         {/* Subtitle */}
         <p className="mt-4 sm:mt-5 text-sm sm:text-base text-neutral-600 max-w-lg mx-auto leading-relaxed">
-          Guides, playbooks, and product updates to
-          <br className="hidden sm:inline" /> help your team get more out of automation
+          Frameworks, playbooks, and strategic breakdowns
+          <br className="hidden sm:inline" /> to turn brand presence into measurable growth.
         </p>
 
         {/* Search Bar */}
@@ -136,7 +136,7 @@ export default function BlogHero({
                 key={cat}
                 type="button"
                 onClick={() => onSelectCategory(cat)}
-                className={`px-4 sm:px-5 py-1.5 rounded-full text-xs sm:text-sm font-medium transition-all duration-200 ${
+                className={`px-4 sm:px-5 py-2.5 min-h-[42px] inline-flex items-center justify-center rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
                   isActive
                     ? "bg-[#1a46ef] text-white shadow-sm"
                     : "bg-[#dcecfe] hover:bg-[#cfe5fc] text-[#1e3a8a]"

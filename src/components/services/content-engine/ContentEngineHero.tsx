@@ -121,9 +121,9 @@ export default function ContentEngineHero() {
 
           {/* Hero Title (framer-dattac): Inria Serif Italic Bold in #2E5EF0 */}
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
             className="font-inria italic font-bold text-5xl sm:text-7xl lg:text-[76px] tracking-[-0.03em] text-[#2E5EF0] leading-[1.05]"
           >
             {title}
@@ -131,9 +131,9 @@ export default function ContentEngineHero() {
 
           {/* Hero Subtitle (framer-115x06q) */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.12, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", bounce: 0, delay: 0.6, duration: 1 }}
             className="mt-4 sm:mt-5 text-base sm:text-[18px] text-[#0A0A0A] font-normal leading-[1.5em] text-center max-w-[640px]"
           >
             {subtitle}
@@ -174,9 +174,9 @@ export default function ContentEngineHero() {
 
           {/* Center Smartphone Mockup (300px x 600px with dynamic island) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 20 }}
+            initial={{ opacity: 0.001, scale: 0.92, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", damping: 48, stiffness: 400, mass: 1, delay: 0.15 }}
             className="relative z-20 w-[240px] sm:w-[280px] lg:w-[300px] h-[480px] sm:h-[560px] lg:h-[600px] rounded-[32px] bg-black p-[6px] shadow-[0_8px_32px_rgba(0,0,0,0.3)] border border-neutral-800 shrink-0"
           >
             {/* Dynamic Island */}
@@ -200,7 +200,7 @@ export default function ContentEngineHero() {
         </div>
 
         {/* White Content Card (framer-1jwtmmq -> framer-1m0aedc) */}
-        <div className="w-full max-w-[1200px] mx-auto px-4 sm:px-6 mt-14 sm:mt-20">
+        <div className="w-full w-full max-w-[1280px] mx-auto px-5 sm:px-10 mt-14 sm:mt-20">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -219,12 +219,14 @@ export default function ContentEngineHero() {
               <p>{hookParagraph2}</p>
             </div>
 
-            {/* Service Tags: Centered in a single horizontal row with consistent spacing */}
+            {/* Service Tags: Centered in a single horizontal row with Framer hover spring */}
             <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               {categoryPills.map((pill, idx) => (
-                <span
+                <motion.span
                   key={idx}
-                  className="px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-tight transition-transform hover:scale-105 select-none"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
+                  className="inline-block px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-tight select-none cursor-default"
                   style={{
                     border: `1px solid ${pill.borderColor}`,
                     backgroundColor: pill.bgColor,
@@ -232,7 +234,7 @@ export default function ContentEngineHero() {
                   }}
                 >
                   {pill.label}
-                </span>
+                </motion.span>
               ))}
             </div>
           </motion.div>

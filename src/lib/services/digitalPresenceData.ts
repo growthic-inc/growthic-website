@@ -145,7 +145,7 @@ export const digitalPresenceData: DigitalPresenceData = {
     headingHighlight: "Build",
     headingPart2: "for You",
     subtitle:
-      "Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.",
+      "Design systems, sharp conversion copy, and fast web engineering built so your website sells as clearly as you do.",
     cards: [
       {
         title: "Monthly Content Calendar",
@@ -153,7 +153,7 @@ export const digitalPresenceData: DigitalPresenceData = {
           "Pre-planned, ready-to-publish content schedules so you never miss a beat and high quality content",
         span: 2,
         sticker: "/images/services/digital-presence/stickers/calendar.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(224, 248, 255)",
       },
       {
         title: "Community Engagement",
@@ -161,7 +161,7 @@ export const digitalPresenceData: DigitalPresenceData = {
           "Real-time audience interaction to spark conversations and loyalty.",
         span: 1,
         sticker: "/images/services/digital-presence/stickers/community.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(230, 255, 242)",
       },
       {
         title: "Content Strategy",
@@ -169,14 +169,14 @@ export const digitalPresenceData: DigitalPresenceData = {
           "Structured planning built to drive consistent growth.",
         span: 1,
         sticker: "/images/services/digital-presence/stickers/strategy.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(250, 240, 255)",
       },
       {
         title: "SEO Audit + Strategy",
         description: "Content audit + keyword roadmap to rank smarter",
         span: 1,
         sticker: "/images/services/digital-presence/stickers/seo.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(255, 248, 240)",
       },
       {
         title: "Reels & Shorts",
@@ -184,49 +184,49 @@ export const digitalPresenceData: DigitalPresenceData = {
           "Instagram Reels, YouTube Shorts, LinkedIn snippets built for virality",
         span: 1,
         sticker: "/images/services/digital-presence/stickers/reels.png",
-        hoverBgColor: "rgb(240, 249, 255)",
+        hoverBgColor: "rgb(227, 244, 255)",
       },
     ],
   },
   unlock: {
     headingPart1: "What it will",
-    headingHighlight: "Unlock",
+    headingHighlight: "Deliver",
     subtitle:
-      "A complete digital presence architecture turning passive visitors into qualified inquiries.",
+      "A clear, fast website that explains what your company does and turns visitors into inquiries.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [
       {
         id: "unlock-1",
-        title: "Competitive edge in your category",
+        title: "Clear product positioning above the fold",
       },
       {
         id: "unlock-2",
-        title: "Competitive advantage in your category",
+        title: "Higher conversion from organic search traffic",
       },
       {
         id: "unlock-3",
-        title: "Faster go-to-market execution",
+        title: "Fast page load speeds on desktop and mobile",
       },
       {
         id: "unlock-4",
-        title: "Real-time performance insights",
+        title: "Stronger rankings on high-intent search terms",
       },
       {
         id: "unlock-5",
-        title: "Lower cost per acquisition",
+        title: "Copy that sounds human and specific",
       },
       {
         id: "unlock-6",
-        title: "Better quality leads",
+        title: "Easy publishing inside your WordPress CMS",
       },
       {
         id: "unlock-7",
-        title: "Stronger market presence",
+        title: "Clean analytics and form tracking",
       },
       {
         id: "unlock-8",
-        title: "Higher ad ROI",
+        title: "Room to ship new landing pages quickly",
       },
     ],
   },
@@ -305,7 +305,7 @@ export const digitalPresenceData: DigitalPresenceData = {
       href: "/contact",
     },
     secondaryBtn: {
-      text: "Watch Demo",
+      text: "Let's make it happen",
       href: "/contact",
     },
   },

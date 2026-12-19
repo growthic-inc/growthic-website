@@ -1,7 +1,7 @@
 "use client";
 
-import RealPerformanceMetrics from "@/components/RealPerformanceMetrics";
+import GrowthShowcaseSection from "@/components/GrowthShowcaseSection";
 
 export default function AboutMetrics() {
-  return <RealPerformanceMetrics />;
+  return <GrowthShowcaseSection />;
 }

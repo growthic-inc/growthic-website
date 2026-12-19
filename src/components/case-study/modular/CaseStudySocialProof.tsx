@@ -12,7 +12,7 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
 
   return (
     <section className="py-16 sm:py-24 bg-[#fafbfe] border-t border-neutral-200/60">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 space-y-16 sm:space-y-24">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-16 sm:space-y-24">
         {/* 1. Podcast Feature Section (if present) */}
         {hasPodcasts && (
           <div className="space-y-10">

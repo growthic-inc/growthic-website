@@ -14,76 +14,81 @@ const row1Beliefs: BeliefItem[] = [
   {
     id: "r1-1",
     number: "05",
-    title: "OPEN COMMUNICATION",
+    title: "EXPERIMENTATION",
     description:
-      "Collaboration ensures ideas are shared, refined, and executed with collective creativity successfully.",
+      "Every format starts as a hypothesis. We test relentlessly, measure signal, and double down on what compounds.",
   },
   {
     id: "r1-2",
-    number: "07",
-    title: "RESPECT",
+    number: "06",
+    title: "EMPATHY",
     description:
-      "Striving to exceed expectations through consistent quality, professionalism, and thoughtful design solutions.",
+      "Great work starts by understanding the founder, the audience, and the teammate sitting beside you.",
   },
   {
     id: "r1-3",
-    number: "05",
-    title: "FEEDBACK",
+    number: "07",
+    title: "CONSISTENCY",
     description:
-      "Vision drives strategy, creativity, and execution to deliver meaningful results consistently for clients.",
+      "One viral post fades in a week. Reliable weekly publishing builds category trust that lasts years.",
   },
   {
     id: "r1-4",
     number: "08",
-    title: "INNOVATION",
+    title: "LONG-TERMISM",
     description:
-      "Our creative work reflects passion, energy, and dedication to exceeding client expectations always.",
+      "We optimize for lasting brand reputation and steady client relationships instead of quick hacks.",
   },
 ];
 
 const row2Beliefs: BeliefItem[] = [
   {
     id: "r2-1",
-    number: "02",
-    title: "CREATIVITY",
+    number: "01",
+    title: "EXTREME OWNERSHIP",
     description:
-      "Creative thinking transforms concepts into compelling designs that connect with audiences emotionally.",
+      "Nobody waits to be told twice. If a deadline, detail, or client deliverable needs saving, we step up.",
   },
   {
     id: "r2-2",
-    number: "01",
-    title: "INNOVATION",
+    number: "02",
+    title: "CLARITY FIRST",
     description:
-      "Always evolving by experimenting, learning new skills, and strengthening creative thinking approaches.",
+      "Good writing and positioning start with clear thinking. We cut the fluff until the message lands right away.",
   },
   {
     id: "r2-3",
     number: "03",
-    title: "QUALITY",
+    title: "CRAFTSMANSHIP",
     description:
-      "Through structured workflows, we maintain accuracy, consistency, and dependable project quality.",
+      "From headline rhythm to frame-accurate edits, we sweat the small details people actually feel.",
   },
   {
     id: "r2-4",
     number: "04",
-    title: "INTEGRITY",
+    title: "RADICAL CANDOR",
     description:
-      "Committed to honest communication and dependable actions throughout every project process.",
+      "Direct, respectful feedback inside the team and transparent reporting with every partner.",
   },
 ];
 
 function BeliefPill({
   item,
-  isRow1 = false,
   onHoverChange,
+  onSelect,
+  isSelected = false,
 }: {
   item: BeliefItem;
-  isRow1?: boolean;
   onHoverChange?: (hovered: boolean) => void;
+  onSelect?: (item: BeliefItem) => void;
+  isSelected?: boolean;
 }) {
   const [hovered, setHovered] = useState(false);
 
   const handleMouseEnter = () => {
+    if (typeof window !== "undefined" && !window.matchMedia("(hover: hover)").matches) {
+      return;
+    }
     setHovered(true);
     onHoverChange?.(true);
   };
@@ -93,28 +98,31 @@ function BeliefPill({
     onHoverChange?.(false);
   };
 
+  const highlighted = hovered || isSelected;
+
   return (
     <div
       className={`relative shrink-0 select-none py-2 transition-all duration-200 ${
-        hovered ? "z-50" : "z-10"
+        highlighted ? "z-50" : "z-10"
       }`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onClick={() => onSelect?.(item)}
     >
       {/* Pill Capsule Button */}
       <div
-        className={`px-8 sm:px-12 py-4 sm:py-5 rounded-full border transition-colors duration-200 cursor-pointer flex items-center justify-center ${
-          hovered
+        className={`px-6 sm:px-12 py-3 sm:py-5 rounded-full border transition-colors duration-200 cursor-pointer flex items-center justify-center ${
+          highlighted
             ? "bg-[#F3F3F3] border-[#D1D5DB] text-[#101010]"
             : "bg-white border-[#87ADFF] text-[#87ADFF]"
         }`}
       >
-        <span className="text-4xl sm:text-5xl lg:text-[64px] font-extrabold tracking-[-0.02em] uppercase leading-none whitespace-nowrap">
+        <span className="text-2xl sm:text-5xl lg:text-[64px] font-extrabold tracking-[-0.02em] uppercase leading-none whitespace-nowrap">
           {item.title}
         </span>
       </div>
 
-      {/* Floating Info Tooltip (KPI Card) */}
+      {/* Desktop Hover Tooltip (KPI Card) */}
       <AnimatePresence>
         {hovered && (
           <motion.div
@@ -122,7 +130,7 @@ function BeliefPill({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 8 }}
             transition={{ duration: 0.2, ease: [0.44, 0, 0.56, 1] }}
-            className="absolute z-50 w-[290px] sm:w-[323px] min-h-[160px] sm:min-h-[174px] p-5 rounded-[10px] bg-[#F3F3F3] text-[#101010] shadow-[0px_10px_25px_rgba(0,0,0,0.12)] pointer-events-none flex flex-col justify-between top-[calc(100%+8px)] right-4 sm:right-8 opacity-100"
+            className="hidden md:flex absolute z-50 w-[323px] min-h-[174px] p-5 rounded-[10px] bg-[#F3F3F3] text-[#101010] shadow-[0px_10px_25px_rgba(0,0,0,0.12)] pointer-events-none flex-col justify-between top-[calc(100%+8px)] right-8 opacity-100"
             style={{ opacity: 1 }}
           >
             {/* Number Index */}
@@ -144,6 +152,7 @@ function BeliefPill({
 export default function BeliefsTicker() {
   const [isPaused, setIsPaused] = useState(false);
   const [activeHoveredRow, setActiveHoveredRow] = useState<number | null>(null);
+  const [selectedBelief, setSelectedBelief] = useState<BeliefItem>(row2Beliefs[0]);
 
   // Repeat for continuous infinite track
   const row1Base = [...row1Beliefs, ...row1Beliefs];
@@ -157,7 +166,7 @@ export default function BeliefsTicker() {
       className="relative w-full pt-10 sm:pt-14 pb-20 sm:pb-24 bg-white overflow-visible"
       style={{ overflowX: "clip", overflowY: "visible" }}
     >
-      <div className="max-w-[1200px] mx-auto px-6 sm:px-8 mb-16 sm:mb-20 text-center">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 mb-16 sm:mb-20 text-center">
         {/* Section Header */}
         <motion.h2
           initial={{ opacity: 0, y: 16 }}
@@ -178,7 +187,7 @@ export default function BeliefsTicker() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mt-5 text-base sm:text-lg text-neutral-600 font-normal leading-relaxed max-w-2xl mx-auto"
         >
-          Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.
+          The shared standards behind every brainstorm, client sprint, and shipped campaign at Growthic.
         </motion.p>
       </div>
 
@@ -211,7 +220,8 @@ export default function BeliefsTicker() {
               <BeliefPill
                 key={`r1-${item.id}-${idx}`}
                 item={item}
-                isRow1={true}
+                isSelected={selectedBelief.id === item.id}
+                onSelect={(selected) => setSelectedBelief(selected)}
                 onHoverChange={(isHovering) =>
                   setActiveHoveredRow(isHovering ? 1 : null)
                 }
@@ -240,13 +250,29 @@ export default function BeliefsTicker() {
               <BeliefPill
                 key={`r2-${item.id}-${idx}`}
                 item={item}
-                isRow1={false}
+                isSelected={selectedBelief.id === item.id}
+                onSelect={(selected) => setSelectedBelief(selected)}
                 onHoverChange={(isHovering) =>
                   setActiveHoveredRow(isHovering ? 2 : null)
                 }
               />
             ))}
           </div>
+        </div>
+      </div>
+
+      {/* Mobile Touch Detail Card (never clips off-screen) */}
+      <div className="md:hidden w-full max-w-md mx-auto px-5 mt-8">
+        <div className="rounded-[14px] bg-[#F3F3F3] border border-black/[0.06] p-5 shadow-sm space-y-2">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-bold text-[#1A46EF] tracking-wider">
+              {selectedBelief.number} &middot; {selectedBelief.title}
+            </span>
+            <span className="text-[11px] text-neutral-500">Tap any pill</span>
+          </div>
+          <p className="text-sm font-medium text-[#101010] leading-relaxed">
+            {selectedBelief.description}
+          </p>
         </div>
       </div>
 

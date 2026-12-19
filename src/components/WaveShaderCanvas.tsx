@@ -11,107 +11,6 @@ void main() {
 }
 `;
 
-// High-Contrast Directional Fluid Fragment Shader (WebGL2)
-const FS_WEBGL2 = `#version 300 es
-precision highp float;
-
-uniform float u_time;
-uniform vec2 u_resolution;
-uniform float u_speed;
-
-out vec4 fragColor;
-
-void main() {
-  // Screen-space coordinates: st.x in [0, 1] (left to right), st.y in [0, 1] (bottom to top)
-  vec2 st = gl_FragCoord.xy / u_resolution.xy;
-
-  // Normalized screen coords: p.x in [-1, 1] (left to right), p.y in [-1, 1] (top to bottom)
-  vec2 p = vec2(st.x * 2.0 - 1.0, (1.0 - st.y) * 2.0 - 1.0);
-
-  float t = u_time * (u_speed * 0.05);
-
-  // Directional angle ~ 34 degrees (0.59 rad)
-  float alpha = 0.59;
-  float cosA = cos(alpha);
-  float sinA = sin(alpha);
-
-  float u = p.x * cosA - p.y * sinA;
-  float v = p.x * sinA + p.y * cosA;
-
-  // Fluid domain warping along and across diagonal forms
-  float warp_u = sin(v * 2.0 + t * 0.35) * 0.28 + cos(v * 1.0 - t * 0.22) * 0.16;
-  float warp_v = sin(u * 1.6 + t * 0.28) * 0.16;
-  float u_w = u + warp_u;
-  float v_w = v + warp_v;
-
-  // Distinct diagonal fluid waves (sheer ribbons)
-  // Left diagonal wave
-  float d1 = u_w + 0.40;
-  float r1 = exp(-pow(abs(d1) * 2.5, 2.0)) * 0.85;
-  float crest1 = exp(-pow(abs(d1 - 0.08) * 6.5, 2.0)) * 0.45;
-
-  // Right prominent diagonal wave
-  float d2 = u_w - 0.65;
-  float r2 = exp(-pow(abs(d2) * 2.2, 2.0)) * 0.95;
-  float crest2 = exp(-pow(abs(d2 + 0.1) * 5.5, 2.0)) * 0.45;
-
-  // Far-left accent wave
-  float d0 = u_w + 1.25;
-  float r0 = exp(-pow(abs(d0) * 2.8, 2.0)) * 0.55;
-
-  // Far-right accent wave
-  float d3 = u_w - 1.45;
-  float r3 = exp(-pow(abs(d3) * 2.2, 2.0)) * 0.70;
-
-  // Harmonious body wave and silk caustics
-  float body_wave = pow(0.5 + 0.5 * sin(u_w * 2.4 + t * 0.3), 2.2) * 0.35;
-  float caustics = pow(0.5 + 0.5 * sin(u_w * 5.2 + v_w * 0.6 + t * 0.35), 3.5) * 0.25;
-
-  float fluid_light = r0 + r1 + crest1 + r2 + crest2 + r3 + body_wave + caustics;
-
-  // Vertical modulation (0 at top, 1 at bottom)
-  float v_pos = clamp((p.y + 1.0) * 0.5, 0.0, 1.0);
-  float base_ambient = 0.12 + 0.18 * pow(v_pos, 1.2);
-
-  // Luminous corner flares
-  float flare_bl = exp(-((p.x + 0.85) * (p.x + 0.85) + (p.y - 0.8) * (p.y - 0.8)) / 0.55) * 0.65;
-  float flare_br = exp(-((p.x - 0.85) * (p.x - 0.85) + (p.y - 0.65) * (p.y - 0.65)) / 0.65) * 0.85;
-
-  float total_illum = base_ambient + fluid_light * (0.45 + 0.55 * v_pos) * 0.75 + flare_bl + flare_br;
-
-  // Subtle analog film grain / dithering
-  vec2 grainCoord = gl_FragCoord.xy;
-  float grain = fract(sin(dot(grainCoord, vec2(12.9898, 78.233))) * 43758.5453);
-  total_illum += (grain - 0.5) * 0.01;
-
-  // High-contrast color palette:
-  // col0: Deep royal navy: #020a22
-  // col1: Midnight royal: #061b4d
-  // col2: Vivid ocean blue: #1143b4
-  // col3: Electric sapphire: #2464e8
-  // col4: Silk crest highlight: #64a6ff
-  vec3 col0 = vec3(0.008, 0.039, 0.133); // #020a22
-  vec3 col1 = vec3(0.024, 0.106, 0.302); // #061b4d
-  vec3 col2 = vec3(0.067, 0.263, 0.706); // #1143b4
-  vec3 col3 = vec3(0.141, 0.392, 0.910); // #2464e8
-  vec3 col4 = vec3(0.392, 0.651, 1.000); // #64a6ff
-
-  float val = clamp(total_illum, 0.0, 1.8);
-  vec3 color;
-  if (val < 0.25) {
-    color = mix(col0, col1, val / 0.25);
-  } else if (val < 0.65) {
-    color = mix(col1, col2, (val - 0.25) / 0.40);
-  } else if (val < 1.15) {
-    color = mix(col2, col3, (val - 0.65) / 0.50);
-  } else {
-    color = mix(col3, col4, clamp((val - 1.15) / 0.50, 0.0, 1.0));
-  }
-
-  fragColor = vec4(color, 1.0);
-}
-`;
-
 // WebGL1 Fallback Vertex Shader
 const VS_WEBGL1 = `
 attribute vec2 a_position;
@@ -120,84 +19,104 @@ void main() {
 }
 `;
 
-// WebGL1 Fallback Fragment Shader
-const FS_WEBGL1 = `
-precision mediump float;
-
+// Shared Fragment Shader generator supporting both WebGL2 and WebGL1 without duplicating math
+function buildFragmentShader(isWebGL2: boolean): string {
+  const header = isWebGL2
+    ? `#version 300 es
+precision highp float;
 uniform float u_time;
 uniform vec2 u_resolution;
 uniform float u_speed;
+out vec4 fragColor;`
+    : `
+precision mediump float;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform float u_speed;`;
+
+  const outputLine = isWebGL2
+    ? `fragColor = vec4(color, 1.0);`
+    : `gl_FragColor = vec4(color, 1.0);`;
+
+  return `${header}
 
 void main() {
   vec2 st = gl_FragCoord.xy / u_resolution.xy;
+  // Normalized coords: p.x in [-1, 1] (L -> R), p.y in [-1, 1] (Top -> Bottom)
   vec2 p = vec2(st.x * 2.0 - 1.0, (1.0 - st.y) * 2.0 - 1.0);
 
-  float t = u_time * (u_speed * 0.05);
+  float t = u_time * (u_speed * 0.035);
 
-  float alpha = 0.59;
-  float cosA = cos(alpha);
-  float sinA = sin(alpha);
+  // Diagonal coordinate aligned top-left -> bottom-right (~30 deg tilt across banner)
+  float diag_warp = sin(p.y * 1.4 - t * 0.5) * 0.035 + cos(p.x * 1.8 + t * 0.35) * 0.025;
+  float s = p.x - p.y * 0.28 + diag_warp;
 
-  float u = p.x * cosA - p.y * sinA;
-  float v = p.x * sinA + p.y * cosA;
+  // 1. Subtle secondary left-side satin folds (gentle diagonal waves)
+  float left_fold_1 = exp(-pow((s + 0.55) * 3.8, 2.0)) * 0.16;
+  float left_fold_2 = exp(-pow((s + 0.25) * 4.5, 2.0)) * 0.12;
+  float left_crease = exp(-pow((s + 0.42) * 14.0, 2.0)) * 0.14;
 
-  float warp_u = sin(v * 2.0 + t * 0.35) * 0.28 + cos(v * 1.0 - t * 0.22) * 0.16;
-  float warp_v = sin(u * 1.6 + t * 0.28) * 0.16;
-  float u_w = u + warp_u;
-  float v_w = v + warp_v;
+  // 2. Signature sharp diagonal silk crease right of center (p.x ~ 0.38)
+  float main_dist = s - 0.36;
+  // Soft sheen building up on the left side of the crease
+  float main_sheen = smoothstep(-0.38, -0.015, main_dist) * (1.0 - smoothstep(-0.015, 0.04, main_dist)) * 0.26;
+  // Crisp dark shadow trench right along the fold line
+  float main_shadow = exp(-pow(main_dist * 24.0, 2.0)) * 0.42;
 
-  float d1 = u_w + 0.40;
-  float r1 = exp(-pow(abs(d1) * 2.5, 2.0)) * 0.85;
-  float crest1 = exp(-pow(abs(d1 - 0.08) * 6.5, 2.0)) * 0.45;
+  // 3. Diagonal muted steel-blue light shaft on the right
+  float right_beam = exp(-pow((s - 0.56) * 4.4, 2.0)) * 0.28;
 
-  float d2 = u_w - 0.65;
-  float r2 = exp(-pow(abs(d2) * 2.2, 2.0)) * 0.95;
-  float crest2 = exp(-pow(abs(d2 + 0.1) * 5.5, 2.0)) * 0.45;
-
-  float d0 = u_w + 1.25;
-  float r0 = exp(-pow(abs(d0) * 2.8, 2.0)) * 0.55;
-
-  float d3 = u_w - 1.45;
-  float r3 = exp(-pow(abs(d3) * 2.2, 2.0)) * 0.70;
-
-  float body_wave = pow(0.5 + 0.5 * sin(u_w * 2.4 + t * 0.3), 2.2) * 0.35;
-  float caustics = pow(0.5 + 0.5 * sin(u_w * 5.2 + v_w * 0.6 + t * 0.35), 3.5) * 0.25;
-
-  float fluid_light = r0 + r1 + crest1 + r2 + crest2 + r3 + body_wave + caustics;
-
+  // 4. Vertical depth gradient: dark obsidian top, saturated cobalt bottom
   float v_pos = clamp((p.y + 1.0) * 0.5, 0.0, 1.0);
-  float base_ambient = 0.12 + 0.18 * pow(v_pos, 1.2);
+  float bottom_rise = pow(v_pos, 1.85);
 
-  float flare_bl = exp(-((p.x + 0.85) * (p.x + 0.85) + (p.y - 0.8) * (p.y - 0.8)) / 0.55) * 0.65;
-  float flare_br = exp(-((p.x - 0.85) * (p.x - 0.85) + (p.y - 0.65) * (p.y - 0.65)) / 0.65) * 0.85;
+  // Rich cobalt illumination concentrated in bottom-left and bottom-right corners
+  float corner_bl = exp(-((p.x + 0.85) * (p.x + 0.85) * 0.8 + (p.y - 0.92) * (p.y - 0.92) * 1.6)) * 0.62;
+  float corner_br = exp(-((p.x - 0.78) * (p.x - 0.78) * 0.85 + (p.y - 0.88) * (p.y - 0.88) * 1.5)) * 0.58;
 
-  float total_illum = base_ambient + fluid_light * (0.45 + 0.55 * v_pos) * 0.75 + flare_bl + flare_br;
+  // Keep top-left & top-right corners deep midnight obsidian
+  float top_vignette = smoothstep(-0.3, 0.75, p.y);
 
-  vec2 grainCoord = gl_FragCoord.xy;
-  float grain = fract(sin(dot(grainCoord, vec2(12.9898, 78.233))) * 43758.5453);
-  total_illum += (grain - 0.5) * 0.01;
+  // Combine illumination layers while preserving deep dark shadows
+  float illum = 0.04
+    + bottom_rise * 0.34
+    + (left_fold_1 + left_fold_2 - left_crease) * (0.35 + 0.65 * v_pos)
+    + (main_sheen + right_beam) * (0.45 + 0.55 * v_pos)
+    + corner_bl
+    + corner_br
+    - main_shadow * (0.65 + 0.35 * top_vignette);
 
-  vec3 col0 = vec3(0.008, 0.039, 0.133);
-  vec3 col1 = vec3(0.024, 0.106, 0.302);
-  vec3 col2 = vec3(0.067, 0.263, 0.706);
-  vec3 col3 = vec3(0.141, 0.392, 0.910);
-  vec3 col4 = vec3(0.392, 0.651, 1.000);
+  // Subtle film grain to prevent 8-bit gradient banding
+  float grain = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+  illum += (grain - 0.5) * 0.012;
 
-  float val = clamp(total_illum, 0.0, 1.8);
+  // Moody Deep Obsidian -> Midnight Navy -> Saturated Cobalt palette
+  vec3 col0 = vec3(0.004, 0.018, 0.075); // #010513 Deep Obsidian Navy
+  vec3 col1 = vec3(0.012, 0.059, 0.204); // #030f34 Midnight Navy
+  vec3 col2 = vec3(0.020, 0.133, 0.447); // #052272 Deep Royal Blue
+  vec3 col3 = vec3(0.035, 0.235, 0.745); // #093cbe Saturated Cobalt
+  vec3 col4 = vec3(0.098, 0.345, 0.855); // #1958da Cobalt Highlight
+
+  float val = clamp(illum, 0.0, 1.35);
   vec3 color;
-  if (val < 0.25) {
-    color = mix(col0, col1, val / 0.25);
-  } else if (val < 0.65) {
-    color = mix(col1, col2, (val - 0.25) / 0.40);
-  } else if (val < 1.15) {
-    color = mix(col2, col3, (val - 0.65) / 0.50);
+  if (val < 0.24) {
+    color = mix(col0, col1, val / 0.24);
+  } else if (val < 0.55) {
+    color = mix(col1, col2, (val - 0.24) / 0.31);
+  } else if (val < 0.92) {
+    color = mix(col2, col3, (val - 0.55) / 0.37);
   } else {
-    color = mix(col3, col4, clamp((val - 1.15) / 0.50, 0.0, 1.0));
+    color = mix(col3, col4, clamp((val - 0.92) / 0.43, 0.0, 1.0));
   }
 
-  gl_FragColor = vec4(color, 1.0);
+  // Steel-slate tint on the upper-right diagonal light shaft for editorial depth
+  vec3 beam_tint = vec3(0.09, 0.20, 0.36) * right_beam * (1.0 - v_pos * 0.5) * 0.45;
+  color = clamp(color + beam_tint, 0.0, 1.0);
+
+  ${outputLine}
 }
 `;
+}
 
 function compileShader(
   gl: WebGLRenderingContext | WebGL2RenderingContext,
@@ -261,7 +180,6 @@ export default function WaveShaderCanvas({
     let gl: WebGL2RenderingContext | WebGLRenderingContext | null = null;
     let isWebGL2 = false;
 
-    // Try WebGL2 first
     try {
       gl = canvas.getContext("webgl2", {
         alpha: false,
@@ -274,7 +192,6 @@ export default function WaveShaderCanvas({
       // Fall through
     }
 
-    // Fallback to WebGL1
     if (!gl) {
       try {
         gl =
@@ -293,7 +210,7 @@ export default function WaveShaderCanvas({
       }
     }
 
-    // Canvas2D Fallback
+    // Canvas2D Fallback matching obsidian-to-cobalt palette
     if (!gl) {
       setRenderMode("canvas2d");
       const ctx = canvas.getContext("2d");
@@ -315,37 +232,19 @@ export default function WaveShaderCanvas({
 
         const elapsed = (time - startTime) * 0.001;
 
-        // Base gradient
-        const bgGrad = ctx.createLinearGradient(0, 0, w * 0.8, h);
-        bgGrad.addColorStop(0, "#020a22");
-        bgGrad.addColorStop(0.5, "#061b4d");
-        bgGrad.addColorStop(1, "#1143b4");
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        bgGrad.addColorStop(0, "#010513");
+        bgGrad.addColorStop(0.55, "#03123b");
+        bgGrad.addColorStop(1, "#072c93");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, w, h);
 
-        // Diagonal fluid ribbon 1
-        const xOffset1 = w * (0.35 + 0.08 * Math.sin(elapsed * 0.4));
-        const grad1 = ctx.createLinearGradient(xOffset1, 0, xOffset1 + w * 0.35, h);
-        grad1.addColorStop(0, "rgba(6, 27, 77, 0.6)");
-        grad1.addColorStop(0.5, "rgba(36, 100, 232, 0.7)");
-        grad1.addColorStop(1, "rgba(17, 67, 180, 0.3)");
-        ctx.fillStyle = grad1;
-        ctx.fillRect(0, 0, w, h);
-
-        // Diagonal fluid ribbon 2 (right)
-        const xOffset2 = w * (0.65 + 0.06 * Math.cos(elapsed * 0.35));
-        const grad2 = ctx.createLinearGradient(xOffset2 - w * 0.2, 0, xOffset2 + w * 0.25, h);
-        grad2.addColorStop(0, "rgba(17, 67, 180, 0.4)");
-        grad2.addColorStop(0.6, "rgba(36, 100, 232, 0.8)");
-        grad2.addColorStop(1, "rgba(100, 166, 255, 0.5)");
-        ctx.fillStyle = grad2;
-        ctx.fillRect(0, 0, w, h);
-
-        // Bottom-right glow
-        const brGlow = ctx.createRadialGradient(w * 0.9, h * 0.8, 10, w * 0.85, h * 0.8, w * 0.4);
-        brGlow.addColorStop(0, "rgba(36, 100, 232, 0.7)");
-        brGlow.addColorStop(1, "rgba(2, 10, 34, 0)");
-        ctx.fillStyle = brGlow;
+        const shift = Math.sin(elapsed * 0.3) * w * 0.02;
+        const creaseGrad = ctx.createLinearGradient(w * 0.56 + shift, 0, w * 0.72 + shift, h);
+        creaseGrad.addColorStop(0, "rgba(22, 58, 112, 0.25)");
+        creaseGrad.addColorStop(0.5, "rgba(1, 5, 19, 0.55)");
+        creaseGrad.addColorStop(1, "rgba(11, 66, 210, 0.45)");
+        ctx.fillStyle = creaseGrad;
         ctx.fillRect(0, 0, w, h);
 
         rafId = requestAnimationFrame(render2D);
@@ -357,16 +256,14 @@ export default function WaveShaderCanvas({
 
     setRenderMode(isWebGL2 ? "webgl2" : "webgl1");
 
-    // Build WebGL program
     const program = isWebGL2
-      ? buildProgram(gl, VS_WEBGL2, FS_WEBGL2)
-      : buildProgram(gl, VS_WEBGL1, FS_WEBGL1);
+      ? buildProgram(gl, VS_WEBGL2, buildFragmentShader(true))
+      : buildProgram(gl, VS_WEBGL1, buildFragmentShader(false));
 
     if (!program) return;
 
     gl.useProgram(program);
 
-    // In WebGL2, bind a Vertex Array Object (VAO) to ensure OpenGL ES 3.0 compliance
     let vao: WebGLVertexArrayObject | null = null;
     if (isWebGL2) {
       vao = (gl as WebGL2RenderingContext).createVertexArray();
@@ -375,7 +272,6 @@ export default function WaveShaderCanvas({
       }
     }
 
-    // Fullscreen quad buffer
     const positionBuffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, positionBuffer);
     gl.bufferData(
@@ -390,7 +286,6 @@ export default function WaveShaderCanvas({
     gl.enableVertexAttribArray(posAttrLoc);
     gl.vertexAttribPointer(posAttrLoc, 2, gl.FLOAT, false, 0, 0);
 
-    // Uniform locations
     const uTimeLoc = gl.getUniformLocation(program, "u_time");
     const uResLoc = gl.getUniformLocation(program, "u_resolution");
     const uSpeedLoc = gl.getUniformLocation(program, "u_speed");
@@ -398,12 +293,17 @@ export default function WaveShaderCanvas({
     let animId: number;
     const startTime = performance.now();
 
-    // Responsive Canvas Resize Logic
     const updateSize = () => {
       if (!canvas || !gl) return;
       const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
-      const width = Math.max(1, Math.floor((canvas.clientWidth || canvas.parentElement?.clientWidth || 1200) * dpr));
-      const height = Math.max(1, Math.floor((canvas.clientHeight || canvas.parentElement?.clientHeight || 500) * dpr));
+      const width = Math.max(
+        1,
+        Math.floor((canvas.clientWidth || canvas.parentElement?.clientWidth || 1200) * dpr)
+      );
+      const height = Math.max(
+        1,
+        Math.floor((canvas.clientHeight || canvas.parentElement?.clientHeight || 500) * dpr)
+      );
 
       if (canvas.width !== width || canvas.height !== height) {
         canvas.width = width;
@@ -417,13 +317,17 @@ export default function WaveShaderCanvas({
     resizeObserver.observe(canvas);
     window.addEventListener("resize", updateSize);
 
-    // Continuous Animation Render Loop
     const render = (time: number) => {
       if (gl) {
-        // Continuous sizing check prevents any 1x1 initial mount stall
         const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
-        const curW = Math.max(1, Math.floor((canvas.clientWidth || canvas.parentElement?.clientWidth || 1200) * dpr));
-        const curH = Math.max(1, Math.floor((canvas.clientHeight || canvas.parentElement?.clientHeight || 500) * dpr));
+        const curW = Math.max(
+          1,
+          Math.floor((canvas.clientWidth || canvas.parentElement?.clientWidth || 1200) * dpr)
+        );
+        const curH = Math.max(
+          1,
+          Math.floor((canvas.clientHeight || canvas.parentElement?.clientHeight || 500) * dpr)
+        );
         if (canvas.width !== curW || canvas.height !== curH) {
           canvas.width = curW;
           canvas.height = curH;

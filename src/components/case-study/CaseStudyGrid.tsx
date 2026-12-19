@@ -133,8 +133,8 @@ export default function CaseStudyGrid({
   }, [projects]);
 
   return (
-    <section className="relative w-full pt-12 sm:pt-14 pb-24 sm:pb-32 bg-white overflow-hidden">
-      <div className="max-w-[982px] mx-auto px-4 sm:px-6 flex flex-col items-center">
+    <section className="relative w-full pt-12 sm:pt-14 pb-24 sm:pb-32 bg-white overflow-x-clip">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 flex flex-col items-center">
         {/* ================= TABS COMPONENT (framer-1fbrszy & framer-vwe9k8) ================= */}
         <div className="w-full flex justify-center mb-10 sm:mb-12">
           <div className="flex flex-wrap items-center justify-center gap-2 p-0 max-w-full select-none">
@@ -148,10 +148,10 @@ export default function CaseStudyGrid({
                     onSelectCategory(cat);
                     setVisibleCount(6); // reset pagination on category filter
                   }}
-                  className={`px-5 py-2 rounded-[8px] text-[14px] font-medium tracking-[-0.02em] transition-all duration-200 cursor-pointer ${
+                  className={`px-5 py-2.5 min-h-[42px] inline-flex items-center justify-center rounded-[8px] text-[14px] font-medium tracking-[-0.02em] transition-all duration-200 cursor-pointer ${
                     isActive
                       ? "bg-[#2E5EF0] text-white shadow-[0px_2px_4px_-2px_rgba(97,100,107,0.5),0px_4px_8px_-4px_rgba(97,100,107,0.5)]"
-                      : "bg-transparent text-[#121218] hover:bg-neutral-100/80"
+                      : "bg-transparent text-[#121218] hover:bg-[#EDEEF1]"
                   }`}
                 >
                   {cat}
@@ -176,19 +176,27 @@ export default function CaseStudyGrid({
         {/* ================= LOAD MORE BUTTON (framer-1px83d7) ================= */}
         {hasMore && (
           <div className="mt-12 sm:mt-16 flex justify-center">
-            <button
+            <motion.button
+              type="button"
               onClick={() => setVisibleCount((prev) => prev + 4)}
-              className="cursor-pointer w-[122px] h-[40px] rounded-[8px] flex items-center justify-center text-[14px] font-medium text-[#121218] tracking-[-0.01em] transition-all duration-200 hover:brightness-95 active:scale-95 select-none"
-              style={{
+              initial={{
+                background: "linear-gradient(180deg, #F7F7F8 0%, #EDEEF1 100%)",
+              }}
+              whileHover={{
                 background:
-                  "linear-gradient(180deg, #F7F7F8 0%, #EDEEF1 100%)",
+                  "linear-gradient(180deg, rgb(255, 255, 255) 0%, rgb(237, 238, 241) 100%)",
+              }}
+              whileTap={{ scale: 0.96 }}
+              transition={{ duration: 0.2 }}
+              className="cursor-pointer w-[122px] h-[40px] rounded-[8px] flex items-center justify-center text-[14px] font-medium text-[#121218] tracking-[-0.01em] select-none"
+              style={{
                 border: "1px solid #E0E2E6",
                 boxShadow:
                   "inset 0px 2px 0px 0px #ffffff, 0px 2px 4px -2px #C9CDD2, 0px 4px 8px -4px #E0E2E6",
               }}
             >
               Load More
-            </button>
+            </motion.button>
           </div>
         )}
       </div>

@@ -38,7 +38,7 @@ export default function ServicesCatalogHero() {
       {/* 2. FOREGROUND CONTENT: Complete Hero Header + Service Cards Stack */}
       <div className="relative z-10 w-full pt-32 sm:pt-36 md:pt-40 pb-20 sm:pb-28">
         {/* Large, Centred Hero Heading & Subtitle */}
-        <div className="relative max-w-[1200px] mx-auto px-4 text-center mb-5 sm:mb-6">
+        <div className="relative w-full max-w-[1280px] mx-auto px-5 sm:px-10 text-center mb-5 sm:mb-6">
           {/* Centred Two-Line Heading - 64px Geist 500, letter-spacing -0.03em */}
           <motion.h1
             initial={{ opacity: 0, y: 22 }}

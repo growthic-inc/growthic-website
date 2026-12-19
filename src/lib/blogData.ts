@@ -34,7 +34,7 @@ export const recentPosts: BlogPost[] = [
     author: "Joseph Alexander",
     excerpt:
       "Speed is prized in modern innovation, but velocity without alignment breaks products. Here is how leading teams balance pacing with intentional craft.",
-    category: "Process",
+    category: "Content",
     coverImage: "/images/blogs/why-faster.jpg",
     readTime: "4 min read",
   },
@@ -46,7 +46,7 @@ export const recentPosts: BlogPost[] = [
     author: "Sarah Jenkins",
     excerpt:
       "In an era of automated interface delivery, emotional resonance is the real differentiator. Explore how empathy-first design drives retention.",
-    category: "Trends",
+    category: "Authority",
     coverImage: "/images/blogs/human-connection.jpg",
     readTime: "6 min read",
   },
@@ -57,8 +57,8 @@ export const recentPosts: BlogPost[] = [
     date: "March 2024",
     author: "Douglas Miller",
     excerpt:
-      "After a decade of flat minimalism, web design is evolving again. Discover the emergent trends in bespoke typography, spatial depth, and tactile UI.",
-    category: "Trends",
+      "Flat minimalism ran its course over the past decade. Custom typography, subtle depth, and tactile layouts are taking its place.",
+    category: "Growth",
     coverImage: "/images/blogs/beyond-minimalism.jpg",
     readTime: "5 min read",
   },
@@ -102,8 +102,8 @@ export const recentPosts: BlogPost[] = [
 
 export const blogCategories = [
   "All",
-  "Automation",
   "Strategy",
-  "Best Practices",
-  "Product",
+  "Authority",
+  "Content",
+  "Growth",
 ];

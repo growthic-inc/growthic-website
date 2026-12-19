@@ -158,35 +158,39 @@ export const authorityBuildingData: AuthorityBuildingData = {
   deliverables: {
     headingPart1: "",
     headingHighlight: "What We",
-    headingPart2: "Build for You",
+    headingPart2: "for You",
     subtitle:
-      "Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.",
+      "Everything we ship to position founders and executives as the most trusted voice in their category.",
     cards: [
       {
         title: "Monthly Content Calendar",
         description:
           "Pre-planned, ready-to-publish content schedules so you never miss a beat and high quality content",
-        span: 1,
+        span: 2,
         sticker: "/images/services/stickers/Retro Desk Calendar Sticker.png",
+        hoverBgColor: "rgb(224, 248, 255)",
       },
       {
         title: "Community Engagement",
         description:
           "Real-time audience interaction to spark conversations and loyalty.",
-        span: 2,
+        span: 1,
         sticker: "/images/services/stickers/Textured Blue Chat Bubble Sticker.png",
+        hoverBgColor: "rgb(230, 255, 242)",
       },
       {
         title: "Content Strategy",
         description: "Structured planning built to drive consistent growth.",
         span: 1,
         sticker: "/images/services/stickers/Textured 3D Lightbulb Sticker.png",
+        hoverBgColor: "rgb(250, 240, 255)",
       },
       {
         title: "SEO Audit + Strategy",
         description: "Content audit + keyword roadmap to rank smarter",
         span: 1,
         sticker: "/images/services/stickers/Glossy 3D SEO Magnifying Glass.png",
+        hoverBgColor: "rgb(255, 248, 240)",
       },
       {
         title: "Reels & Shorts",
@@ -194,26 +198,27 @@ export const authorityBuildingData: AuthorityBuildingData = {
           "Instagram Reels, YouTube Shorts, LinkedIn snippets built for virality",
         span: 1,
         sticker: "/images/services/stickers/Glossy 3D Clapperboard Play Icon.png",
+        hoverBgColor: "rgb(227, 244, 255)",
       },
     ],
   },
   unlock: {
     headingPart1: "What Authority",
     headingPart2: "Branding",
-    headingHighlight: "Unlocks",
+    headingHighlight: "Delivers",
     subtitle:
-      "A comprehensive solution giving you everything needed to build category leadership, from positioning to distribution.",
+      "Clear positioning and consistent publishing that earn buyer trust before you ever get on a call.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [
-      { id: "1", title: "Competitive edge in your category" },
-      { id: "2", title: "Competitive advantage in your category" },
-      { id: "3", title: "Faster go-to-market execution" },
-      { id: "4", title: "Real-time performance insights" },
-      { id: "5", title: "Lower cost per acquisition" },
-      { id: "6", title: "Better quality leads" },
-      { id: "7", title: "Stronger market presence" },
-      { id: "8", title: "Higher ad ROI" },
+      { id: "1", title: "Inbound speaking and podcast invites" },
+      { id: "2", title: "Warm investor and partner introductions" },
+      { id: "3", title: "Higher credibility with enterprise buyers" },
+      { id: "4", title: "Shorter sales cycles from warm leads" },
+      { id: "5", title: "Consistent voice across LinkedIn and X" },
+      { id: "6", title: "Third-party press coverage that lasts" },
+      { id: "7", title: "Stronger inbound hiring pull" },
+      { id: "8", title: "Long-term founder reputation" },
     ],
   },
   stats: [

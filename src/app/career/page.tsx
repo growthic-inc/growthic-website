@@ -4,10 +4,10 @@ import CareerPerks from "@/components/career/CareerPerks";
 import CareerCulture from "@/components/career/CareerCulture";
 import CareerOpenings from "@/components/career/CareerOpenings";
 import CareerOpenApplication from "@/components/career/CareerOpenApplication";
-import CareerTeamOrbit from "@/components/career/CareerTeamOrbit";
 import CtaBanner from "@/components/CtaBanner";
-import { getJobOpenings } from "@/lib/wordpress";
-import { buildPageMetadata } from "@/lib/seo";
+import StructuredData from "@/components/seo/StructuredData";
+import { getCareerHeroImages, getJobOpenings } from "@/lib/wordpress";
+import { buildPageMetadata, getCollectionPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
   title: "Careers at Growthic",
@@ -17,12 +17,28 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function CareerPage() {
-  const jobs = await getJobOpenings();
+  const [jobs, heroImages] = await Promise.all([
+    getJobOpenings(),
+    getCareerHeroImages(),
+  ]);
 
   return (
     <div className="bg-white min-h-screen">
+      <StructuredData
+        data={getCollectionPageJsonLd({
+          path: "/career",
+          name: "Careers at Growthic",
+          description:
+            "Join our high-agency team of brand architects, writers, designers, and growth engineers building category leaders.",
+          items: jobs.map((job) => ({
+            name: job.title,
+            description: `${job.category} (${job.experience})`,
+            path: `/career/${job.id}`,
+          })),
+        })}
+      />
       {/* 1. Hero Section: Sky Atmosphere Gradient & Headline */}
-      <CareerHero />
+      <CareerHero initialImages={heroImages} />
 
       {/* 2. Perks & Benefits: 'The Little Big Things' 2x2 Grid */}
       <CareerPerks />
@@ -36,10 +52,7 @@ export default async function CareerPage() {
       {/* 5. Open Application Callout */}
       <CareerOpenApplication />
 
-      {/* 6. Team Orbit Showcase: Concentric Rings & Member Avatars */}
-      <CareerTeamOrbit />
-
-      {/* 7. Site-wide Reusable CTA Banner */}
+      {/* 6. Site-wide Reusable CTA Banner */}
       <CtaBanner />
     </div>
   );

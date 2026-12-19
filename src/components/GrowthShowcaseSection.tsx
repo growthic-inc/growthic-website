@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import React, { useRef, useState, useEffect } from "react";
+import { motion, useScroll, useTransform, useInView, animate } from "framer-motion";
 
 const logos = [
   { id: "celio", src: "https://framerusercontent.com/images/Dzn4ewhT6jzw3eJEuHFcMXX4Po.png?width=1080&height=1080", alt: "celio*" },
@@ -19,6 +19,12 @@ const linesData = [
   { words: ["Growthic", "fixes", "that."], isBlue: false },
   { words: ["We", "don’t", "just", "post", "content,"], isBlue: true },
   { words: ["we", "build", "growth", "systems."], isBlue: true },
+];
+
+const showcaseMetrics = [
+  { target: 150, prefix: "", suffix: "M+", label: "Total Audience Reached", decimals: 0 },
+  { target: 2.2, prefix: "", suffix: "M+", label: "Followers Built Organically", decimals: 1 },
+  { target: 200, prefix: "", suffix: "+", label: "Brands & Leaders Scaled", decimals: 0 },
 ];
 
 function WordScrub({
@@ -51,28 +57,80 @@ function WordScrub({
   );
 }
 
+// One-shot viewport count-up: animates cleanly from 0 to target once in view, then stops permanently
+function CountUpNumber({
+  target,
+  prefix = "",
+  suffix = "",
+  decimals = 0,
+  trigger,
+}: {
+  target: number;
+  prefix?: string;
+  suffix?: string;
+  decimals?: number;
+  trigger: boolean;
+}) {
+  const [val, setVal] = useState(0);
+
+  useEffect(() => {
+    if (!trigger) return;
+
+    const controls = animate(0, target, {
+      duration: 1.4,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) =>
+        setVal(
+          decimals > 0
+            ? Number(latest.toFixed(decimals))
+            : Math.round(latest)
+        ),
+    });
+
+    return () => controls.stop();
+  }, [trigger, target, decimals]);
+
+  const formatted = decimals > 0 ? val.toFixed(decimals) : String(val);
+
+  return (
+    <span className="tabular-nums font-medium tracking-tight text-[#111111]">
+      {prefix}
+      {formatted}
+      {suffix}
+    </span>
+  );
+}
+
 export default function GrowthShowcaseSection() {
   const headingContainerRef = useRef<HTMLDivElement>(null);
+  const metricsRef = useRef<HTMLDivElement>(null);
 
-  // Heading scroll-scrub progress
+  // 1. Heading scroll-scrub progress
   const { scrollYProgress: headingProgress } = useScroll({
     target: headingContainerRef,
     offset: ["start 0.85", "center 0.35"],
+  });
+
+  // 2. Trigger count-up once when the metrics enter the viewport
+  const metricsInView = useInView(metricsRef, {
+    once: true,
+    amount: 0.4,
   });
 
   // Calculate total words for smooth progressive scrub across all 6 lines
   const totalWords = linesData.reduce((acc, line) => acc + line.words.length, 0);
 
   return (
-    <section className="bg-white pt-16 pb-28 sm:pb-36 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* 1. Client Logos Infinite Marquee with Larger Logos */}
-        <div className="relative w-full overflow-hidden mb-24 select-none">
-          <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+    <section className="bg-white pt-8 sm:pt-12 pb-20 sm:pb-24 overflow-hidden">
+      <div className="w-full px-5 sm:px-10">
+        <div className="max-w-[1200px] mx-auto">
+        {/* 1. Client Logos Infinite Marquee */}
+        <div className="relative w-full overflow-hidden mb-16 sm:mb-24 select-none">
+          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
           <motion.div
-            className="flex items-center gap-20 sm:gap-28 w-max py-2"
+            className="flex items-center gap-14 sm:gap-28 w-max py-2"
             animate={{ x: ["0%", "-50%"] }}
             transition={{
               duration: 28,
@@ -85,15 +143,18 @@ export default function GrowthShowcaseSection() {
                 <img
                   src={logo.src}
                   alt={logo.alt}
-                  className="h-16 sm:h-20 md:h-[92px] w-auto max-w-[200px] sm:max-w-[270px] object-contain opacity-90 hover:opacity-100 transition-all duration-200"
+                  className="h-14 sm:h-20 md:h-[92px] w-auto max-w-[180px] sm:max-w-[270px] object-contain opacity-90 hover:opacity-100 transition-all duration-200"
                 />
               </div>
             ))}
           </motion.div>
         </div>
 
-        {/* 2. Scroll-Scrub Reveal Heading spread horizontally into exactly 6 lines */}
-        <div ref={headingContainerRef} className="max-w-5xl lg:max-w-[1060px] mx-auto text-center mb-24 px-4 sm:px-6">
+        {/* 2. Scroll-Scrub Reveal Heading spread horizontally into 6 lines */}
+        <div
+          ref={headingContainerRef}
+          className="max-w-5xl lg:max-w-[1060px] mx-auto text-center mb-12 sm:mb-14 px-2 sm:px-6"
+        >
           <h2
             dir="auto"
             className="text-[28px] sm:text-[38px] md:text-[44px] lg:text-[47px] font-medium leading-[1.24] tracking-[-0.02em] font-geist text-center select-none"
@@ -120,6 +181,30 @@ export default function GrowthShowcaseSection() {
               ));
             })()}
           </h2>
+        </div>
+
+        {/* 3. One-Shot Count-Up Metrics directly below statement */}
+        <div
+          ref={metricsRef}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 max-w-4xl mx-auto text-center"
+        >
+          {showcaseMetrics.map((metric) => (
+            <div key={metric.label} className="space-y-1.5">
+              <div className="text-4xl sm:text-5xl font-medium tracking-tight text-[#111111]">
+                <CountUpNumber
+                  trigger={metricsInView}
+                  target={metric.target}
+                  prefix={metric.prefix}
+                  suffix={metric.suffix}
+                  decimals={metric.decimals}
+                />
+              </div>
+              <div className="text-sm sm:text-[15px] text-[#757575] font-normal">
+                {metric.label}
+              </div>
+            </div>
+          ))}
+        </div>
         </div>
       </div>
     </section>

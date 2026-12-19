@@ -36,7 +36,7 @@ const values: ValueItem[] = [
 export default function ValuesGrid() {
   return (
     <section className="relative w-full pt-20 sm:pt-24 pb-28 sm:pb-36 lg:pb-[147px] bg-white">
-      <div className="max-w-[1200px] mx-auto px-6 sm:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
           <motion.h2
@@ -64,12 +64,17 @@ export default function ValuesGrid() {
           {values.map((item, idx) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: idx * 0.1 }}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
-              className="flex flex-col justify-between p-6 sm:p-7 rounded-[24px] bg-[#F0F9FF] border-[4px] border-[#D6EFFF] min-h-[250px] transition-shadow duration-300 hover:shadow-lg"
+              initial={{ opacity: 0, scale: 0.85 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                type: "spring",
+                duration: 0.7,
+                bounce: 0.1,
+                delay: 0.1 + idx * 0.1,
+              }}
+              whileHover={{ y: -4, scale: 1.01, transition: { duration: 0.2 } }}
+              className="flex flex-col justify-between p-6 sm:p-7 rounded-[24px] bg-[#F0F9FF] hover:bg-[#E7F5FF] border-[4px] border-[#D6EFFF] min-h-[250px] transition-[box-shadow,background-color] duration-300 hover:shadow-lg"
             >
               {/* Icon Container */}
               <div className="w-11 h-11 rounded-xl bg-white shadow-sm flex items-center justify-center shrink-0">

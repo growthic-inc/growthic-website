@@ -1,14 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import RollingText from "@/components/ui/RollingText";
 
 export default function JoinCultureCta() {
+  const [isHovered, setIsHovered] = useState(false);
   return (
     <section className="relative w-full pt-6 sm:pt-8 pb-0 bg-white">
-      <div className="max-w-[1200px] mx-auto px-4">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
           <motion.h2
@@ -31,7 +33,7 @@ export default function JoinCultureCta() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-5 text-base sm:text-lg text-neutral-600 font-normal leading-relaxed"
           >
-            Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.
+            We are always looking for sharp writers, designers, editors, and strategists who care deeply about craft and ownership.
           </motion.p>
         </div>
 
@@ -53,9 +55,11 @@ export default function JoinCultureCta() {
           <div className="absolute bottom-6 right-4 sm:bottom-8 sm:right-8 z-20">
             <Link
               href="/career"
-              className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/95 hover:bg-white text-neutral-900 font-medium text-sm sm:text-base shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-neutral-200/80 backdrop-blur-md transition-all duration-300 hover:shadow-2xl hover:scale-105 active:scale-95 group"
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={() => setIsHovered(false)}
+              className="inline-flex items-center gap-2.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full bg-white/95 hover:bg-white hover:opacity-90 text-neutral-900 font-medium text-sm sm:text-base shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-neutral-200/80 backdrop-blur-md transition-all duration-300 hover:shadow-2xl active:scale-95 group"
             >
-              <span>Explore Open Roles</span>
+              <RollingText text="Explore Open Roles" isHovered={isHovered} />
               <ArrowUpRight className="w-4 h-4 text-[#1A46EF] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>

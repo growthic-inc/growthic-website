@@ -1,8 +1,11 @@
 import React from "react";
+import { cookies, draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { getCaseStudies, getCaseStudyBySlug } from "@/lib/wordpress";
-import { buildPageMetadata } from "@/lib/seo";
+import { buildPageMetadata, getCaseStudyJsonLd } from "@/lib/seo";
+import StructuredData from "@/components/seo/StructuredData";
+import DraftPreviewBanner from "@/components/seo/DraftPreviewBanner";
 import CaseStudyHero from "@/components/case-study/modular/CaseStudyHero";
 import CaseStudyLegacyBar from "@/components/case-study/modular/CaseStudyLegacyBar";
 import CaseStudyChallengeObjective from "@/components/case-study/modular/CaseStudyChallengeObjective";
@@ -29,13 +32,22 @@ export async function generateStaticParams() {
   return Array.from(slugs).map((slug) => ({ slug }));
 }
 
+async function resolveCaseStudy(slug: string) {
+  const { isEnabled: isDraft } = await draftMode();
+  const draftId = isDraft
+    ? (await cookies()).get("growthic_draft_id")?.value
+    : undefined;
+  const cs = await getCaseStudyBySlug(slug, { draft: isDraft, draftId });
+  return { cs, isDraft };
+}
+
 export async function generateMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const cs = await getCaseStudyBySlug(slug);
+  const { cs, isDraft } = await resolveCaseStudy(slug);
 
   if (!cs) {
     return { title: "Case Study | Growthic" };
@@ -56,7 +68,7 @@ export async function generateMetadata({
     path: `/case-studies/${slug}`,
     image,
     type: "article",
-    noindex: cs.noindex,
+    noindex: isDraft || cs.noindex,
   });
 }
 
@@ -66,14 +78,34 @@ export default async function CaseStudyDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const cs = await getCaseStudyBySlug(slug);
+  const { cs, isDraft } = await resolveCaseStudy(slug);
 
   if (!cs) {
     notFound();
   }
 
+  const schemaDescription =
+    cs.seoDescription ||
+    cs.subtitle ||
+    cs.challenge ||
+    `Explore how Growthic drove measurable impact (${cs.metrics}) for ${cs.clientName || cs.title}.`;
+  const schemaImage =
+    cs.seoImage ||
+    (cs.image && cs.image.startsWith("http") ? cs.image : undefined);
+
   return (
-    <article className="min-h-screen bg-white text-[#121218] overflow-x-hidden">
+    <article className="min-h-screen bg-white text-[#121218] overflow-x-clip">
+      <StructuredData
+        data={getCaseStudyJsonLd({
+          slug,
+          title: cs.seoTitle || `${cs.clientCompany || cs.title} Case Study`,
+          description: schemaDescription,
+          image: schemaImage,
+          clientName: cs.clientCompany || cs.clientName || cs.title,
+          category: cs.category,
+          year: cs.year,
+        })}
+      />
       {/* 1. Hero Section */}
       <CaseStudyHero cs={cs} />
 
@@ -103,7 +135,7 @@ export default async function CaseStudyDetailPage({
 
       {/* Standalone Testimonial Quote (if provided) */}
       {cs.testimonialQuote && !cs.socialComments && (
-        <section className="py-12 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+        <section className="py-12 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           <div className="p-8 sm:p-10 rounded-3xl bg-neutral-950 text-white relative overflow-hidden">
             <Quote className="w-12 h-12 text-[#2E5EF0] opacity-30 absolute top-6 right-6" />
             <p className="text-lg sm:text-xl font-medium leading-relaxed italic text-neutral-100 max-w-3xl">
@@ -139,6 +171,7 @@ export default async function CaseStudyDetailPage({
       <div className="pt-8">
         <CtaBanner />
       </div>
+      {isDraft && <DraftPreviewBanner redirectPath={`/case-studies/${slug}`} />}
     </article>
   );
 }

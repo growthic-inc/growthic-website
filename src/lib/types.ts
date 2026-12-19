@@ -8,6 +8,34 @@ export interface MetricItem {
   label: string;
 }
 
+export interface ServiceLineRef {
+  id: number;
+  slug: string;
+  name: string;
+}
+
+export interface ServiceShowcaseItem {
+  id: number;
+  slug: string;
+  name: string;
+  description?: string;
+  pinnedIds: number[];
+  seoTitle?: string;
+  seoDescription?: string;
+  seoImage?: string;
+  aeoSummary?: string;
+  faqs?: FaqItem[];
+}
+
+export interface ServiceCaseStudyCard {
+  title: string;
+  description: string;
+  metric: string;
+  metricLabel: string;
+  image: string;
+  href: string;
+}
+
 export interface ServiceItem {
   id: string;
   number: string;
@@ -82,6 +110,7 @@ export interface CaseStudyItem {
   subtitle?: string;
   category: string;
   categories?: string[];
+  serviceLines?: ServiceLineRef[];
   image: string;
   metrics: string;
   heroMetricLabel?: string;

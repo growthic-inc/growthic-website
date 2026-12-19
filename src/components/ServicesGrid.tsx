@@ -34,7 +34,7 @@ export default function ServicesGrid() {
 
   return (
     <section className="py-24 bg-white border-t border-neutral-100" id="services">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
           <div className="space-y-3">
             <div className="flex items-center gap-2">

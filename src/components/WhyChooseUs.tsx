@@ -1,12 +1,21 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Magnetic from "@/components/Magnetic";
 
 export default function WhyChooseUs() {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [isMdUp, setIsMdUp] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsMdUp(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
 
   // Track scroll position across the section
   const { scrollYProgress } = useScroll({
@@ -21,18 +30,17 @@ export default function WhyChooseUs() {
   });
 
   // Vertical rise animation for cards as user scrolls down
-  // In screenshots 1->2->3, cards emerge from the bottom of the viewport upwards
-  const cardsY = useTransform(smoothProgress, [0, 1], [220, 0]);
-  const cardsOpacity = useTransform(smoothProgress, [0, 0.3, 1], [0.1, 0.8, 1]);
+  // Disabled horizontal spread on mobile (<768px) where cards are stacked 1-per-row
+  const cardsY = useTransform(smoothProgress, [0, 1], [120, 0]);
+  const cardsOpacity = useTransform(smoothProgress, [0, 0.3, 1], [0.25, 0.85, 1]);
 
-  // Framer spring animation configuration: damping 100, stiffness 300, duration 0.3
-  // Card 1 shifts in from x: 410 -> 0; Card 3 shifts in from x: -411 -> 0
-  const card1X = useTransform(smoothProgress, [0.1, 0.95], [380, 0]);
-  const card3X = useTransform(smoothProgress, [0.1, 0.95], [-380, 0]);
+  // Desktop 3-column converge animation: Card 1 shifts in from x: 380 -> 0; Card 3 shifts in from x: -380 -> 0
+  const card1X = useTransform(smoothProgress, [0.1, 0.95], [isMdUp ? 380 : 0, 0]);
+  const card3X = useTransform(smoothProgress, [0.1, 0.95], [isMdUp ? -380 : 0, 0]);
 
   return (
     <section id="why-choose-us-section" ref={sectionRef} className="relative bg-white pt-24 pb-36 overflow-hidden">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Header row: Badge + Title on Left, Learn More button on Right */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-8">
           <div className="space-y-4 max-w-[530px]">

@@ -1,6 +1,9 @@
 import {
   BlogPost,
   ServiceItem,
+  ServiceLineRef,
+  ServiceShowcaseItem,
+  ServiceCaseStudyCard,
   CaseStudyItem,
   TestimonialItem,
   FaqItem,
@@ -26,6 +29,56 @@ const RAW_WP_URL =
 
 // Normalize URL (strip trailing slashes and /wp-json)
 const WP_BASE_URL = RAW_WP_URL.replace(/\/wp-json\/?$/, "").replace(/\/$/, "");
+const WP_PREVIEW_SECRET =
+  process.env.WORDPRESS_PREVIEW_SECRET || "growthic_secure_reval_token_2026";
+
+function mapWordPressBlogPost(post: any): BlogPost {
+  return {
+    id: String(post.id),
+    title: post.title?.rendered || "Untitled",
+    slug: post.slug || String(post.id),
+    excerpt: post.excerpt?.rendered?.replace(/<[^>]+>/g, "").trim() || "",
+    content: post.content?.rendered || "",
+    coverImage:
+      post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+      "https://framerusercontent.com/images/l3Izv6WZLn9zodZjq0rIFfkkZA.png?width=1264&height=679",
+    author: post._embedded?.author?.[0]?.name || "Growthic Team",
+    date: new Date(post.date || Date.now()).toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+    }),
+    readTime: "5 min read",
+    category: "Insights",
+    yoast: post.yoast_head_json || null,
+  };
+}
+
+async function fetchWordPressDraftPreview(
+  type: "post" | "case-studies",
+  identifier: { slug?: string; id?: string }
+): Promise<any | null> {
+  if (!WP_BASE_URL) return null;
+
+  try {
+    const params = new URLSearchParams({
+      secret: WP_PREVIEW_SECRET,
+      type,
+    });
+    if (identifier.id) params.set("id", identifier.id);
+    if (identifier.slug) params.set("slug", identifier.slug);
+
+    const res = await fetch(
+      `${WP_BASE_URL}/wp-json/growthic/v1/preview?${params.toString()}`,
+      { cache: "no-store" }
+    );
+    if (!res.ok) return null;
+    return await res.json();
+  } catch (err) {
+    console.warn(`WordPress draft preview fetch failed (${type}):`, err);
+    return null;
+  }
+}
 
 /**
  * 1. Blog Posts Fetcher
@@ -41,32 +94,27 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
     const posts = await res.json();
     if (!Array.isArray(posts) || posts.length === 0) return blogPostsData;
 
-    return posts.map((post: any) => ({
-      id: String(post.id),
-      title: post.title?.rendered || "Untitled",
-      slug: post.slug,
-      excerpt: post.excerpt?.rendered?.replace(/<[^>]+>/g, "").trim() || "",
-      content: post.content?.rendered || "",
-      coverImage:
-        post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-        "https://framerusercontent.com/images/l3Izv6WZLn9zodZjq0rIFfkkZA.png?width=1264&height=679",
-      author: post._embedded?.author?.[0]?.name || "Growthic Team",
-      date: new Date(post.date).toLocaleDateString("en-US", {
-        month: "short",
-        day: "numeric",
-        year: "numeric",
-      }),
-      readTime: "5 min read",
-      category: "Insights",
-      yoast: post.yoast_head_json || null,
-    }));
+    return posts.map(mapWordPressBlogPost);
   } catch (err) {
     console.warn("WordPress getBlogPosts fetch failed, using fallback:", err);
     return blogPostsData;
   }
 }
 
-export async function getBlogPostBySlug(slug: string): Promise<BlogPost | null> {
+export async function getBlogPostBySlug(
+  slug: string,
+  options?: { draft?: boolean; draftId?: string }
+): Promise<BlogPost | null> {
+  if (options?.draft) {
+    const draftItem = await fetchWordPressDraftPreview("post", {
+      slug,
+      id: options.draftId,
+    });
+    if (draftItem) {
+      return mapWordPressBlogPost(draftItem);
+    }
+  }
+
   const posts = await getBlogPosts();
   return posts.find((p) => p.slug === slug) || null;
 }
@@ -207,6 +255,36 @@ function cleanCaseStudyContent(rawHtml: string): string {
   return cleaned.trim();
 }
 
+function extractServiceLines(item: any): ServiceLineRef[] {
+  if (Array.isArray(item?.service_lines)) {
+    return item.service_lines
+      .filter((t: any) => t && t.slug)
+      .map((t: any) => ({
+        id: Number(t.id) || 0,
+        slug: String(t.slug),
+        name: String(t.name || t.slug),
+      }));
+  }
+
+  const embeddedTerms = item?._embedded?.["wp:term"];
+  if (!Array.isArray(embeddedTerms)) return [];
+
+  const matched: ServiceLineRef[] = [];
+  for (const group of embeddedTerms) {
+    if (!Array.isArray(group)) continue;
+    for (const term of group) {
+      if (term?.taxonomy === "service_line" && term?.slug) {
+        matched.push({
+          id: Number(term.id) || 0,
+          slug: String(term.slug),
+          name: String(term.name || term.slug),
+        });
+      }
+    }
+  }
+  return matched;
+}
+
 function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseStudyItem {
   const acf = item.acf || {};
 
@@ -315,6 +393,7 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
     headline,
     subtitle: acf.subtitle || acf.category || acf.client_name || "Growth Story",
     category: acf.category || "Client Success",
+    serviceLines: extractServiceLines(item),
     year: acf.year || "2026",
     image: showcaseImage,
     metrics: acf.hero_metric || "+150% Growth",
@@ -362,10 +441,14 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
   if (!WP_BASE_URL) return [];
 
   try {
+    const isDev = process.env.NODE_ENV === "development";
+    const cacheQuery = isDev ? `&_t=${Date.now()}` : "";
+    const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
+      ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
+      : { next: { revalidate: 60, tags: ["case-studies"] } };
+
     const [res, mediaMap] = await Promise.all([
-      fetch(`${WP_BASE_URL}/wp-json/wp/v2/case-studies?_embed&per_page=20`, {
-        next: { revalidate: 60, tags: ["case-studies"] },
-      }),
+      fetch(`${WP_BASE_URL}/wp-json/wp/v2/case-studies?_embed&per_page=100${cacheQuery}`, fetchInit),
       getMediaMap(),
     ]);
 
@@ -380,7 +463,178 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
   }
 }
 
-export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyItem | null> {
+/**
+ * 3b. Service Line Showcase Config & Case Study Resolver (Curated Pins -> Service Line Taxonomy -> Legacy Category Bridge -> Fallback)
+ */
+export async function getServiceShowcaseConfig(): Promise<ServiceShowcaseItem[]> {
+  if (!WP_BASE_URL) return [];
+
+  try {
+    const isDev = process.env.NODE_ENV === "development";
+    const cacheQuery = isDev ? `?_t=${Date.now()}` : "";
+    const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
+      ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
+      : { next: { revalidate: 60, tags: ["services", "case-studies"] } };
+
+    const res = await fetch(
+      `${WP_BASE_URL}/wp-json/growthic/v1/service-case-studies${cacheQuery}`,
+      fetchInit
+    );
+    if (!res.ok) return [];
+    const data = await res.json();
+    if (!Array.isArray(data?.services)) return [];
+
+    return data.services.map((s: any) => ({
+      id: Number(s.id) || 0,
+      slug: String(s.slug || ""),
+      name: String(s.name || ""),
+      description: s.description ? String(s.description) : undefined,
+      pinnedIds: Array.isArray(s.pinnedIds)
+        ? s.pinnedIds.map((id: any) => Number(id)).filter((id: number) => id > 0)
+        : [],
+      seoTitle: s.seoTitle ? String(s.seoTitle) : undefined,
+      seoDescription: s.seoDescription ? String(s.seoDescription) : undefined,
+      seoImage: s.seoImage ? String(s.seoImage) : undefined,
+      aeoSummary: s.aeoSummary ? String(s.aeoSummary) : undefined,
+      faqs: Array.isArray(s.faqs)
+        ? s.faqs
+            .filter((f: any) => f && f.question && f.answer)
+            .map((f: any) => ({
+              question: String(f.question),
+              answer: String(f.answer),
+            }))
+        : [],
+    }));
+  } catch (err) {
+    console.warn("WordPress getServiceShowcaseConfig failed:", err);
+    return [];
+  }
+}
+
+export async function getServiceSeoConfig(
+  serviceSlug: string
+): Promise<ServiceShowcaseItem | null> {
+  const normalizedSlug = serviceSlug.replace(/-2$/, "").toLowerCase();
+  const config = await getServiceShowcaseConfig();
+  return (
+    config.find((item) => item.slug.toLowerCase() === normalizedSlug) || null
+  );
+}
+
+function toServiceCaseStudyCard(cs: CaseStudyItem): ServiceCaseStudyCard {
+  const title = cs.clientCompany || cs.clientName || cs.title || "Case Study";
+  const description =
+    cs.subtitle && cs.subtitle !== cs.category
+      ? cs.subtitle
+      : cs.headline || cs.subtitle || "Measured client growth outcome.";
+
+  return {
+    title,
+    description,
+    metric: cs.metrics || "+150%",
+    metricLabel: cs.heroMetricLabel || "Primary Business Impact",
+    image: cs.image,
+    href: `/case-studies/${cs.slug || cs.id}`,
+  };
+}
+
+function matchesLegacyCategory(cs: CaseStudyItem, normalizedSlug: string): boolean {
+  const haystack = `${cs.category || ""}`.toLowerCase();
+  if (!haystack) return false;
+  const words = normalizedSlug.split("-").filter((w) => w.length > 2);
+  return words.length > 0 && words.every((w) => haystack.includes(w));
+}
+
+export async function getCaseStudiesForService(
+  serviceSlug: string,
+  options?: {
+    limit?: number;
+    fallbackItems?: ServiceCaseStudyCard[];
+  }
+): Promise<ServiceCaseStudyCard[]> {
+  const limit = options?.limit ?? 2;
+  const fallbackItems = options?.fallbackItems ?? [];
+  const normalizedSlug = serviceSlug.replace(/-2$/, "").toLowerCase();
+
+  const [allStudies, showcaseConfig] = await Promise.all([
+    getCaseStudies(),
+    getServiceShowcaseConfig(),
+  ]);
+
+  // Safeguard: never expose unlisted (seo_noindex) studies on public service pages
+  const publicStudies = allStudies.filter((cs) => !cs.noindex);
+  if (publicStudies.length === 0) {
+    return fallbackItems.slice(0, limit);
+  }
+
+  const byId = new Map<string, CaseStudyItem>(
+    publicStudies.map((cs) => [String(cs.id), cs])
+  );
+  const selected: CaseStudyItem[] = [];
+  const seenIds = new Set<string>();
+
+  const pushUnique = (cs?: CaseStudyItem) => {
+    if (!cs || seenIds.has(String(cs.id)) || selected.length >= limit) return;
+    seenIds.add(String(cs.id));
+    selected.push(cs);
+  };
+
+  // 1. Curated Pinned Case Studies for this Service Line (in exact WP drag-drop order)
+  const serviceConfig = showcaseConfig.find(
+    (s) => s.slug.toLowerCase() === normalizedSlug
+  );
+  if (serviceConfig?.pinnedIds?.length) {
+    for (const pinnedId of serviceConfig.pinnedIds) {
+      pushUnique(byId.get(String(pinnedId)));
+    }
+  }
+
+  // 2. Auto-fill from Case Studies tagged with this Service Line taxonomy
+  for (const cs of publicStudies) {
+    if (selected.length >= limit) break;
+    const hasServiceLine = cs.serviceLines?.some(
+      (line) => line.slug.toLowerCase() === normalizedSlug
+    );
+    if (hasServiceLine) {
+      pushUnique(cs);
+    }
+  }
+
+  // 3. Transition compatibility bridge: match legacy free-text category if nothing pinned/tagged yet
+  if (selected.length === 0) {
+    for (const cs of publicStudies) {
+      if (selected.length >= limit) break;
+      if (matchesLegacyCategory(cs, normalizedSlug)) {
+        pushUnique(cs);
+      }
+    }
+  }
+
+  // 4. Fallback only when WordPress has no matching studies for this service yet
+  if (selected.length === 0) {
+    return fallbackItems.slice(0, limit);
+  }
+
+  return selected.map(toServiceCaseStudyCard);
+}
+
+export async function getCaseStudyBySlug(
+  slug: string,
+  options?: { draft?: boolean; draftId?: string }
+): Promise<CaseStudyItem | null> {
+  if (options?.draft) {
+    const [draftItem, mediaMap] = await Promise.all([
+      fetchWordPressDraftPreview("case-studies", {
+        slug,
+        id: options.draftId,
+      }),
+      getMediaMap(),
+    ]);
+    if (draftItem) {
+      return mapWordPressCaseStudy(draftItem, mediaMap);
+    }
+  }
+
   const all = await getCaseStudies();
   const normalized = decodeURIComponent(slug).toLowerCase().trim();
 
@@ -403,6 +657,7 @@ export async function getCaseStudyBySlug(slug: string): Promise<CaseStudyItem | 
         }),
         getMediaMap(),
       ]);
+      if (!res.ok) return null;
       const data = await res.json();
       if (Array.isArray(data) && data.length > 0) {
         return mapWordPressCaseStudy(data[0], mediaMap);
@@ -525,4 +780,33 @@ export async function getJobOpenings(): Promise<JobPosting[]> {
 export async function getJobBySlug(slug: string): Promise<JobPosting | null> {
   const jobs = await getJobOpenings();
   return jobs.find((j) => j.id === slug) || null;
+}
+
+/**
+ * 7. Career Hero Hover Trail Gallery Fetcher
+ */
+export async function getCareerHeroImages(): Promise<string[]> {
+  if (!WP_BASE_URL) return [];
+
+  try {
+    const isDev = process.env.NODE_ENV === "development";
+    const cacheBuster = `_t=${Date.now()}`;
+    const endpoint = `${WP_BASE_URL}/wp-json/growthic/v1/career-gallery?${cacheBuster}`;
+    const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
+      ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
+      : { next: { revalidate: 60, tags: ["career-gallery"] } };
+
+    const res = await fetch(endpoint, fetchInit);
+    if (!res.ok) return [];
+    const data = await res.json();
+    const urls = Array.isArray(data?.images)
+      ? data.images
+          .map((img: any) => (typeof img === "string" ? img : img?.url || ""))
+          .filter((u: string) => Boolean(u && u.trim()))
+      : [];
+    return urls;
+  } catch (err) {
+    console.warn("WordPress getCareerHeroImages fetch failed, using fallback:", err);
+    return [];
+  }
 }

@@ -25,7 +25,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
   {
     number: "01",
     title: "Authority Building",
-    link: "/services-main-page/authority-building",
+    link: "/services/authority-building",
     category: "Strategy",
     status: "Brand Strategy",
     description:
@@ -44,7 +44,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
   {
     number: "02",
     title: "Digital Presence",
-    link: "/services-main-page/digital-presence-2",
+    link: "/services/digital-presence",
     category: "Digital",
     status: "Digital Experience",
     description:
@@ -58,7 +58,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
   {
     number: "03",
     title: "Content Engine",
-    link: "/services-main-page/content-engine",
+    link: "/services/content-engine",
     category: "Creative",
     status: "Content Production",
     description:
@@ -77,7 +77,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
   {
     number: "04",
     title: "Demand Acceleration",
-    link: "/services-main-page/demand-acceleration",
+    link: "/services/demand-acceleration",
     category: "Growth",
     status: "Performance Marketing",
     description:
@@ -96,7 +96,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
   {
     number: "05",
     title: "Employer Branding",
-    link: "/services-main-page/employer-branding",
+    link: "/services/employer-branding",
     category: "Strategy",
     status: "Brand Communication",
     description:

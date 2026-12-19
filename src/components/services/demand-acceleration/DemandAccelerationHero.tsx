@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform } from "framer-motion";
 import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
 
 export default function DemandAccelerationHero() {
@@ -15,6 +15,14 @@ export default function DemandAccelerationHero() {
     hookParagraph,
     categoryPills,
   } = demandAccelerationData;
+
+  const stageRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: stageRef,
+    offset: ["start end", "end start"],
+  });
+  const phoneParallaxY = useTransform(scrollYProgress, [0, 1], [16, -24]);
+  const badgeParallaxY = useTransform(scrollYProgress, [0, 1], [10, -18]);
 
   // Responsive scale factor calculation for mobile/small screens so 946px stage scales smoothly
   const [stageScale, setStageScale] = useState(1);
@@ -100,7 +108,7 @@ export default function DemandAccelerationHero() {
         <motion.h1
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
           className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.1em] text-[#2E5EF0]"
         >
           {title}
@@ -108,9 +116,9 @@ export default function DemandAccelerationHero() {
 
         {/* Subtitle: 18px line-height 150% */}
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ type: "spring", bounce: 0, delay: 0.6, duration: 1 }}
           className="font-geist text-base sm:text-[18px] text-[#0A0A0A]/85 max-w-[620px] leading-[150%] mt-2"
         >
           {subtitle}
@@ -118,7 +126,10 @@ export default function DemandAccelerationHero() {
       </div>
 
       {/* 2. Video + Ticker Container (.framer-ilo01m: width 1050px, gap 30px) */}
-      <div className="w-full max-w-[1050px] flex flex-col items-center justify-center gap-[30px] relative z-10 px-2 sm:px-4">
+      <div
+        ref={stageRef}
+        className="w-full max-w-[1050px] flex flex-col items-center justify-center gap-[30px] relative z-10 px-2 sm:px-4"
+      >
         {/* Responsive Stage Wrapper: Full 946x539 on desktop, cleanly scaled on mobile */}
         <div
           className="relative flex justify-center items-center"
@@ -140,13 +151,16 @@ export default function DemandAccelerationHero() {
             }}
           >
             {/* Left Angled Phone (.framer-e11f63-container) */}
-            <div
+            <motion.div
+              initial={{ opacity: 0.001, y: 20, rotate: 0 }}
+              animate={{ opacity: 1, y: 0, rotate: -8 }}
+              transition={{ type: "spring", bounce: 0.2, delay: 0.3, duration: 0.6 }}
               style={{
                 position: "absolute",
                 bottom: "-120px",
                 left: "111px",
                 zIndex: 2,
-                transform: "rotate(-8deg)",
+                y: phoneParallaxY,
                 WebkitMaskImage:
                   "linear-gradient(1deg, rgba(0,0,0,0) 33%, #000 76%)",
                 maskImage:
@@ -180,16 +194,19 @@ export default function DemandAccelerationHero() {
                   />
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Right Angled Phone (.framer-ce1hi9-container) */}
-            <div
+            <motion.div
+              initial={{ opacity: 0.001, y: 20, rotate: 0 }}
+              animate={{ opacity: 1, y: 0, rotate: 10 }}
+              transition={{ type: "spring", bounce: 0.2, delay: 0.3, duration: 0.6 }}
               style={{
                 position: "absolute",
                 bottom: "-120px",
                 left: "521px",
                 zIndex: 2,
-                transform: "rotate(10deg)",
+                y: phoneParallaxY,
                 WebkitMaskImage:
                   "linear-gradient(1deg, rgba(0,0,0,0) 33%, #000 76%)",
                 maskImage:
@@ -223,15 +240,18 @@ export default function DemandAccelerationHero() {
                   />
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Center Video Phone with Notch (.framer-1503vpb-container) */}
-            <div
+            <motion.div
+              initial={{ opacity: 0.001, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ type: "spring", bounce: 0.2, delay: 0.2, duration: 0.6 }}
               style={{
                 position: "absolute",
                 top: 0,
                 left: "50%",
-                transform: "translateX(-50%)",
+                x: "-50%",
                 zIndex: 4,
                 WebkitMaskImage:
                   "linear-gradient(rgb(0, 0, 0) 66%, rgba(0, 0, 0, 0) 88%)",
@@ -287,18 +307,19 @@ export default function DemandAccelerationHero() {
                   />
                 </div>
               </div>
-            </div>
+            </motion.div>
 
             {/* Floating Badge 1: Like Position 1 (.framer-x1pdvh-container: top 26px, left 235px) */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
+              initial={{ opacity: 0.001, y: 20, rotate: 0 }}
+              animate={{ opacity: 1, y: 0, rotate: 7 }}
+              transition={{ type: "spring", bounce: 0.2, delay: 0.4, duration: 0.4 }}
               style={{
                 position: "absolute",
                 top: "26px",
                 left: "235px",
                 zIndex: 4,
+                y: badgeParallaxY,
               }}
               className="will-change-transform select-none"
             >
@@ -346,14 +367,15 @@ export default function DemandAccelerationHero() {
 
             {/* Floating Badge 2: Reach Card (.framer-o5r6g3-container: top 29px, left 560px) */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.25 }}
+              initial={{ opacity: 0.001, y: 20, rotate: 0 }}
+              animate={{ opacity: 1, y: 0, rotate: -10 }}
+              transition={{ type: "spring", bounce: 0.2, delay: 0.4, duration: 0.4 }}
               style={{
                 position: "absolute",
                 top: "29px",
                 left: "560px",
                 zIndex: 4,
+                y: badgeParallaxY,
               }}
               className="will-change-transform select-none"
             >
@@ -467,7 +489,7 @@ export default function DemandAccelerationHero() {
       </div>
 
       {/* 3. Value Card (.framer-12vlrdw: width 1200px, max-width 1300px, padding: 60px 0 0) */}
-      <div className="w-full max-w-[1200px] px-4 sm:px-6 pt-[60px] pb-12 sm:pb-16 flex flex-col items-center justify-center relative z-10">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 pt-[60px] pb-12 sm:pb-16 flex flex-col items-center justify-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -483,10 +505,10 @@ export default function DemandAccelerationHero() {
         >
           {/* Inner Text Block (.framer-zx3ry4: gap 30px) */}
           <div className="w-full flex flex-col items-center text-center gap-[30px]">
-            {/* Heading (.framer-18r5cc7 h5: Geist 500, 30px, line-height 128%) */}
-            <h5 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[rgb(38,38,38)] leading-[128%] max-w-3xl">
+            {/* Heading (.framer-18r5cc7: Geist 500, 30px, line-height 128%) */}
+            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[rgb(38,38,38)] leading-[128%] max-w-3xl">
               {hookHeading}
-            </h5>
+            </h2>
 
             {/* Paragraph (.framer-5nkjmo p: 19px, line-height 150%) */}
             <p className="font-geist text-base sm:text-[19px] text-[#6E6E6E] max-w-4xl leading-[150%] font-normal">
@@ -496,17 +518,19 @@ export default function DemandAccelerationHero() {
             {/* 4 Category Tags (.framer-127r7mq: gap 16px) */}
             <div className="flex flex-wrap items-center justify-center gap-4 w-full">
               {categoryPills.map((pill, idx) => (
-                <span
+                <motion.span
                   key={idx}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                   style={{
                     backgroundColor: pill.bgColor,
                     borderColor: pill.borderColor,
                     color: pill.textColor,
                   }}
-                  className="px-4 py-1.5 rounded-full border text-sm font-medium transition-transform duration-200 select-none shadow-2xs hover:scale-105"
+                  className="inline-block px-4 py-1.5 rounded-full border text-sm font-medium select-none shadow-2xs cursor-default"
                 >
                   {pill.label}
-                </span>
+                </motion.span>
               ))}
             </div>
           </div>

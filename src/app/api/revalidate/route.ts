@@ -28,9 +28,18 @@ export async function POST(req: NextRequest) {
       revalidatePath(path);
     }
 
-    // Auto-refresh homepage if case-studies, testimonials, or services change
+    // Auto-refresh homepage, service pages, case studies, or career page when relevant tags change
     if (tag === "case-studies" || tag === "testimonials" || tag === "services") {
       revalidatePath("/");
+    }
+    if (tag === "case-studies" || tag === "services") {
+      revalidatePath("/services", "layout");
+      revalidatePath("/services");
+      revalidatePath("/case-studies");
+      revalidatePath("/llms.txt");
+    }
+    if (tag === "career-gallery" || tag === "jobs") {
+      revalidatePath("/career");
     }
 
     // Default revalidate core pages if neither provided

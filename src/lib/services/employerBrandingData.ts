@@ -125,7 +125,7 @@ export const employerBrandingData: EmployerBrandingData = {
     "85% Avg Retention",
     "+20K Followers Gained",
   ],
-  hookHeading: "For companies competing for talent, not just customers.",
+  hookHeading: "For companies competing for strong talent as much as customers.",
   hookParagraph1:
     "We make your company a place top talent actively wants to join, using the same personal branding, video,",
   hookParagraph2:
@@ -161,7 +161,7 @@ export const employerBrandingData: EmployerBrandingData = {
     headingHighlight: "Build",
     headingPart2: "for You",
     subtitle:
-      "Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.",
+      "Founder stories, culture proof, and distribution assets designed to attract high-agency builders before you pitch.",
     cards: [
       {
         title: "Monthly Content Calendar",
@@ -210,18 +210,18 @@ export const employerBrandingData: EmployerBrandingData = {
     headingHighlight: "delivers",
     headingPart2: "for your business",
     subtitle:
-      "A talent attraction engine turning company milestones into recruitment magnets.",
+      "Real stories from inside your team that make strong candidates want to apply before you pitch.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [
-      { id: "u-1", title: "Competitive edge in your category" },
-      { id: "u-2", title: "Competitive advantage in your category" },
-      { id: "u-3", title: "Faster go-to-market execution" },
-      { id: "u-4", title: "Real-time performance insights" },
-      { id: "u-5", title: "Lower cost per acquisition" },
-      { id: "u-6", title: "Better quality leads" },
-      { id: "u-7", title: "Stronger market presence" },
-      { id: "u-8", title: "Higher ad ROI" },
+      { id: "u-1", title: "Higher quality inbound applicants" },
+      { id: "u-2", title: "Lower recruiting and agency spend" },
+      { id: "u-3", title: "Clear picture of team culture before interviews" },
+      { id: "u-4", title: "Stronger employee advocacy on social" },
+      { id: "u-5", title: "Better offer acceptance rates" },
+      { id: "u-6", title: "Credibility for campus and lateral hiring" },
+      { id: "u-7", title: "Visible founder and team leadership" },
+      { id: "u-8", title: "Steady pipeline of passive candidates" },
     ],
   },
   stats: [

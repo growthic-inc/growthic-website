@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useState, useRef, useCallback } from "react";
+import React, { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// Combined Career culture image set including the new team & onboarding images
+// Combined Career culture image set including the team & onboarding images (fallback)
 const careerHeroImages = [
   "/images/career/team-moment-1.jpg",
   "/images/career/onboarding-4.png",
@@ -22,54 +22,81 @@ const careerHeroImages = [
 
 interface TrailItem {
   id: number;
-  x: number;
-  y: number;
+  targetX: number;
+  targetY: number;
+  glideX: number;
+  glideY: number;
   image: string;
+  startRotation: number;
   rotation: number;
   scale: number;
+  zIndex: number;
 }
 
-// Refined Smooth Image Trail Settings:
-// - Image Scale: 126 (compact square card in 120–130 range)
-// - Square 1:1 aspect ratio (126px width × 126px height)
-// - Corner radius: 8px
-// - Completely borderless outline
-// - Deliberate Trail Spacing: 208px (prevents clumping / overlapping)
-// - Lifecycle: SPAWN → FULLY VISIBLE & SHARP → SMOOTH OPACITY FADE → GONE
-// - Max Images: 12
-const CARD_SIZE = 126;
-const CORNER_RADIUS = 8;
-const TRAIL_SPACING = 208;
-const MAX_TRAIL_IMAGES = 12;
-const LIFETIME_MS = 460; // stable duration: remains sharp and fully visible before smooth fade
+const CARD_SIZE = 132;
+const CORNER_RADIUS = 12;
+const TRAIL_SPACING = 86;
+const MAX_TRAIL_IMAGES = 14;
+const LIFETIME_MS = 740;
 
-export default function CareerHero() {
+const clamp = (val: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, val));
+
+export default function CareerHero({ initialImages }: { initialImages?: string[] } = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const [trailItems, setTrailItems] = useState<TrailItem[]>([]);
   const lastSpawnPosRef = useRef<{ x: number; y: number } | null>(null);
   const imageIndexRef = useRef(0);
   const counterRef = useRef(0);
+  const timersRef = useRef<ReturnType<typeof setTimeout>[]>([]);
 
-  // Spawn an image sticker along the cursor path
+  const activeImages =
+    initialImages && initialImages.length > 0 ? initialImages : careerHeroImages;
+
+  // Preload & pre-decode all active trail images so cards appear instantaneously without network stutter
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    activeImages.forEach((src) => {
+      const preloader = new window.Image();
+      preloader.src = src;
+      if (typeof preloader.decode === "function") {
+        preloader.decode().catch(() => {});
+      }
+    });
+  }, [activeImages]);
+
+  // Clear pending lifetime timers on unmount
+  useEffect(() => {
+    return () => {
+      timersRef.current.forEach((t) => clearTimeout(t));
+      timersRef.current = [];
+    };
+  }, []);
+
+  // Spawn an inertia-driven GPU-animated sticker along the cursor path
   const spawnSticker = useCallback(
-    (spawnX: number, spawnY: number) => {
-      const nextImg =
-        careerHeroImages[imageIndexRef.current % careerHeroImages.length];
-      imageIndexRef.current =
-        (imageIndexRef.current + 1) % careerHeroImages.length;
+    (spawnX: number, spawnY: number, dx: number, dy: number) => {
+      const nextImg = activeImages[imageIndexRef.current % activeImages.length];
+      imageIndexRef.current = (imageIndexRef.current + 1) % activeImages.length;
 
-      // Controlled subtle rotation (-7° to +7°)
       const rotation = (Math.random() * 2 - 1) * 7;
-      // Controlled subtle scale variation (0.96 to 1.04)
+      const startRotation = rotation + (Math.random() * 2 - 1) * 5;
       const scale = 1 + (Math.random() * 2 - 1) * 0.04;
+      const glideX = clamp(dx * 0.32, -36, 36);
+      const glideY = clamp(dy * 0.32, -36, 36);
+      const id = counterRef.current++;
 
       const newItem: TrailItem = {
-        id: counterRef.current++,
-        x: spawnX,
-        y: spawnY,
+        id,
+        targetX: spawnX - CARD_SIZE / 2,
+        targetY: spawnY - CARD_SIZE / 2,
+        glideX,
+        glideY,
         image: nextImg,
+        startRotation,
         rotation,
         scale,
+        zIndex: id + 1,
       };
 
       setTrailItems((prev) => {
@@ -80,16 +107,15 @@ export default function CareerHero() {
         return updated;
       });
 
-      // Each image exits independently based on its own lifetime:
-      // stays fully visible & sharp -> smooth opacity fade-out
-      setTimeout(() => {
-        setTrailItems((prev) => prev.filter((item) => item.id !== newItem.id));
+      const timer = setTimeout(() => {
+        setTrailItems((prev) => prev.filter((item) => item.id !== id));
       }, LIFETIME_MS);
+      timersRef.current.push(timer);
     },
-    []
+    [activeImages]
   );
 
-  // Cursor movement handler maintaining strict ~208px spacing between images
+  // Smooth cursor trail spawner with velocity-aware inertia
   const handleMouseMove = useCallback(
     (e: React.MouseEvent<HTMLElement>) => {
       if (!sectionRef.current) return;
@@ -99,7 +125,7 @@ export default function CareerHero() {
 
       if (!lastSpawnPosRef.current) {
         lastSpawnPosRef.current = { x: currentX, y: currentY };
-        spawnSticker(currentX, currentY);
+        spawnSticker(currentX, currentY, 0, -14);
         return;
       }
 
@@ -107,19 +133,23 @@ export default function CareerHero() {
       const dy = currentY - lastSpawnPosRef.current.y;
       const dist = Math.hypot(dx, dy);
 
-      // Strict Trail Spacing: only spawn once cursor has moved 208px
       if (dist >= TRAIL_SPACING) {
         lastSpawnPosRef.current = { x: currentX, y: currentY };
-        spawnSticker(currentX, currentY);
+        spawnSticker(currentX, currentY, dx, dy);
       }
     },
     [spawnSticker]
   );
 
+  const handleMouseLeave = useCallback(() => {
+    lastSpawnPosRef.current = null;
+  }, []);
+
   return (
     <section
       ref={sectionRef}
       onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
       className="relative w-full min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-32 sm:pt-40 pb-20 overflow-hidden select-none"
       style={{
         background:
@@ -167,7 +197,7 @@ export default function CareerHero() {
         </svg>
       </div>
 
-      {/* Smooth Image Trail Overlay Layer */}
+      {/* Smooth GPU-Composited Image Trail Overlay Layer */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-[5]">
         <AnimatePresence>
           {trailItems.map((item) => (
@@ -175,55 +205,56 @@ export default function CareerHero() {
               key={item.id}
               initial={{
                 opacity: 0,
-                scale: item.scale * 0.94,
-                rotate: item.rotation,
+                x: item.targetX - item.glideX * 0.45,
+                y: item.targetY - item.glideY * 0.45,
+                scale: 0.72,
+                rotate: item.startRotation,
               }}
               animate={{
                 opacity: 1,
+                x: item.targetX,
+                y: item.targetY,
                 scale: item.scale,
                 rotate: item.rotation,
                 transition: {
                   type: "spring",
-                  stiffness: 420,
-                  damping: 26,
-                  mass: 0.3,
+                  stiffness: 220,
+                  damping: 24,
+                  mass: 0.55,
+                  opacity: { duration: 0.16, ease: "easeOut" },
                 },
               }}
               exit={{
                 opacity: 0,
+                scale: 0.78,
+                x: item.targetX + item.glideX * 0.25,
+                y: item.targetY + item.glideY * 0.25 + 14,
                 transition: {
-                  duration: 0.44,
-                  ease: [0.35, 0, 0.25, 1], // smooth, steady opacity reduction: no sudden drop, no pop
+                  duration: 0.52,
+                  ease: [0.22, 1, 0.36, 1],
                 },
               }}
               style={{
                 position: "absolute",
-                left: item.x - CARD_SIZE / 2,
-                top: item.y - CARD_SIZE / 2,
+                top: 0,
+                left: 0,
+                zIndex: item.zIndex,
                 width: `${CARD_SIZE}px`,
                 height: `${CARD_SIZE}px`,
-                aspectRatio: "1 / 1",
                 borderRadius: `${CORNER_RADIUS}px`,
                 overflow: "hidden",
-                border: "none",
-                outline: "none",
                 pointerEvents: "none",
                 boxShadow:
-                  "0 12px 28px -4px rgba(0, 0, 0, 0.18), 0 4px 10px -2px rgba(0, 0, 0, 0.08)",
-                willChange: "opacity",
+                  "0 14px 32px -6px rgba(10, 22, 50, 0.20), 0 4px 12px -2px rgba(10, 22, 50, 0.08)",
+                willChange: "transform, opacity",
               }}
             >
               <img
                 src={item.image}
                 alt="Growthic culture"
-                className="w-full h-full object-cover object-center select-none pointer-events-none"
+                className="w-full h-full object-cover object-center select-none pointer-events-none block"
                 style={{
-                  width: "100%",
-                  height: "100%",
-                  aspectRatio: "1 / 1",
                   borderRadius: `${CORNER_RADIUS}px`,
-                  display: "block",
-                  border: "none",
                 }}
                 draggable={false}
               />
@@ -244,7 +275,7 @@ export default function CareerHero() {
 
         {/* Subtitle */}
         <p className="text-[18px] sm:text-[24px] lg:text-[28px] font-medium text-[#444444] mt-6 sm:mt-8 max-w-2xl leading-relaxed">
-          Build category leaders alongside high-agency writers, designers, and growth strategists.
+          Work alongside writers, designers, and strategists building brands people genuinely trust.
         </p>
 
         {/* Quick jump to openings button */}

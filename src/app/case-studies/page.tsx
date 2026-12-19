@@ -1,14 +1,16 @@
 import React from "react";
-import type { Metadata } from "next";
 import { getCaseStudies } from "@/lib/wordpress";
 import type { CaseStudyProject } from "@/lib/caseStudyData";
 import CaseStudyPageClient from "@/components/case-study/CaseStudyPageClient";
+import StructuredData from "@/components/seo/StructuredData";
+import { buildPageMetadata, getCollectionPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Case Studies & Work | Growthic",
+export const metadata = buildPageMetadata({
+  title: "Case Studies & Work",
   description:
-    "Selected work with clear direction. Explore our portfolio of high-impact brand systems, high-converting digital products, and design transformations.",
-};
+    "Selected work with clear direction. Explore our portfolio of high-impact brand systems, authority programs, and measurable growth outcomes.",
+  path: "/case-studies",
+});
 
 export default async function CaseStudiesPage() {
   const wpCaseStudies = await getCaseStudies();
@@ -33,6 +35,28 @@ export default async function CaseStudiesPage() {
       : cs.subtitle,
   }));
 
+  const schemaItems = wpCaseStudies
+    .filter((cs) => !cs.noindex)
+    .map((cs) => ({
+      name: cs.clientCompany || cs.clientName || cs.title,
+      description: cs.subtitle || cs.metrics || cs.headline,
+      path: `/case-studies/${cs.slug}`,
+      image: cs.image,
+    }));
+
   // Strictly display only WordPress case studies - no mock or static fallbacks
-  return <CaseStudyPageClient initialProjects={mappedWpProjects} />;
+  return (
+    <>
+      <StructuredData
+        data={getCollectionPageJsonLd({
+          path: "/case-studies",
+          name: "Growthic Case Studies & Client Outcomes",
+          description:
+            "A documented record of founder authority, distribution systems, and validated pipeline engineered for category leaders.",
+          items: schemaItems,
+        })}
+      />
+      <CaseStudyPageClient initialProjects={mappedWpProjects} />
+    </>
+  );
 }

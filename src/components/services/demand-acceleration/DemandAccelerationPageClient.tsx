@@ -2,35 +2,73 @@
 
 import React from "react";
 import DemandAccelerationHero from "./DemandAccelerationHero";
-import DemandAccelerationDeliverables from "./DemandAccelerationDeliverables";
-import DemandAccelerationUnlock from "./DemandAccelerationUnlock";
-import DemandAccelerationStatsBar from "./DemandAccelerationStatsBar";
-import DemandAccelerationWorkflow from "./DemandAccelerationWorkflow";
-import DemandAccelerationCaseStudies from "./DemandAccelerationCaseStudies";
+import ServiceDeliverables from "../ServiceDeliverables";
+import ServiceUnlock from "../ServiceUnlock";
+import ServiceStatsBar from "../ServiceStatsBar";
+import ServiceWorkflow from "../ServiceWorkflow";
+import ServiceCaseStudies from "../ServiceCaseStudies";
+import ServiceFaqSection from "../ServiceFaqSection";
 import CtaBanner from "@/components/CtaBanner";
+import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
+import { FaqItem, ServiceCaseStudyCard } from "@/lib/types";
 
-export default function DemandAccelerationPageClient() {
+interface DemandAccelerationPageClientProps {
+  caseStudies?: ServiceCaseStudyCard[];
+  aeoSummary?: string;
+  faqs?: FaqItem[];
+}
+
+export default function DemandAccelerationPageClient({
+  caseStudies,
+  aeoSummary,
+  faqs,
+}: DemandAccelerationPageClientProps) {
+  const { deliverables, unlock, stats, workflow, caseStudies: csConfig } =
+    demandAccelerationData;
+
   return (
-    <div className="bg-white min-h-screen text-[#111111] overflow-x-hidden">
-      {/* 1. Hero with Sky Blue Gradient Atmosphere, Fan Phone Showcase, Badges & Value Card */}
+    <div className="bg-white min-h-screen text-[#111111] overflow-x-clip">
       <DemandAccelerationHero />
 
-      {/* 2. What We Build for You Bento Cards with Custom Cursor Stickers */}
-      <DemandAccelerationDeliverables />
+      <ServiceDeliverables
+        headingPart1={deliverables.headingPart1}
+        headingHighlight={deliverables.headingHighlight}
+        headingPart2={deliverables.headingPart2}
+        subtitle={deliverables.subtitle}
+        cards={deliverables.cards}
+      />
 
-      {/* 3. What this delivers for your business - Continuous Marquee with Green Ticks */}
-      <DemandAccelerationUnlock />
+      <ServiceUnlock
+        headingPart1={unlock.headingPart1}
+        headingHighlight={unlock.headingHighlight}
+        subtitle={unlock.subtitle}
+        ctaText={unlock.ctaText}
+        ctaHref={unlock.ctaHref}
+        items={unlock.items}
+      />
 
-      {/* 4. Royal Blue Performance Stats Bar */}
-      <DemandAccelerationStatsBar />
+      <ServiceStatsBar stats={stats} />
 
-      {/* 5. How We Build Your Content 4-Step Process with Scroll-Linked Alignment Animation */}
-      <DemandAccelerationWorkflow />
+      <ServiceWorkflow
+        headingHighlight={workflow.headingHighlight}
+        headingPart2={workflow.headingPart2}
+        subtitle={workflow.subtitle}
+        steps={workflow.steps}
+      />
 
-      {/* 6. View Case Studies Section */}
-      <DemandAccelerationCaseStudies />
+      <ServiceCaseStudies
+        heading={csConfig.heading}
+        ctaText={csConfig.ctaText}
+        ctaHref="/case-studies"
+        items={caseStudies ?? csConfig.items}
+      />
 
-      {/* 7. Site-wide Animated Wave Shader CTA Banner */}
+      <ServiceFaqSection
+        serviceName={demandAccelerationData.title}
+        aeoSummary={aeoSummary}
+        faqs={faqs}
+      />
+
       <CtaBanner className="pt-0 pb-16 sm:pb-24" />
     </div>
   );

@@ -131,7 +131,7 @@ export const contentEngineData: ContentEngineData = {
     headingHighlight: "Build",
     headingPart2: "for You",
     subtitle:
-      "Our mission is to provide tailored solutions with a focus on transparency, dependability, and client satisfaction.",
+      "The editorial systems, creative formats, and production rhythms we build so your content compounds every week.",
     cards: [
       {
         title: "Monthly Content Calendar",
@@ -177,20 +177,20 @@ export const contentEngineData: ContentEngineData = {
   },
   unlock: {
     headingPart1: "What it will",
-    headingHighlight: "Unlock",
+    headingHighlight: "Deliver",
     subtitle:
-      "An end-to-end content production machine, from ideation to multi-platform distribution.",
+      "A steady production workflow taking rough ideas to finished posts across your main channels.",
     ctaText: "Let's connect",
     ctaHref: "/contact",
     items: [
-      { id: "u-1", title: "Competitive edge in your category" },
-      { id: "u-2", title: "Competitive advantage in your category" },
-      { id: "u-3", title: "Faster go-to-market execution" },
-      { id: "u-4", title: "Real-time performance insights" },
-      { id: "u-5", title: "Lower cost per acquisition" },
-      { id: "u-6", title: "Better quality leads" },
-      { id: "u-7", title: "Stronger market presence" },
-      { id: "u-8", title: "Higher ad ROI" },
+      { id: "u-1", title: "Weekly publishing without team bottlenecks" },
+      { id: "u-2", title: "Clear messaging across written and video formats" },
+      { id: "u-3", title: "Higher audience retention on short-form video" },
+      { id: "u-4", title: "Reusable assets built for active campaigns" },
+      { id: "u-5", title: "Fast turnaround from shoot to live post" },
+      { id: "u-6", title: "Steady organic reach growth month over month" },
+      { id: "u-7", title: "Clean performance tracking per channel" },
+      { id: "u-8", title: "In-house quality without full-time hiring overhead" },
     ],
   },
   stats: [

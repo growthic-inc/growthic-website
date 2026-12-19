@@ -7,7 +7,7 @@ export default function CareerPerks() {
     {
       title: "Personal Learning Budget",
       description:
-        "Count on us for dependable, consistent service, ensuring results that build trust at every step.",
+        "Claim up to 10% of your CTC to spend on books, courses, or upskilling resources.",
       badgeColor: "#FE6037",
       icon: (
         <svg viewBox="0 0 140 143" className="w-20 h-20 sm:w-24 sm:h-24" fill="none">
@@ -16,7 +16,14 @@ export default function CareerPerks() {
             d="M77.876 5.34576L80.4494 11.7563L85.0464 6.61773C90.1582 0.904446 99.5824 4.35655 99.8486 12.0391L100.088 18.9479L106.154 15.7012C112.899 12.0916 120.582 18.5785 118.221 25.8889L116.097 32.4634L122.901 31.5009C130.466 30.4306 135.481 39.1696 130.777 45.2264L126.546 50.6735L133.267 52.1104C140.741 53.7084 142.481 63.6456 136.002 67.7185L130.175 71.3816L136.002 75.0446C142.481 79.1175 140.741 89.0556 133.267 90.6527L126.546 92.0896L130.777 97.5367C135.48 103.594 130.465 112.332 122.901 111.262L116.097 110.3L118.221 116.874C120.582 124.185 112.9 130.672 106.154 127.062L100.088 123.815L99.8486 130.724C99.5824 138.407 90.1582 141.859 85.0473 136.145L80.4494 131.008L77.876 137.417C75.0143 144.545 64.9858 144.545 62.1241 137.417L59.5507 131.008L54.9537 136.145C49.8419 141.859 40.4177 138.407 40.1524 130.724L39.9129 123.815L33.846 127.062C27.1011 130.672 19.4177 124.185 21.7793 116.874L23.9032 110.3L17.0994 111.262C9.53386 112.332 4.51873 103.594 9.22439 97.5367L13.4539 92.0896L6.73294 90.6527C-0.74048 89.0556 -2.48127 79.1175 3.99742 75.0446L9.82491 71.3816L3.99834 67.7185C-2.48127 63.6456 -0.740479 53.7084 6.73386 52.1104L13.4548 50.6735L9.22347 45.2264C4.51965 39.1696 9.53478 30.4306 17.0985 31.5009L23.9032 32.4634L21.7793 25.8889C19.4177 18.5785 27.1002 12.0916 33.846 15.7021L39.912 18.9479L40.1515 12.0391C40.4177 4.35655 49.8419 0.904446 54.9528 6.61773L59.5507 11.7554L62.1241 5.34484C64.9858 -1.78226 75.0143 -1.78134 77.876 5.34576Z"
             fill="#FE6037"
           />
-          {/* Inner Illustration Paths */}
+          {/* Inner Handshake Illustration + Top Sparkles */}
+          <path
+            d="M62.5 53L60 47.5M70 52V45.5M77.5 53L80 47.5"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
           <path
             d="M73.1804 88.0577H79.464C81.83 88.0577 84.1199 87.2281 85.9375 85.714C86.8468 84.957 87.8734 84.371 88.9679 83.9749C90.0636 83.5777 91.2273 83.3702 92.4109 83.3702H98.2421"
             stroke="white"
@@ -38,13 +45,21 @@ export default function CareerPerks() {
             strokeLinecap="round"
             strokeLinejoin="round"
           />
+          {/* Interlocking Clasp Fingers */}
+          <path
+            d="M52.5 85.5L57 81M57.5 90.5L62.5 85.5M79.5 82L73 75.5M84.5 77.5L78 71"
+            stroke="white"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       ),
     },
     {
       title: "Wellness Days",
       description:
-        "We craft forward-thinking solutions, keeping your business ahead of evolving challenges.",
+        "No questions asked. Paid mental health leaves to help you unplug and reset.",
       badgeColor: "#76C6B3",
       icon: (
         <svg viewBox="0 0 140 143" className="w-20 h-20 sm:w-24 sm:h-24" fill="none">
@@ -74,13 +89,21 @@ export default function CareerPerks() {
             strokeLinejoin="round"
           />
           <circle cx="76.1429" cy="64.9981" r="5.2492" stroke="white" strokeWidth="3.5" />
+          {/* Exhaust Thrust Streaks */}
+          <path
+            d="M50 84L43.5 90.5M54 88L45.5 96.5M58 92L51.5 98.5"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       ),
     },
     {
       title: "Team Adventures",
       description:
-        "In every action we undertake, openness and sincerity are paramount, guaranteeing moral delivery.",
+        "Annual offsites, movie days, team brunches, celebrations, and impromptu mauj-masti.",
       badgeColor: "#3861F9",
       icon: (
         <svg viewBox="0 0 140 144" className="w-20 h-20 sm:w-24 sm:h-24" fill="none">
@@ -88,8 +111,9 @@ export default function CareerPerks() {
             d="M77.876 6.10894L80.4494 12.5195L85.0464 7.38092C90.1582 1.66763 99.5824 5.11973 99.8486 12.8022L100.088 19.7111L106.154 16.4643C112.899 12.8547 120.582 19.3417 118.221 26.6521L116.097 33.2266L122.901 32.2641C130.466 31.1938 135.481 39.9328 130.777 45.9896L126.546 51.4367L133.267 52.8735C140.741 54.4716 142.481 64.4088 136.002 68.4817L130.175 72.1447L136.002 75.8078C142.481 79.8807 140.741 89.8188 133.267 91.4159L126.546 92.8528L130.777 98.2999C135.48 104.357 130.465 113.096 122.901 112.025L116.097 111.063L118.221 117.637C120.582 124.948 112.9 131.435 106.154 127.825L100.088 124.578L99.8486 131.487C99.5824 139.17 90.1582 142.622 85.0473 136.909L80.4494 131.771L77.876 138.181C75.0143 145.309 64.9858 145.309 62.1241 138.181L59.5507 131.771L54.9537 136.909C49.8419 142.622 40.4177 139.17 40.1524 131.487L39.9129 124.578L33.846 127.825C27.1011 131.435 19.4177 124.948 21.7793 117.637L23.9032 111.063L17.0994 112.025C9.53386 113.096 4.51873 104.357 9.22439 98.2999L13.4539 92.8528L6.73294 91.4159C-0.74048 89.8188 -2.48127 79.8807 3.99742 75.8078L9.82491 72.1447L3.99834 68.4817C-2.48127 64.4088 -0.740479 54.4716 6.73386 52.8735L13.4548 51.4367L9.22347 45.9896C4.51965 39.9328 9.53478 31.1938 17.0985 32.2641L23.9032 33.2266L21.7793 26.6521C19.4177 19.3417 27.1002 12.8547 33.846 16.4653L39.912 19.7111L40.1515 12.8022C40.4177 5.11973 49.8419 1.66763 54.9528 7.38092L59.5507 12.5185L62.1241 6.10802C64.9858 -1.01908 75.0143 -1.01816 77.876 6.10894Z"
             fill="#3861F9"
           />
+          {/* 4 Corner Wrist Cuffs */}
           <path
-            d="M98.2422 87.3571L85.6469 99.9524L79.521 93.8269L92.1163 81.2316L98.2422 87.3571Z"
+            d="M41.7578 56.6429L54.3531 44.0476L60.479 50.1731L47.8837 62.7684L41.7578 56.6429Z"
             stroke="white"
             strokeWidth="3.5"
             strokeLinecap="round"
@@ -103,11 +127,58 @@ export default function CareerPerks() {
             strokeLinejoin="round"
           />
           <path
-            d="M41.7578 56.6429L54.3531 44.0476L60.479 50.1731L47.8837 62.7684L41.7578 56.6429Z"
+            d="M98.2422 87.3571L85.6469 99.9524L79.521 93.8269L92.1163 81.2316L98.2422 87.3571Z"
             stroke="white"
             strokeWidth="3.5"
             strokeLinecap="round"
             strokeLinejoin="round"
+          />
+          <path
+            d="M54.3531 99.9524L41.7578 87.3571L47.8837 81.2316L60.479 93.8269L54.3531 99.9524Z"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* 4 Interlocking Team Arms & Hands (Pinwheel Unity Huddle) */}
+          <path
+            d="M48.8 61.8L67.5 80.5L78 70L59.4 51.4"
+            fill="#3861F9"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M78.2 50.9L59.5 69.6L70 80.1L88.7 61.4"
+            fill="#3861F9"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M91.1 80.2L72.4 61.5L61.9 72L80.6 90.7"
+            fill="#3861F9"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M59.5 92.8L78.2 74.1L67.7 63.6L49 82.3"
+            fill="#3861F9"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Final Top-Left Overlap Stitch for Symmetric Pinwheel Weave */}
+          <path
+            d="M55.5 68.5L63.5 60.5M63.5 76.5L70 70"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
           />
         </svg>
       ),
@@ -115,7 +186,7 @@ export default function CareerPerks() {
     {
       title: "Medical Insurance",
       description:
-        "Your data's safety is our top priority, using robust measures to keep it protected.",
+        "You’re covered. Your medical bills, including free therapy and OPD sessions, are covered.",
       badgeColor: "#FFD37D",
       icon: (
         <svg viewBox="0 0 140 144" className="w-20 h-20 sm:w-24 sm:h-24" fill="none">
@@ -123,9 +194,36 @@ export default function CareerPerks() {
             d="M77.876 6.10894L80.4494 12.5195L85.0464 7.38092C90.1582 1.66763 99.5824 5.11973 99.8486 12.8022L100.088 19.7111L106.154 16.4643C112.899 12.8547 120.582 19.3417 118.221 26.6521L116.097 33.2266L122.901 32.2641C130.466 31.1938 135.481 39.9328 130.777 45.9896L126.546 51.4367L133.267 52.8735C140.741 54.4716 142.481 64.4088 136.002 68.4817L130.175 72.1447L136.002 75.8078C142.481 79.8807 140.741 89.8188 133.267 91.4159L126.546 92.8528L130.777 98.2999C135.48 104.357 130.465 113.096 122.901 112.025L116.097 111.063L118.221 117.637C120.582 124.948 112.9 131.435 106.154 127.825L100.088 124.578L99.8486 131.487C99.5824 139.17 90.1582 142.622 85.0473 136.909L80.4494 131.771L77.876 138.181C75.0143 145.309 64.9858 145.309 62.1241 138.181L59.5507 131.771L54.9537 136.909C49.8419 142.622 40.4177 139.17 40.1524 131.487L39.9129 124.578L33.846 127.825C27.1011 131.435 19.4177 124.948 21.7793 117.637L23.9032 111.063L17.0994 112.025C9.53386 113.096 4.51873 104.357 9.22439 98.2999L13.4539 92.8528L6.73294 91.4159C-0.74048 89.8188 -2.48127 79.8807 3.99742 75.8078L9.82491 72.1447L3.99834 68.4817C-2.48127 64.4088 -0.740479 54.4716 6.73386 52.8735L13.4548 51.4367L9.22347 45.9896C4.51965 39.9328 9.53478 31.1938 17.0985 32.2641L23.9032 33.2266L21.7793 26.6521C19.4177 19.3417 27.1002 12.8547 33.846 16.4653L39.912 19.7111L40.1515 12.8022C40.4177 5.11973 49.8419 1.66763 54.9528 7.38092L59.5507 12.5185L62.1241 6.10802C64.9858 -1.01908 75.0143 -1.01816 77.876 6.10894Z"
             fill="#FFD37D"
           />
+          {/* Rounded ID Card Frame */}
+          <rect
+            x="41.5"
+            y="58"
+            width="52"
+            height="40"
+            rx="6"
+            stroke="white"
+            strokeWidth="3.5"
+          />
+          {/* Card Detail Lines */}
+          <path
+            d="M73 74.5H76M81 74.5H82.5M86 74.5H87.5M73 81.5H86M73 88.5H86"
+            stroke="white"
+            strokeWidth="3.5"
+            strokeLinecap="round"
+          />
+          {/* Person Portrait Inside Card */}
           <path
             d="M62.7352 79.5373C64.0398 78.2601 64.8516 76.4812 64.8516 74.5156C64.8516 70.6386 61.6973 67.4844 57.8203 67.4844C53.9433 67.4844 50.7891 70.6386 50.7891 74.5156C50.7891 76.4812 51.6008 78.2601 52.9055 79.5373C50.5696 81.1187 49.0312 83.7932 49.0312 86.8203V90.3359C49.0312 91.3067 49.8183 92.0938 50.7891 92.0938H64.8516C65.8223 92.0938 66.6094 91.3067 66.6094 90.3359V86.8203C66.6094 83.7932 65.0711 81.1187 62.7352 79.5373ZM57.8203 71C59.7588 71 61.3359 72.5771 61.3359 74.5156C61.3359 76.4541 59.7588 78.0312 57.8203 78.0312C55.8818 78.0312 54.3047 76.4541 54.3047 74.5156C54.3047 72.5771 55.8818 71 57.8203 71ZM63.0938 88.5781H52.5469V86.8203C52.5469 83.9125 54.9125 81.5469 57.8203 81.5469C60.7281 81.5469 63.0938 83.9125 63.0938 86.8203V88.5781Z"
             fill="white"
+          />
+          {/* Verified Badge Circle at Top-Right Corner */}
+          <circle
+            cx="87.8"
+            cy="57.2"
+            r="11.2"
+            fill="#FFD37D"
+            stroke="white"
+            strokeWidth="3.5"
           />
           <path
             d="M94.4539 52.179C93.7675 51.4924 92.6545 51.4924 91.9681 52.1789L86.1797 57.9673L83.907 55.6945C83.2206 55.0081 82.1076 55.0081 81.4211 55.6945C80.7346 56.381 80.7346 57.494 81.4211 58.1804L84.9367 61.6961C85.28 62.0394 85.7299 62.211 86.1797 62.211C86.6296 62.211 87.0795 62.0394 87.4226 61.6962L94.4539 54.6649C95.1404 53.9784 95.1404 52.8655 94.4539 52.179Z"
@@ -138,7 +236,7 @@ export default function CareerPerks() {
 
   return (
     <section className="w-full py-24 sm:py-32 bg-white">
-      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
         <div className="text-center max-w-[800px] mx-auto">
           <h2 className="text-[36px] sm:text-[48px] lg:text-[52px] font-medium text-[#262121] tracking-tight leading-[1.15]">
@@ -148,10 +246,8 @@ export default function CareerPerks() {
             </span>
           </h2>
           <p className="mt-5 text-[16px] sm:text-[18px] text-[#555555] leading-relaxed max-w-[760px] mx-auto font-normal">
-            Our mission is to provide tailored solutions with a focus on
-            transparency, dependability, and client satisfaction. We strive to build
-            lasting relationships by prioritizing the unique needs of every business
-            we serve.
+            We&apos;re not a place where you just clock in and clock out. We offer real trust,
+            clear ownership, and genuine support to grow your craft.
           </p>
         </div>
 

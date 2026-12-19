@@ -109,9 +109,9 @@ export default function AuthorityBuildingHero() {
 
           {/* Headline: Inria Serif Italic 76px Brand Blue */}
           <motion.h1
-            initial={{ opacity: 0, y: 24 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
             className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.08em] text-[#2E5EF0]"
           >
             {title}
@@ -119,9 +119,9 @@ export default function AuthorityBuildingHero() {
 
           {/* Subtitle */}
           <motion.p
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ type: "spring", bounce: 0, delay: 0.6, duration: 1 }}
             className="mt-4 sm:mt-5 text-base sm:text-[18px] text-[#0A0A0A]/85 max-w-2xl leading-[1.5em]"
           >
             {subtitle}
@@ -133,9 +133,9 @@ export default function AuthorityBuildingHero() {
           <div className="relative w-full max-w-[1100px] flex justify-center items-center min-h-[380px] sm:min-h-[480px] md:min-h-[540px]">
             {/* Hand with Phone Mockup */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+              initial={{ opacity: 0, y: 300 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ type: "spring", bounce: 0, delay: 0.2, duration: 0.8 }}
               className="relative w-full max-w-[665px] aspect-[1.23/1] z-10"
               style={{
                 maskImage:
@@ -157,21 +157,31 @@ export default function AuthorityBuildingHero() {
             {/* Floating Apple Card (Left) */}
             {appleCard && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.85, x: -30 }}
+                initial={{ opacity: 0.001, scale: 0.8 }}
                 animate={{
                   opacity: 1,
                   scale: 1,
-                  x: 0,
-                  y: [0, 16, 0],
+                  y: [0, 20],
                 }}
                 transition={{
-                  opacity: { duration: 0.6, delay: 0.2 },
-                  scale: { duration: 0.6, delay: 0.2 },
-                  x: { duration: 0.6, delay: 0.2 },
+                  opacity: {
+                    type: "spring",
+                    damping: 58,
+                    stiffness: 400,
+                    mass: 1,
+                    delay: 0.8,
+                  },
+                  scale: {
+                    type: "spring",
+                    damping: 58,
+                    stiffness: 400,
+                    mass: 1,
+                    delay: 0.8,
+                  },
                   y: {
                     repeat: Infinity,
                     repeatType: "mirror",
-                    duration: 2.4,
+                    duration: 2,
                     ease: [0.54, 0.01, 0.51, 1],
                   },
                 }}
@@ -214,21 +224,31 @@ export default function AuthorityBuildingHero() {
             {/* Floating Spotify Card (Right) */}
             {spotifyCard && (
               <motion.div
-                initial={{ opacity: 0, scale: 0.85, x: 30 }}
+                initial={{ opacity: 0.001, scale: 0.8 }}
                 animate={{
                   opacity: 1,
                   scale: 1,
-                  x: 0,
-                  y: [0, -18, 0],
+                  y: [0, -25],
                 }}
                 transition={{
-                  opacity: { duration: 0.6, delay: 0.3 },
-                  scale: { duration: 0.6, delay: 0.3 },
-                  x: { duration: 0.6, delay: 0.3 },
+                  opacity: {
+                    type: "spring",
+                    damping: 58,
+                    stiffness: 400,
+                    mass: 1,
+                    delay: 0.8,
+                  },
+                  scale: {
+                    type: "spring",
+                    damping: 58,
+                    stiffness: 400,
+                    mass: 1,
+                    delay: 0.8,
+                  },
                   y: {
                     repeat: Infinity,
                     repeatType: "mirror",
-                    duration: 2.4,
+                    duration: 2,
                     ease: [0.54, 0.01, 0.51, 1],
                   },
                 }}
@@ -271,7 +291,7 @@ export default function AuthorityBuildingHero() {
         </div>
 
         {/* Centered White Card (Hook / Value Prop - Overlapping Seamlessly) */}
-        <div className="relative z-20 w-full max-w-[1200px] mx-auto px-4 sm:px-6 -mt-10 sm:-mt-14 md:-mt-16">
+        <div className="relative z-20 w-full max-w-[1280px] mx-auto px-5 sm:px-10 -mt-10 sm:-mt-14 md:-mt-16">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -280,15 +300,15 @@ export default function AuthorityBuildingHero() {
             className="w-full bg-white rounded-t-[24px] sm:rounded-t-[32px] rounded-b-[20px] sm:rounded-b-[24px] px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14 border-0 outline-none flex flex-col items-center text-center gap-7 sm:gap-9"
           >
             {/* Heading */}
-            <h5 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl">
+            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl">
               For leaders who&apos;ve{" "}
               <span className="text-[#171717] font-semibold">
-                built something great
+                built something great{" "}
                 <br className="hidden sm:inline" />
                 but remain invisible
               </span>{" "}
               outside their own company.
-            </h5>
+            </h2>
 
             {/* Description */}
             <div className="text-base sm:text-[19px] text-[#575757] max-w-3xl leading-[1.5em] font-normal space-y-1">
@@ -306,17 +326,19 @@ export default function AuthorityBuildingHero() {
             {/* Category Tags in horizontal row */}
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-1 sm:mt-2">
               {categoryPills.map((pill, idx) => (
-                <span
+                <motion.span
                   key={idx}
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
                   style={{
                     backgroundColor: pill.bgColor,
                     borderColor: pill.borderColor,
                     color: pill.textColor,
                   }}
-                  className="px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-[14px] font-medium transition-all duration-200 select-none shadow-2xs hover:scale-105"
+                  className="inline-block px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-[14px] font-medium select-none shadow-2xs cursor-default"
                 >
                   {pill.label}
-                </span>
+                </motion.span>
               ))}
             </div>
           </motion.div>

@@ -1,122 +1,378 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
-import Magnetic from "@/components/Magnetic";
+import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
+
+const solutionItems = [
+  {
+    title: "Authority Building",
+    description:
+      "For leaders who've built something great but remain invisible outside their own company.",
+    href: "/services/authority-building",
+  },
+  {
+    title: "Content Engine",
+    description:
+      "For teams that are posting consistently but seeing nothing compound.",
+    href: "/services/content-engine",
+  },
+  {
+    title: "Employer Branding",
+    description:
+      "For companies competing for strong talent as much as customers.",
+    href: "/services/employer-branding",
+  },
+  {
+    title: "Digital Presence",
+    description:
+      "For brands whose website undersells everything else they're great at.",
+    href: "/services/digital-presence",
+  },
+  {
+    title: "Demand Acceleration",
+    description:
+      "For businesses that need pipeline now, not eventually.",
+    href: "/services/demand-acceleration",
+  },
+];
+
+const navLinks = [
+  { label: "Solutions", href: "/services", hasDropdown: true },
+  { label: "Case Study", href: "/case-studies", hasDropdown: false },
+  { label: "About", href: "/about", hasDropdown: false },
+  { label: "Career", href: "/career", hasDropdown: false },
+  { label: "Blogs", href: "/blogs", hasDropdown: false },
+];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [ctaHovered, setCtaHovered] = useState(false);
+  const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
-  const isHome = pathname === "/";
-  const links = [
-    { label: "Services", href: "/services" },
-    { label: "Work", href: "/case-studies" },
-    { label: "About", href: "/about" },
-    { label: "Career", href: "/career" },
-    { label: "Blogs", href: "/blogs" },
-  ];
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 24);
+    };
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  // Close menus on route change
+  useEffect(() => {
+    setSolutionsOpen(false);
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  // Prevent background body scroll while mobile drawer is open
+  useEffect(() => {
+    if (typeof document === "undefined") return;
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  const openSolutions = () => {
+    if (closeTimerRef.current) {
+      clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
+    }
+    setSolutionsOpen(true);
+  };
+
+  const scheduleCloseSolutions = () => {
+    if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
+    closeTimerRef.current = setTimeout(() => {
+      setSolutionsOpen(false);
+    }, 120);
+  };
+
+  const isLinkActive = (label: string, href: string) => {
+    if (label === "Solutions") {
+      return pathname.startsWith("/services");
+    }
+    if (label === "Case Study") {
+      return pathname.startsWith("/case-stud") || pathname.startsWith("/work");
+    }
+    if (href === "/blogs") {
+      return pathname.startsWith("/blogs") || pathname.startsWith("/blog");
+    }
+    if (href === "/career") {
+      return pathname.startsWith("/career");
+    }
+    return pathname === href;
+  };
 
   return (
     <>
-      {/* Top Navigation Bar:
-          - Stays in its original position at the top of the page
-          - Overlays page content cleanly (transparent background)
-          - Scrolls away with the page (no sticky / fixed navigation) */}
-      <header className="absolute top-0 left-0 right-0 z-40 w-full h-20 px-6 sm:px-12 flex items-center justify-center bg-transparent pointer-events-auto">
-        <div className="w-full max-w-[1240px] flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center shrink-0 group">
+      {/* Fixed Navigation Header:
+          - Transparent at scroll = 0 over hero gradient
+          - Transitions to clean frosted glass bar when scrolled so page copy never collides behind links */}
+      <header
+        className={`fixed top-0 left-0 right-0 z-50 w-full h-20 sm:h-[86px] px-5 sm:px-10 flex items-center justify-center transition-all duration-300 ${
+          scrolled || solutionsOpen
+            ? "bg-white/80 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+            : "bg-transparent border-b border-transparent"
+        }`}
+      >
+        <div className="relative w-full max-w-[1200px] flex items-center justify-between">
+          {/* Left: Brand Logo */}
+          <Link href="/" className="flex items-center shrink-0 group min-w-[140px] lg:min-w-[180px] min-h-[44px]">
             <img
               src="https://framerusercontent.com/images/ewah885Iwp9KrSwdjheEHOKx9M.png?width=241&height=53"
               alt="GROWTHIC"
-              className="h-7 sm:h-8 w-auto object-contain transition-opacity duration-200 group-hover:opacity-85"
+              className="h-7 sm:h-[28px] w-auto object-contain transition-opacity duration-200 group-hover:opacity-80"
             />
           </Link>
 
-          {/* Desktop Navigation Links */}
-          <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-[15px] font-medium text-neutral-800">
-            {links.map((link) => {
-              const isActive =
-                link.label === "Work"
-                  ? pathname.startsWith("/case-stud") || pathname.startsWith("/work")
-                  : link.href === "/blogs"
-                  ? pathname.startsWith("/blogs") || pathname.startsWith("/blog")
-                  : link.href === "/services"
-                  ? pathname.startsWith("/services")
-                  : link.href === "/career"
-                  ? pathname.startsWith("/career")
-                  : pathname === link.href;
+          {/* Center: Desktop Navigation Links with Framer Dark Pill Hover/Active */}
+          <nav
+            className="hidden lg:flex items-center gap-2"
+            onMouseLeave={scheduleCloseSolutions}
+          >
+            {navLinks.map((link) => {
+              const active = isLinkActive(link.label, link.href);
+              const pillHighlighted =
+                (link.hasDropdown && solutionsOpen) || active;
+
               return (
-                <Link
+                <div
                   key={link.label}
-                  href={link.href}
-                  className={`transition-colors duration-200 relative py-1 ${
-                    isActive ? "text-[#0051ff]" : "hover:text-[#0051ff]"
-                  }`}
+                  className="relative"
+                  onMouseEnter={() => {
+                    if (link.hasDropdown) {
+                      openSolutions();
+                    } else {
+                      setSolutionsOpen(false);
+                    }
+                  }}
                 >
-                  {link.label}
-                  {isActive && (
-                    <motion.div
-                      layoutId="nav-underline-static"
-                      className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#0051ff] rounded-full"
-                    />
-                  )}
-                </Link>
+                  <Link
+                    href={link.href}
+                    aria-expanded={link.hasDropdown ? solutionsOpen : undefined}
+                    onClick={() => setSolutionsOpen(false)}
+                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[15px] lg:text-[16px] font-normal tracking-[-0.01em] transition-all duration-200 ${
+                      pillHighlighted
+                        ? "bg-[#171717] text-white shadow-sm"
+                        : "text-[#363636] hover:bg-[#171717] hover:text-white"
+                    }`}
+                  >
+                    <span>{link.label}</span>
+                  </Link>
+                </div>
               );
             })}
           </nav>
 
-          {/* Right Action Button with Magnetic Pull */}
-          <div className="hidden md:flex items-center">
-            <Magnetic strength={0.25}>
-              <Link
-                href="/contact"
-                className="px-6 sm:px-7 py-2.5 rounded-full bg-[#1a46ef] hover:bg-blue-600 text-white font-medium text-[14.5px] transition-all shadow-[0_4px_16px_rgba(26,70,239,0.25)] hover:shadow-[0_6px_22px_rgba(26,70,239,0.35)] active:scale-95 block text-center"
-              >
+          {/* Right: Let's Talk CTA with Expanding Halo Ring */}
+          <div className="hidden lg:flex items-center justify-end min-w-[180px]">
+            <Link
+              href="/contact"
+              onMouseEnter={() => setCtaHovered(true)}
+              onMouseLeave={() => setCtaHovered(false)}
+              className="relative inline-flex items-center justify-center rounded-full group"
+            >
+              {/* Expanding Outer Halo Ring */}
+              <motion.span
+                aria-hidden="true"
+                initial={false}
+                animate={{
+                  inset: ctaHovered ? "-4px" : "0px",
+                  opacity: ctaHovered ? 0.35 : 0,
+                }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute rounded-full border-2 border-[#2E5EF0] pointer-events-none"
+              />
+              <span className="relative z-10 px-5 py-2 rounded-full bg-[#2E5EF0] group-hover:bg-[#1a46ef] text-white text-[14px] font-normal tracking-[-0.01em] transition-colors duration-200 shadow-[0_4px_14px_rgba(46,94,240,0.28)]">
                 Let&apos;s Talk
-              </Link>
-            </Magnetic>
+              </span>
+            </Link>
           </div>
 
-          {/* Mobile Hamburger */}
+          {/* Mobile & Tablet Hamburger Toggle */}
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-1.5 text-black hover:opacity-70 transition-opacity"
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-full text-[#171717] hover:bg-black/5 transition-colors cursor-pointer"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
+
+        {/* Desktop Solutions Mega-Menu Dropdown */}
+        <AnimatePresence>
+          {solutionsOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={openSolutions}
+              onMouseLeave={scheduleCloseSolutions}
+              className="hidden lg:block absolute top-[74px] left-0 right-0 px-5 sm:px-10 pt-3 z-50 pointer-events-auto"
+            >
+              <div className="max-w-[1200px] mx-auto rounded-[24px] p-5 lg:p-6 bg-white/95 backdrop-blur-2xl border border-black/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.09)]">
+                <div className="grid grid-cols-3 gap-3">
+                  {solutionItems.map((item, idx) => (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setSolutionsOpen(false)}
+                      className="group/item flex flex-col justify-between gap-2.5 rounded-2xl p-4 hover:bg-[#171717] transition-all duration-200 border border-transparent hover:border-[#171717]"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <span className="text-[11px] font-semibold tracking-wider text-[#2E5EF0] group-hover/item:text-[#60a5fa] transition-colors">
+                            {String(idx + 1).padStart(2, "0")}
+                          </span>
+                          <span className="text-[14.5px] font-semibold text-[#171717] group-hover/item:text-white transition-colors">
+                            {item.title}
+                          </span>
+                        </div>
+                        <ArrowUpRight className="w-[17px] h-[17px] text-[#171717]/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
+                      </div>
+                      <p className="text-[12.5px] leading-[1.55] text-[#6d6d74] group-hover/item:text-white/75 font-normal transition-colors">
+                        {item.description}
+                      </p>
+                    </Link>
+                  ))}
+
+                  {/* 6th Grid Slot: Direct Overview Link */}
+                  <Link
+                    href="/services"
+                    onClick={() => setSolutionsOpen(false)}
+                    className="group/all flex flex-col justify-between gap-2.5 rounded-2xl p-4 bg-[#f5f6f8] hover:bg-[#2E5EF0] transition-all duration-200 border border-black/[0.04] hover:border-[#2E5EF0]"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[14.5px] font-semibold text-[#171717] group-hover/all:text-white transition-colors">
+                        Explore All Solutions
+                      </span>
+                      <ArrowUpRight className="w-[17px] h-[17px] text-[#171717] group-hover/all:text-white transition-transform duration-200 group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5" />
+                    </div>
+                    <p className="text-[12.5px] leading-[1.55] text-[#6d6d74] group-hover/all:text-white/85 transition-colors">
+                      View our complete brand architecture, content, and demand systems catalog.
+                    </p>
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </header>
 
-      {/* Mobile Drawer */}
+      {/* Responsive Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -16 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed top-20 inset-x-4 z-50 md:hidden bg-white/95 backdrop-blur-2xl border border-black/8 rounded-2xl p-6 shadow-2xl space-y-4"
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed top-[84px] inset-x-4 z-50 lg:hidden max-h-[calc(100vh-100px)] overflow-y-auto bg-white/95 backdrop-blur-2xl border border-black/[0.08] rounded-2xl p-5 shadow-2xl space-y-2"
           >
-            {links.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block text-base font-medium text-black hover:text-[#0051ff] py-1"
+            {/* Expandable Solutions Accordion */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileSolutionsOpen((prev) => !prev)}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
+                  isLinkActive("Solutions", "/services")
+                    ? "bg-[#171717] text-white"
+                    : "text-[#171717] hover:bg-black/[0.04]"
+                }`}
+                aria-expanded={mobileSolutionsOpen}
               >
-                {link.label}
-              </Link>
-            ))}
+                <span>Solutions</span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    mobileSolutionsOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence initial={false}>
+                {mobileSolutionsOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-2 rounded-2xl p-2.5 space-y-1 bg-[#f7f8fa] border border-black/[0.06]">
+                      {solutionItems.map((item, idx) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="group/mitem flex items-start justify-between gap-2 p-2.5 rounded-xl hover:bg-[#171717] transition-colors"
+                        >
+                          <div>
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[11px] font-semibold text-[#2E5EF0] group-hover/mitem:text-[#60a5fa]">
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <span className="text-[14px] font-semibold text-[#171717] group-hover/mitem:text-white">
+                                {item.title}
+                              </span>
+                            </div>
+                            <div className="text-[12px] text-[#6d6d74] group-hover/mitem:text-white/75 leading-snug mt-0.5">
+                              {item.description}
+                            </div>
+                          </div>
+                          <ArrowUpRight className="w-4 h-4 text-[#171717] group-hover/mitem:text-white shrink-0 mt-0.5" />
+                        </Link>
+                      ))}
+                      <Link
+                        href="/services"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-black/[0.06] hover:bg-[#2E5EF0] hover:text-white text-[13px] font-semibold text-[#171717] transition-colors"
+                      >
+                        <span>View All Solutions</span>
+                        <ArrowUpRight className="w-4 h-4" />
+                      </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Remaining Direct Links */}
+            {navLinks
+              .filter((l) => !l.hasDropdown)
+              .map((link) => {
+                const active = isLinkActive(link.label, link.href);
+                return (
+                  <Link
+                    key={link.label}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
+                      active
+                        ? "bg-[#171717] text-white"
+                        : "text-[#171717] hover:bg-black/[0.04]"
+                    }`}
+                  >
+                    {link.label}
+                  </Link>
+                );
+              })}
+
             <div className="pt-2">
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 rounded-full bg-[#1a46ef] text-white text-[14px] font-medium flex items-center justify-center shadow-lg"
+                className="w-full py-3 rounded-full bg-[#2E5EF0] hover:bg-[#1a46ef] text-white text-[14.5px] font-medium flex items-center justify-center shadow-lg transition-colors"
               >
                 Let&apos;s Talk
               </Link>

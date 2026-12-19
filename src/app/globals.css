@@ -10,11 +10,28 @@
     --foreground: 17 17 17;
   }
 
+  html,
   body {
     background-color: #ffffff;
     color: #111111;
     font-family: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     overflow-x: clip;
+  }
+}
+
+.hero-ring-card {
+  --hero-ring-radius: 145px;
+}
+
+@media (min-width: 480px) {
+  .hero-ring-card {
+    --hero-ring-radius: 185px;
+  }
+}
+
+@media (min-width: 640px) {
+  .hero-ring-card {
+    --hero-ring-radius: 363px;
   }
 }
 
@@ -44,7 +61,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: testimonial-ticker 38s linear infinite;
+  animation: testimonial-ticker 33s linear infinite;
 }
 
 .animate-testimonial-ticker:hover,

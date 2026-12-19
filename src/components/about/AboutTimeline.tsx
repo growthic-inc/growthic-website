@@ -6,70 +6,120 @@ import { motion, useScroll, useTransform } from "framer-motion";
 interface Milestone {
   year: string;
   title: string;
+  tag: string;
   description: string;
-  image: string;
-  alt: string;
+  image?: string;
+  alt?: string;
+  imgClass?: string;
+  isVision?: boolean;
 }
 
-const milestones: Milestone[] = [
+const pastMilestones: Milestone[] = [
   {
     year: "2019-2020",
     title: "A Developer First",
+    tag: "Origins & Technical Roots",
     description:
-      "We start with your ideas and vision, shaping the concept that lays the foundation for your future space.",
-    image: "/images/about/timeline-1-developer.png",
+      "Started at the intersection of engineering and digital storytelling, building the systems mindset behind what we ship today.",
+    image: "/images/about/timeline-1.png",
     alt: "Growthic early development foundation 2019-2020",
+    imgClass: "object-cover object-top bg-[#f2f6ff]",
   },
   {
     year: "2021",
     title: "From Enterprise to Startup",
+    tag: "Strategic Pivot",
     description:
-      "We tackle every detail with expert planning, selecting high-integrity materials, and maintaining master engineering.",
+      "Brought enterprise-grade execution and structured growth frameworks to ambitious startups ready to scale cleanly.",
     image: "/images/about/timeline-2.png",
     alt: "From Enterprise to Startup milestone 2021",
+    imgClass: "object-cover object-[50%_20%]",
   },
   {
     year: "2022",
     title: "How Everything Started",
+    tag: "Culture & Community",
     description:
-      "Our dedication crafting fine design led to with exceptional quality standards and exceptional craftsmanship.",
+      "Formalized our content-first brand model while anchoring Growthic in purposeful community impact beyond screens.",
     image: "/images/about/timeline-3.jpg",
     alt: "How Everything Started milestone 2022",
+    imgClass: "object-cover object-center",
   },
   {
     year: "2023",
     title: "CTO Expertise",
+    tag: "Systems Over Guesswork",
     description:
-      "We infuse each project with unique architectural elements to elevate the way you experience space.",
-    image: "/images/about/timeline-4.png",
+      "Combined technology leadership with creative production to turn scattered campaigns into repeatable demand engines.",
+    image: "/images/career/team-moment-2.jpg",
     alt: "CTO Expertise milestone 2023",
+    imgClass: "object-cover object-center",
   },
   {
     year: "2024",
     title: "To Our Present",
+    tag: "Category Authority",
     description:
-      "We complete every detail to deliver a seamless final harmony for you to enjoy.",
-    image: "/images/about/timeline-5.png",
-    alt: "To Our Present milestone 2024",
+      "Expanded into full-stack brand architecture and distribution systems helping high-growth teams earn category leadership.",
+    image: "/images/team-and-culture/team-group.png",
+    alt: "Growthic team milestone 2024",
+    imgClass: "object-cover object-top bg-[#f5f8ff]",
+  },
+  {
+    year: "2025",
+    title: "Compounding Brand Engines",
+    tag: "Execution at Scale",
+    description:
+      "Scaled integrated editorial, founder authority, and demand pipelines across high-velocity technology and consumer brands.",
+    image: "/images/career/team-moment-1.jpg",
+    alt: "Growthic 2025 scaling impact",
+    imgClass: "object-cover object-[50%_20%]",
+  },
+  {
+    year: "2026",
+    title: "Modern Growth Architecture",
+    tag: "Today",
+    description:
+      "Combining human creative taste with disciplined distribution workflows to earn lasting brand trust.",
+    image: "/images/about/press/awards-stage.png",
+    alt: "Growthic 2026 leadership & recognition",
+    imgClass: "object-cover object-[50%_20%] bg-[#0e1a3a]",
   },
 ];
+
+const visionMilestone: Milestone = {
+  year: "2034",
+  title: "Our Vision Horizon",
+  tag: "Where We Are Reaching",
+  description:
+    "Becoming the long-term growth partner ambitious companies rely on when reputation and trust matter most.",
+  isVision: true,
+};
+
+const allMilestones: Milestone[] = [...pastMilestones, visionMilestone];
 
 export default function AboutTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
   const desktopContainerRef = useRef<HTMLDivElement>(null);
   const rowRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [pathD, setPathD] = useState("");
+  const horizonGapRef = useRef<HTMLDivElement | null>(null);
 
-  // Scroll progression: maps scroll position as the timeline passes through the viewport
+  const [solidBeforeGapD, setSolidBeforeGapD] = useState("");
+  const [dashedBridgeD, setDashedBridgeD] = useState("");
+  const [solidAfterGapD, setSolidAfterGapD] = useState("");
+  const [activeRow, setActiveRow] = useState<number | null>(null);
+
   const { scrollYProgress } = useScroll({
     target: sectionRef,
-    offset: ["start 65%", "end 75%"],
+    offset: ["start 65%", "end 80%"],
   });
 
-  // Terminal node dot transition: lights up in dark blue once the scroll-synced line reaches the end
-  const terminalDotBg = useTransform(scrollYProgress, [0.96, 1], ["#dbeafe", "#1a46ef"]);
+  const beforeProgress = useTransform(scrollYProgress, [0, 0.84], [0, 1]);
+  const bridgeProgress = useTransform(scrollYProgress, [0.80, 0.92], [0, 1]);
+  const afterProgress = useTransform(scrollYProgress, [0.88, 1], [0, 1]);
+  const terminalDotBg = useTransform(scrollYProgress, [0.95, 1], ["#dbeafe", "#1a46ef"]);
 
-  // Calculate the continuous serpentine S-curve SVG path based on responsive row dimensions
+  // Calculate exact continuous serpentine SVG path with dashed 2027-2033 horizon bridge
   const updatePath = useCallback(() => {
     if (!desktopContainerRef.current) return;
     const container = desktopContainerRef.current;
@@ -77,67 +127,70 @@ export default function AboutTimeline() {
     const W = container.clientWidth;
     if (W <= 0) return;
 
-    const R = 36; // Curve radius matching the serpentine bends
-    const strokeHalf = 1.5; // Center of the 3px stroke
+    const R = 36;
+    const strokeHalf = 1.5;
     const leftX = strokeHalf;
     const rightX = W - strokeHalf;
 
-    let d = `M ${leftX} 0`;
+    let dBefore = `M ${leftX} 0`;
 
-    milestones.forEach((_, idx) => {
+    pastMilestones.forEach((_, idx) => {
       const rowEl = rowRefs.current[idx];
       if (!rowEl) return;
       const rowRect = rowEl.getBoundingClientRect();
       const rowTop = rowRect.top - containerRect.top;
       const rowHeight = rowRect.height;
       const isEven = idx % 2 === 1;
-      const isLast = idx === milestones.length - 1;
-
-      // Bottom connector spacer height: 80px for intermediate turns, 64px for terminal tail
-      const turnHeight = isLast ? 64 : 80;
+      const turnHeight = 64;
       const contentHeight = Math.max(0, rowHeight - turnHeight);
       const contentBottom = rowTop + contentHeight;
+      const turnMid = contentBottom + 32;
 
       if (!isEven) {
-        // Rail on Left
-        const turnMid = contentBottom + 40;
-        if (!isLast) {
-          d += ` L ${leftX} ${turnMid - R}`;
-          // Smooth curve down & right to horizontal line
-          d += ` A ${R} ${R} 0 0 0 ${leftX + R} ${turnMid}`;
-          // Horizontal line to right
-          d += ` L ${rightX - R} ${turnMid}`;
-          // Smooth curve right & down into right rail
-          d += ` A ${R} ${R} 0 0 1 ${rightX} ${turnMid + R}`;
-          d += ` L ${rightX} ${rowTop + rowHeight}`;
-        } else {
-          // Final row: straight down to terminal dot
-          d += ` L ${leftX} ${rowTop + rowHeight}`;
-        }
+        // Rail on Left -> turn Left-to-Right
+        dBefore += ` L ${leftX} ${turnMid - R}`;
+        dBefore += ` A ${R} ${R} 0 0 0 ${leftX + R} ${turnMid}`;
+        dBefore += ` L ${rightX - R} ${turnMid}`;
+        dBefore += ` A ${R} ${R} 0 0 1 ${rightX} ${turnMid + R}`;
+        dBefore += ` L ${rightX} ${rowTop + rowHeight}`;
       } else {
-        // Rail on Right
-        const turnMid = contentBottom + 40;
-        if (!isLast) {
-          d += ` L ${rightX} ${turnMid - R}`;
-          // Smooth curve down & left to horizontal line
-          d += ` A ${R} ${R} 0 0 1 ${rightX - R} ${turnMid}`;
-          // Horizontal line to left
-          d += ` L ${leftX + R} ${turnMid}`;
-          // Smooth curve left & down into left rail
-          d += ` A ${R} ${R} 0 0 0 ${leftX} ${turnMid + R}`;
-          d += ` L ${leftX} ${rowTop + rowHeight}`;
-        } else {
-          d += ` L ${rightX} ${rowTop + rowHeight}`;
-        }
+        // Rail on Right -> turn Right-to-Left
+        dBefore += ` L ${rightX} ${turnMid - R}`;
+        dBefore += ` A ${R} ${R} 0 0 1 ${rightX - R} ${turnMid}`;
+        dBefore += ` L ${leftX + R} ${turnMid}`;
+        dBefore += ` A ${R} ${R} 0 0 0 ${leftX} ${turnMid + R}`;
+        dBefore += ` L ${leftX} ${rowTop + rowHeight}`;
       }
     });
 
-    setPathD(d);
+    // Bridge gap sits after index 6 (2026, isEven=false -> ended on rightX)
+    const bridgeX = rightX;
+    let dBridge = "";
+    let dAfter = "";
+
+    if (horizonGapRef.current) {
+      const gapRect = horizonGapRef.current.getBoundingClientRect();
+      const gapTop = gapRect.top - containerRect.top;
+      const gapBottom = gapRect.bottom - containerRect.top;
+      dBridge = `M ${bridgeX} ${gapTop} L ${bridgeX} ${gapBottom}`;
+    }
+
+    const visionIdx = allMilestones.length - 1;
+    const visionEl = rowRefs.current[visionIdx];
+    if (visionEl) {
+      const vRect = visionEl.getBoundingClientRect();
+      const vTop = vRect.top - containerRect.top;
+      const vBottom = vRect.bottom - containerRect.top;
+      dAfter = `M ${bridgeX} ${vTop} L ${bridgeX} ${vBottom}`;
+    }
+
+    setSolidBeforeGapD(dBefore);
+    setDashedBridgeD(dBridge);
+    setSolidAfterGapD(dAfter);
   }, []);
 
   useEffect(() => {
     updatePath();
-
     window.addEventListener("resize", updatePath);
 
     let ro: ResizeObserver | null = null;
@@ -159,196 +212,380 @@ export default function AboutTimeline() {
     };
   }, [updatePath]);
 
-  return (
-    <section ref={sectionRef} className="relative py-20 sm:py-32 bg-white overflow-hidden">
-      <div className="max-w-[1240px] mx-auto px-6 sm:px-10 lg:px-12">
-        {/* DESKTOP VIEW: Continuous Serpentine S-Curve Line */}
-        <div ref={desktopContainerRef} className="hidden md:block relative">
-          {/* Scroll-Synced Continuum Serpentine SVG Path */}
-          <svg
-            className="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible"
-            xmlns="http://www.w3.org/2000/svg"
-          >
-            {pathD && (
-              <>
-                {/* 1. Complete Timeline Connector: Always visible in light blue */}
-                <path
-                  d={pathD}
-                  fill="none"
-                  stroke="#dbeafe"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
+  const renderMilestoneRow = (item: Milestone, idx: number, isFinalVision = false) => {
+    const isEven = idx % 2 === 1;
+    const isHovered = activeRow === idx;
 
-                {/* 2. Scroll-Linked Progress Line: Progressively filled in dark Growthic blue */}
-                <motion.path
-                  d={pathD}
-                  fill="none"
-                  stroke="#1a46ef"
-                  strokeWidth="3"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  style={{ pathLength: scrollYProgress }}
-                />
+    const renderTextBlock = (alignRight: boolean) => (
+      <motion.div
+        initial={{ opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.35 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        className={`flex flex-col justify-center space-y-3 py-2 ${
+          alignRight ? "pl-4 lg:pl-8" : "pr-4 lg:pr-8"
+        }`}
+      >
+        <div className="flex items-center gap-3 flex-wrap">
+          <span
+            className={`font-bold tracking-tight leading-none tabular-nums ${
+              isFinalVision
+                ? "text-[44px] lg:text-[54px] text-[#1a46ef]"
+                : "text-[38px] lg:text-[46px] text-[#1a46ef]"
+            }`}
+          >
+            {item.year}
+          </span>
+          <span
+            className={`px-3 py-1 rounded-full text-xs font-medium transition-colors duration-300 ${
+              isFinalVision
+                ? "bg-[#171717] text-white"
+                : isHovered
+                ? "bg-[#1a46ef] text-white"
+                : "bg-[#eef4ff] text-[#1a46ef]"
+            }`}
+          >
+            {item.tag}
+          </span>
+        </div>
+        <h3 className="text-[22px] lg:text-[26px] font-bold text-[#111111] tracking-tight">
+          {item.title}
+        </h3>
+        <p className="text-[15px] lg:text-[16px] text-[#555566] leading-relaxed max-w-md">
+          {item.description}
+        </p>
+      </motion.div>
+    );
+
+    const renderMediaBlock = (alignLeft: boolean) => (
+      <motion.div
+        initial={{ opacity: 0, y: 24, scale: 0.98 }}
+        whileInView={{ opacity: 1, y: 0, scale: 1 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.55, delay: 0.06, ease: [0.16, 1, 0.3, 1] }}
+        className={`w-full flex flex-col justify-center ${
+          alignLeft ? "items-start" : "items-end"
+        }`}
+      >
+        {isFinalVision ? (
+          <div className="w-full max-w-[440px] h-[250px] lg:h-[285px] relative rounded-[22px] overflow-hidden border border-[#1a46ef]/20 shadow-[0_16px_44px_rgba(26,70,239,0.16)] bg-gradient-to-br from-[#010617] via-[#041440] to-[#1a46ef] p-7 flex flex-col justify-between text-white group-hover:-translate-y-1 transition-all duration-400">
+            {/* Subtle architectural grid overlay */}
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
+                backgroundSize: "36px 36px",
+              }}
+            />
+            <div className="relative z-10 flex items-center justify-between">
+              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-semibold tracking-[0.06em] uppercase text-white/90 border border-white/15">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#68a3ff]" />
+                Future Vision
+              </span>
+              <span className="text-xs font-medium text-white/60 tabular-nums">
+                Horizon 2034
+              </span>
+            </div>
+
+            <div className="relative z-10 space-y-1.5">
+              <div className="text-[44px] lg:text-[54px] font-bold tracking-tight leading-none text-white">
+                2034
+              </div>
+              <p className="text-sm text-white/80 leading-relaxed max-w-[320px]">
+                Building category-defining brand &amp; demand ecosystems at global scale.
+              </p>
+            </div>
+          </div>
+        ) : (
+          <div className="w-full max-w-[440px] h-[250px] lg:h-[285px] relative rounded-[22px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_10px_30px_rgba(0,0,0,0.06)] group-hover:shadow-[0_18px_40px_rgba(26,70,239,0.12)] group-hover:-translate-y-1 transition-all duration-400">
+            <img
+              src={item.image}
+              alt={item.alt || item.title}
+              className={`w-full h-full ${item.imgClass || "object-cover"} block transition-transform duration-700 ease-out group-hover:scale-105`}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-semibold text-[#171717] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+              {item.year} · {item.title}
+            </div>
+          </div>
+        )}
+      </motion.div>
+    );
+
+    return (
+      <div
+        key={item.year}
+        ref={(el) => {
+          rowRefs.current[idx] = el;
+        }}
+        onMouseEnter={() => setActiveRow(idx)}
+        onMouseLeave={() => setActiveRow(null)}
+        className="relative group"
+      >
+        {/* Row 0 Start Node */}
+        {idx === 0 && (
+          <div className="absolute -top-3.5 -left-[7px] w-[17px] h-[17px] rounded-full bg-[#1a46ef] ring-4 ring-blue-100 z-20" />
+        )}
+
+        {/* Per-Milestone Rail Node Dot */}
+        <div
+          className={`hidden md:block absolute top-1/2 -translate-y-1/2 w-[13px] h-[13px] rounded-full z-20 transition-all duration-300 border-2 border-white ${
+            !isEven ? "-left-[5px]" : "-right-[5px]"
+          } ${
+            isHovered || isFinalVision
+              ? "bg-[#1a46ef] ring-4 ring-blue-200 scale-125"
+              : "bg-[#1a46ef]/85 ring-2 ring-blue-100"
+          }`}
+        />
+
+        {/* Row Content Grid */}
+        <div className="relative">
+          <div
+            className={`grid grid-cols-2 gap-10 lg:gap-14 items-center pt-10 sm:pt-12 pb-2 ${
+              !isEven ? "pl-12 lg:pl-16 pr-0" : "pr-12 lg:pr-16 pl-0"
+            }`}
+          >
+            {!isEven ? (
+              <>
+                {renderTextBlock(false)}
+                {renderMediaBlock(false)}
+              </>
+            ) : (
+              <>
+                {renderMediaBlock(true)}
+                {renderTextBlock(true)}
               </>
             )}
-          </svg>
-
-          {milestones.map((item, idx) => {
-            const isEven = idx % 2 === 1; // idx 1, 3 are Even (Image Left, Text Right, Line Right)
-            const isLast = idx === milestones.length - 1;
-
-            return (
-              <div
-                key={item.year}
-                ref={(el) => {
-                  rowRefs.current[idx] = el;
-                }}
-                className="relative"
-              >
-                {/* 1. First Row Start Node Dot */}
-                {idx === 0 && (
-                  <div className="absolute -top-3.5 -left-[7px] w-[17px] h-[17px] rounded-full bg-[#1a46ef] ring-4 ring-blue-100 z-20" />
-                )}
-
-                {/* 2. Main Row Content */}
-                <div className="relative">
-                  <div
-                    className={`grid grid-cols-2 gap-10 lg:gap-14 items-stretch pt-10 sm:pt-14 md:pt-16 pb-2 sm:pb-3 ${
-                      !isEven ? "pl-12 lg:pl-16 pr-0" : "pr-12 lg:pr-16 pl-0"
-                    }`}
-                  >
-                    {!isEven ? (
-                      /* Odd Rows: Text on Left, Image on Right */
-                      <>
-                        <div className="flex flex-col justify-center space-y-4 py-4">
-                          <span className="text-[44px] lg:text-[56px] font-bold text-[#1a46ef] tracking-tight block leading-none">
-                            {item.year}
-                          </span>
-                          <h3 className="text-[22px] lg:text-[26px] font-bold text-[#111111] tracking-tight">
-                            {item.title}
-                          </h3>
-                          <p className="text-[15px] lg:text-[16px] text-[#555566] leading-relaxed max-w-md">
-                            {item.description}
-                          </p>
-                        </div>
-
-                        <div className="w-full h-full flex flex-col justify-end items-end">
-                          <div className="w-full h-full min-h-[380px] sm:min-h-[440px] md:min-h-[480px] lg:min-h-[520px] xl:min-h-[540px] relative rounded-[28px] overflow-hidden bg-neutral-100 border border-black/5 shadow-[0_12px_36px_rgba(0,0,0,0.06)] group">
-                            <img
-                              src={item.image}
-                              alt={item.alt}
-                              className="w-full h-full object-cover object-center block transition-transform duration-700 group-hover:scale-105"
-                            />
-                          </div>
-                        </div>
-                      </>
-                    ) : (
-                      /* Even Rows: Image on Left, Text on Right */
-                      <>
-                        <div className="w-full h-full flex flex-col justify-end items-start">
-                          <div className="w-full h-full min-h-[380px] sm:min-h-[440px] md:min-h-[480px] lg:min-h-[520px] xl:min-h-[540px] relative rounded-[28px] overflow-hidden bg-neutral-100 border border-black/5 shadow-[0_12px_36px_rgba(0,0,0,0.06)] group">
-                            <img
-                              src={item.image}
-                              alt={item.alt}
-                              className="w-full h-full object-cover object-center block transition-transform duration-700 group-hover:scale-105"
-                            />
-                          </div>
-                        </div>
-
-                        <div className="flex flex-col justify-center space-y-4 py-4">
-                          <span className="text-[44px] lg:text-[56px] font-bold text-[#1a46ef] tracking-tight block leading-none">
-                            {item.year}
-                          </span>
-                          <h3 className="text-[22px] lg:text-[26px] font-bold text-[#111111] tracking-tight">
-                            {item.title}
-                          </h3>
-                          <p className="text-[15px] lg:text-[16px] text-[#555566] leading-relaxed max-w-md">
-                            {item.description}
-                          </p>
-                        </div>
-                      </>
-                    )}
-                  </div>
-                </div>
-
-                {/* 3. Bottom Connector / Serpentine Turn Spacer (Preserves exact layout dimensions) */}
-                {!isLast ? (
-                  <div className="relative h-20 w-full pointer-events-none" />
-                ) : (
-                  /* 4. Terminal Tail Spacer & Final Node Dot */
-                  <div className="relative h-16 w-full">
-                    <motion.div
-                      className="absolute -bottom-3 -left-[7px] w-[17px] h-[17px] rounded-full z-20 ring-4 ring-blue-100 transition-colors duration-300"
-                      style={{ backgroundColor: terminalDotBg }}
-                    />
-                  </div>
-                )}
-              </div>
-            );
-          })}
+          </div>
         </div>
 
-        {/* MOBILE VIEW: Vertical Timeline with Left Rail */}
-        <div className="block md:hidden relative pl-6">
-          {/* Complete base rail in light blue */}
-          <div className="absolute left-2 top-3 bottom-6 w-[3px] bg-[#dbeafe] rounded-full" />
+        {/* Turn Spacer or Terminal Dot */}
+        {!isFinalVision ? (
+          <div className="relative h-16 w-full pointer-events-none" />
+        ) : (
+          <div className="relative h-12 w-full">
+            <motion.div
+              className="absolute -bottom-2 -right-[7px] w-[17px] h-[17px] rounded-full z-20 ring-4 ring-blue-100 transition-colors duration-300"
+              style={{ backgroundColor: terminalDotBg }}
+            />
+          </div>
+        )}
+      </div>
+    );
+  };
 
-          {/* Scroll-synced progress rail in dark Growthic blue */}
-          <motion.div
-            className="absolute left-2 top-3 w-[3px] bg-[#1a46ef] rounded-full origin-top"
-            style={{
-              bottom: 24,
-              scaleY: scrollYProgress,
-              transformOrigin: "top",
-            }}
-          />
+  return (
+    <section ref={sectionRef} className="relative py-16 sm:py-24 bg-white overflow-hidden">
+      <div className="w-full px-5 sm:px-10">
+        <div className="max-w-[1200px] mx-auto">
+          {/* DESKTOP VIEW: Continuous Serpentine S-Curve Line */}
+          <div ref={desktopContainerRef} className="hidden md:block relative">
+            <svg
+              className="absolute inset-0 w-full h-full pointer-events-none z-10 overflow-visible"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              {/* 1. Solid serpentine track 2019 -> 2026 */}
+              {solidBeforeGapD && (
+                <>
+                  <path
+                    d={solidBeforeGapD}
+                    fill="none"
+                    stroke="#dbeafe"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                  <motion.path
+                    d={solidBeforeGapD}
+                    fill="none"
+                    stroke="#1a46ef"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    style={{ pathLength: beforeProgress }}
+                  />
+                </>
+              )}
 
-          <div className="space-y-16">
-            {milestones.map((item, idx) => {
-              const isLast = idx === milestones.length - 1;
+              {/* 2. Dashed Journey Corridor 2027 -> 2033 */}
+              {dashedBridgeD && (
+                <>
+                  <path
+                    d={dashedBridgeD}
+                    fill="none"
+                    stroke="#dbeafe"
+                    strokeWidth="3"
+                    strokeDasharray="7 9"
+                    strokeLinecap="round"
+                  />
+                  <motion.path
+                    d={dashedBridgeD}
+                    fill="none"
+                    stroke="#1a46ef"
+                    strokeWidth="3"
+                    strokeDasharray="7 9"
+                    strokeLinecap="round"
+                    style={{ pathLength: bridgeProgress }}
+                  />
+                </>
+              )}
 
-              return (
-                <div key={item.year} className="relative pl-6">
-                  {/* Node Dot on Rail */}
+              {/* 3. Final Solid Rail into 2034 Vision */}
+              {solidAfterGapD && (
+                <>
+                  <path
+                    d={solidAfterGapD}
+                    fill="none"
+                    stroke="#dbeafe"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                  />
+                  <motion.path
+                    d={solidAfterGapD}
+                    fill="none"
+                    stroke="#1a46ef"
+                    strokeWidth="3"
+                    strokeLinecap="round"
+                    style={{ pathLength: afterProgress }}
+                  />
+                </>
+              )}
+            </svg>
+
+            {/* Milestones 2019-2020 through 2026 */}
+            {pastMilestones.map((item, idx) => renderMilestoneRow(item, idx, false))}
+
+            {/* Journey Horizon Break (2027 - 2033) */}
+            <div
+              ref={horizonGapRef}
+              className="relative h-40 sm:h-48 w-full flex items-center justify-center"
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.5 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-20 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#f4f8ff] border border-[#1a46ef]/20 shadow-xs"
+              >
+                <span className="w-2 h-2 rounded-full bg-[#1a46ef] animate-pulse" />
+                <span className="text-xs sm:text-[13px] font-semibold text-[#1a46ef] tracking-wide uppercase">
+                  Continuing The Journey · 2027 → 2033
+                </span>
+              </motion.div>
+            </div>
+
+            {/* 2034 Vision Milestone */}
+            {renderMilestoneRow(visionMilestone, allMilestones.length - 1, true)}
+          </div>
+
+          {/* MOBILE VIEW: Vertical Timeline with Left Rail */}
+          <div className="block md:hidden relative pl-6">
+            <div className="absolute left-2 top-3 bottom-6 w-[3px] bg-[#dbeafe] rounded-full" />
+            <motion.div
+              className="absolute left-2 top-3 w-[3px] bg-[#1a46ef] rounded-full origin-top"
+              style={{
+                bottom: 24,
+                scaleY: scrollYProgress,
+                transformOrigin: "top",
+              }}
+            />
+
+            <div className="space-y-12">
+              {pastMilestones.map((item) => (
+                <motion.div
+                  key={item.year}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.25 }}
+                  transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative pl-6"
+                >
                   <div className="absolute -left-[21px] top-1.5 w-[15px] h-[15px] rounded-full bg-[#1a46ef] ring-4 ring-blue-100 z-10" />
 
-                  {/* Milestone Content */}
-                  <div className="space-y-4">
-                    <span className="text-[34px] font-bold text-[#1a46ef] tracking-tight block leading-none">
-                      {item.year}
-                    </span>
-                    <h3 className="text-[20px] font-bold text-[#111111]">
-                      {item.title}
-                    </h3>
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-2.5 flex-wrap">
+                      <span className="text-[30px] font-bold text-[#1a46ef] tracking-tight leading-none">
+                        {item.year}
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[#1a46ef] text-[11px] font-medium">
+                        {item.tag}
+                      </span>
+                    </div>
+                    <h3 className="text-[19px] font-bold text-[#111111]">{item.title}</h3>
                     <p className="text-[14px] text-[#555566] leading-relaxed">
                       {item.description}
                     </p>
 
-                    <div className="rounded-[24px] overflow-hidden bg-neutral-100 border border-black/5 shadow-[0_8px_24px_rgba(0,0,0,0.06)] aspect-[4/3] w-full">
-                      <img
-                        src={item.image}
-                        alt={item.alt}
-                        className="w-full h-full object-cover object-center block"
-                      />
-                    </div>
+                    {item.image && (
+                      <div className="rounded-[18px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.05)] aspect-[16/10] w-full max-h-[210px]">
+                        <img
+                          src={item.image}
+                          alt={item.alt || item.title}
+                          className={`w-full h-full ${item.imgClass || "object-cover"} block`}
+                        />
+                      </div>
+                    )}
                   </div>
+                </motion.div>
+              ))}
 
-                  {/* Terminal dot on last item */}
-                  {isLast && (
-                    <motion.div
-                      className="absolute -left-[21px] -bottom-8 w-[15px] h-[15px] rounded-full ring-4 ring-blue-100 z-10 transition-colors duration-300"
-                      style={{ backgroundColor: terminalDotBg }}
-                    />
-                  )}
+              {/* Mobile Journey Horizon Break */}
+              <div className="relative pl-6 py-4">
+                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#f4f8ff] border border-[#1a46ef]/20">
+                  <span className="w-2 h-2 rounded-full bg-[#1a46ef] animate-pulse" />
+                  <span className="text-[11px] font-semibold text-[#1a46ef] tracking-wide uppercase">
+                    Journey Continues · 2027 → 2033
+                  </span>
                 </div>
-              );
-            })}
+              </div>
+
+              {/* Mobile 2034 Vision */}
+              <motion.div
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+                className="relative pl-6"
+              >
+                <div className="absolute -left-[21px] top-1.5 w-[15px] h-[15px] rounded-full bg-[#1a46ef] ring-4 ring-blue-100 z-10" />
+
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2.5 flex-wrap">
+                    <span className="text-[32px] font-bold text-[#1a46ef] tracking-tight leading-none">
+                      {visionMilestone.year}
+                    </span>
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#171717] text-white text-[11px] font-medium">
+                      {visionMilestone.tag}
+                    </span>
+                  </div>
+                  <h3 className="text-[19px] font-bold text-[#111111]">
+                    {visionMilestone.title}
+                  </h3>
+                  <p className="text-[14px] text-[#555566] leading-relaxed">
+                    {visionMilestone.description}
+                  </p>
+
+                  <div className="rounded-[18px] overflow-hidden border border-[#1a46ef]/20 bg-gradient-to-br from-[#010617] via-[#041440] to-[#1a46ef] p-5 text-white space-y-2">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold tracking-wider uppercase text-white/90">
+                      Future Vision · Horizon 2034
+                    </span>
+                    <div className="text-3xl font-bold leading-none">2034</div>
+                    <p className="text-xs text-white/80 leading-relaxed">
+                      Building category-defining brand &amp; demand ecosystems at global scale.
+                    </p>
+                  </div>
+                </div>
+
+                <motion.div
+                  className="absolute -left-[21px] -bottom-6 w-[15px] h-[15px] rounded-full ring-4 ring-blue-100 z-10 transition-colors duration-300"
+                  style={{ backgroundColor: terminalDotBg }}
+                />
+              </motion.div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
 }
-

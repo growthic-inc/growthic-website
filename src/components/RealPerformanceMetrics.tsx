@@ -45,35 +45,35 @@ export default function RealPerformanceMetrics() {
   // 2. Horizontal line fill progress: 0% to 100% across the full runway
   const lineScaleX = useTransform(smoothProgress, [0, 1], [0, 1]);
 
-  // 3. Metric 1 (Point 1 at 16.67%): Reveals upward when line arrives (~0.10 to 0.22)
-  const metric1Y = useTransform(smoothProgress, [0.10, 0.22], [42, 0]);
-  const metric1Opacity = useTransform(smoothProgress, [0.10, 0.22], [0, 1]);
-  const node1Border = useTransform(smoothProgress, [0.12, 0.18], ["#d4d4d8", "#111111"]);
-  const node1Scale = useTransform(smoothProgress, [0.12, 0.17, 0.23], [1, 1.35, 1]);
+  // 3. Metric 1 (Point 1 at 16.67%): Reveals upward as section enters/progresses (~0.05 to 0.18)
+  const metric1Y = useTransform(smoothProgress, [0.05, 0.18], [32, 0]);
+  const metric1Opacity = useTransform(smoothProgress, [0.05, 0.18], [0.25, 1]);
+  const node1Border = useTransform(smoothProgress, [0.08, 0.16], ["#d4d4d8", "#111111"]);
+  const node1Scale = useTransform(smoothProgress, [0.08, 0.14, 0.20], [1, 1.35, 1]);
 
-  // 4. Metric 2 (Point 2 at 50%): Reveals upward when line arrives (~0.42 to 0.54)
-  const metric2Y = useTransform(smoothProgress, [0.42, 0.54], [42, 0]);
-  const metric2Opacity = useTransform(smoothProgress, [0.42, 0.54], [0, 1]);
-  const node2Border = useTransform(smoothProgress, [0.44, 0.50], ["#d4d4d8", "#111111"]);
-  const node2Scale = useTransform(smoothProgress, [0.44, 0.49, 0.55], [1, 1.35, 1]);
+  // 4. Metric 2 (Point 2 at 50%): Reveals upward when line arrives (~0.32 to 0.45)
+  const metric2Y = useTransform(smoothProgress, [0.32, 0.45], [32, 0]);
+  const metric2Opacity = useTransform(smoothProgress, [0.32, 0.45], [0.2, 1]);
+  const node2Border = useTransform(smoothProgress, [0.35, 0.43], ["#d4d4d8", "#111111"]);
+  const node2Scale = useTransform(smoothProgress, [0.35, 0.41, 0.47], [1, 1.35, 1]);
 
-  // 5. Metric 3 (Point 3 at 83.33%): Reveals upward when line arrives (~0.74 to 0.86)
-  const metric3Y = useTransform(smoothProgress, [0.74, 0.86], [42, 0]);
-  const metric3Opacity = useTransform(smoothProgress, [0.74, 0.86], [0, 1]);
-  const node3Border = useTransform(smoothProgress, [0.76, 0.82], ["#d4d4d8", "#111111"]);
-  const node3Scale = useTransform(smoothProgress, [0.76, 0.81, 0.87], [1, 1.35, 1]);
+  // 5. Metric 3 (Point 3 at 83.33%): Reveals upward when line arrives (~0.58 to 0.72)
+  const metric3Y = useTransform(smoothProgress, [0.58, 0.72], [32, 0]);
+  const metric3Opacity = useTransform(smoothProgress, [0.58, 0.72], [0.2, 1]);
+  const node3Border = useTransform(smoothProgress, [0.60, 0.68], ["#d4d4d8", "#111111"]);
+  const node3Scale = useTransform(smoothProgress, [0.60, 0.66, 0.72], [1, 1.35, 1]);
 
-  // 6. CTA Button fade-in once metrics are established
-  const ctaOpacity = useTransform(smoothProgress, [0.80, 0.94], [0.3, 1]);
-  const ctaY = useTransform(smoothProgress, [0.80, 0.94], [16, 0]);
+  // 6. CTA Button fade-in
+  const ctaOpacity = useTransform(smoothProgress, [0.65, 0.82], [0.5, 1]);
+  const ctaY = useTransform(smoothProgress, [0.65, 0.82], [12, 0]);
 
   return (
-    <section ref={runwayRef} className="relative w-full h-[280vh] bg-white">
+    <section ref={runwayRef} className="relative w-full h-[210vh] sm:h-[260vh] bg-white">
       {/* Pinned Sticky Viewport: Remains pinned until line reaches 100% */}
       <div className="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden px-4 sm:px-6 lg:px-8 bg-white select-none">
         <div className="w-full max-w-6xl mx-auto flex flex-col items-center text-center">
           {/* Growth Signals Badge with Infinite 360° Clockwise Linear Rotation */}
-          <div className="inline-flex items-center gap-2 text-[#555566] text-[14px] font-normal mb-6 select-none">
+          <div className="inline-flex items-center gap-2 text-[#555566] text-[14px] font-normal mb-4 sm:mb-6 select-none">
             <motion.div
               animate={{ rotate: 360 }}
               transition={{ duration: 8, ease: "linear", repeat: Infinity }}
@@ -103,7 +103,7 @@ export default function RealPerformanceMetrics() {
 
           {/* Main Heading: 48px, Font Weight 400 */}
           <h2
-            className="text-[32px] sm:text-[40px] md:text-[48px] font-normal text-[#111111] tracking-[-0.02em] leading-[1.15] max-w-4xl mx-auto mb-14 sm:mb-16 [text-wrap:balance]"
+            className="text-[26px] sm:text-[40px] md:text-[48px] font-normal text-[#111111] tracking-[-0.02em] leading-[1.15] max-w-4xl mx-auto mb-8 sm:mb-16 [text-wrap:balance]"
             style={{ fontWeight: 400, textWrap: "balance" }}
           >
             Real performance metrics powered by intelligent systems and{" "}
@@ -111,9 +111,9 @@ export default function RealPerformanceMetrics() {
           </h2>
 
           {/* Metrics Progression Container */}
-          <div className="w-full max-w-5xl mx-auto px-4 sm:px-6">
+          <div className="w-full max-w-5xl mx-auto px-2 sm:px-6">
             {/* Horizontal Line with 3 Points: Fills continuously from left to right */}
-            <div className="relative w-full h-4 mb-8 flex items-center">
+            <div className="relative w-full h-4 mb-6 sm:mb-8 flex items-center">
               {/* Subtle background track line spanning across full width */}
               <div className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-[1.5px] bg-neutral-200" />
 
@@ -163,8 +163,8 @@ export default function RealPerformanceMetrics() {
               </div>
             </div>
 
-            {/* 3 Metric Columns: Progressively reveal upward as the line reaches each point */}
-            <div className="grid grid-cols-3 gap-4 sm:gap-8">
+            {/* 3 Metric Columns: Stacked cleanly on mobile (<640px), 3 columns on sm+ */}
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8">
               {/* Metric 1 (98%) */}
               <motion.div
                 style={{
@@ -179,7 +179,7 @@ export default function RealPerformanceMetrics() {
                 >
                   {metricsData[0].value}
                 </div>
-                <p className="text-[12px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-3 max-w-[220px]">
+                <p className="text-[13px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
                   {metricsData[0].label}
                 </p>
               </motion.div>
@@ -198,7 +198,7 @@ export default function RealPerformanceMetrics() {
                 >
                   {metricsData[1].value}
                 </div>
-                <p className="text-[12px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-3 max-w-[220px]">
+                <p className="text-[13px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
                   {metricsData[1].label}
                 </p>
               </motion.div>
@@ -217,7 +217,7 @@ export default function RealPerformanceMetrics() {
                 >
                   {metricsData[2].value}
                 </div>
-                <p className="text-[12px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-3 max-w-[220px]">
+                <p className="text-[13px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
                   {metricsData[2].label}
                 </p>
               </motion.div>
@@ -230,7 +230,7 @@ export default function RealPerformanceMetrics() {
               opacity: ctaOpacity,
               y: ctaY,
             }}
-            className="mt-12 sm:mt-14 flex justify-center"
+            className="mt-8 sm:mt-14 flex justify-center"
           >
             <Magnetic strength={0.25}>
               <Link

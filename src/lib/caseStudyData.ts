@@ -141,7 +141,7 @@ export const caseStudyProjects: CaseStudyProject[] = [
     year: "2025",
     highlight: "FWA of the Day",
     description:
-      "Fluid grid interactions, experimental canvas mechanics, and bespoke visual curation built to showcase boundary-pushing creative work.",
+      "Fluid grid interactions, experimental canvas mechanics, and custom visual curation built to present original creative work.",
   },
   {
     id: "trainly",
