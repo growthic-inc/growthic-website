@@ -44,14 +44,14 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                       alt={pod.title}
                       className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500 rounded-lg"
                     />
-                    {pod.episode && (
-                      <span className="absolute top-3 left-3 px-3 py-1 bg-black/80 backdrop-blur-md rounded-full text-[11px] font-bold text-white tracking-wide">
-                        {pod.episode}
-                      </span>
-                    )}
                   </div>
                   <div className="p-5 flex flex-col justify-between flex-1">
                     <div>
+                      {pod.episode && (
+                        <span className="inline-block mb-2.5 px-2.5 py-0.5 bg-[#2E5EF0]/10 rounded-full text-[11px] font-semibold text-[#2E5EF0] tracking-wide">
+                          {pod.episode}
+                        </span>
+                      )}
                       <h4 className="font-bold text-neutral-900 text-base">
                         {pod.title}
                       </h4>
@@ -93,9 +93,9 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                   key={idx}
                   className="p-6 rounded-2xl bg-white border border-neutral-200/80 shadow-xs flex flex-col justify-between hover:shadow-md transition-shadow relative"
                 >
-                  <Quote className="w-8 h-8 text-neutral-200 absolute top-4 right-4 pointer-events-none" />
+                  <Quote className="w-6 h-6 text-neutral-200 absolute top-4 right-4 pointer-events-none" />
 
-                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed italic relative z-10 mb-6">
+                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed italic relative z-10 mb-6 pr-7">
                     &ldquo;{item.comment}&rdquo;
                   </p>
 
