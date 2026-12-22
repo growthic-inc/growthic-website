@@ -41,7 +41,7 @@ export default function MarqueeBanner() {
             </div>
 
             {/* Heading 1 */}
-            <span className="text-[44px] sm:text-[70px] font-bold font-sans tracking-tight text-black uppercase shrink-0">
+            <span className="text-[48px] sm:text-[78px] font-bold font-sans tracking-tight text-black uppercase shrink-0">
               Shaping – Identity
             </span>
 
@@ -56,7 +56,7 @@ export default function MarqueeBanner() {
             </div>
 
             {/* Heading 2 */}
-            <span className="text-[44px] sm:text-[70px] font-bold font-sans tracking-tight text-black uppercase shrink-0">
+            <span className="text-[48px] sm:text-[78px] font-bold font-sans tracking-tight text-black uppercase shrink-0">
               Refining Vision
             </span>
           </React.Fragment>
@@ -81,7 +81,7 @@ export default function MarqueeBanner() {
             </div>
 
             {/* Heading 3 */}
-            <span className="text-[44px] sm:text-[70px] font-bold font-sans tracking-tight text-black uppercase shrink-0">
+            <span className="text-[48px] sm:text-[78px] font-bold font-sans tracking-tight text-black uppercase shrink-0">
               Building &copy;BRAND
             </span>
 
@@ -96,7 +96,7 @@ export default function MarqueeBanner() {
             </div>
 
             {/* Heading 4 */}
-            <span className="text-[44px] sm:text-[70px] font-bold font-sans tracking-tight text-black uppercase shrink-0">
+            <span className="text-[48px] sm:text-[78px] font-bold font-sans tracking-tight text-black uppercase shrink-0">
               Inventing
             </span>
           </React.Fragment>

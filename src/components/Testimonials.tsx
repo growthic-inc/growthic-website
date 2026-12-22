@@ -186,14 +186,14 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
           className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-8"
         >
           <div className="space-y-2">
-            <h2 className="text-4xl sm:text-5xl md:text-[62px] font-bold tracking-tight text-black font-sans leading-none">
+            <h2 className="text-[42px] sm:text-[54px] md:text-[68px] font-bold tracking-tight text-black font-sans leading-none">
               Built on{" "}
               <span className="font-inria italic font-normal text-[#2346ef]">
                 Trust
               </span>
             </h2>
           </div>
-          <p className="text-[15px] sm:text-[16px] leading-[1.6] max-w-[420px] text-left md:text-right font-normal">
+          <p className="text-[17px] sm:text-[18.5px] leading-[1.6] max-w-[460px] text-left md:text-right font-normal">
             <ScrollGreyToBlackText
               text={TRUST_TAGLINE}
               progress={headerScrollProgress}
@@ -216,7 +216,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
             </div>
 
             {/* Central Headline */}
-            <h4 className="text-[24px] sm:text-[28px] md:text-[32px] font-medium leading-[1.22] text-white tracking-tight max-w-[280px]">
+            <h4 className="text-[26px] sm:text-[31px] md:text-[35px] font-medium leading-[1.22] text-white tracking-tight max-w-[300px]">
               Trusted by 200+ brands &amp; category founders
             </h4>
 
@@ -236,7 +236,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
               </div>
 
               {/* Review count / Client NPS */}
-              <p className="text-[16px] sm:text-[18px] font-semibold text-white/95 tracking-tight">
+              <p className="text-[18px] sm:text-[20px] font-semibold text-white/95 tracking-tight">
                 9.82 / 10 Client NPS
               </p>
             </div>
@@ -283,7 +283,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                     </div>
 
                     {/* Testimonial Quote */}
-                    <p className="text-[16px] sm:text-[18px] md:text-[20px] font-normal leading-[1.42] text-black tracking-tight font-sans">
+                    <p className="text-[18px] sm:text-[20px] md:text-[22px] font-normal leading-[1.44] text-black tracking-tight font-sans">
                       {item.quote}
                     </p>
                   </div>
@@ -293,14 +293,14 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                     <img
                       src={item.avatar}
                       alt={item.name}
-                      className="w-[45px] h-[45px] rounded-full object-cover shrink-0 border border-black/5"
+                      className="w-[48px] h-[48px] rounded-full object-cover shrink-0 border border-black/5"
                       loading="eager"
                     />
                     <div>
-                      <p className="text-[16px] font-bold text-black leading-tight">
+                      <p className="text-[18px] font-bold text-black leading-tight">
                         {item.name}
                       </p>
-                      <p className="text-[14px] text-black/50 tracking-tight mt-0.5 font-normal">
+                      <p className="text-[15.5px] text-black/55 tracking-tight mt-0.5 font-normal">
                         {item.role}
                       </p>
                     </div>

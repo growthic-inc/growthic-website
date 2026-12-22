@@ -117,7 +117,7 @@ export default function Navbar() {
           - Transparent at scroll = 0 over hero gradient
           - Transitions to clean frosted glass bar when scrolled so page copy never collides behind links */}
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full h-20 sm:h-[86px] px-5 sm:px-10 flex items-center justify-center transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full h-20 sm:h-[88px] px-5 sm:px-10 flex items-center justify-center transition-all duration-300 ${
           scrolled || solutionsOpen
             ? "bg-white/80 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
             : "bg-transparent border-b border-transparent"
@@ -125,11 +125,11 @@ export default function Navbar() {
       >
         <div className="relative w-full max-w-[1200px] flex items-center justify-between">
           {/* Left: Brand Logo */}
-          <Link href="/" className="flex items-center shrink-0 group min-w-[140px] lg:min-w-[180px] min-h-[44px]">
+          <Link href="/" className="flex items-center shrink-0 group min-w-[160px] lg:min-w-[200px] min-h-[44px]">
             <img
-              src="https://framerusercontent.com/images/ewah885Iwp9KrSwdjheEHOKx9M.png?width=241&height=53"
+              src="https://framerusercontent.com/images/ewah885Iwp9KrSwdjheEHOKx9M.png"
               alt="GROWTHIC"
-              className="h-7 sm:h-[28px] w-auto object-contain transition-opacity duration-200 group-hover:opacity-80"
+              className="h-9 sm:h-10 lg:h-[42px] w-auto object-contain transition-opacity duration-200 group-hover:opacity-80"
             />
           </Link>
 
@@ -159,7 +159,7 @@ export default function Navbar() {
                     href={link.href}
                     aria-expanded={link.hasDropdown ? solutionsOpen : undefined}
                     onClick={() => setSolutionsOpen(false)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[15px] lg:text-[16px] font-normal tracking-[-0.01em] transition-all duration-200 ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[16px] lg:text-[17.5px] font-normal tracking-[-0.01em] transition-all duration-200 ${
                       pillHighlighted
                         ? "bg-[#171717] text-white shadow-sm"
                         : "text-[#363636] hover:bg-[#171717] hover:text-white"
@@ -191,7 +191,7 @@ export default function Navbar() {
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute rounded-full border-2 border-[#2E5EF0] pointer-events-none"
               />
-              <span className="relative z-10 px-5 py-2 rounded-full bg-[#2E5EF0] group-hover:bg-[#1a46ef] text-white text-[14px] font-normal tracking-[-0.01em] transition-colors duration-200 shadow-[0_4px_14px_rgba(46,94,240,0.28)]">
+              <span className="relative z-10 px-6 py-2.5 rounded-full bg-[#2E5EF0] group-hover:bg-[#1a46ef] text-white text-[15.5px] font-normal tracking-[-0.01em] transition-colors duration-200 shadow-[0_4px_14px_rgba(46,94,240,0.28)]">
                 Let&apos;s Talk
               </span>
             </Link>
@@ -232,16 +232,16 @@ export default function Navbar() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-[11px] font-semibold tracking-wider text-[#2E5EF0] group-hover/item:text-[#60a5fa] transition-colors">
+                          <span className="text-[12px] font-semibold tracking-wider text-[#2E5EF0] group-hover/item:text-[#60a5fa] transition-colors">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <span className="text-[14.5px] font-semibold text-[#171717] group-hover/item:text-white transition-colors">
+                          <span className="text-[16px] font-semibold text-[#171717] group-hover/item:text-white transition-colors">
                             {item.title}
                           </span>
                         </div>
                         <ArrowUpRight className="w-[17px] h-[17px] text-[#171717]/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
                       </div>
-                      <p className="text-[12.5px] leading-[1.55] text-[#6d6d74] group-hover/item:text-white/75 font-normal transition-colors">
+                      <p className="text-[14px] leading-[1.55] text-[#6d6d74] group-hover/item:text-white/75 font-normal transition-colors">
                         {item.description}
                       </p>
                     </Link>
@@ -254,7 +254,7 @@ export default function Navbar() {
                     className="group/all flex flex-col justify-between gap-2.5 rounded-2xl p-4 bg-[#f5f6f8] hover:bg-[#2E5EF0] transition-all duration-200 border border-black/[0.04] hover:border-[#2E5EF0]"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[14.5px] font-semibold text-[#171717] group-hover/all:text-white transition-colors">
+                      <span className="text-[16px] font-semibold text-[#171717] group-hover/all:text-white transition-colors">
                         Explore All Solutions
                       </span>
                       <ArrowUpRight className="w-[17px] h-[17px] text-[#171717] group-hover/all:text-white transition-transform duration-200 group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5" />

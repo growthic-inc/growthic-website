@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Magnetic from "@/components/Magnetic";
+import GrowthicNodeIcon from "@/components/ui/GrowthicNodeIcon";
 
 export default function WhyChooseUs() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -46,21 +47,12 @@ export default function WhyChooseUs() {
           <div className="space-y-4 max-w-[530px]">
             {/* Category Badge with Network / 3-node icon */}
             <div className="flex items-center gap-2 text-[#575757]">
-              <svg
-                viewBox="0 0 20 20"
-                width="20"
-                height="20"
-                className="w-5 h-5 fill-[#575757] shrink-0"
-              >
-                <path d="M 3.958 0 C 2.485 0 1.291 1.194 1.291 2.667 C 1.291 3.415 1.602 4.09 2.1 4.575 L 0 8.249 L 1.159 8.908 L 3.261 5.23 C 3.484 5.29 3.715 5.333 3.958 5.333 C 5.43 5.333 6.624 4.139 6.624 2.667 C 6.624 1.194 5.43 0 3.958 0 Z M 3.958 4 C 3.221 4 2.624 3.403 2.624 2.667 C 2.624 1.93 3.221 1.333 3.958 1.333 C 4.694 1.333 5.291 1.93 5.291 2.667 C 5.291 3.403 4.694 4 3.958 4 Z" />
-                <path d="M 5.239 2 C 4.941 0.852 3.908 0 2.667 0 C 1.194 0 0 1.194 0 2.667 C 0 4.139 1.194 5.333 2.667 5.333 C 3.908 5.333 4.941 4.481 5.239 3.333 L 9.393 3.333 L 9.393 2 Z M 2.667 4 C 1.93 4 1.333 3.403 1.333 2.667 C 1.333 1.93 1.93 1.333 2.667 1.333 C 3.403 1.333 4 1.93 4 2.667 C 4 3.403 3.403 4 2.667 4 Z" />
-                <path d="M 3.958 3.575 C 3.715 3.575 3.484 3.618 3.261 3.679 L 1.159 0 L 0 0.66 L 2.1 4.333 C 1.602 4.818 1.291 5.492 1.291 6.242 C 1.291 7.714 2.485 8.908 3.958 8.908 C 5.43 8.908 6.624 7.714 6.624 6.242 C 6.624 4.769 5.43 3.575 3.958 3.575 Z M 3.958 7.575 C 3.221 7.575 2.624 6.978 2.624 6.242 C 2.624 5.505 3.221 4.908 3.958 4.908 C 4.694 4.908 5.291 5.505 5.291 6.242 C 5.291 6.978 4.694 7.575 3.958 7.575 Z" />
-              </svg>
-              <span className="text-[14px] font-medium text-[#575757] tracking-tight">Why choose us</span>
+              <GrowthicNodeIcon className="w-5 h-5 fill-[#575757] shrink-0" />
+              <span className="text-[16px] font-medium text-[#575757] tracking-tight">Why choose us</span>
             </div>
 
             {/* Headline */}
-            <h2 className="text-4xl sm:text-[44px] font-medium tracking-tight text-[#171717] leading-[1.12] font-geist">
+            <h2 className="text-[38px] sm:text-[50px] font-medium tracking-tight text-[#171717] leading-[1.12] font-geist">
               Content + Systems = <br />
               Predictable{" "}
               <span className="font-inria italic font-bold text-[#2700ff]">
@@ -74,7 +66,7 @@ export default function WhyChooseUs() {
             <Magnetic strength={0.3}>
               <Link
                 href="/about"
-                className="inline-flex items-center justify-center px-8 py-3 rounded-full bg-[#1a46ef] text-white text-[15px] font-medium hover:bg-[#0038e0] transition-colors shadow-sm block"
+                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1a46ef] text-white text-[16.5px] font-medium hover:bg-[#0038e0] transition-colors shadow-sm block"
               >
                 Learn More
               </Link>
@@ -117,10 +109,10 @@ export default function WhyChooseUs() {
 
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
-              <h3 className="text-2xl font-normal font-sora text-white tracking-tight">
+              <h3 className="text-[26px] sm:text-[28px] font-normal font-sora text-white tracking-tight">
                 Authority Engine
               </h3>
-              <p className="text-[14px] leading-[1.5] text-white/90 font-normal">
+              <p className="text-[16px] leading-[1.55] text-white/90 font-normal">
                 Executive thought leadership and category-defining positioning that turn founder expertise into industry trust.
               </p>
             </div>
@@ -145,10 +137,10 @@ export default function WhyChooseUs() {
 
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
-              <h3 className="text-2xl font-normal font-sora text-white tracking-tight">
+              <h3 className="text-[26px] sm:text-[28px] font-normal font-sora text-white tracking-tight">
                 Distribution Flywheel
               </h3>
-              <p className="text-[14px] leading-[1.5] text-white/90 font-normal">
+              <p className="text-[16px] leading-[1.55] text-white/90 font-normal">
                 Repurposing frameworks turning single insights into dozens of high-performing video clips, visual decks, and newsletters.
               </p>
             </div>
@@ -176,10 +168,10 @@ export default function WhyChooseUs() {
 
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
-              <h3 className="text-2xl font-normal font-sora text-[#171717] tracking-tight">
+              <h3 className="text-[26px] sm:text-[28px] font-normal font-sora text-[#171717] tracking-tight">
                 Measurable Pipeline
               </h3>
-              <p className="text-[14px] leading-[1.5] text-[#575757] font-normal">
+              <p className="text-[16px] leading-[1.55] text-[#575757] font-normal">
                 Full-funnel demand capture connecting attention directly to inbound inquiries, qualified leads, and brand equity.
               </p>
             </div>

@@ -50,10 +50,10 @@
 /* Testimonials Seamless Marquee */
 @keyframes testimonial-ticker {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
@@ -61,10 +61,27 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: testimonial-ticker 33s linear infinite;
+  animation: testimonial-ticker 56s linear infinite;
 }
 
 .animate-testimonial-ticker:hover,
 .animate-testimonial-ticker[data-paused="true"] {
   animation-play-state: paused;
+}
+
+/* Client Logos True Seamless Infinite Loop */
+@keyframes client-logos-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-client-logos {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: client-logos-marquee 30s linear infinite;
 }

@@ -37,14 +37,14 @@ export default function CtaBanner({
           </div>
 
           {/* Foreground Content Group (framer-j4jkzt & framer-vbrucz) */}
-          <div className="relative z-10 flex flex-col items-center max-w-[643px] mx-auto">
+          <div className="relative z-10 flex flex-col items-center max-w-[680px] mx-auto">
             {/* Pill Badge */}
-            <div className="inline-flex items-center justify-center px-4 py-1 rounded-full bg-white/[0.08] backdrop-blur-md text-white/90 text-[12px] font-medium tracking-[0.04em] uppercase mb-5 select-none border border-white/[0.08]">
+            <div className="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-md text-white/90 text-[13.5px] font-medium tracking-[0.04em] uppercase mb-5 select-none border border-white/[0.08]">
               LET&apos;S TALK
             </div>
 
             {/* Main Headline */}
-            <h3 className="text-3xl sm:text-5xl md:text-[48px] font-medium text-white tracking-[-0.01em] leading-[1.16] mb-8 font-sans">
+            <h3 className="text-[34px] sm:text-5xl md:text-[54px] font-medium text-white tracking-[-0.01em] leading-[1.16] mb-8 font-sans">
               Turn Your Business Into A Brand People Remember
             </h3>
 
@@ -52,7 +52,7 @@ export default function CtaBanner({
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full sm:w-auto">
               <Link
                 href="/contact"
-                className="group relative inline-flex items-center justify-center px-7 py-3 rounded-full bg-white text-[#040409] font-medium text-[15px] hover:bg-neutral-100 transition-colors shadow-sm select-none whitespace-nowrap"
+                className="group relative inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white text-[#040409] font-medium text-[17px] hover:bg-neutral-100 transition-colors shadow-sm select-none whitespace-nowrap"
               >
                 <span className="relative inline-flex flex-col overflow-hidden">
                   <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">
@@ -69,7 +69,7 @@ export default function CtaBanner({
 
               <Link
                 href="/contact"
-                className="group relative inline-flex items-center justify-center px-7 py-3 rounded-full bg-white/[0.10] hover:bg-white/[0.16] backdrop-blur-md text-white font-medium text-[15px] border border-white/[0.12] transition-colors select-none whitespace-nowrap"
+                className="group relative inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-white/[0.10] hover:bg-white/[0.16] backdrop-blur-md text-white font-medium text-[17px] border border-white/[0.12] transition-colors select-none whitespace-nowrap"
               >
                 <span className="relative inline-flex flex-col overflow-hidden">
                   <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:-translate-y-full">

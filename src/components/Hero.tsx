@@ -75,7 +75,7 @@ export default function Hero() {
   const rawRingY = useTransform(
     scrollYProgress,
     [0, 0.10, 0.36, 0.86, 1],
-    [275, 250, 0, 0, -36],
+    [295, 270, 0, 0, -36],
     { clamp: true }
   );
   const ringY = useSpring(rawRingY, { damping: 28, stiffness: 130, mass: 0.22 });
@@ -249,17 +249,17 @@ export default function Hero() {
           className="absolute inset-0 flex flex-col items-center justify-center z-10 px-4 pt-16 pb-[22vh] sm:pt-20 sm:pb-[26vh] will-change-transform"
         >
           <div className="w-full max-w-4xl px-4 text-center">
-            <h1 className="text-[54px] sm:text-[76px] md:text-[88px] font-bold text-black tracking-[-0.03em] leading-[1.04] mb-0 font-sans">
+            <h1 className="text-[58px] sm:text-[84px] md:text-[98px] font-bold text-black tracking-[-0.03em] leading-[1.04] mb-0 font-sans">
               Making
             </h1>
-            <h1 className="text-[54px] sm:text-[76px] md:text-[88px] font-bold text-black tracking-[-0.03em] leading-[1.04] mb-4 sm:mb-5 font-sans">
+            <h1 className="text-[58px] sm:text-[84px] md:text-[98px] font-bold text-black tracking-[-0.03em] leading-[1.04] mb-4 sm:mb-5 font-sans">
               Brands{" "}
               <span className="font-serif italic font-normal text-[#2200ff]">
                 Grow
               </span>
             </h1>
 
-            <p className="text-[16px] sm:text-[20px] font-medium leading-[1.38] text-neutral-800 max-w-xl mx-auto">
+            <p className="text-[18px] sm:text-[22px] font-medium leading-[1.38] text-neutral-800 max-w-2xl mx-auto">
               You run the business. We turn it into a brand
               <br className="hidden sm:inline" /> with content, distribution,
               and systems that scale.

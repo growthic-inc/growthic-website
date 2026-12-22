@@ -93,7 +93,7 @@ function CountUpNumber({
   const formatted = decimals > 0 ? val.toFixed(decimals) : String(val);
 
   return (
-    <span className="tabular-nums font-medium tracking-tight text-[#111111]">
+    <span className="tabular-nums font-bold tracking-tight text-[#111111]">
       {prefix}
       {formatted}
       {suffix}
@@ -124,40 +124,40 @@ export default function GrowthShowcaseSection() {
     <section className="bg-white pt-8 sm:pt-12 pb-20 sm:pb-24 overflow-hidden">
       <div className="w-full px-5 sm:px-10">
         <div className="max-w-[1200px] mx-auto">
-        {/* 1. Client Logos Infinite Marquee */}
+        {/* 1. Client Logos True Seamless Infinite Marquee */}
         <div className="relative w-full overflow-hidden mb-16 sm:mb-24 select-none">
           <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-          <motion.div
-            className="flex items-center gap-14 sm:gap-28 w-max py-2"
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{
-              duration: 28,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          >
-            {[...logos, ...logos, ...logos, ...logos].map((logo, idx) => (
-              <div key={idx} className="shrink-0 flex items-center justify-center">
-                <img
-                  src={logo.src}
-                  alt={logo.alt}
-                  className="h-14 sm:h-20 md:h-[92px] w-auto max-w-[180px] sm:max-w-[270px] object-contain opacity-90 hover:opacity-100 transition-all duration-200"
-                />
+          <div className="animate-client-logos py-2">
+            {[0, 1].map((trackIdx) => (
+              <div
+                key={trackIdx}
+                aria-hidden={trackIdx === 1}
+                className="flex items-center shrink-0 gap-16 sm:gap-24 pr-16 sm:pr-24"
+              >
+                {[...logos, ...logos].map((logo, idx) => (
+                  <div key={`${trackIdx}-${idx}`} className="shrink-0 flex items-center justify-center">
+                    <img
+                      src={logo.src}
+                      alt={logo.alt}
+                      className="h-14 sm:h-20 md:h-[92px] w-auto max-w-[180px] sm:max-w-[270px] object-contain opacity-90 hover:opacity-100 transition-opacity duration-200"
+                    />
+                  </div>
+                ))}
               </div>
             ))}
-          </motion.div>
+          </div>
         </div>
 
         {/* 2. Scroll-Scrub Reveal Heading spread horizontally into 6 lines */}
         <div
           ref={headingContainerRef}
-          className="max-w-5xl lg:max-w-[1060px] mx-auto text-center mb-12 sm:mb-14 px-2 sm:px-6"
+          className="max-w-5xl lg:max-w-[1120px] mx-auto text-center mb-12 sm:mb-14 px-2 sm:px-6"
         >
           <h2
             dir="auto"
-            className="text-[28px] sm:text-[38px] md:text-[44px] lg:text-[47px] font-medium leading-[1.24] tracking-[-0.02em] font-geist text-center select-none"
+            className="text-[31px] sm:text-[42px] md:text-[48px] lg:text-[52px] font-medium leading-[1.24] tracking-[-0.02em] font-geist text-center select-none"
           >
             {(() => {
               let currentWordCounter = 0;
@@ -190,7 +190,7 @@ export default function GrowthShowcaseSection() {
         >
           {showcaseMetrics.map((metric) => (
             <div key={metric.label} className="space-y-1.5">
-              <div className="text-4xl sm:text-5xl font-medium tracking-tight text-[#111111]">
+              <div className="text-[42px] sm:text-[56px] font-bold tracking-tight text-[#111111]">
                 <CountUpNumber
                   trigger={metricsInView}
                   target={metric.target}
@@ -199,7 +199,7 @@ export default function GrowthShowcaseSection() {
                   decimals={metric.decimals}
                 />
               </div>
-              <div className="text-sm sm:text-[15px] text-[#757575] font-normal">
+              <div className="text-[15px] sm:text-[17px] text-[#666666] font-normal">
                 {metric.label}
               </div>
             </div>

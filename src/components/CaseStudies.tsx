@@ -36,20 +36,20 @@ function CaseStudyStackCard({
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25 pointer-events-none" />
         <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="px-3.5 py-1 rounded-full bg-black/75 backdrop-blur-md text-white text-xs font-semibold shadow">
+            <span className="px-4 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[13.5px] font-semibold shadow">
               {card.title}
             </span>
             {card.metrics && (
               <span
                 style={{ color: bg }}
-                className="px-3 py-1 rounded-full bg-white/95 backdrop-blur-md text-xs font-bold shadow"
+                className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[13.5px] font-bold shadow"
               >
                 {card.metrics}
               </span>
             )}
           </div>
           {card.category && (
-            <span className="hidden sm:inline-block text-[13px] font-medium text-white/90 drop-shadow">
+            <span className="hidden sm:inline-block text-[15px] font-medium text-white/90 drop-shadow">
               {card.category}
             </span>
           )}
@@ -117,7 +117,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
         {/* Header Container */}
         <div className="text-center relative z-0 mb-[-18px] sm:mb-[-38px] lg:mb-[-48px] shrink-0 pointer-events-none select-none">
           {/* Subtitle "Our Recent Work" */}
-          <p className="text-[17px] sm:text-[21px] md:text-[24px] font-normal text-[#5c5c5c] tracking-[-0.14px] leading-tight mb-2 font-sans">
+          <p className="text-[19px] sm:text-[24px] md:text-[27px] font-normal text-[#5c5c5c] tracking-[-0.14px] leading-tight mb-2 font-sans">
             Our Recent Work
           </p>
 

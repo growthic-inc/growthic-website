@@ -15,15 +15,15 @@ export default function Footer() {
             {/* GROWTHIC Logo */}
             <Link href="/" className="inline-block">
               <img
-                src="https://framerusercontent.com/images/ewah885Iwp9KrSwdjheEHOKx9M.png?width=241&height=53"
+                src="https://framerusercontent.com/images/ewah885Iwp9KrSwdjheEHOKx9M.png"
                 alt="GROWTHIC"
-                className="h-[28px] w-auto object-contain"
+                className="h-[34px] w-auto object-contain"
                 loading="eager"
               />
             </Link>
 
             {/* Description */}
-            <p className="text-[14px] text-[#505156] leading-[1.65]">
+            <p className="text-[15.5px] text-[#505156] leading-[1.65]">
               <strong className="text-black font-bold">Growthic</strong> works with founders, executives, and growing teams to build clear positioning, consistent content, and steady inbound demand.
             </p>
 
@@ -79,10 +79,10 @@ export default function Footer() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 sm:gap-16 lg:gap-20">
             {/* Solutions */}
             <div>
-              <p className="text-[14px] font-semibold text-neutral-900 mb-4 tracking-tight">
+              <p className="text-[15.5px] font-semibold text-neutral-900 mb-4 tracking-tight">
                 Solutions
               </p>
-              <ul className="space-y-1 text-[14px]">
+              <ul className="space-y-1 text-[15.5px]">
                 <li>
                   <Link href="/services/authority-building" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
                     Authority Building
@@ -113,10 +113,10 @@ export default function Footer() {
 
             {/* Resources */}
             <div>
-              <p className="text-[14px] font-semibold text-neutral-900 mb-4 tracking-tight">
+              <p className="text-[15.5px] font-semibold text-neutral-900 mb-4 tracking-tight">
                 Resources
               </p>
-              <ul className="space-y-1 text-[14px]">
+              <ul className="space-y-1 text-[15.5px]">
                 <li>
                   <Link href="/case-studies" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
                     Case Studies &amp; Work
@@ -139,10 +139,10 @@ export default function Footer() {
 
             {/* Company */}
             <div>
-              <p className="text-[14px] font-semibold text-neutral-900 mb-4 tracking-tight">
+              <p className="text-[15.5px] font-semibold text-neutral-900 mb-4 tracking-tight">
                 Company
               </p>
-              <ul className="space-y-1 text-[14px]">
+              <ul className="space-y-1 text-[15.5px]">
                 <li>
                   <Link href="/about" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
                     About Growthic
@@ -172,7 +172,7 @@ export default function Footer() {
         <div className="w-full border-t border-[#ededed] mt-16 pt-6" />
 
         {/* Bottom Bar: Copyright on Left, Legal Links and Made in Framer on Right */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[13px] sm:text-[14px] text-[#040409]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[14.5px] sm:text-[15.5px] text-[#040409]">
           <p className="font-normal text-[#040409]">
             All rights reserved &copy; 2026 Growthic.
           </p>
