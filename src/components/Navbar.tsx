@@ -58,7 +58,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 24);
+      setScrolled(window.scrollY > 4);
     };
     handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
@@ -123,7 +123,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 w-full h-20 sm:h-[88px] px-5 sm:px-10 flex items-center justify-center transition-all duration-300 ${
           scrolled || solutionsOpen
-            ? "bg-white/80 backdrop-blur-xl border-b border-black/[0.06] shadow-[0_4px_24px_rgba(0,0,0,0.04)]"
+            ? "bg-white/50 backdrop-blur-md backdrop-saturate-150 border-b border-black/[0.05] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
             : "bg-transparent border-b border-transparent"
         }`}
       >
