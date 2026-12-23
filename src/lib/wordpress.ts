@@ -354,11 +354,39 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
     }
   }
 
-  // 7. Chart / Analytics Image Screenshot & Media Images
+  // 7. Chart / Analytics Image Screenshot & Placement Media Images
+  const placement = item.placement || {};
   const analyticsScreenshot = resolveImageUrl(acf.analytics_screenshot, mediaMap);
   const clientAvatar = resolveImageUrl(acf.client_avatar, mediaMap);
   const heroImageAcf = resolveImageUrl(acf.hero_image, mediaMap);
+  const ourWorkImage =
+    resolveImageUrl(placement.our_work_image, mediaMap) ||
+    resolveImageUrl(acf.our_work_image, mediaMap);
+  const homepageImage =
+    resolveImageUrl(placement.homepage_image, mediaMap) ||
+    resolveImageUrl(acf.homepage_image, mediaMap);
   const featuredMediaUrl = item._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+
+  const rawShowOnHomepage =
+    placement.has_config !== undefined && placement.has_config
+      ? placement.show_on_homepage
+      : acf.show_on_homepage;
+  const showOnHomepage =
+    rawShowOnHomepage === undefined || rawShowOnHomepage === ""
+      ? undefined
+      : Boolean(
+          rawShowOnHomepage === true ||
+            rawShowOnHomepage === 1 ||
+            rawShowOnHomepage === "1" ||
+            rawShowOnHomepage === "true"
+        );
+
+  const rawHomepageOrder = placement.homepage_order ?? acf.homepage_order;
+  const parsedHomepageOrder = Number(rawHomepageOrder);
+  const homepageOrder =
+    Number.isFinite(parsedHomepageOrder) && parsedHomepageOrder > 0
+      ? parsedHomepageOrder
+      : undefined;
 
   // 8. Chart Data Points
   const chartData = parseChartData(acf.chart_data_json);
@@ -377,12 +405,15 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
   // Determine primary showcase graphic:
   // 1. Explicit hero_image ACF field (if set)
   // 2. WP Featured Media (if set)
-  // 3. Client Avatar / Uploaded brand graphic
-  // 4. Analytics screenshot
-  // 5. Default Framer high-res image
+  // 3. Placement images (ourWorkImage / homepageImage) if only those were uploaded
+  // 4. Client Avatar / Uploaded brand graphic
+  // 5. Analytics screenshot
+  // 6. Default Framer high-res image
   const showcaseImage =
     heroImageAcf ||
     featuredMediaUrl ||
+    ourWorkImage ||
+    homepageImage ||
     clientAvatar ||
     analyticsScreenshot ||
     "https://framerusercontent.com/images/ktcimUvwboXOgQi2AvOrS6Bj760.jpg?width=1600&height=1200";
@@ -397,6 +428,11 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
     serviceLines: extractServiceLines(item),
     year: acf.year || "2026",
     image: showcaseImage,
+    ourWorkImage: ourWorkImage || undefined,
+    homepageImage: homepageImage || undefined,
+    showOnHomepage,
+    homepageOrder,
+    isWordPressSource: true,
     metrics: acf.hero_metric || "+150% Growth",
     heroMetricLabel: acf.hero_metric_label || "Primary Business Impact",
     clientName: acf.client_name || "",
@@ -461,29 +497,88 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
     if (!Array.isArray(items) || items.length === 0) return curated;
 
     const legacyTestIds = new Set(["51", "61", "65"]);
-    const knownTokens = new Set<string>();
-    for (const cs of curated) {
-      knownTokens.add(cs.slug.toLowerCase());
-      knownTokens.add(cs.id.toLowerCase());
-      cs.aliases?.forEach((a) => knownTokens.add(a.toLowerCase()));
+    const curatedIndexByToken = new Map<string, number>();
+    curated.forEach((cs, idx) => {
+      curatedIndexByToken.set(cs.slug.toLowerCase(), idx);
+      curatedIndexByToken.set(cs.id.toLowerCase(), idx);
+      cs.aliases?.forEach((a) => curatedIndexByToken.set(a.toLowerCase(), idx));
+    });
+
+    const extraWp: CaseStudyItem[] = [];
+    for (const rawItem of items) {
+      const wpCs = mapWordPressCaseStudy(rawItem, mediaMap);
+      if (legacyTestIds.has(wpCs.id)) continue;
+
+      const slugKey = wpCs.slug.toLowerCase();
+      const clientKey = wpCs.clientName
+        ? wpCs.clientName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-")
+        : "";
+      const matchedIdx =
+        curatedIndexByToken.get(slugKey) ??
+        (clientKey ? curatedIndexByToken.get(clientKey) : undefined);
+
+      if (matchedIdx !== undefined) {
+        // Merge WordPress placement & artwork controls cleanly onto the curated record
+        const base = curated[matchedIdx];
+        const hasWpHeroImage =
+          Boolean(rawItem?.acf?.hero_image) ||
+          Boolean(rawItem?._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
+        curated[matchedIdx] = {
+          ...base,
+          image: hasWpHeroImage ? wpCs.image : base.image,
+          ourWorkImage: wpCs.ourWorkImage || base.ourWorkImage,
+          homepageImage: wpCs.homepageImage || base.homepageImage,
+          showOnHomepage:
+            wpCs.showOnHomepage !== undefined ? wpCs.showOnHomepage : base.showOnHomepage,
+          homepageOrder: wpCs.homepageOrder ?? base.homepageOrder,
+          serviceLines:
+            wpCs.serviceLines && wpCs.serviceLines.length > 0
+              ? wpCs.serviceLines
+              : base.serviceLines,
+          seoTitle: wpCs.seoTitle || base.seoTitle,
+          seoDescription: wpCs.seoDescription || base.seoDescription,
+          seoImage: wpCs.seoImage || base.seoImage,
+          noindex: rawItem?.acf?.seo_noindex !== undefined ? wpCs.noindex : base.noindex,
+          isWordPressSource: true,
+        };
+      } else {
+        extraWp.push(wpCs);
+      }
     }
 
-    const mappedWp = items
-      .map((item) => mapWordPressCaseStudy(item, mediaMap))
-      .filter((wpCs) => {
-        if (legacyTestIds.has(wpCs.id)) return false;
-        if (knownTokens.has(wpCs.slug.toLowerCase())) return false;
-        if (wpCs.clientName && knownTokens.has(wpCs.clientName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-"))) {
-          return false;
-        }
-        return true;
-      });
-
-    return [...curated, ...mappedWp];
+    return [...curated, ...extraWp];
   } catch (err) {
     console.warn("WordPress getCaseStudies fetch failed, using verified dataset:", err);
     return curated;
   }
+}
+
+/**
+ * 3a. Homepage Featured Case Studies Selector
+ * Honors WordPress `show_on_homepage` toggles and ascending `homepage_order`.
+ * WordPress-configured items take precedence on tied order numbers, capped at 3 stacked cards.
+ */
+export async function getHomepageCaseStudies(limit = 3): Promise<CaseStudyItem[]> {
+  const all = await getCaseStudies();
+  const publicStudies = all.filter((cs) => !cs.noindex);
+
+  const selected = publicStudies
+    .filter((cs) => cs.showOnHomepage === true)
+    .sort((a, b) => {
+      const orderDiff = (a.homepageOrder ?? 999) - (b.homepageOrder ?? 999);
+      if (orderDiff !== 0) return orderDiff;
+      return Number(Boolean(b.isWordPressSource)) - Number(Boolean(a.isWordPressSource));
+    });
+
+  if (selected.length > 0) {
+    return selected.slice(0, limit);
+  }
+
+  // Only if WordPress explicitly unchecked all defaults and added zero replacements
+  const hasExplicitWpHomepageConfig = publicStudies.some(
+    (cs) => cs.isWordPressSource && cs.showOnHomepage !== undefined
+  );
+  return hasExplicitWpHomepageConfig ? [] : publicStudies.slice(0, limit);
 }
 
 /**
@@ -556,7 +651,7 @@ function toServiceCaseStudyCard(cs: CaseStudyItem): ServiceCaseStudyCard {
     description,
     metric: cs.metrics || "+150%",
     metricLabel: cs.heroMetricLabel || "Primary Business Impact",
-    image: cs.image,
+    image: cs.ourWorkImage || cs.image,
     href: `/our-work/${cs.slug || cs.id}`,
   };
 }

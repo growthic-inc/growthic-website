@@ -116,7 +116,7 @@ class Growthic_Headless_Infra {
         } elseif ($post->post_type === 'post') {
             $path = '/blogs/' . $post->post_name;
         } elseif ($post->post_type === 'case-studies') {
-            $path = '/case-studies';
+            $path = '/our-work';
         }
 
         if (in_array($post->post_type, ['case-studies', 'services'], true)) {

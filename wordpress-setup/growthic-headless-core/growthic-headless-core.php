@@ -3,7 +3,7 @@
  * Plugin Name: Growthic Headless Core
  * Plugin URI:  https://growthic.com
  * Description: Modular WordPress backend for Growthic: CPTs & Service Lines, Case Studies ACF blueprint, Service Showcase & SEO/AEO controls, Careers gallery/HireZoot bridge, Leads CRM, CORS & Next.js ISR revalidation.
- * Version:     1.4.0
+ * Version:     1.5.0
  * Author:      Growthic Engineering
  * Author URI:  https://growthic.com
  * License:     GPL-2.0+
@@ -13,7 +13,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('GROWTHIC_CORE_VERSION', '1.4.0');
+define('GROWTHIC_CORE_VERSION', '1.5.0');
 define('GROWTHIC_CORE_DIR', plugin_dir_path(__FILE__));
 
 require_once GROWTHIC_CORE_DIR . 'includes/class-headless-infra.php';

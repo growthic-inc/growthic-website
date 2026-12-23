@@ -114,6 +114,11 @@ export interface CaseStudyItem {
   categories?: string[];
   serviceLines?: ServiceLineRef[];
   image: string;
+  ourWorkImage?: string;
+  homepageImage?: string;
+  showOnHomepage?: boolean;
+  homepageOrder?: number;
+  isWordPressSource?: boolean;
   metrics: string;
   heroMetricLabel?: string;
   headline?: string;

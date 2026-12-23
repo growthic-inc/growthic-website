@@ -1,6 +1,7 @@
 <?php
 /**
- * Case Studies Module: ACF 8-Tab Blueprint, Image URL Resolution & Service Line Term Attachment.
+ * Case Studies Module: Homepage Visibility Toggle, Dedicated Homepage vs. Our Work Placement Images,
+ * ACF 8-Tab Blueprint, Image URL Resolution & Service Line Term Attachment.
  */
 
 if (!defined('ABSPATH')) {
@@ -9,16 +10,305 @@ if (!defined('ABSPATH')) {
 
 class Growthic_Case_Studies {
 
+    const META_SHOW_ON_HOMEPAGE = '_growthic_show_on_homepage';
+    const META_HOMEPAGE_ORDER   = '_growthic_homepage_order';
+    const META_HOMEPAGE_IMAGE   = '_growthic_homepage_image';
+    const META_OUR_WORK_IMAGE   = '_growthic_our_work_image';
+
     public function __construct() {
         add_filter('acf/rest_api/field_settings/show_in_rest', '__return_true');
         add_filter('rest_prepare_case-studies', [$this, 'resolve_media_and_terms'], 20, 3);
         add_action('acf/init', [$this, 'register_case_study_acf_fields']);
+        add_action('add_meta_boxes', [$this, 'add_placement_metabox']);
+        add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
+        add_action('save_post_case-studies', [$this, 'save_placement_metabox'], 15, 2);
+        add_filter('manage_case-studies_posts_columns', [$this, 'add_admin_columns']);
+        add_action('manage_case-studies_posts_custom_column', [$this, 'render_admin_columns'], 10, 2);
+    }
+
+    public function enqueue_admin_assets($hook_suffix) {
+        if (!in_array($hook_suffix, ['post.php', 'post-new.php'], true)) {
+            return;
+        }
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if ($screen && $screen->post_type === 'case-studies') {
+            wp_enqueue_media();
+        }
+    }
+
+    private function resolve_attachment_or_url($val) {
+        if (empty($val)) {
+            return '';
+        }
+        if (is_numeric($val) || (is_string($val) && ctype_digit($val))) {
+            $url = wp_get_attachment_url((int) $val);
+            return $url ? (string) $url : '';
+        }
+        if (is_array($val) && !empty($val['url'])) {
+            return (string) $val['url'];
+        }
+        return is_string($val) ? (string) $val : '';
+    }
+
+    private function get_placement_values($post_id) {
+        $raw_show = get_post_meta($post_id, self::META_SHOW_ON_HOMEPAGE, true);
+        if ($raw_show === '') {
+            $raw_show = get_post_meta($post_id, 'show_on_homepage', true);
+        }
+        $has_config = ($raw_show !== '');
+        $show_on_homepage = in_array($raw_show, ['1', 1, true, 'true'], true);
+
+        $raw_order = get_post_meta($post_id, self::META_HOMEPAGE_ORDER, true);
+        if ($raw_order === '') {
+            $raw_order = get_post_meta($post_id, 'homepage_order', true);
+        }
+        $homepage_order = is_numeric($raw_order) && (int) $raw_order > 0 ? (int) $raw_order : 10;
+
+        $hp_img_raw = get_post_meta($post_id, self::META_HOMEPAGE_IMAGE, true);
+        if (empty($hp_img_raw)) {
+            $hp_img_raw = get_post_meta($post_id, 'homepage_image', true);
+        }
+
+        $ow_img_raw = get_post_meta($post_id, self::META_OUR_WORK_IMAGE, true);
+        if (empty($ow_img_raw)) {
+            $ow_img_raw = get_post_meta($post_id, 'our_work_image', true);
+        }
+
+        return [
+            'has_config'       => $has_config,
+            'show_on_homepage' => $show_on_homepage,
+            'homepage_order'   => $homepage_order,
+            'homepage_image_id' => is_numeric($hp_img_raw) ? (int) $hp_img_raw : 0,
+            'homepage_image'   => $this->resolve_attachment_or_url($hp_img_raw),
+            'our_work_image_id' => is_numeric($ow_img_raw) ? (int) $ow_img_raw : 0,
+            'our_work_image'   => $this->resolve_attachment_or_url($ow_img_raw),
+        ];
+    }
+
+    public function add_placement_metabox() {
+        add_meta_box(
+            'growthic_case_study_placement_box',
+            __('Homepage Placement & Separate Featured Images (Homepage vs. Our Work)', 'growthic'),
+            [$this, 'render_placement_metabox'],
+            'case-studies',
+            'normal',
+            'high'
+        );
+    }
+
+    public function render_placement_metabox($post) {
+        wp_nonce_field('growthic_save_case_study_placement', 'growthic_case_study_placement_nonce');
+        $vals = $this->get_placement_values($post->ID);
+        ?>
+        <div style="padding:6px 2px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+            <!-- 1. Homepage Visibility & Order -->
+            <div style="background:#f5f8ff; border:1px solid #cfe0ff; border-radius:8px; padding:14px 16px; margin-bottom:16px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;">
+                <label style="display:flex; align-items:flex-start; gap:10px; cursor:pointer; max-width:560px;">
+                    <input
+                        type="checkbox"
+                        name="growthic_show_on_homepage"
+                        value="1"
+                        <?php checked($vals['show_on_homepage'], true); ?>
+                        style="margin-top:3px; width:18px; height:18px;"
+                    />
+                    <span>
+                        <strong style="display:block; font-size:14px; color:#0f172a;">
+                            <?php _e('Show this Case Study on the Homepage ("Our Recent Work" Deck)', 'growthic'); ?>
+                        </strong>
+                        <span style="display:block; font-size:12px; color:#475569; margin-top:2px;">
+                            <?php _e('Turn ON to include this project in the homepage stacked cards. Leave OFF to display it on the /our-work page (and matching Service pages) only.', 'growthic'); ?>
+                        </span>
+                    </span>
+                </label>
+
+                <div style="display:flex; align-items:center; gap:8px; background:#fff; border:1px solid #cbd5e1; border-radius:6px; padding:8px 12px;">
+                    <label for="growthic_homepage_order" style="font-size:12px; font-weight:600; color:#334155;">
+                        <?php _e('Homepage Order:', 'growthic'); ?>
+                    </label>
+                    <input
+                        type="number"
+                        id="growthic_homepage_order"
+                        name="growthic_homepage_order"
+                        min="1"
+                        max="99"
+                        value="<?php echo esc_attr($vals['homepage_order']); ?>"
+                        style="width:68px;"
+                    />
+                    <span style="font-size:11px; color:#64748b;">
+                        <?php _e('1 = First view (up to 3 shown)', 'growthic'); ?>
+                    </span>
+                </div>
+            </div>
+
+            <!-- 2. Two Dimension-Specific Image Pickers -->
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(290px, 1fr)); gap:16px;">
+                <!-- Card A: Homepage Featured Image -->
+                <div class="growthic-placement-img-card" data-target="homepage" style="border:1px solid #dcdcde; border-radius:8px; padding:14px; background:#fff;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                        <span style="background:#2e5ef0; color:#fff; font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px;">
+                            <?php _e('Appears on: Homepage (/)', 'growthic'); ?>
+                        </span>
+                        <span style="background:#eef2ff; color:#1e40af; font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px;">
+                            <?php _e('1264 × 680 px (Wide 16:9)', 'growthic'); ?>
+                        </span>
+                    </div>
+                    <strong style="display:block; font-size:13.5px; color:#0f172a; margin-bottom:4px;">
+                        <?php _e('Homepage Featured Card Image', 'growthic'); ?>
+                    </strong>
+                    <p style="margin:0 0 10px 0; font-size:12px; color:#64748b; line-height:1.45;">
+                        <?php _e('Used strictly in the wide Homepage stacked card deck. Design wide so faces and text sit cleanly in the middle without vertical cropping.', 'growthic'); ?>
+                    </p>
+
+                    <input type="hidden" id="growthic_homepage_image_val" name="growthic_homepage_image" value="<?php echo esc_attr($vals['homepage_image_id'] ?: $vals['homepage_image']); ?>" />
+                    <div id="growthic_homepage_image_preview" style="width:100%; aspect-ratio:1264/679; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+                        <?php if (!empty($vals['homepage_image'])): ?>
+                            <img src="<?php echo esc_url($vals['homepage_image']); ?>" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                        <?php else: ?>
+                            <span style="font-size:12px; color:#94a3b8; text-align:center; padding:12px;">
+                                <?php _e('No separate Homepage image set (using Detail Hero / Featured Image fallback)', 'growthic'); ?>
+                            </span>
+                        <?php endif; ?>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button type="button" class="button growthic-upload-placement-img" data-input="#growthic_homepage_image_val" data-preview="#growthic_homepage_image_preview" data-title="<?php esc_attr_e('Select Homepage Featured Image (1264 × 680 px)', 'growthic'); ?>">
+                            <?php _e('Choose Homepage Image', 'growthic'); ?>
+                        </button>
+                        <button type="button" class="button-link growthic-clear-placement-img" data-input="#growthic_homepage_image_val" data-preview="#growthic_homepage_image_preview" data-empty="<?php esc_attr_e('No separate Homepage image set (using Detail Hero / Featured Image fallback)', 'growthic'); ?>" style="color:#b32d2e;">
+                            <?php _e('Remove', 'growthic'); ?>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card B: Our Work Page Thumbnail -->
+                <div class="growthic-placement-img-card" data-target="our-work" style="border:1px solid #dcdcde; border-radius:8px; padding:14px; background:#fff;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
+                        <span style="background:#0f172a; color:#fff; font-size:11px; font-weight:600; padding:2px 8px; border-radius:999px;">
+                            <?php _e('Appears on: /our-work & Services', 'growthic'); ?>
+                        </span>
+                        <span style="background:#f1f5f9; color:#334155; font-size:11px; font-weight:600; padding:2px 8px; border-radius:4px;">
+                            <?php _e('1050 × 800 px (4:3 Card)', 'growthic'); ?>
+                        </span>
+                    </div>
+                    <strong style="display:block; font-size:13.5px; color:#0f172a; margin-bottom:4px;">
+                        <?php _e('Our Work Page Thumbnail', 'growthic'); ?>
+                    </strong>
+                    <p style="margin:0 0 10px 0; font-size:12px; color:#64748b; line-height:1.45;">
+                        <?php _e('Used strictly in the /our-work portfolio grid and Service showcase cards (4:3 aspect ratio). Keeps grid cards sharp without stretching.', 'growthic'); ?>
+                    </p>
+
+                    <input type="hidden" id="growthic_our_work_image_val" name="growthic_our_work_image" value="<?php echo esc_attr($vals['our_work_image_id'] ?: $vals['our_work_image']); ?>" />
+                    <div id="growthic_our_work_image_preview" style="width:100%; aspect-ratio:1.31646; max-height:220px; border:1px dashed #cbd5e1; border-radius:8px; background:#f8fafc; overflow:hidden; display:flex; align-items:center; justify-content:center; margin-bottom:10px;">
+                        <?php if (!empty($vals['our_work_image'])): ?>
+                            <img src="<?php echo esc_url($vals['our_work_image']); ?>" style="width:100%; height:100%; object-fit:cover; display:block;" />
+                        <?php else: ?>
+                            <span style="font-size:12px; color:#94a3b8; text-align:center; padding:12px;">
+                                <?php _e('No separate Our Work thumbnail set (using Detail Hero / Featured Image fallback)', 'growthic'); ?>
+                            </span>
+                        <?php endif; ?>
+                    </div>
+                    <div style="display:flex; gap:8px; align-items:center;">
+                        <button type="button" class="button growthic-upload-placement-img" data-input="#growthic_our_work_image_val" data-preview="#growthic_our_work_image_preview" data-title="<?php esc_attr_e('Select Our Work Thumbnail (1050 × 800 px)', 'growthic'); ?>">
+                            <?php _e('Choose Our Work Thumbnail', 'growthic'); ?>
+                        </button>
+                        <button type="button" class="button-link growthic-clear-placement-img" data-input="#growthic_our_work_image_val" data-preview="#growthic_our_work_image_preview" data-empty="<?php esc_attr_e('No separate Our Work thumbnail set (using Detail Hero / Featured Image fallback)', 'growthic'); ?>" style="color:#b32d2e;">
+                            <?php _e('Remove', 'growthic'); ?>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <p style="margin:12px 0 0 0; font-size:11.5px; color:#64748b;">
+                <strong><?php _e('How fallback works:', 'growthic'); ?></strong>
+                <?php _e('1) Custom Homepage / Our Work image above -> 2) Case Study Detail Hero Image (in Tab 1 below) -> 3) Standard WordPress Featured Image.', 'growthic'); ?>
+            </p>
+        </div>
+
+        <script>
+        (function($){
+            $(document).on('click', '.growthic-upload-placement-img', function(e){
+                e.preventDefault();
+                var btn = $(this);
+                var input = $(btn.data('input'));
+                var preview = $(btn.data('preview'));
+                var frame = wp.media({
+                    title: btn.data('title') || 'Select Image',
+                    button: { text: 'Use this image' },
+                    multiple: false
+                });
+                frame.on('select', function(){
+                    var att = frame.state().get('selection').first().toJSON();
+                    input.val(att.id || att.url);
+                    preview.html('<img src="' + att.url + '" style="width:100%; height:100%; object-fit:cover; display:block;" />');
+                });
+                frame.open();
+            });
+            $(document).on('click', '.growthic-clear-placement-img', function(e){
+                e.preventDefault();
+                var btn = $(this);
+                $(btn.data('input')).val('');
+                $(btn.data('preview')).html('<span style="font-size:12px; color:#94a3b8; text-align:center; padding:12px;">' + btn.data('empty') + '</span>');
+            });
+        })(jQuery);
+        </script>
+        <?php
+    }
+
+    public function save_placement_metabox($post_id, $post) {
+        if (!isset($_POST['growthic_case_study_placement_nonce']) || !wp_verify_nonce($_POST['growthic_case_study_placement_nonce'], 'growthic_save_case_study_placement')) {
+            return;
+        }
+        if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+        if (!current_user_can('edit_post', $post_id)) return;
+
+        $show = isset($_POST['growthic_show_on_homepage']) ? '1' : '0';
+        $order = isset($_POST['growthic_homepage_order']) ? max(1, absint($_POST['growthic_homepage_order'])) : 10;
+
+        $hp_img_raw = isset($_POST['growthic_homepage_image']) ? wp_unslash($_POST['growthic_homepage_image']) : '';
+        $hp_img = is_numeric($hp_img_raw) ? (string) absint($hp_img_raw) : esc_url_raw($hp_img_raw);
+
+        $ow_img_raw = isset($_POST['growthic_our_work_image']) ? wp_unslash($_POST['growthic_our_work_image']) : '';
+        $ow_img = is_numeric($ow_img_raw) ? (string) absint($ow_img_raw) : esc_url_raw($ow_img_raw);
+
+        update_post_meta($post_id, self::META_SHOW_ON_HOMEPAGE, $show);
+        update_post_meta($post_id, self::META_HOMEPAGE_ORDER, $order);
+        update_post_meta($post_id, self::META_HOMEPAGE_IMAGE, $hp_img);
+        update_post_meta($post_id, self::META_OUR_WORK_IMAGE, $ow_img);
+    }
+
+    public function add_admin_columns($columns) {
+        $new = [];
+        foreach ($columns as $k => $v) {
+            $new[$k] = $v;
+            if ($k === 'title') {
+                $new['growthic_homepage'] = __('Homepage', 'growthic');
+                $new['growthic_artwork']  = __('Placement Art', 'growthic');
+            }
+        }
+        return $new;
+    }
+
+    public function render_admin_columns($column, $post_id) {
+        $vals = $this->get_placement_values($post_id);
+        if ($column === 'growthic_homepage') {
+            if ($vals['show_on_homepage']) {
+                echo '<span style="display:inline-block;background:#eef2ff;color:#1d4ed8;border:1px solid #bfdbfe;padding:2px 8px;border-radius:999px;font-weight:600;font-size:11px;">★ Featured (#' . esc_html($vals['homepage_order']) . ')</span>';
+            } else {
+                echo '<span style="color:#64748b;font-size:11px;">Our Work Only</span>';
+            }
+        } elseif ($column === 'growthic_artwork') {
+            $hp_ok = !empty($vals['homepage_image']);
+            $ow_ok = !empty($vals['our_work_image']);
+            echo '<span style="font-size:11px;display:inline-block;margin-right:6px;color:' . ($hp_ok ? '#15803d' : '#94a3b8') . ';">' . ($hp_ok ? 'Homepage ✓' : 'Homepage fallback') . '</span><br>';
+            echo '<span style="font-size:11px;display:inline-block;color:' . ($ow_ok ? '#15803d' : '#94a3b8') . ';">' . ($ow_ok ? 'Our Work ✓' : 'Our Work fallback') . '</span>';
+        }
     }
 
     public function resolve_media_and_terms($response, $post, $request) {
         if (!empty($response->data['acf']) && is_array($response->data['acf'])) {
             $image_fields = [
                 'hero_image',
+                'homepage_image',
+                'our_work_image',
                 'client_avatar',
                 'analytics_screenshot',
                 'post_1_image',
@@ -30,16 +320,21 @@ class Growthic_Case_Studies {
 
             foreach ($image_fields as $field) {
                 $val = $response->data['acf'][$field] ?? null;
-                if (!empty($val) && (is_numeric($val) || (is_string($val) && ctype_digit($val)))) {
-                    $url = wp_get_attachment_url((int) $val);
-                    if ($url) {
-                        $response->data['acf'][$field] = $url;
-                    }
-                } elseif (is_array($val) && !empty($val['url'])) {
-                    $response->data['acf'][$field] = $val['url'];
+                $resolved = $this->resolve_attachment_or_url($val);
+                if (!empty($resolved)) {
+                    $response->data['acf'][$field] = $resolved;
                 }
             }
         }
+
+        $placement = $this->get_placement_values($post->ID);
+        $response->data['placement'] = [
+            'has_config'       => $placement['has_config'],
+            'show_on_homepage' => $placement['show_on_homepage'],
+            'homepage_order'   => $placement['homepage_order'],
+            'homepage_image'   => $placement['homepage_image'],
+            'our_work_image'   => $placement['our_work_image'],
+        ];
 
         $terms = wp_get_post_terms($post->ID, Growthic_Post_Types::TAXONOMY_SERVICE_LINE);
         $resolved_terms = [];
@@ -123,11 +418,11 @@ class Growthic_Case_Studies {
                 ],
                 [
                     'key' => 'field_cs_hero_image',
-                    'label' => 'Main Showcase / Hero Graphic (Optional)',
+                    'label' => 'Case Study Detail Hero Image (Also Fallback Cover)',
                     'name' => 'hero_image',
                     'type' => 'image',
                     'return_format' => 'url',
-                    'instructions' => 'Primary graphic displayed in the hero section and portfolio card. Overrides the WordPress Featured Image if set.',
+                    'instructions' => 'Displayed on the individual /our-work/[slug] page hero banner, and used as a fallback if either the separate Homepage (1264x680) or Our Work (1050x800) images in the Placement box above are left empty.',
                 ],
                 [
                     'key' => 'field_cs_client_avatar',

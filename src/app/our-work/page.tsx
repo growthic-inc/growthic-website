@@ -28,7 +28,7 @@ export default async function OurWorkPage() {
     categories: (cs.categories && cs.categories.length > 0
       ? cs.categories
       : [cs.category || "Personal Branding", "All projects"]) as any,
-    image: cs.image,
+    image: cs.ourWorkImage || cs.image,
     link: `/our-work/${cs.slug}`,
     client: cs.clientCompany || cs.clientName || cs.title,
     year: cs.year || "2026",
@@ -42,7 +42,7 @@ export default async function OurWorkPage() {
       name: cs.clientCompany || cs.clientName || cs.title,
       description: cs.subtitle || cs.metrics || cs.headline,
       path: `/our-work/${cs.slug}`,
-      image: cs.image,
+      image: cs.ourWorkImage || cs.image,
     }));
 
   return (

@@ -11,7 +11,7 @@ import StructuredData from "@/components/seo/StructuredData";
 import { faqsData } from "@/lib/mockData";
 import { SHOW_FAQS } from "@/lib/features";
 import { buildPageMetadata, getHomeJsonLd } from "@/lib/seo";
-import { getCaseStudies, getFaqs, getTestimonials } from "@/lib/wordpress";
+import { getHomepageCaseStudies, getFaqs, getTestimonials } from "@/lib/wordpress";
 
 export const metadata = buildPageMetadata({
   title: "Growthic | Brand, Content & Demand Systems for Category Leaders",
@@ -21,8 +21,8 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function HomePage() {
-  const [caseStudies, testimonials, faqs] = await Promise.all([
-    getCaseStudies(),
+  const [homepageCaseStudies, testimonials, faqs] = await Promise.all([
+    getHomepageCaseStudies(),
     getTestimonials(),
     getFaqs(),
   ]);
@@ -37,7 +37,7 @@ export default async function HomePage() {
       <WhyChooseUs />
       <MarqueeBanner />
       <ServicesSection />
-      <CaseStudies items={caseStudies} />
+      <CaseStudies items={homepageCaseStudies} />
       <Testimonials items={testimonials} />
       {SHOW_FAQS && <FaqAccordion items={faqs} />}
       <CtaBanner />
