@@ -265,9 +265,9 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                   key={`${item.id}-${index}`}
                   className="w-[310px] sm:w-[380px] md:w-[440px] min-h-[400px] h-auto sm:h-[440px] md:h-[500px] rounded-[16px] bg-[#f7f7f7] p-6 sm:p-8 md:p-9 flex flex-col justify-between shrink-0 border border-neutral-100 hover:bg-[#f2f2f2] transition-colors duration-300 select-none"
                 >
-                  {/* Top Quote & Orange Quote Mark */}
+                  {/* Top Quote & Brand Blue Quote Mark */}
                   <div className="space-y-4 sm:space-y-6">
-                    {/* Larger Orange Quotation Mark Icon */}
+                    {/* Larger Brand-Blue Quotation Mark Icon */}
                     <div className="w-8 h-6 sm:w-10 sm:h-7">
                       <svg
                         viewBox="0 0 17 11"
@@ -277,7 +277,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                       >
                         <path
                           d="M0 11V5.72C0 1.90667 2.15333 0 6.46 0L7.31 1.7C4.70333 2.04 3.4 3.06 3.4 4.76H7.14V11H0ZM9.86 11V5.72C9.86 1.90667 12.0133 0 16.32 0L17.17 1.7C14.5633 2.04 13.26 3.06 13.26 4.76H17V11H9.86Z"
-                          fill="#ff5c35"
+                          fill="#2E5EF0"
                         />
                       </svg>
                     </div>
