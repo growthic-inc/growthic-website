@@ -5,7 +5,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Star, CheckCircle2, Loader2 } from "lucide-react";
 import ContactGridBackground from "./ContactGridBackground";
-import { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 import RollingText from "@/components/ui/RollingText";
 import { siteConfig } from "@/lib/mockData";
 import { CLIENT_LOGOS, type ClientLogoShape } from "@/lib/clientLogos";
@@ -88,8 +87,7 @@ export default function ContactSection() {
 
   return (
     <section
-      className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-x-clip"
-      style={HERO_SKY_STYLE}
+      className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-x-clip bg-white"
     >
       {/* Interactive Canvas Dot-Matrix Grid with Mouse Proximity Effect matching Framer Dots_1 */}
       <ContactGridBackground />

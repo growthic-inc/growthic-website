@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { contentEngineData } from "@/lib/services/contentEngineData";
-import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function ContentEngineHero() {
   const {
@@ -29,8 +29,7 @@ export default function ContentEngineHero() {
 
   return (
     <section
-      className="relative w-full pt-32 sm:pt-40 lg:pt-44 pb-20 sm:pb-28 lg:pb-32 overflow-hidden"
-      style={HERO_SKY_STYLE}
+      className="relative w-full pt-32 sm:pt-40 lg:pt-44 pb-20 sm:pb-28 lg:pb-32 overflow-hidden bg-white"
     >
       {/* Fading Blueprint Grid matching /about */}
       <BlueprintGridOverlay />

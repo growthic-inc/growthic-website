@@ -2,16 +2,15 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function CaseStudyHero() {
   return (
     <section
-      className="relative w-full pt-36 sm:pt-44 lg:pt-48 pb-16 sm:pb-24 overflow-hidden"
-      style={HERO_SKY_STYLE}
+      className="relative w-full pt-36 sm:pt-44 lg:pt-48 pb-16 sm:pb-24 overflow-hidden bg-white"
     >
-      {/* Fading Blueprint Grid & Dots matching /about */}
-      <BlueprintGridOverlay />
+      {/* Fading Blueprint Grid & Compact Cobalt Sky matching Homepage */}
+      <BlueprintGridOverlay skyVariant="compact" />
 
       <div className="relative z-10 max-w-[1072px] mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
         <motion.h1

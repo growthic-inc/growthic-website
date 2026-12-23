@@ -3,7 +3,7 @@
 import React, { useRef, useMemo } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import ClotheslineCarousel from "./ClotheslineCarousel";
-import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 // Headline content configuration:
 // - baseText: The main statement
@@ -122,8 +122,7 @@ export default function TeamCultureHero() {
   return (
     <section
       ref={heroRef}
-      className="relative w-full min-h-[780px] md:min-h-[820px] lg:min-h-[860px] overflow-hidden flex flex-col justify-start pt-28 sm:pt-36 pb-6 sm:pb-10"
-      style={HERO_SKY_STYLE}
+      className="relative w-full min-h-[780px] md:min-h-[820px] lg:min-h-[860px] overflow-hidden flex flex-col justify-start pt-28 sm:pt-36 pb-6 sm:pb-10 bg-white"
     >
       {/* 1. Fading Light-Blue Blueprint Grid */}
       <BlueprintGridOverlay />

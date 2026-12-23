@@ -6,7 +6,6 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import ContactGridBackground from "@/components/contact/ContactGridBackground";
-import { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 import CtaBanner from "@/components/CtaBanner";
 import { BlogPost } from "@/lib/types";
 import { recentPosts } from "@/lib/blogData";
@@ -145,11 +144,10 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
     <article className="relative w-full bg-white">
       {/* ================= 1. HERO SECTION WITH SKY-BLUE GRADIENT & DOT MATRIX ================= */}
       <div
-        className="relative w-full pt-32 sm:pt-40 pb-16 sm:pb-24 overflow-hidden"
-        style={HERO_SKY_STYLE}
+        className="relative w-full pt-32 sm:pt-40 pb-16 sm:pb-24 overflow-hidden bg-white"
       >
-        {/* Interactive Canvas Dot Grid */}
-        <ContactGridBackground />
+        {/* Interactive Canvas Dot Grid & Compact Cobalt Sky matching Homepage */}
+        <ContactGridBackground skyVariant="compact" />
 
         <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           {/* Breadcrumbs */}

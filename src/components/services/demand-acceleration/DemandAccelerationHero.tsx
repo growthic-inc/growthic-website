@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
-import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function DemandAccelerationHero() {
   const {
@@ -54,10 +54,9 @@ export default function DemandAccelerationHero() {
 
   return (
     <section
-      className="relative w-full flex flex-col items-center justify-start overflow-clip"
+      className="relative w-full flex flex-col items-center justify-start overflow-clip bg-white"
       style={{
         minHeight: "1425px",
-        ...HERO_SKY_STYLE,
         paddingTop: "123px",
       }}
     >

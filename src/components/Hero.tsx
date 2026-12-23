@@ -167,14 +167,10 @@ export default function Hero() {
     <div ref={containerRef} className="relative w-full h-[155vh] sm:h-[170vh] select-none">
       {/* Sticky Pinned Viewport */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center bg-white">
-        {/* Consistent Cobalt-to-White Sky Gradient Layer */}
+        {/* Consistent Cobalt-to-White Sky Gradient Layer (matches globals.css --growthic-sky-standard) */}
         <motion.div
-          style={{
-            opacity: bgOpacity,
-            background:
-              "linear-gradient(180deg, rgba(45, 114, 235, 0.45) 0%, rgba(98, 177, 255, 0.55) 28%, rgba(186, 225, 255, 0.72) 58%, rgba(235, 246, 255, 0.9) 82%, #ffffff 100%)",
-          }}
-          className="absolute inset-0 pointer-events-none z-0 will-change-[opacity]"
+          style={{ opacity: bgOpacity }}
+          className="growthic-hero-sky h-full will-change-[opacity]"
         />
         {/* Atmospheric Dawn Sun Glow */}
         <motion.div
@@ -183,7 +179,7 @@ export default function Hero() {
             scale: dawnGlowScale,
             y: dawnGlowY,
           }}
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] sm:w-[1200px] h-[480px] rounded-full bg-gradient-to-b from-blue-400/25 via-sky-300/15 to-transparent blur-3xl pointer-events-none z-0"
+          className="growthic-dawn-glow"
         />
 
         {/* Atmospheric Horizon Light Bloom */}

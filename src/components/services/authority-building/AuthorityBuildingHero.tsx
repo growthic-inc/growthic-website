@@ -4,7 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { authorityBuildingData } from "@/lib/services/authorityBuildingData";
-import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function AuthorityBuildingHero() {
   const {
@@ -21,8 +21,7 @@ export default function AuthorityBuildingHero() {
 
   return (
     <section
-      className="relative w-full pt-32 sm:pt-40 lg:pt-44 pb-16 sm:pb-24 lg:pb-28 overflow-hidden"
-      style={HERO_SKY_STYLE}
+      className="relative w-full pt-32 sm:pt-40 lg:pt-44 pb-16 sm:pb-24 lg:pb-28 overflow-hidden bg-white"
     >
       {/* Fading Blueprint Grid matching Homepage & /about */}
       <BlueprintGridOverlay />

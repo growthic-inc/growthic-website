@@ -11,6 +11,7 @@ interface ContactGridBackgroundProps {
   maxOpacity?: number;
   hoverDarken?: number;
   dotColor?: string; // rgb(0, 100, 194)
+  skyVariant?: "standard" | "compact" | "none";
 }
 
 export default function ContactGridBackground({
@@ -22,6 +23,7 @@ export default function ContactGridBackground({
   maxOpacity = 1.0,
   hoverDarken = 0.45,
   dotColor = "0, 100, 194",
+  skyVariant = "standard",
 }: ContactGridBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -172,19 +174,32 @@ export default function ContactGridBackground({
   }, [spacing, dotSize, proximityRadius, backgroundOpacity, maxOpacity, hoverDarken, dotColor]);
 
   return (
-    <div
-      ref={containerRef}
-      className={`absolute inset-0 pointer-events-none select-none overflow-hidden ${className}`}
-      style={{
-        opacity: 0.54,
-        maskImage:
-          "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.3) 84%, rgba(0, 0, 0, 0) 100%)",
-        WebkitMaskImage:
-          "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.3) 84%, rgba(0, 0, 0, 0) 100%)",
-      }}
-      aria-hidden="true"
-    >
-      <canvas ref={canvasRef} className="block w-full h-full" />
-    </div>
+    <>
+      {skyVariant === "standard" && (
+        <div aria-hidden="true" className="growthic-hero-sky" />
+      )}
+      {skyVariant === "compact" && (
+        <div aria-hidden="true" className="growthic-hero-sky-compact" />
+      )}
+      {skyVariant !== "none" && (
+        <div aria-hidden="true" className="growthic-dawn-glow" />
+      )}
+      <div
+        ref={containerRef}
+        className={`absolute inset-x-0 top-0 pointer-events-none select-none overflow-hidden ${
+          skyVariant === "standard" ? "h-[min(100%,900px)]" : "inset-y-0"
+        } ${className}`}
+        style={{
+          opacity: 0.54,
+          maskImage:
+            "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.88) 52%, rgba(0, 0, 0, 0.34) 82%, rgba(0, 0, 0, 0) 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.88) 52%, rgba(0, 0, 0, 0.34) 82%, rgba(0, 0, 0, 0) 100%)",
+        }}
+        aria-hidden="true"
+      >
+        <canvas ref={canvasRef} className="block w-full h-full" />
+      </div>
+    </>
   );
 }

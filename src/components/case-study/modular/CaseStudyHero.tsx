@@ -4,19 +4,16 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, TrendingUp } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
-import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
   const headline = cs.headline || cs.title;
 
   return (
-    <section className="relative pt-24 sm:pt-32 pb-14 overflow-hidden">
+    <section className="relative pt-24 sm:pt-32 pb-14 overflow-hidden bg-white">
       {/* Background Atmosphere matching Homepage */}
-      <div
-        className="absolute top-0 inset-x-0 h-[620px] pointer-events-none -z-10"
-        style={HERO_SKY_STYLE}
-      >
-        <BlueprintGridOverlay />
+      <div className="absolute top-0 inset-x-0 h-[620px] pointer-events-none -z-10">
+        <BlueprintGridOverlay skyVariant="compact" />
       </div>
 
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">

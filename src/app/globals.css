@@ -85,3 +85,62 @@
   will-change: transform;
   animation: client-logos-marquee 58s linear infinite;
 }
+
+/* Unified Sitewide Hero Cobalt-to-White Sky Atmosphere (Single Source of Truth) */
+:root {
+  --growthic-sky-standard: linear-gradient(
+    180deg,
+    rgba(45, 114, 235, 0.45) 0%,
+    rgba(98, 177, 255, 0.55) 28%,
+    rgba(186, 225, 255, 0.72) 58%,
+    rgba(235, 246, 255, 0.9) 82%,
+    #ffffff 100%
+  );
+  --growthic-sky-compact: linear-gradient(
+    180deg,
+    rgba(45, 114, 235, 0.45) 0px,
+    rgba(98, 177, 255, 0.55) 220px,
+    rgba(186, 225, 255, 0.72) 72%,
+    rgba(235, 246, 255, 0.9) 88%,
+    #ffffff 100%
+  );
+}
+
+.growthic-hero-sky {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(100%, 900px);
+  background-image: var(--growthic-sky-standard);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.growthic-hero-sky-compact {
+  position: absolute;
+  inset: 0;
+  background-image: var(--growthic-sky-compact);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.growthic-dawn-glow {
+  position: absolute;
+  top: -8rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 1200px;
+  height: 480px;
+  border-radius: 9999px;
+  background-image: linear-gradient(
+    to bottom,
+    rgba(96, 165, 250, 0.22),
+    rgba(125, 211, 252, 0.12),
+    transparent
+  );
+  filter: blur(64px);
+  pointer-events: none;
+  z-index: 0;
+}

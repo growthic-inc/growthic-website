@@ -2,17 +2,7 @@
 
 import React, { useId } from "react";
 
-/**
- * Shared Homepage cobalt-to-ice-to-white atmospheric header gradient.
- * Composite over `#ffffff` so every page header matches the Homepage shade 1:1.
- */
-export const HERO_SKY_GRADIENT =
-  "linear-gradient(180deg, rgba(45, 114, 235, 0.45) 0%, rgba(98, 177, 255, 0.55) 28%, rgba(186, 225, 255, 0.72) 58%, rgba(235, 246, 255, 0.9) 82%, #ffffff 100%)";
-
-export const HERO_SKY_STYLE: React.CSSProperties = {
-  backgroundColor: "#ffffff",
-  backgroundImage: HERO_SKY_GRADIENT,
-};
+export type HeroSkyVariant = "standard" | "compact" | "none";
 
 interface BlueprintGridOverlayProps {
   /** Base opacity utility class before the vertical fade mask applies. */
@@ -21,37 +11,42 @@ interface BlueprintGridOverlayProps {
   className?: string;
   /** Custom vertical mask gradient fading to transparent at bottom edge. */
   fadeMask?: string;
-  /** Optional ambient top blue glow matching Homepage Hero. */
-  withDawnGlow?: boolean;
+  /** Atmospheric sky layer rendered behind grid ("standard" = capped 900px matching Homepage, "compact" = short hero match, "none" = grid only). */
+  skyVariant?: HeroSkyVariant;
 }
 
 const DEFAULT_BOTTOM_FADE_MASK =
   "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.88) 48%, rgba(0, 0, 0, 0.34) 78%, rgba(0, 0, 0, 0) 100%)";
 
 /**
- * Shared blueprint grid + subtle coordinate dots overlay with ~15% clearer
- * contrast and a smooth vertical fade-to-transparent mask.
+ * Shared atmospheric sky backdrop + blueprint grid + subtle coordinate dots overlay
+ * driven by the centralized `.growthic-hero-sky` tokens in `globals.css`.
  */
 export default function BlueprintGridOverlay({
   opacityClassName = "opacity-50",
   className = "",
   fadeMask = DEFAULT_BOTTOM_FADE_MASK,
-  withDawnGlow = true,
+  skyVariant = "standard",
 }: BlueprintGridOverlayProps) {
   const rawId = useId();
   const patternId = `growthic-grid-${rawId.replace(/:/g, "")}`;
 
   return (
     <>
-      {withDawnGlow && (
-        <div
-          aria-hidden="true"
-          className="absolute -top-32 left-1/2 -translate-x-1/2 w-[800px] sm:w-[1200px] h-[440px] rounded-full bg-gradient-to-b from-blue-400/20 via-sky-300/10 to-transparent blur-3xl pointer-events-none z-0"
-        />
+      {skyVariant === "standard" && (
+        <div aria-hidden="true" className="growthic-hero-sky" />
+      )}
+      {skyVariant === "compact" && (
+        <div aria-hidden="true" className="growthic-hero-sky-compact" />
+      )}
+      {skyVariant !== "none" && (
+        <div aria-hidden="true" className="growthic-dawn-glow" />
       )}
       <div
         aria-hidden="true"
-        className={`absolute inset-0 pointer-events-none select-none z-0 ${opacityClassName} ${className}`}
+        className={`absolute inset-x-0 top-0 pointer-events-none select-none z-0 ${
+          skyVariant === "standard" ? "h-[min(100%,900px)]" : "inset-y-0"
+        } ${opacityClassName} ${className}`}
         style={{
           maskImage: fadeMask,
           WebkitMaskImage: fadeMask,
