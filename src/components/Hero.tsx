@@ -81,7 +81,7 @@ export default function Hero() {
   const ringY = useSpring(rawRingY, { damping: 28, stiffness: 130, mass: 0.22 });
 
   // 3. Headline parallax & fade (clears fast upward before the ring rises into center)
-  const headlineY = useTransform(scrollYProgress, [0, 0.20], ["0px", "-70px"], { clamp: true });
+  const headlineY = useTransform(scrollYProgress, [0, 0.20, 1], ["0px", "-70px", "-70px"], { clamp: true });
   const headlineOpacity = useTransform(
     scrollYProgress,
     (p) => (p <= 0 ? 1 : p >= 0.18 ? 0 : 1 - p / 0.18)
@@ -89,22 +89,25 @@ export default function Hero() {
   const headlineVisibility = useTransform(scrollYProgress, (p) =>
     p >= 0.18 ? "hidden" : "visible"
   );
-  const headlineScale = useTransform(scrollYProgress, [0, 0.20], [1, 0.95], { clamp: true });
+  const headlineScale = useTransform(scrollYProgress, [0, 0.20, 1], [1, 0.95, 0.95], { clamp: true });
   const headlinePointerEvents = useTransform(scrollYProgress, (p) =>
     p > 0.16 ? "none" : "auto"
   );
 
   // 4. Consistent Atmospheric Gradient Fade (pure GPU opacity transition over #ffffff)
-  // Avoids CSS multi-stop linear-gradient string interpolation snaps and cyan hue shift on scroll.
-  const bgOpacity = useTransform(scrollYProgress, [0, 0.4, 0.85], [1, 0.55, 0]);
+  // Always include explicit offset 1 -> 0 keyframes so WAAPI ViewTimeline never falls back to initial opacity.
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.4, 0.85, 1], [1, 0.55, 0, 0]);
 
   // Atmospheric Dawn Sun Glow
-  const dawnGlowOpacity = useTransform(scrollYProgress, [0, 0.4, 0.75], [0.8, 0.35, 0]);
-  const dawnGlowScale = useTransform(scrollYProgress, [0, 0.6], [1, 1.25]);
-  const dawnGlowY = useTransform(scrollYProgress, [0, 0.6], [0, -60]);
+  const dawnGlowOpacity = useTransform(scrollYProgress, [0, 0.4, 0.75, 1], [0.8, 0.35, 0, 0]);
+  const dawnGlowScale = useTransform(scrollYProgress, [0, 0.6, 1], [1, 1.25, 1.25]);
+  const dawnGlowY = useTransform(scrollYProgress, [0, 0.6, 1], [0, -60, -60]);
+
+  // Atmospheric Horizon Light Bloom
+  const horizonGlowOpacity = useTransform(scrollYProgress, [0, 0.45, 0.85, 1], [0.5, 0.2, 0, 0]);
 
   // Blueprint Grid & Coordinate Dots
-  const gridOpacity = useTransform(scrollYProgress, [0, 0.65], [0.44, 0]);
+  const gridOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [0.44, 0, 0]);
 
   // Global mousemove tracking updating MotionValues directly (no React setState re-renders)
   useEffect(() => {
@@ -163,7 +166,7 @@ export default function Hero() {
   return (
     <div ref={containerRef} className="relative w-full h-[155vh] sm:h-[170vh] select-none">
       {/* Sticky Pinned Viewport */}
-      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center relative bg-white">
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center bg-white">
         {/* Consistent Cobalt-to-White Sky Gradient Layer */}
         <motion.div
           style={{
@@ -186,7 +189,7 @@ export default function Hero() {
         {/* Atmospheric Horizon Light Bloom */}
         <motion.div
           style={{
-            opacity: useTransform(scrollYProgress, [0, 0.45, 0.85], [0.5, 0.2, 0]),
+            opacity: horizonGlowOpacity,
           }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[900px] sm:w-[1400px] h-[300px] rounded-full bg-gradient-to-t from-white/80 via-sky-100/30 to-transparent blur-2xl pointer-events-none z-0"
         />
