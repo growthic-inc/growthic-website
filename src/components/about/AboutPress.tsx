@@ -53,45 +53,56 @@ const pressItems: PressCard[] = [
   },
 ];
 
-function BrandLogo({ type }: { type: PressCard["outletType"] }) {
-  switch (type) {
-    case "pti":
-      return (
-        <span className="font-serif font-black tracking-wider text-[11px] sm:text-xs text-neutral-800 uppercase">
-          Press Trust of India
-        </span>
-      );
-    case "business_outline":
-      return (
-        <div className="flex flex-col leading-none">
-          <span className="font-serif italic font-extrabold text-[#c02626] text-xs sm:text-[13px] tracking-tight">
-            Business Outline
-          </span>
-          <span className="text-[8px] text-neutral-400 font-sans tracking-tight">
-            Connecting Business
-          </span>
-        </div>
-      );
-    case "theprint":
-      return (
-        <div className="flex items-baseline font-serif">
-          <span className="text-[#dc2626] font-bold text-xs sm:text-sm tracking-tight">
-            The
-          </span>
-          <span className="text-neutral-900 font-bold text-xs sm:text-sm tracking-tight">
-            Print
-          </span>
-        </div>
-      );
-    case "springworks":
-      return (
-        <div className="flex items-center gap-0.5 text-neutral-800 font-medium text-xs sm:text-sm tracking-tight font-sans">
-          <span>springw</span>
-          <span className="text-[#2563eb] text-sm leading-none font-bold">✱</span>
-          <span>rks</span>
-        </div>
-      );
-  }
+const pressLogos: Record<
+  PressCard["outletType"],
+  { src: string; width: number; height: number; className: string }
+> = {
+  pti: {
+    src: "/images/about/press/logos/pti.png",
+    width: 446,
+    height: 38,
+    className: "h-[20px] sm:h-[24px] md:h-[26px] w-auto max-w-full object-contain object-left",
+  },
+  business_outline: {
+    src: "/images/about/press/logos/business-outline.png",
+    width: 1000,
+    height: 276,
+    className: "h-[34px] sm:h-[38px] md:h-[42px] w-auto max-w-full object-contain object-left",
+  },
+  theprint: {
+    src: "/images/about/press/logos/theprint.png",
+    width: 800,
+    height: 149,
+    className: "h-[28px] sm:h-[32px] md:h-[36px] w-auto max-w-full object-contain object-left",
+  },
+  springworks: {
+    src: "/images/about/press/logos/springworks.png",
+    width: 719,
+    height: 129,
+    className: "h-[32px] sm:h-[36px] md:h-[40px] w-auto max-w-full object-contain object-left",
+  },
+};
+
+function BrandLogo({
+  type,
+  outlet,
+}: {
+  type: PressCard["outletType"];
+  outlet: string;
+}) {
+  const logo = pressLogos[type];
+
+  return (
+    <div className="min-w-0 flex items-center">
+      <Image
+        src={logo.src}
+        alt={outlet}
+        width={logo.width}
+        height={logo.height}
+        className={logo.className}
+      />
+    </div>
+  );
 }
 
 export default function AboutPress() {
@@ -130,9 +141,9 @@ export default function AboutPress() {
                   {item.headline}
                 </h4>
 
-                <div className="pt-3 sm:pt-4 border-t border-black/[0.04] flex items-center justify-between">
-                  <BrandLogo type={item.outletType} />
-                  <span className="text-neutral-400 group-hover:text-neutral-700 transition-colors text-sm font-medium">
+                <div className="pt-3 sm:pt-4 border-t border-black/[0.04] flex items-center justify-between gap-4 min-h-[40px] sm:min-h-[44px]">
+                  <BrandLogo type={item.outletType} outlet={item.outlet} />
+                  <span className="shrink-0 text-neutral-400 group-hover:text-neutral-700 transition-colors text-sm font-medium">
                     ↗
                   </span>
                 </div>
