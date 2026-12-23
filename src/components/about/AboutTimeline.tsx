@@ -302,12 +302,9 @@ export default function AboutTimeline() {
             <img
               src={item.image}
               alt={item.alt || item.title}
-              className={`w-full h-full ${item.imgClass || "object-cover"} block transition-transform duration-700 ease-out group-hover:scale-105`}
+              className={`w-full h-full ${item.imgClass || "object-cover"} block transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-            <div className="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[11px] font-semibold text-[#171717] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-              {item.year} · {item.title}
-            </div>
+            <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
           </div>
         )}
       </motion.div>
