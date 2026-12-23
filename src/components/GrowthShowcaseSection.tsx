@@ -2,14 +2,12 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import { motion, useScroll, useTransform, useInView, animate } from "framer-motion";
+import { CLIENT_LOGOS, type ClientLogoShape } from "@/lib/clientLogos";
 
-const logos = [
-  { id: "celio", src: "https://framerusercontent.com/images/Dzn4ewhT6jzw3eJEuHFcMXX4Po.png?width=1080&height=1080", alt: "celio*" },
-  { id: "jpmorgan", src: "https://framerusercontent.com/images/nuW3YVrj8AsLmtyB5BQpqIUVnTk.png?width=1080&height=1080", alt: "JPMorgan" },
-  { id: "upgrad", src: "https://framerusercontent.com/images/ZBuHIhkEDBNKSSL5AqQ8dTUPM.png?width=1080&height=1080", alt: "upGrad" },
-  { id: "paytm", src: "https://framerusercontent.com/images/IH0JNRIZGeXrfaSuHOh0bYrvM.png?width=1080&height=1080", alt: "paytm" },
-  { id: "crystal", src: "https://framerusercontent.com/images/b5EmGgKdpGcU3ePlPE7ufhWuS0o.png?width=1080&height=1080", alt: "CRYSTAL" },
-];
+const LOGO_SIZE_CLASS: Record<ClientLogoShape, string> = {
+  wide: "h-8 sm:h-10 md:h-11 w-auto max-w-[165px] sm:max-w-[210px]",
+  square: "h-10 sm:h-12 md:h-[54px] w-auto max-w-[100px] sm:max-w-[130px]",
+};
 
 // Clean semantic statement blocks (grouped by complete thoughts so responsive wrapping stays balanced without single-word orphans)
 const linesData = [
@@ -151,14 +149,15 @@ export default function GrowthShowcaseSection() {
               <div
                 key={trackIdx}
                 aria-hidden={trackIdx === 1}
-                className="flex items-center shrink-0 gap-16 sm:gap-24 pr-16 sm:pr-24"
+                className="flex items-center shrink-0 gap-14 sm:gap-20 pr-14 sm:pr-20"
               >
-                {[...logos, ...logos].map((logo, idx) => (
-                  <div key={`${trackIdx}-${idx}`} className="shrink-0 flex items-center justify-center">
+                {CLIENT_LOGOS.map((logo, idx) => (
+                  <div key={`${trackIdx}-${logo.id}-${idx}`} className="shrink-0 flex items-center justify-center">
                     <img
                       src={logo.src}
                       alt={logo.alt}
-                      className="h-14 sm:h-20 md:h-[92px] w-auto max-w-[180px] sm:max-w-[270px] object-contain opacity-90 hover:opacity-100 transition-opacity duration-200"
+                      loading="eager"
+                      className={`${LOGO_SIZE_CLASS[logo.shape]} object-contain opacity-90 hover:opacity-100 transition-opacity duration-200`}
                     />
                   </div>
                 ))}

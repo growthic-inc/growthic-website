@@ -7,6 +7,12 @@ import { Star, CheckCircle2, Loader2 } from "lucide-react";
 import ContactGridBackground from "./ContactGridBackground";
 import RollingText from "@/components/ui/RollingText";
 import { siteConfig } from "@/lib/mockData";
+import { CLIENT_LOGOS, type ClientLogoShape } from "@/lib/clientLogos";
+
+const CONTACT_LOGO_SIZE: Record<ClientLogoShape, string> = {
+  wide: "h-4 sm:h-[18px]",
+  square: "h-6",
+};
 
 // Real Growthic client avatars from thegrowthic.com
 const clientAvatars = [
@@ -32,14 +38,7 @@ const clientAvatars = [
   },
 ];
 
-// Real Growthic client logos matching the homepage trusted marquee
-const clientLogos = [
-  { src: "https://framerusercontent.com/images/Dzn4ewhT6jzw3eJEuHFcMXX4Po.png?width=1080&height=1080", alt: "celio*" },
-  { src: "https://framerusercontent.com/images/nuW3YVrj8AsLmtyB5BQpqIUVnTk.png?width=1080&height=1080", alt: "JPMorgan" },
-  { src: "https://framerusercontent.com/images/ZBuHIhkEDBNKSSL5AqQ8dTUPM.png?width=1080&height=1080", alt: "upGrad" },
-  { src: "https://framerusercontent.com/images/IH0JNRIZGeXrfaSuHOh0bYrvM.png?width=1080&height=1080", alt: "paytm" },
-  { src: "https://framerusercontent.com/images/b5EmGgKdpGcU3ePlPE7ufhWuS0o.png?width=1080&height=1080", alt: "CRYSTAL" },
-];
+// Verified client brands shared with homepage scroller
 
 // Exact spring transition parameters extracted from Framer
 const springVariants = {
@@ -192,26 +191,26 @@ export default function ContactSection() {
                 <div
                   className="flex items-center shrink-0 w-max hover:[animation-play-state:paused]"
                   style={{
-                    animation: "marqueeContactLogos 24s linear infinite",
+                    animation: "marqueeContactLogos 56s linear infinite",
                   }}
                 >
-                  <div className="flex items-center gap-16 pr-16 shrink-0">
-                    {clientLogos.map((logo, idx) => (
+                  <div className="flex items-center gap-12 pr-12 shrink-0">
+                    {CLIENT_LOGOS.map((logo, idx) => (
                       <img
                         key={idx}
                         src={logo.src}
                         alt={logo.alt}
-                        className="h-7 w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100"
+                        className={`${CONTACT_LOGO_SIZE[logo.shape]} w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100`}
                       />
                     ))}
                   </div>
-                  <div className="flex items-center gap-16 pr-16 shrink-0" aria-hidden="true">
-                    {clientLogos.map((logo, idx) => (
+                  <div className="flex items-center gap-12 pr-12 shrink-0" aria-hidden="true">
+                    {CLIENT_LOGOS.map((logo, idx) => (
                       <img
                         key={`clone-${idx}`}
                         src={logo.src}
                         alt={logo.alt}
-                        className="h-7 w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100"
+                        className={`${CONTACT_LOGO_SIZE[logo.shape]} w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100`}
                       />
                     ))}
                   </div>

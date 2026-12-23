@@ -83,5 +83,5 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: client-logos-marquee 30s linear infinite;
+  animation: client-logos-marquee 58s linear infinite;
 }
