@@ -1,34 +1,41 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring, useMotionTemplate } from "framer-motion";
 
 export default function MarqueeBanner() {
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // Track scroll position across the banner to drive parallax marquee translation
+  // Track scroll position across the banner and damp with spring physics for butter-smooth wheel/trackpad scrolling
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start end", "end start"],
   });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 90,
+    damping: 24,
+    mass: 0.25,
+    restDelta: 0.0001,
+  });
 
-  // Top row translates left on scroll (from +5% to -25%)
-  const row1X = useTransform(scrollYProgress, [0, 1], ["5%", "-25%"]);
-  // Bottom row translates right on scroll (from -25% to +5%)
-  const row2X = useTransform(scrollYProgress, [0, 1], ["-25%", "5%"]);
+  // Top row translates left on scroll (0% -> -24%), bottom row translates right (-24% -> 0%) on the GPU compositor
+  const row1Pct = useTransform(smoothProgress, [0, 1], [0, -24]);
+  const row2Pct = useTransform(smoothProgress, [0, 1], [-24, 0]);
+  const row1Transform = useMotionTemplate`translate3d(${row1Pct}%, 0, 0)`;
+  const row2Transform = useMotionTemplate`translate3d(${row2Pct}%, 0, 0)`;
 
   return (
     <section
       ref={containerRef}
-      className="relative bg-white py-14 sm:py-20 overflow-hidden flex flex-col gap-6 sm:gap-8 justify-center items-center select-none"
+      className="relative bg-white py-14 sm:py-20 overflow-x-clip flex flex-col gap-6 sm:gap-8 justify-center items-center select-none"
     >
       {/* Row 1: Leftward Parallax Marquee */}
       <motion.div
-        style={{ x: row1X }}
-        className="flex items-center gap-6 whitespace-nowrap will-change-transform"
+        style={{ transform: row1Transform, backfaceVisibility: "hidden" }}
+        className="flex items-center gap-6 whitespace-nowrap w-max will-change-transform"
       >
-        {/* Render repeated sequence to ensure infinite visual coverage */}
-        {[...Array(3)].map((_, i) => (
+        {/* Render repeated sequence to ensure full coverage across wide displays */}
+        {[...Array(4)].map((_, i) => (
           <React.Fragment key={i}>
             {/* Pill 1 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
@@ -65,10 +72,10 @@ export default function MarqueeBanner() {
 
       {/* Row 2: Rightward Parallax Marquee */}
       <motion.div
-        style={{ x: row2X }}
-        className="flex items-center gap-6 whitespace-nowrap will-change-transform"
+        style={{ transform: row2Transform, backfaceVisibility: "hidden" }}
+        className="flex items-center gap-6 whitespace-nowrap w-max will-change-transform"
       >
-        {[...Array(3)].map((_, i) => (
+        {[...Array(4)].map((_, i) => (
           <React.Fragment key={i}>
             {/* Pill 3 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
