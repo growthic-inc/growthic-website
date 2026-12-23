@@ -107,6 +107,7 @@ export default function AboutTimeline() {
   const [solidBeforeGapD, setSolidBeforeGapD] = useState("");
   const [dashedBridgeD, setDashedBridgeD] = useState("");
   const [solidAfterGapD, setSolidAfterGapD] = useState("");
+  const [bridgeSpan, setBridgeSpan] = useState({ top: 0, height: 0, width: 1200 });
   const [activeRow, setActiveRow] = useState<number | null>(null);
 
   const { scrollYProgress } = useScroll({
@@ -114,10 +115,20 @@ export default function AboutTimeline() {
     offset: ["start 65%", "end 80%"],
   });
 
-  const beforeProgress = useTransform(scrollYProgress, [0, 0.84], [0, 1]);
-  const bridgeProgress = useTransform(scrollYProgress, [0.80, 0.92], [0, 1]);
-  const afterProgress = useTransform(scrollYProgress, [0.88, 1], [0, 1]);
-  const terminalDotBg = useTransform(scrollYProgress, [0.95, 1], ["#dbeafe", "#1a46ef"]);
+  // Strict sequential handoff (anchored to 1) so no downstream segment starts ahead of the active tip
+  const beforeProgress = useTransform(scrollYProgress, [0, 0.84, 1], [0, 1, 1]);
+  const bridgeClipHeight = useTransform(
+    scrollYProgress,
+    [0, 0.84, 0.93, 1],
+    [0, 0, Math.max(1, bridgeSpan.height), Math.max(1, bridgeSpan.height)]
+  );
+  const afterProgress = useTransform(scrollYProgress, [0, 0.93, 1], [0, 0, 1]);
+  const afterOpacity = useTransform(scrollYProgress, [0, 0.928, 0.932, 1], [0, 0, 1, 1]);
+  const terminalDotBg = useTransform(
+    scrollYProgress,
+    [0, 0.97, 1],
+    ["#dbeafe", "#dbeafe", "#1a46ef"]
+  );
 
   // Calculate exact continuous serpentine SVG path with dashed 2027-2033 horizon bridge
   const updatePath = useCallback(() => {
@@ -141,10 +152,10 @@ export default function AboutTimeline() {
       const rowTop = rowRect.top - containerRect.top;
       const rowHeight = rowRect.height;
       const isEven = idx % 2 === 1;
-      const turnHeight = 64;
+      const turnHeight = 80;
       const contentHeight = Math.max(0, rowHeight - turnHeight);
       const contentBottom = rowTop + contentHeight;
-      const turnMid = contentBottom + 32;
+      const turnMid = contentBottom + turnHeight / 2;
 
       if (!isEven) {
         // Rail on Left -> turn Left-to-Right
@@ -167,12 +178,18 @@ export default function AboutTimeline() {
     const bridgeX = rightX;
     let dBridge = "";
     let dAfter = "";
+    let nextSpan = { top: 0, height: 0, width: W };
 
     if (horizonGapRef.current) {
       const gapRect = horizonGapRef.current.getBoundingClientRect();
       const gapTop = gapRect.top - containerRect.top;
       const gapBottom = gapRect.bottom - containerRect.top;
       dBridge = `M ${bridgeX} ${gapTop} L ${bridgeX} ${gapBottom}`;
+      nextSpan = {
+        top: gapTop,
+        height: Math.max(0, gapBottom - gapTop),
+        width: W + 16,
+      };
     }
 
     const visionIdx = allMilestones.length - 1;
@@ -186,6 +203,7 @@ export default function AboutTimeline() {
 
     setSolidBeforeGapD(dBefore);
     setDashedBridgeD(dBridge);
+    setBridgeSpan(nextSpan);
     setSolidAfterGapD(dAfter);
   }, []);
 
@@ -359,7 +377,7 @@ export default function AboutTimeline() {
 
         {/* Turn Spacer or Terminal Dot */}
         {!isFinalVision ? (
-          <div className="relative h-16 w-full pointer-events-none" />
+          <div className="relative h-20 w-full pointer-events-none" />
         ) : (
           <div className="relative h-12 w-full">
             <motion.div
@@ -405,9 +423,19 @@ export default function AboutTimeline() {
                 </>
               )}
 
-              {/* 2. Dashed Journey Corridor 2027 -> 2033 */}
+              {/* 2. Dashed Journey Corridor 2027 -> 2033 (clip reveal preserves crisp 7 9 dashes) */}
               {dashedBridgeD && (
                 <>
+                  <defs>
+                    <clipPath id="about-timeline-bridge-clip">
+                      <motion.rect
+                        x={-8}
+                        y={bridgeSpan.top}
+                        width={bridgeSpan.width}
+                        height={bridgeClipHeight}
+                      />
+                    </clipPath>
+                  </defs>
                   <path
                     d={dashedBridgeD}
                     fill="none"
@@ -416,14 +444,14 @@ export default function AboutTimeline() {
                     strokeDasharray="7 9"
                     strokeLinecap="round"
                   />
-                  <motion.path
+                  <path
                     d={dashedBridgeD}
                     fill="none"
                     stroke="#1a46ef"
                     strokeWidth="3"
                     strokeDasharray="7 9"
                     strokeLinecap="round"
-                    style={{ pathLength: bridgeProgress }}
+                    clipPath="url(#about-timeline-bridge-clip)"
                   />
                 </>
               )}
@@ -444,7 +472,7 @@ export default function AboutTimeline() {
                     stroke="#1a46ef"
                     strokeWidth="3"
                     strokeLinecap="round"
-                    style={{ pathLength: afterProgress }}
+                    style={{ pathLength: afterProgress, opacity: afterOpacity }}
                   />
                 </>
               )}
