@@ -2,56 +2,21 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function CaseStudyHero() {
   return (
     <section
-      className="relative w-full pt-36 sm:pt-44 lg:pt-48 pb-14 sm:pb-20 overflow-hidden border-b border-neutral-100/60"
+      className="relative w-full pt-36 sm:pt-44 lg:pt-48 pb-16 sm:pb-24 overflow-hidden"
       style={{
         background:
-          "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.74) 48.56%, rgb(255, 255, 255) 100%)",
+          "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.65) 42%, rgba(235, 246, 255, 0.6) 76%, rgb(255, 255, 255) 100%)",
       }}
     >
-      {/* Blueprint Grid Lines from Framer */}
-      <div className="absolute inset-0 pointer-events-none opacity-40 select-none z-0">
-        <svg
-          className="w-full h-full"
-          xmlns="http://www.w3.org/2000/svg"
-          style={{ position: "absolute", top: 0, left: 0 }}
-        >
-          <defs>
-            <pattern
-              id="framer-case-grid"
-              width="60"
-              height="60"
-              patternUnits="userSpaceOnUse"
-            >
-              <line
-                x1="0"
-                y1="30"
-                x2="60"
-                y2="30"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="1"
-                opacity="0.15"
-              />
-              <line
-                x1="30"
-                y1="0"
-                x2="30"
-                y2="60"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="1"
-                opacity="0.15"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#framer-case-grid)" />
-        </svg>
-      </div>
+      {/* Fading Blueprint Grid & Dots matching /about */}
+      <BlueprintGridOverlay />
 
       <div className="relative z-10 max-w-[1072px] mx-auto px-4 sm:px-6 text-center flex flex-col items-center">
-        {/* Main Headline exact from Framer view-source */}
         <motion.h1
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
@@ -65,7 +30,6 @@ export default function CaseStudyHero() {
           <br className="hidden sm:inline" /> with clear direction
         </motion.h1>
 
-        {/* Exact Subtitle from Framer view-source */}
         <motion.p
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}

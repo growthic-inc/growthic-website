@@ -194,9 +194,15 @@ export default function Hero() {
           className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[900px] sm:w-[1400px] h-[300px] rounded-full bg-gradient-to-t from-white/80 via-sky-100/30 to-transparent blur-2xl pointer-events-none z-0"
         />
 
-        {/* Blueprint Coordinate Grid Overlay */}
+        {/* Blueprint Coordinate Grid Overlay with soft bottom fade */}
         <motion.div
-          style={{ opacity: gridOpacity }}
+          style={{
+            opacity: gridOpacity,
+            maskImage:
+              "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.3) 84%, rgba(0, 0, 0, 0) 100%)",
+            WebkitMaskImage:
+              "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.3) 84%, rgba(0, 0, 0, 0) 100%)",
+          }}
           className="absolute inset-0 pointer-events-none z-0"
         >
           <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">

@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { contentEngineData } from "@/lib/services/contentEngineData";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function ContentEngineHero() {
   const {
@@ -28,53 +29,14 @@ export default function ContentEngineHero() {
 
   return (
     <section
-      className="relative w-full pt-32 sm:pt-40 lg:pt-44 pb-20 sm:pb-28 lg:pb-32 overflow-hidden border-b border-neutral-100/60"
+      className="relative w-full pt-32 sm:pt-40 lg:pt-44 pb-20 sm:pb-28 lg:pb-32 overflow-hidden"
       style={{
         background:
           "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.74) 48.56%, rgb(255, 255, 255) 100%)",
       }}
     >
-      {/* Blueprint Grid Lines from Framer source */}
-      <div className="absolute inset-0 pointer-events-none opacity-40 select-none z-0">
-        <svg
-          className="w-full h-full"
-          xmlns="http://www.w3.org/2000/svg"
-          style={{ position: "absolute", top: 0, left: 0 }}
-        >
-          <defs>
-            <pattern
-              id="framer-content-engine-grid"
-              width="60"
-              height="60"
-              patternUnits="userSpaceOnUse"
-            >
-              <line
-                x1="0"
-                y1="30"
-                x2="60"
-                y2="30"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="1"
-                opacity="0.15"
-              />
-              <line
-                x1="30"
-                y1="0"
-                x2="30"
-                y2="60"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="1"
-                opacity="0.15"
-              />
-            </pattern>
-          </defs>
-          <rect
-            width="100%"
-            height="100%"
-            fill="url(#framer-content-engine-grid)"
-          />
-        </svg>
-      </div>
+      {/* Fading Blueprint Grid matching /about */}
+      <BlueprintGridOverlay />
 
       <div className="relative z-10 w-full flex flex-col items-center">
         {/* Top Header Group (framer-1jztok2) */}

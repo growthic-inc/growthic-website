@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function DemandAccelerationHero() {
   const {
@@ -61,6 +62,8 @@ export default function DemandAccelerationHero() {
         paddingTop: "123px",
       }}
     >
+      {/* Fading Blueprint Grid matching /about */}
+      <BlueprintGridOverlay opacityClassName="opacity-30" />
       {/* 1. Top Header Container (.framer-2lc08l: width 1072px, padding 61px 0 119px) */}
       <div className="w-full max-w-[1072px] px-4 sm:px-6 pt-[61px] pb-[70px] sm:pb-[100px] lg:pb-[119px] flex flex-col items-center text-center gap-2.5 relative z-10">
         {/* Section Title Pill (Solutions with spinning triangle icon) */}

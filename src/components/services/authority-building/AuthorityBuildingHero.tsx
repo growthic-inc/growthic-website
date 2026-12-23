@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { authorityBuildingData } from "@/lib/services/authorityBuildingData";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function AuthorityBuildingHero() {
   const {
@@ -26,43 +27,8 @@ export default function AuthorityBuildingHero() {
           "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.65) 32%, rgba(215, 238, 255, 0.45) 52%, rgba(238, 247, 255, 0.3) 68%, #ffffff 86%, #ffffff 100%)",
       }}
     >
-      {/* Blueprint Grid Lines spanning the atmosphere */}
-      <div className="absolute inset-0 pointer-events-none opacity-20 select-none z-0">
-        <svg
-          className="w-full h-full"
-          xmlns="http://www.w3.org/2000/svg"
-          style={{ position: "absolute", top: 0, left: 0 }}
-        >
-          <defs>
-            <pattern
-              id="framer-ab-grid"
-              width="60"
-              height="60"
-              patternUnits="userSpaceOnUse"
-            >
-              <line
-                x1="0"
-                y1="30"
-                x2="60"
-                y2="30"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="0.75"
-                opacity="0.06"
-              />
-              <line
-                x1="30"
-                y1="0"
-                x2="30"
-                y2="60"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="0.75"
-                opacity="0.06"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#framer-ab-grid)" />
-        </svg>
-      </div>
+      {/* Fading Blueprint Grid matching /about */}
+      <BlueprintGridOverlay opacityClassName="opacity-30" />
 
       <div className="relative z-10 w-full flex flex-col items-center">
         {/* Top Header Group */}

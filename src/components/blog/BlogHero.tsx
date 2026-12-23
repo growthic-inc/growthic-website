@@ -4,6 +4,7 @@ import React, { useRef } from "react";
 import { Search } from "lucide-react";
 import { motion, useScroll, useTransform, useSpring, MotionValue } from "framer-motion";
 import { blogCategories } from "@/lib/blogData";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 interface BlogHeroProps {
   selectedCategory: string;
@@ -77,17 +78,8 @@ export default function BlogHero({
 
   return (
     <section className="relative w-full pt-36 sm:pt-40 md:pt-44 pb-16 md:pb-20 overflow-hidden bg-gradient-to-b from-[#cae7fc] via-[#e2f1fd]/80 to-white">
-      {/* Blueprint Grid Overlay */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-40"
-        style={{
-          backgroundImage: `
-            linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
-            linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px)
-          `,
-          backgroundSize: "40px 40px",
-        }}
-      />
+      {/* Fading Blueprint Grid Overlay matching /about */}
+      <BlueprintGridOverlay />
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
         {/* Headline with Scroll-Linked Word-by-Word Color Shift Reveal */}

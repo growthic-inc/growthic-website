@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 // Combined Career culture image set including the team & onboarding images (fallback)
 const careerHeroImages = [
@@ -156,46 +157,8 @@ export default function CareerHero({ initialImages }: { initialImages?: string[]
           "linear-gradient(180deg, #aee8ff 0%, #b8e7ff 18%, #c6e8ff 42%, #d6eeff 68%, #eef7ff 88%, #ffffff 100%)",
       }}
     >
-      {/* Blueprint Grid & Atmospheric Dot Pattern matching About & Blog pages */}
-      <div className="absolute inset-0 pointer-events-none opacity-40 select-none z-0">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern
-              id="career-hero-grid"
-              width="60"
-              height="60"
-              patternUnits="userSpaceOnUse"
-            >
-              <line
-                x1="0"
-                y1="30"
-                x2="60"
-                y2="30"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="0.8"
-                opacity="0.10"
-              />
-              <line
-                x1="30"
-                y1="0"
-                x2="30"
-                y2="60"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="0.8"
-                opacity="0.10"
-              />
-              <circle
-                cx="30"
-                cy="30"
-                r="1.5"
-                fill="rgb(0, 100, 194)"
-                opacity="0.22"
-              />
-            </pattern>
-          </defs>
-          <rect width="100%" height="100%" fill="url(#career-hero-grid)" />
-        </svg>
-      </div>
+      {/* Blueprint Grid & Atmospheric Dot Pattern with Smooth Vertical Fade */}
+      <BlueprintGridOverlay />
 
       {/* Smooth GPU-Composited Image Trail Overlay Layer */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden z-[5]">

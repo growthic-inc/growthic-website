@@ -3,6 +3,7 @@
 import React, { useRef, useMemo } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import ClotheslineCarousel from "./ClotheslineCarousel";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 // Headline content configuration:
 // - baseText: The main statement
@@ -127,50 +128,8 @@ export default function TeamCultureHero() {
           "linear-gradient(180deg, #bfe7ff 0%, #ceeeff 22%, #def4ff 50%, #eff9ff 78%, #ffffff 100%)",
       }}
     >
-      {/* 1. Subtle Light-Blue Background Grid covering the full hero section */}
-      <div className="absolute inset-0 pointer-events-none opacity-45 select-none z-0">
-        <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <pattern
-              id="team-culture-hero-grid"
-              width="60"
-              height="60"
-              patternUnits="userSpaceOnUse"
-            >
-              <line
-                x1="0"
-                y1="30"
-                x2="60"
-                y2="30"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="0.8"
-                opacity="0.12"
-              />
-              <line
-                x1="30"
-                y1="0"
-                x2="30"
-                y2="60"
-                stroke="rgb(0, 100, 194)"
-                strokeWidth="0.8"
-                opacity="0.12"
-              />
-              <circle
-                cx="30"
-                cy="30"
-                r="1.5"
-                fill="rgb(0, 100, 194)"
-                opacity="0.25"
-              />
-            </pattern>
-          </defs>
-          <rect
-            width="100%"
-            height="100%"
-            fill="url(#team-culture-hero-grid)"
-          />
-        </svg>
-      </div>
+      {/* 1. Fading Light-Blue Blueprint Grid */}
+      <BlueprintGridOverlay opacityClassName="opacity-45" />
 
       {/* 2. Hero Headline Container:
           - Starts static dark before "been" (around the middle)

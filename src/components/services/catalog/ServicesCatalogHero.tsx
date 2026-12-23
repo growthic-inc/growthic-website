@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import ServicesCatalogGrid from "./ServicesCatalogGrid";
 import { CatalogCategory } from "@/lib/services/servicesCatalogData";
+import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function ServicesCatalogHero() {
   const [activeCategory, setActiveCategory] = useState<CatalogCategory>("All");
@@ -20,6 +21,7 @@ export default function ServicesCatalogHero() {
               "linear-gradient(180deg, #A8E5FD 0%, #BDE4FD 35%, #D9EEFE 70%, #FFFFFF 100%)",
           }}
         >
+          <BlueprintGridOverlay opacityClassName="opacity-30" />
           {/* Giant decorative typography: "SERVICES / SERVICES /"
               Oversized translucent text at ~40% viewport height, continuous linear marquee */}
           <div className="absolute top-[40%] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">

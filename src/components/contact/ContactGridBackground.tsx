@@ -175,7 +175,13 @@ export default function ContactGridBackground({
     <div
       ref={containerRef}
       className={`absolute inset-0 pointer-events-none select-none overflow-hidden ${className}`}
-      style={{ opacity: 0.44 }}
+      style={{
+        opacity: 0.44,
+        maskImage:
+          "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.3) 84%, rgba(0, 0, 0, 0) 100%)",
+        WebkitMaskImage:
+          "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.3) 84%, rgba(0, 0, 0, 0) 100%)",
+      }}
       aria-hidden="true"
     >
       <canvas ref={canvasRef} className="block w-full h-full" />
