@@ -58,7 +58,6 @@ const springVariants = {
 export default function ContactSection() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-  const [isBookHovered, setIsBookHovered] = useState(false);
   const [isSubmitHovered, setIsSubmitHovered] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -214,55 +213,55 @@ export default function ContactSection() {
               </motion.div>
             </div>
 
-            {/* 5. Direct Call / Scoping Email + Official Channels (delay 0.8s) */}
+            {/* 5. Direct Scoping Emails & Office Address (delay 0.8s) */}
             <motion.div
               variants={springVariants}
               initial="hidden"
               animate="visible"
               custom={0.8}
-              className="pt-2 space-y-5 w-full"
+              className="pt-2 w-full"
             >
-              <a
-                href="mailto:contact@thegrowthic.com?subject=15-Min%20Discovery%20Call%20with%20Growthic"
-                onMouseEnter={() => setIsBookHovered(true)}
-                onMouseLeave={() => setIsBookHovered(false)}
-                className="inline-flex items-center justify-center px-7 py-3 rounded-full bg-[#2E5EF0] hover:bg-[#1A46EF] hover:opacity-90 text-[#F5F5F5] font-medium text-[16px] tracking-[-0.04em] transition-all duration-300 shadow-sm hover:shadow-xl active:scale-[0.98]"
-              >
-                <RollingText
-                  text="Book 15-Mins Call"
-                  isHovered={isBookHovered}
-                  className="text-[#F5F5F5]"
-                />
-              </a>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-[#1b1b1b]/70 border-t border-black/[0.06] max-w-lg">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 pt-6 border-t border-black/[0.08] max-w-xl">
                 <div>
-                  <span className="font-semibold text-[#232323] block">General &amp; Inquiries</span>
-                  <a href="mailto:contact@thegrowthic.com" className="inline-flex items-center min-h-[40px] py-2 hover:text-[#1A46EF] transition-colors">
+                  <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
+                    General &amp; Inquiries
+                  </span>
+                  <a
+                    href="mailto:contact@thegrowthic.com"
+                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-[#1A46EF] transition-colors"
+                  >
                     contact@thegrowthic.com
                   </a>
                 </div>
                 <div>
-                  <span className="font-semibold text-[#232323] block">Business Development</span>
-                  <div className="flex flex-wrap items-center gap-x-2">
-                    <a href="mailto:preeti.k@thegrowthic.com" className="inline-flex items-center min-h-[40px] py-2 hover:text-[#1A46EF] transition-colors">
-                      preeti.k@thegrowthic.com
-                    </a>
-                    <span aria-hidden="true">&middot;</span>
-                    <a href="mailto:nick.s@thegrowthic.com" className="inline-flex items-center min-h-[40px] py-2 hover:text-[#1A46EF] transition-colors">
-                      nick.s@thegrowthic.com
-                    </a>
-                  </div>
+                  <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
+                    Business Development
+                  </span>
+                  <a
+                    href="mailto:nick.s@thegrowthic.com"
+                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-[#1A46EF] transition-colors"
+                  >
+                    nick.s@thegrowthic.com
+                  </a>
                 </div>
                 <div>
-                  <span className="font-semibold text-[#232323] block">Careers &amp; Talent</span>
-                  <a href="mailto:hr@thegrowthic.com" className="inline-flex items-center min-h-[40px] py-2 hover:text-[#1A46EF] transition-colors">
+                  <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
+                    Careers &amp; Talent
+                  </span>
+                  <a
+                    href="mailto:hr@thegrowthic.com"
+                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-[#1A46EF] transition-colors"
+                  >
                     hr@thegrowthic.com
                   </a>
                 </div>
                 <div>
-                  <span className="font-semibold text-[#232323] block">Head Office</span>
-                  <span className="inline-block py-2">{siteConfig.address}</span>
+                  <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
+                    Head Office
+                  </span>
+                  <span className="inline-block py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] leading-relaxed">
+                    {siteConfig.address}
+                  </span>
                 </div>
               </div>
             </motion.div>
