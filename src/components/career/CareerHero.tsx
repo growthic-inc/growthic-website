@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useCallback, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 
 // Combined Career culture image set including the team & onboarding images (fallback)
 const careerHeroImages = [
@@ -152,10 +152,7 @@ export default function CareerHero({ initialImages }: { initialImages?: string[]
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="relative w-full min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-32 sm:pt-40 pb-20 overflow-hidden select-none"
-      style={{
-        background:
-          "linear-gradient(180deg, #aee8ff 0%, #b8e7ff 18%, #c6e8ff 42%, #d6eeff 68%, #eef7ff 88%, #ffffff 100%)",
-      }}
+      style={HERO_SKY_STYLE}
     >
       {/* Blueprint Grid & Atmospheric Dot Pattern with Smooth Vertical Fade */}
       <BlueprintGridOverlay />

@@ -2,7 +2,7 @@
 
 import React, { useRef, useMemo } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 
 // Headline content configuration:
 // - baseText: The main statement
@@ -152,10 +152,7 @@ export default function AboutHero() {
     <section
       ref={heroRef}
       className="relative min-h-screen md:min-h-[860px] lg:min-h-[940px] flex flex-col justify-between overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(180deg, #aee8ff 0%, #b8e7ff 18%, #c6e8ff 42%, #d6eeff 68%, #eef7ff 88%, #ffffff 100%)",
-      }}
+      style={HERO_SKY_STYLE}
     >
       {/* Blueprint Grid & Atmospheric Dot Pattern with Smooth Vertical Fade */}
       <BlueprintGridOverlay />

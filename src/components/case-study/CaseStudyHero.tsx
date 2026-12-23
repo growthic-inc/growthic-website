@@ -2,16 +2,13 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 
 export default function CaseStudyHero() {
   return (
     <section
       className="relative w-full pt-36 sm:pt-44 lg:pt-48 pb-16 sm:pb-24 overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.65) 42%, rgba(235, 246, 255, 0.6) 76%, rgb(255, 255, 255) 100%)",
-      }}
+      style={HERO_SKY_STYLE}
     >
       {/* Fading Blueprint Grid & Dots matching /about */}
       <BlueprintGridOverlay />

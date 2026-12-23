@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 
 export default function DemandAccelerationHero() {
   const {
@@ -57,13 +57,12 @@ export default function DemandAccelerationHero() {
       className="relative w-full flex flex-col items-center justify-start overflow-clip"
       style={{
         minHeight: "1425px",
-        background:
-          "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.74) 48.56%, rgb(255, 255, 255) 100%)",
+        ...HERO_SKY_STYLE,
         paddingTop: "123px",
       }}
     >
-      {/* Fading Blueprint Grid matching /about */}
-      <BlueprintGridOverlay opacityClassName="opacity-30" />
+      {/* Fading Blueprint Grid matching Homepage & /about */}
+      <BlueprintGridOverlay />
       {/* 1. Top Header Container (.framer-2lc08l: width 1072px, padding 61px 0 119px) */}
       <div className="w-full max-w-[1072px] px-4 sm:px-6 pt-[61px] pb-[70px] sm:pb-[100px] lg:pb-[119px] flex flex-col items-center text-center gap-2.5 relative z-10">
         {/* Section Title Pill (Solutions with spinning triangle icon) */}

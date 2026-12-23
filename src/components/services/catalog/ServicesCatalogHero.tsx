@@ -4,7 +4,7 @@ import React, { useState } from "react";
 import { motion } from "framer-motion";
 import ServicesCatalogGrid from "./ServicesCatalogGrid";
 import { CatalogCategory } from "@/lib/services/servicesCatalogData";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 
 export default function ServicesCatalogHero() {
   const [activeCategory, setActiveCategory] = useState<CatalogCategory>("All");
@@ -16,12 +16,9 @@ export default function ServicesCatalogHero() {
       <div className="sticky top-0 h-screen w-full pointer-events-none -mb-[100vh] z-0 overflow-hidden select-none">
         <div
           className="relative w-full h-full min-h-screen"
-          style={{
-            background:
-              "linear-gradient(180deg, #A8E5FD 0%, #BDE4FD 35%, #D9EEFE 70%, #FFFFFF 100%)",
-          }}
+          style={HERO_SKY_STYLE}
         >
-          <BlueprintGridOverlay opacityClassName="opacity-30" />
+          <BlueprintGridOverlay />
           {/* Giant decorative typography: "SERVICES / SERVICES /"
               Oversized translucent text at ~40% viewport height, continuous linear marquee */}
           <div className="absolute top-[40%] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">

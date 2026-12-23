@@ -106,8 +106,8 @@ export default function Hero() {
   // Atmospheric Horizon Light Bloom
   const horizonGlowOpacity = useTransform(scrollYProgress, [0, 0.45, 0.85, 1], [0.5, 0.2, 0, 0]);
 
-  // Blueprint Grid & Coordinate Dots
-  const gridOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [0.44, 0, 0]);
+  // Blueprint Grid & Coordinate Dots (~15% higher contrast at scroll 0, fades cleanly to 0)
+  const gridOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [0.52, 0, 0]);
 
   // Global mousemove tracking updating MotionValues directly (no React setState re-renders)
   useEffect(() => {
@@ -219,8 +219,8 @@ export default function Hero() {
                   x2="60"
                   y2="30"
                   stroke="rgb(0, 100, 194)"
-                  strokeWidth="0.8"
-                  opacity="0.12"
+                  strokeWidth="0.9"
+                  opacity="0.135"
                 />
                 <line
                   x1="30"
@@ -228,15 +228,15 @@ export default function Hero() {
                   x2="30"
                   y2="60"
                   stroke="rgb(0, 100, 194)"
-                  strokeWidth="0.8"
-                  opacity="0.12"
+                  strokeWidth="0.9"
+                  opacity="0.135"
                 />
                 <circle
                   cx="30"
                   cy="30"
-                  r="1.5"
+                  r="1.6"
                   fill="rgb(0, 100, 194)"
-                  opacity="0.25"
+                  opacity="0.28"
                 />
               </pattern>
             </defs>

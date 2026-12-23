@@ -6,6 +6,7 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import ContactGridBackground from "@/components/contact/ContactGridBackground";
+import { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 import CtaBanner from "@/components/CtaBanner";
 import { BlogPost } from "@/lib/types";
 import { recentPosts } from "@/lib/blogData";
@@ -145,10 +146,7 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
       {/* ================= 1. HERO SECTION WITH SKY-BLUE GRADIENT & DOT MATRIX ================= */}
       <div
         className="relative w-full pt-32 sm:pt-40 pb-16 sm:pb-24 overflow-hidden"
-        style={{
-          background:
-            "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.74) 48.56%, rgb(255, 255, 255) 100%)",
-        }}
+        style={HERO_SKY_STYLE}
       >
         {/* Interactive Canvas Dot Grid */}
         <ContactGridBackground />

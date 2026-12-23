@@ -4,7 +4,7 @@ import React, { useRef } from "react";
 import { Search } from "lucide-react";
 import { motion, useScroll, useTransform, useSpring, MotionValue } from "framer-motion";
 import { blogCategories } from "@/lib/blogData";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 
 interface BlogHeroProps {
   selectedCategory: string;
@@ -77,7 +77,10 @@ export default function BlogHero({
   });
 
   return (
-    <section className="relative w-full pt-36 sm:pt-40 md:pt-44 pb-16 md:pb-20 overflow-hidden bg-gradient-to-b from-[#cae7fc] via-[#e2f1fd]/80 to-white">
+    <section
+      className="relative w-full pt-36 sm:pt-40 md:pt-44 pb-16 md:pb-20 overflow-hidden"
+      style={HERO_SKY_STYLE}
+    >
       {/* Fading Blueprint Grid Overlay matching /about */}
       <BlueprintGridOverlay />
 

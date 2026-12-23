@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { employerBrandingData } from "@/lib/services/employerBrandingData";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import BlueprintGridOverlay, { HERO_SKY_STYLE } from "@/components/ui/BlueprintGridOverlay";
 
 export default function EmployerBrandingHero() {
   const {
@@ -55,13 +55,10 @@ export default function EmployerBrandingHero() {
   return (
     <section
       className="relative w-full pt-32 sm:pt-40 lg:pt-44 pb-20 sm:pb-28 lg:pb-32 overflow-hidden"
-      style={{
-        background:
-          "linear-gradient(180deg, rgba(79, 208, 255, 0.5) 0%, rgba(186, 223, 255, 0.74) 48.56%, rgb(255, 255, 255) 100%)",
-      }}
+      style={HERO_SKY_STYLE}
     >
-      {/* Fading Blueprint Grid matching /about */}
-      <BlueprintGridOverlay opacityClassName="opacity-30" />
+      {/* Fading Blueprint Grid matching Homepage & /about */}
+      <BlueprintGridOverlay />
 
       <div className="relative z-10 w-full flex flex-col items-center">
         {/* Top Header Group */}
