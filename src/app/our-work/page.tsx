@@ -6,17 +6,17 @@ import StructuredData from "@/components/seo/StructuredData";
 import { buildPageMetadata, getCollectionPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
-  title: "Case Studies & Work",
+  title: "Our Work",
   description:
     "Selected work with clear direction. Explore our portfolio of high-impact brand systems, authority programs, and measurable growth outcomes.",
-  path: "/case-studies",
+  path: "/our-work",
 });
 
-export default async function CaseStudiesPage() {
+export default async function OurWorkPage() {
   const wpCaseStudies = await getCaseStudies();
 
   // Map resolved case studies to CaseStudyProject format
-  const mappedWpProjects: CaseStudyProject[] = wpCaseStudies.map((cs) => ({
+  const mappedProjects: CaseStudyProject[] = wpCaseStudies.map((cs) => ({
     id: cs.id,
     title:
       cs.clientCompany && cs.clientName && cs.clientCompany !== cs.clientName
@@ -29,7 +29,7 @@ export default async function CaseStudiesPage() {
       ? cs.categories
       : [cs.category || "Personal Branding", "All projects"]) as any,
     image: cs.image,
-    link: `/case-studies/${cs.slug}`,
+    link: `/our-work/${cs.slug}`,
     client: cs.clientCompany || cs.clientName || cs.title,
     year: cs.year || "2026",
     highlight: cs.metrics || "Verified Result",
@@ -41,23 +41,22 @@ export default async function CaseStudiesPage() {
     .map((cs) => ({
       name: cs.clientCompany || cs.clientName || cs.title,
       description: cs.subtitle || cs.metrics || cs.headline,
-      path: `/case-studies/${cs.slug}`,
+      path: `/our-work/${cs.slug}`,
       image: cs.image,
     }));
 
-  // Strictly display only WordPress case studies - no mock or static fallbacks
   return (
     <>
       <StructuredData
         data={getCollectionPageJsonLd({
-          path: "/case-studies",
-          name: "Growthic Case Studies & Client Outcomes",
+          path: "/our-work",
+          name: "Our Work & Client Outcomes",
           description:
             "A documented record of founder authority, distribution systems, and validated pipeline engineered for category leaders.",
           items: schemaItems,
         })}
       />
-      <CaseStudyPageClient initialProjects={mappedWpProjects} />
+      <CaseStudyPageClient initialProjects={mappedProjects} />
     </>
   );
 }

@@ -66,7 +66,7 @@ export async function GET() {
     `- About: ${FRONTEND_URL}/about`,
     `- Team & Culture: ${FRONTEND_URL}/team-and-culture`,
     `- Services Catalog: ${FRONTEND_URL}/services`,
-    `- Case Studies: ${FRONTEND_URL}/case-studies`,
+    `- Our Work: ${FRONTEND_URL}/our-work`,
     `- Blogs & Insights: ${FRONTEND_URL}/blogs`,
     `- Careers: ${FRONTEND_URL}/career`,
     `- Contact: ${FRONTEND_URL}/contact`,
@@ -103,11 +103,11 @@ export async function GET() {
 
   const publicStudies = caseStudies.filter((cs) => !cs.noindex);
   if (publicStudies.length > 0) {
-    lines.push("## Selected Case Studies", "");
+    lines.push("## Our Work", "");
     for (const cs of publicStudies.slice(0, 12)) {
       const label = cs.clientCompany || cs.clientName || cs.title;
       lines.push(
-        `- [${label}](${FRONTEND_URL}/case-studies/${cs.slug}): ${cs.metrics} (${cs.heroMetricLabel || cs.category}). ${cs.subtitle || cs.headline || ""}`
+        `- [${label}](${FRONTEND_URL}/our-work/${cs.slug}): ${cs.metrics} (${cs.heroMetricLabel || cs.category}). ${cs.subtitle || cs.headline || ""}`
       );
     }
     lines.push("");

@@ -431,7 +431,7 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
     noindex: !!acf.seo_noindex,
     content: cleanCaseStudyContent(item.content?.rendered || ""),
     bgColor: acf.card_bg_color || "#0c287a",
-    link: `/case-studies/${item.slug || item.id}`,
+    link: `/our-work/${item.slug || item.id}`,
   };
 }
 
@@ -557,7 +557,7 @@ function toServiceCaseStudyCard(cs: CaseStudyItem): ServiceCaseStudyCard {
     metric: cs.metrics || "+150%",
     metricLabel: cs.heroMetricLabel || "Primary Business Impact",
     image: cs.image,
-    href: `/case-studies/${cs.slug || cs.id}`,
+    href: `/our-work/${cs.slug || cs.id}`,
   };
 }
 

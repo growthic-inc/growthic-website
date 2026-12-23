@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/services/content-engine",
     "/services/demand-acceleration",
     "/services/employer-branding",
-    "/case-studies",
+    "/our-work",
     "/blogs",
     "/career",
     "/contact",
@@ -61,7 +61,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 2. Dynamic WordPress Case Studies (excluding noindex)
   for (const cs of caseStudies.filter((item) => !item.noindex)) {
-    addEntry(`/case-studies/${cs.slug}`, {
+    addEntry(`/our-work/${cs.slug}`, {
       changeFrequency: "weekly",
       priority: 0.85,
     });

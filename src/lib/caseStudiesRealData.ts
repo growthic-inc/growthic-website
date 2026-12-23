@@ -270,7 +270,7 @@ export const realCaseStudiesData: CaseStudyItem[] = [
       },
     ],
     bgColor: "#0c287a",
-    link: "/case-studies/ankur-aggarwal",
+    link: "/our-work/ankur-aggarwal",
   },
   {
     id: "crystal-crop-protection",
@@ -479,7 +479,7 @@ export const realCaseStudiesData: CaseStudyItem[] = [
       },
     ],
     bgColor: "#244712",
-    link: "/case-studies/crystal-crop-protection",
+    link: "/our-work/crystal-crop-protection",
   },
   {
     id: "arjun-vaidya",
@@ -687,7 +687,7 @@ export const realCaseStudiesData: CaseStudyItem[] = [
       },
     ],
     bgColor: "#1a46ef",
-    link: "/case-studies/arjun-vaidya",
+    link: "/our-work/arjun-vaidya",
   },
   {
     id: "sasha-tan",
@@ -840,7 +840,7 @@ export const realCaseStudiesData: CaseStudyItem[] = [
       },
     ],
     bgColor: "#311b92",
-    link: "/case-studies/sasha-tan",
+    link: "/our-work/sasha-tan",
   },
   {
     id: "yubha",
@@ -998,7 +998,7 @@ export const realCaseStudiesData: CaseStudyItem[] = [
       "After a meeting with Growthic, they grasped our trading nuances and targeted the right audience. In just a month, our LinkedIn visibility rose by 90%, and business page engagements increased by over 50%.",
     testimonialAuthor: "Sovit Manjani, CEO at YUBHA",
     bgColor: "#0f3d4c",
-    link: "/case-studies/yubha",
+    link: "/our-work/yubha",
   },
   {
     id: "dhoomimal-art-gallery",
@@ -1163,7 +1163,7 @@ export const realCaseStudiesData: CaseStudyItem[] = [
       },
     ],
     bgColor: "#4a1c17",
-    link: "/case-studies/dhoomimal-art-gallery",
+    link: "/our-work/dhoomimal-art-gallery",
   },
   {
     id: "kiwi",
@@ -1316,6 +1316,6 @@ export const realCaseStudiesData: CaseStudyItem[] = [
       },
     ],
     bgColor: "#14532d",
-    link: "/case-studies/kiwi",
+    link: "/our-work/kiwi",
   },
 ];

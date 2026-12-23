@@ -301,9 +301,9 @@ export const demandAccelerationData: DemandAccelerationData = {
     ],
   },
   caseStudies: {
-    heading: "View Case Studies",
-    ctaText: "See all case studies",
-    ctaHref: "/case-studies",
+    heading: "View Our Work",
+    ctaText: "See all work",
+    ctaHref: "/our-work",
     items: [
       {
         title: "Sasha Tan",
@@ -312,7 +312,7 @@ export const demandAccelerationData: DemandAccelerationData = {
         metric: "370",
         metricLabel: "Inbound Lead Responses",
         image: "/images/case-studies/sasha-tan/hero.jpg",
-        href: "/case-studies/sasha-tan",
+        href: "/our-work/sasha-tan",
       },
       {
         title: "YUBHA (Sovit Manjani)",
@@ -321,7 +321,7 @@ export const demandAccelerationData: DemandAccelerationData = {
         metric: "200+",
         metricLabel: "Qualified Inbound Inquiries",
         image: "/images/case-studies/yubha/hero.png",
-        href: "/case-studies/yubha",
+        href: "/our-work/yubha",
       },
     ],
   },

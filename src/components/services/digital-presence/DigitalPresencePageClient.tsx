@@ -59,7 +59,7 @@ export default function DigitalPresencePageClient({
       <ServiceCaseStudies
         heading={csConfig.heading}
         ctaText={csConfig.ctaText}
-        ctaHref="/case-studies"
+        ctaHref="/our-work"
         items={caseStudies ?? csConfig.items}
       />
 

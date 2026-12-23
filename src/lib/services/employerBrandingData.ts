@@ -269,9 +269,9 @@ export const employerBrandingData: EmployerBrandingData = {
     ],
   },
   caseStudies: {
-    heading: "View Case Studies",
-    ctaText: "See all case studies",
-    ctaHref: "/case-studies",
+    heading: "View Our Work",
+    ctaText: "See all work",
+    ctaHref: "/our-work",
     items: [
       {
         title: "Crystal Crop Protection",
@@ -280,7 +280,7 @@ export const employerBrandingData: EmployerBrandingData = {
         metric: "150K+",
         metricLabel: "Followers (3x Job Applications)",
         image: "/images/case-studies/crystal-crop-protection/hero.jpg",
-        href: "/case-studies/crystal-crop-protection",
+        href: "/our-work/crystal-crop-protection",
       },
       {
         title: "Ankur Aggarwal (Crystal Crop MD)",
@@ -289,7 +289,7 @@ export const employerBrandingData: EmployerBrandingData = {
         metric: "2.31M",
         metricLabel: "Executive Impressions",
         image: "/images/case-studies/ankur-aggarwal/hero.png",
-        href: "/case-studies/ankur-aggarwal",
+        href: "/our-work/ankur-aggarwal",
       },
     ],
   },

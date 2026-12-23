@@ -53,29 +53,29 @@ export async function generateMetadata({
   const { cs, isDraft } = await resolveCaseStudy(slug);
 
   if (!cs) {
-    return { title: "Case Study | Growthic" };
+    return { title: "Our Work | Growthic" };
   }
 
-  const title = cs.seoTitle || `${cs.title} | Case Study | Growthic`;
+  const title = cs.seoTitle || `${cs.title} | Our Work | Growthic`;
   const description =
     cs.seoDescription ||
     cs.subtitle ||
     cs.headline ||
     cs.metrics ||
-    `Explore Growthic's case study for ${cs.title}.`;
+    `Explore Growthic's work for ${cs.title}.`;
   const image = cs.seoImage || cs.image;
 
   return buildPageMetadata({
     title,
     description,
-    path: `/case-studies/${slug}`,
+    path: `/our-work/${slug}`,
     image,
     type: "article",
     noindex: isDraft || cs.noindex,
   });
 }
 
-export default async function CaseStudyDetailPage({
+export default async function OurWorkDetailPage({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -174,7 +174,7 @@ export default async function CaseStudyDetailPage({
       <div className="pt-8">
         <CtaBanner />
       </div>
-      {isDraft && <DraftPreviewBanner redirectPath={`/case-studies/${slug}`} />}
+      {isDraft && <DraftPreviewBanner redirectPath={`/our-work/${slug}`} />}
     </article>
   );
 }

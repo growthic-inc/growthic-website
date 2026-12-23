@@ -39,7 +39,7 @@ export async function GET(request: NextRequest) {
 
   // Redirect to the appropriate dynamic route
   if (type === "case-studies" && targetSlug) {
-    redirect(`/case-studies/${targetSlug}`);
+    redirect(`/our-work/${targetSlug}`);
   }
 
   if (type === "post" && targetSlug) {

@@ -273,9 +273,9 @@ export const digitalPresenceData: DigitalPresenceData = {
     ],
   },
   caseStudies: {
-    heading: "View Case Studies",
-    ctaText: "See all case studies",
-    ctaHref: "/case-studies",
+    heading: "View Our Work",
+    ctaText: "See all work",
+    ctaHref: "/our-work",
     items: [
       {
         title: "Kiwi",
@@ -284,7 +284,7 @@ export const digitalPresenceData: DigitalPresenceData = {
         metric: "128,300",
         metricLabel: "Organic Reddit Views",
         image: "/images/case-studies/kiwi/hero.png",
-        href: "/case-studies/kiwi",
+        href: "/our-work/kiwi",
       },
       {
         title: "Dhoomimal Art Gallery (DMG)",
@@ -293,7 +293,7 @@ export const digitalPresenceData: DigitalPresenceData = {
         metric: "979K+",
         metricLabel: "Total Instagram Impressions",
         image: "/images/case-studies/dhoomimal-art-gallery/hero.png",
-        href: "/case-studies/dhoomimal-art-gallery",
+        href: "/our-work/dhoomimal-art-gallery",
       },
     ],
   },

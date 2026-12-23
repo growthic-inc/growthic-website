@@ -20,9 +20,9 @@ interface ServiceCaseStudiesProps {
  * Consumes normalized ServiceCaseStudyCard items resolved via WP service_line pins & tags.
  */
 export default function ServiceCaseStudies({
-  heading = "View Case Studies",
-  ctaText = "See all case studies",
-  ctaHref = "/case-studies",
+  heading = "View Our Work",
+  ctaText = "See all work",
+  ctaHref = "/our-work",
   items,
   variant = "light",
 }: ServiceCaseStudiesProps) {

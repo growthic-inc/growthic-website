@@ -264,9 +264,9 @@ export const authorityBuildingData: AuthorityBuildingData = {
     ],
   },
   caseStudies: {
-    heading: "View Case Studies",
-    ctaText: "See all case studies",
-    ctaHref: "/case-studies",
+    heading: "View Our Work",
+    ctaText: "See all work",
+    ctaHref: "/our-work",
     items: [
       {
         title: "Ankur Aggarwal (Crystal Crop Protection)",
@@ -275,7 +275,7 @@ export const authorityBuildingData: AuthorityBuildingData = {
         metric: "30x",
         metricLabel: "LinkedIn Follower Growth (1,880 to 55,968)",
         image: "/images/case-studies/ankur-aggarwal/hero.png",
-        href: "/case-studies/ankur-aggarwal",
+        href: "/our-work/ankur-aggarwal",
       },
       {
         title: "Arjun Vaidya (V3 Ventures)",
@@ -284,7 +284,7 @@ export const authorityBuildingData: AuthorityBuildingData = {
         metric: "2.48M",
         metricLabel: "Decision Makers Reached",
         image: "/images/case-studies/arjun-vaidya/hero.png",
-        href: "/case-studies/arjun-vaidya",
+        href: "/our-work/arjun-vaidya",
       },
     ],
   },

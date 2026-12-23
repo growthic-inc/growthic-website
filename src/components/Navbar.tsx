@@ -41,7 +41,7 @@ const solutionItems = [
 
 const navLinks = [
   { label: "Solutions", href: "/services", hasDropdown: true },
-  { label: "Case Study", href: "/case-studies", hasDropdown: false },
+  { label: "Our Work", href: "/our-work", hasDropdown: false },
   { label: "About", href: "/about", hasDropdown: false },
   { label: "Career", href: "/career", hasDropdown: false },
   { label: "Blogs", href: "/blogs", hasDropdown: false },
@@ -99,8 +99,12 @@ export default function Navbar() {
     if (label === "Solutions") {
       return pathname.startsWith("/services");
     }
-    if (label === "Case Study") {
-      return pathname.startsWith("/case-stud") || pathname.startsWith("/work");
+    if (label === "Our Work") {
+      return (
+        pathname.startsWith("/our-work") ||
+        pathname.startsWith("/case-stud") ||
+        pathname.startsWith("/work")
+      );
     }
     if (href === "/blogs") {
       return pathname.startsWith("/blogs") || pathname.startsWith("/blog");

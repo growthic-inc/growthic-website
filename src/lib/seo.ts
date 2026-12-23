@@ -483,7 +483,7 @@ export function getCollectionPageJsonLd(input: {
 }
 
 /**
- * Structured Article + BreadcrumbList schema for /case-studies/[slug]
+ * Structured Article + BreadcrumbList schema for /our-work/[slug]
  */
 export function getCaseStudyJsonLd(input: {
   slug: string;
@@ -494,7 +494,7 @@ export function getCaseStudyJsonLd(input: {
   category?: string;
   year?: string;
 }) {
-  const path = `/case-studies/${input.slug}`;
+  const path = `/our-work/${input.slug}`;
   const url = `${FRONTEND_URL}${path}`;
   return {
     "@context": "https://schema.org",
@@ -522,7 +522,7 @@ export function getCaseStudyJsonLd(input: {
       buildBreadcrumbList(
         [
           { name: "Home", path: "/" },
-          { name: "Case Studies", path: "/case-studies" },
+          { name: "Our Work", path: "/our-work" },
           { name: input.title, path },
         ],
         url

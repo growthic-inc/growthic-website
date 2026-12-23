@@ -31,7 +31,7 @@ export const caseStudyProjects: CaseStudyProject[] = realCaseStudiesData.map((cs
   category: (cs.category as CaseStudyCategory) || "Personal Branding",
   categories: (cs.categories as CaseStudyCategory[]) || ["Personal Branding"],
   image: cs.image,
-  link: `/case-studies/${cs.slug}`,
+  link: `/our-work/${cs.slug}`,
   client: cs.clientCompany || cs.clientName,
   year: cs.year || "2026",
   highlight: cs.metrics,

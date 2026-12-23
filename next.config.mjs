@@ -40,12 +40,22 @@ const nextConfig = {
       },
       {
         source: "/case-study",
-        destination: "/case-studies",
+        destination: "/our-work",
+        permanent: true,
+      },
+      {
+        source: "/case-studies",
+        destination: "/our-work",
+        permanent: true,
+      },
+      {
+        source: "/case-studies/:slug",
+        destination: "/our-work/:slug",
         permanent: true,
       },
       {
         source: "/work",
-        destination: "/case-studies",
+        destination: "/our-work",
         permanent: true,
       },
       {

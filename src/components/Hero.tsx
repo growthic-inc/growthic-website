@@ -142,7 +142,7 @@ export default function Hero() {
     const wasClick = isDragging && dragRef.current.totalMove < 6;
     setIsDragging(false);
     if (shouldNavigate && wasClick) {
-      router.push("/case-studies");
+      router.push("/our-work");
     }
   };
 

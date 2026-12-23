@@ -35,7 +35,7 @@ export async function POST(req: NextRequest) {
     if (tag === "case-studies" || tag === "services") {
       revalidatePath("/services", "layout");
       revalidatePath("/services");
-      revalidatePath("/case-studies");
+      revalidatePath("/our-work");
       revalidatePath("/llms.txt");
     }
     if (tag === "career-gallery" || tag === "jobs") {

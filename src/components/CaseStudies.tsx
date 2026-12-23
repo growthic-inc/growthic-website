@@ -24,7 +24,7 @@ function CaseStudyStackCard({
       className="w-full h-full rounded-[24px] sm:rounded-[32px] overflow-hidden shadow-2xl relative group cursor-pointer border border-black/10 hover:shadow-[0_28px_60px_-15px_rgba(0,0,0,0.4)] transition-shadow duration-300"
     >
       <Link
-        href={card.link || `/case-studies/${card.slug}`}
+        href={card.link || `/our-work/${card.slug}`}
         className="block w-full h-full relative"
       >
         <img
@@ -121,18 +121,11 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
             Our Recent Work
           </p>
 
-          {/* Giant Faded Watermark Headline "Case Study" */}
+          {/* Giant Frosted Watermark Headline "Case Study" aligned to About Awards gradient */}
           <h2
-            className="text-[58px] sm:text-[98px] md:text-[146px] lg:text-[180px] font-bold tracking-tight leading-[0.88] text-center font-sora"
+            className="text-[58px] sm:text-[98px] md:text-[146px] lg:text-[180px] font-bold tracking-tight leading-[0.88] text-center bg-gradient-to-b from-[#bfe0fb] via-[#d6ebfd]/70 to-transparent bg-clip-text text-transparent opacity-90 select-none"
             style={{
-              backgroundImage:
-                "linear-gradient(180deg, rgba(20, 20, 20, 0.28) 0%, rgba(20, 20, 20, 0.08) 55%, rgba(0, 0, 0, 0) 90%)",
-              WebkitBackgroundClip: "text",
-              WebkitTextFillColor: "transparent",
-              maskImage:
-                "linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 95%)",
-              WebkitMaskImage:
-                "linear-gradient(to bottom, rgba(0,0,0,1) 40%, rgba(0,0,0,0) 95%)",
+              fontFamily: "var(--font-geist-sans), sans-serif",
             }}
           >
             Case Study

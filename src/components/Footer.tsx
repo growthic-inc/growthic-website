@@ -124,8 +124,8 @@ export default function Footer() {
               </p>
               <ul className="space-y-1 text-[15.5px]">
                 <li>
-                  <Link href="/case-studies" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
-                    Case Studies &amp; Work
+                  <Link href="/our-work" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                    Our Work
                   </Link>
                 </li>
                 <li>

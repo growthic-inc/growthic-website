@@ -17,11 +17,11 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
         {/* Breadcrumb Navigation */}
         <div className="mb-8">
           <Link
-            href="/case-studies"
+            href="/our-work"
             className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#2E5EF0] transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-            <span>All Case Studies &amp; Work</span>
+            <span>Back to Our Work</span>
           </Link>
         </div>
 
@@ -30,7 +30,7 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center gap-2.5">
               <span className="px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#2E5EF0]/10 text-[#2E5EF0] border border-[#2E5EF0]/20">
-                Case Study
+                Our Work
               </span>
               <span className="px-3 py-1 rounded-full text-xs font-medium text-neutral-600 bg-white border border-neutral-200/80 shadow-xs">
                 {cs.category}
