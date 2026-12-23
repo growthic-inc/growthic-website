@@ -94,17 +94,9 @@ export default function Hero() {
     p > 0.16 ? "none" : "auto"
   );
 
-  // 4. Atmospheric Dawn-to-Day Multi-Stop Gradient
-  const bgGradient = useTransform(
-    scrollYProgress,
-    [0, 0.35, 0.7, 1],
-    [
-      "linear-gradient(180deg, rgba(45, 114, 235, 0.45) 0%, rgba(98, 177, 255, 0.55) 28%, rgba(186, 225, 255, 0.72) 58%, rgba(235, 246, 255, 0.9) 82%, #ffffff 100%)",
-      "linear-gradient(180deg, rgba(56, 189, 248, 0.4) 0%, rgba(125, 211, 252, 0.5) 32%, rgba(200, 235, 255, 0.65) 62%, #ffffff 100%)",
-      "linear-gradient(180deg, rgba(186, 230, 253, 0.25) 0%, rgba(224, 242, 254, 0.4) 38%, #ffffff 75%, #ffffff 100%)",
-      "linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #ffffff 100%)",
-    ]
-  );
+  // 4. Consistent Atmospheric Gradient Fade (pure GPU opacity transition over #ffffff)
+  // Avoids CSS multi-stop linear-gradient string interpolation snaps and cyan hue shift on scroll.
+  const bgOpacity = useTransform(scrollYProgress, [0, 0.4, 0.85], [1, 0.55, 0]);
 
   // Atmospheric Dawn Sun Glow
   const dawnGlowOpacity = useTransform(scrollYProgress, [0, 0.4, 0.75], [0.8, 0.35, 0]);
@@ -171,10 +163,16 @@ export default function Hero() {
   return (
     <div ref={containerRef} className="relative w-full h-[155vh] sm:h-[170vh] select-none">
       {/* Sticky Pinned Viewport */}
-      <motion.div
-        style={{ background: bgGradient }}
-        className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center relative"
-      >
+      <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center relative bg-white">
+        {/* Consistent Cobalt-to-White Sky Gradient Layer */}
+        <motion.div
+          style={{
+            opacity: bgOpacity,
+            background:
+              "linear-gradient(180deg, rgba(45, 114, 235, 0.45) 0%, rgba(98, 177, 255, 0.55) 28%, rgba(186, 225, 255, 0.72) 58%, rgba(235, 246, 255, 0.9) 82%, #ffffff 100%)",
+          }}
+          className="absolute inset-0 pointer-events-none z-0 will-change-[opacity]"
+        />
         {/* Atmospheric Dawn Sun Glow */}
         <motion.div
           style={{
@@ -381,7 +379,7 @@ export default function Hero() {
         >
           View
         </motion.div>
-      </motion.div>
+      </div>
     </div>
   );
 }
