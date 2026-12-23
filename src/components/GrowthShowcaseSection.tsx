@@ -11,14 +11,31 @@ const logos = [
   { id: "crystal", src: "https://framerusercontent.com/images/b5EmGgKdpGcU3ePlPE7ufhWuS0o.png?width=1080&height=1080", alt: "CRYSTAL" },
 ];
 
-// Exact 6-line semantic split spread horizontally
+// Clean semantic statement blocks (grouped by complete thoughts so responsive wrapping stays balanced without single-word orphans)
 const linesData = [
   { words: ["End-to-End", "Brand", "Growth.", "Zero", "Guesswork."], isBlue: false },
-  { words: ["Most", "brands", "fail", "because", "of", "scattered", "content,"], isBlue: false },
-  { words: ["inconsistent", "execution,", "and", "weak", "distribution."], isBlue: false },
+  {
+    words: [
+      "Most",
+      "brands",
+      "fail",
+      "because",
+      "of",
+      "scattered",
+      "content,",
+      "inconsistent",
+      "execution,",
+      "and",
+      "weak",
+      "distribution.",
+    ],
+    isBlue: false,
+  },
   { words: ["Growthic", "fixes", "that."], isBlue: false },
-  { words: ["We", "don’t", "just", "post", "content,"], isBlue: true },
-  { words: ["we", "build", "growth", "systems."], isBlue: true },
+  {
+    words: ["We", "don’t", "just", "post", "content,", "we", "build", "growth", "systems."],
+    isBlue: true,
+  },
 ];
 
 const showcaseMetrics = [
@@ -150,19 +167,19 @@ export default function GrowthShowcaseSection() {
           </div>
         </div>
 
-        {/* 2. Scroll-Scrub Reveal Heading spread horizontally into 6 lines */}
+        {/* 2. Scroll-Scrub Reveal Heading with balanced semantic line wrapping */}
         <div
           ref={headingContainerRef}
-          className="max-w-5xl lg:max-w-[1120px] mx-auto text-center mb-12 sm:mb-14 px-2 sm:px-6"
+          className="max-w-5xl lg:max-w-[1160px] mx-auto text-center mb-12 sm:mb-14 px-2 sm:px-6"
         >
           <h2
             dir="auto"
-            className="text-[31px] sm:text-[42px] md:text-[48px] lg:text-[52px] font-medium leading-[1.24] tracking-[-0.02em] font-geist text-center select-none"
+            className="text-[28px] sm:text-[38px] md:text-[44px] lg:text-[48px] font-medium leading-[1.26] tracking-[-0.02em] font-geist text-center text-balance select-none"
           >
             {(() => {
               let currentWordCounter = 0;
               return linesData.map((line, lineIdx) => (
-                <span key={lineIdx} className="block">
+                <span key={lineIdx} className="block text-balance">
                   {line.words.map((word, wordIdx) => {
                     const globalIdx = currentWordCounter++;
                     const start = globalIdx / totalWords;

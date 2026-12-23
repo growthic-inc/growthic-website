@@ -506,12 +506,12 @@ export default function DemandAccelerationHero() {
           {/* Inner Text Block (.framer-zx3ry4: gap 30px) */}
           <div className="w-full flex flex-col items-center text-center gap-[30px]">
             {/* Heading (.framer-18r5cc7: Geist 500, 30px, line-height 128%) */}
-            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[rgb(38,38,38)] leading-[128%] max-w-3xl">
+            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[rgb(38,38,38)] leading-[128%] max-w-3xl text-balance">
               {hookHeading}
             </h2>
 
             {/* Paragraph (.framer-5nkjmo p: 19px, line-height 150%) */}
-            <p className="font-geist text-base sm:text-[19px] text-[#6E6E6E] max-w-4xl leading-[150%] font-normal">
+            <p className="font-geist text-base sm:text-[19px] text-[#6E6E6E] max-w-[780px] leading-[155%] font-normal text-balance">
               {hookParagraph}
             </p>
 

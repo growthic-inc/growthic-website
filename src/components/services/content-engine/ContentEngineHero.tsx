@@ -208,16 +208,15 @@ export default function ContentEngineHero() {
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="w-full bg-white rounded-[20px] sm:rounded-[24px] py-10 sm:py-14 lg:py-16 px-6 sm:px-10 lg:px-12 shadow-[0_4px_30px_rgba(0,0,0,0.03)] border border-neutral-100/80 flex flex-col items-center text-center"
           >
-            {/* Heading: On one line at reference desktop width */}
-            <h2 className="text-xl sm:text-2xl lg:text-[30px] font-medium text-[#262626] leading-[1.28] tracking-[-0.01em] font-geist max-w-4xl lg:whitespace-nowrap">
+            {/* Heading */}
+            <h2 className="text-xl sm:text-2xl lg:text-[30px] font-medium text-[#262626] leading-[1.28] tracking-[-0.01em] font-geist max-w-4xl text-balance">
               {hookHeading}
             </h2>
 
-            {/* Description: Centered with natural line wrapping across two lines */}
-            <div className="mt-5 sm:mt-6 text-base sm:text-[18px] lg:text-[19px] text-[#575757] leading-[1.5] max-w-3xl text-center">
-              <p>{hookParagraph1}</p>
-              <p>{hookParagraph2}</p>
-            </div>
+            {/* Description */}
+            <p className="mt-5 sm:mt-6 text-base sm:text-[18px] lg:text-[19px] text-[#575757] leading-[1.55] max-w-[780px] text-center text-balance">
+              {hookParagraph1} {hookParagraph2}
+            </p>
 
             {/* Service Tags: Centered in a single horizontal row with Framer hover spring */}
             <div className="mt-8 sm:mt-9 flex flex-wrap items-center justify-center gap-3 sm:gap-4">

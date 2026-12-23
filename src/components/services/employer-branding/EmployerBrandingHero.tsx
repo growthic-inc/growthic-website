@@ -385,14 +385,13 @@ export default function EmployerBrandingHero() {
             className="w-full bg-white rounded-[20px] sm:rounded-[24px] px-6 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16 shadow-[0_20px_60px_rgba(46,94,240,0.06)] border border-neutral-100 flex flex-col items-center text-center"
           >
             {/* Heading */}
-            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl">
+            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl text-balance">
               {hookHeading}
             </h2>
 
             {/* Description */}
-            <p className="mt-4 sm:mt-5 text-base sm:text-[19px] text-[#262626]/80 max-w-3xl leading-[1.5em] font-normal">
-              {hookParagraph1}
-              <br className="hidden sm:inline" /> {hookParagraph2}
+            <p className="mt-4 sm:mt-5 text-base sm:text-[19px] text-[#262626]/80 max-w-[780px] leading-[1.55em] font-normal text-balance">
+              {hookParagraph1} {hookParagraph2}
             </p>
 
             {/* Category Tags in horizontal row */}

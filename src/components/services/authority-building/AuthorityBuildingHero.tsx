@@ -300,28 +300,18 @@ export default function AuthorityBuildingHero() {
             className="w-full bg-white rounded-t-[24px] sm:rounded-t-[32px] rounded-b-[20px] sm:rounded-b-[24px] px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14 border-0 outline-none flex flex-col items-center text-center gap-7 sm:gap-9"
           >
             {/* Heading */}
-            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl">
+            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl text-balance">
               For leaders who&apos;ve{" "}
               <span className="text-[#171717] font-semibold">
-                built something great{" "}
-                <br className="hidden sm:inline" />
-                but remain invisible
+                built something great but remain invisible
               </span>{" "}
               outside their own company.
             </h2>
 
             {/* Description */}
-            <div className="text-base sm:text-[19px] text-[#575757] max-w-3xl leading-[1.5em] font-normal space-y-1">
-              <p>
-                We build you into the most recognized voice in your industry, through personal branding strategy, media placements,
-              </p>
-              <p>
-                and long-form conversations that compound into trust. The goal isn&apos;t visibility for its own sake; it&apos;s visibility
-              </p>
-              <p>
-                that makes people choose you before they even talk to your sales team.
-              </p>
-            </div>
+            <p className="text-base sm:text-[19px] text-[#575757] max-w-[780px] leading-[1.55em] font-normal text-balance">
+              We build you into the most recognized voice in your industry, through personal branding strategy, media placements, and long-form conversations that compound into trust. The goal isn&apos;t visibility for its own sake; it&apos;s visibility that makes people choose you before they even talk to your sales team.
+            </p>
 
             {/* Category Tags in horizontal row */}
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 mt-1 sm:mt-2">
