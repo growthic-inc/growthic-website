@@ -192,6 +192,13 @@ export function getOrganizationJsonLd() {
     },
     description:
       "Growthic is a growth and brand architecture partner for high-growth tech founders, executives, and scaling enterprises.",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "1201, Pearl Omaxe Tower, Netaji Subhash Place",
+      addressLocality: "Delhi",
+      postalCode: "110034",
+      addressCountry: "IN",
+    },
     sameAs: [
       "https://www.linkedin.com/company/thegrowthic/",
       "https://twitter.com/thegrowthic",
@@ -597,7 +604,9 @@ export function getJobPostingJsonLd(input: {
           "@type": "Place",
           address: {
             "@type": "PostalAddress",
-            addressLocality: "New Delhi",
+            streetAddress: "1201, Pearl Omaxe Tower, Netaji Subhash Place",
+            addressLocality: "Delhi",
+            postalCode: "110034",
             addressCountry: "IN",
           },
         },

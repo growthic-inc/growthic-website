@@ -18,6 +18,7 @@ export const siteConfig = {
   description:
     "We engineer growth systems, content architectures, and brand identities for high-growth tech companies and modern creators.",
   url: "https://growthic.com",
+  address: "1201, Pearl Omaxe Tower, Netaji Subhash Place, Delhi - 110034",
 };
 
 export const navigationLinks: NavItem[] = [

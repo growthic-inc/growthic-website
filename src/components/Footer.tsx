@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { siteConfig } from "@/lib/mockData";
 
 export default function Footer() {
   return (
@@ -25,6 +26,11 @@ export default function Footer() {
             {/* Description */}
             <p className="text-[15.5px] text-[#505156] leading-[1.65]">
               <strong className="text-black font-bold">Growthic</strong> works with founders, executives, and growing teams to build clear positioning, consistent content, and steady inbound demand.
+            </p>
+
+            {/* Office Address */}
+            <p className="text-[14px] text-[#505156] leading-[1.55]">
+              {siteConfig.address}
             </p>
 
             {/* Circular Social Media Buttons (LinkedIn, X, Instagram) */}

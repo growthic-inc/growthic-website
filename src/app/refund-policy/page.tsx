@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/mockData";
 
 export const metadata = buildPageMetadata({
   title: "Refund Policy",
@@ -105,8 +106,7 @@ export default function RefundPolicyPage() {
                   </a>
                 </li>
                 <li>
-                  <strong>Address:</strong> 2nd Floor, 630, B1 Rd, Block B1, Janakpuri, New Delhi,
-                  Delhi 110058, India
+                  <strong>Address:</strong> {siteConfig.address}, India
                 </li>
               </ul>
             </section>

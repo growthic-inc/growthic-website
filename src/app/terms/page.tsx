@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
+import { siteConfig } from "@/lib/mockData";
 
 export const metadata = buildPageMetadata({
   title: "Terms of Use",
@@ -27,7 +28,7 @@ export default function TermsPage() {
             <p className="text-base text-neutral-700 leading-relaxed pt-2">
               We are <strong>Growthic</strong> (&ldquo;Company,&rdquo; &ldquo;we,&rdquo;
               &ldquo;us,&rdquo; or &ldquo;our&rdquo;), a company registered in India at{" "}
-              <strong>2nd Floor, 630, B1 Rd, Block B1, Janakpuri, New Delhi, Delhi 110058</strong>.
+              <strong>{siteConfig.address}</strong>.
               We operate{" "}
               <Link href="/" className="text-[#1a46ef] underline underline-offset-2">
                 https://thegrowthic.com/
@@ -222,8 +223,7 @@ export default function TermsPage() {
                   <strong>Entity:</strong> Growthic
                 </li>
                 <li>
-                  <strong>Address:</strong> 2nd Floor, 630, B1 Rd, Block B1, Janakpuri, New Delhi,
-                  Delhi 110058, India
+                  <strong>Address:</strong> {siteConfig.address}, India
                 </li>
                 <li>
                   <strong>Email:</strong>{" "}

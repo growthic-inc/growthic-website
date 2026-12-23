@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Star, CheckCircle2, Loader2 } from "lucide-react";
 import ContactGridBackground from "./ContactGridBackground";
 import RollingText from "@/components/ui/RollingText";
+import { siteConfig } from "@/lib/mockData";
 
 // Real Growthic client avatars from thegrowthic.com
 const clientAvatars = [
@@ -266,7 +267,7 @@ export default function ContactSection() {
                 </div>
                 <div>
                   <span className="font-semibold text-[#232323] block">Head Office</span>
-                  <span className="inline-block py-2">B-1/630, 2nd Floor, Janakpuri, New Delhi - 110058</span>
+                  <span className="inline-block py-2">{siteConfig.address}</span>
                 </div>
               </div>
             </motion.div>
