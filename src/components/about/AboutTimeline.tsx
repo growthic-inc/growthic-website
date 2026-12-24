@@ -81,7 +81,7 @@ const pastMilestones: Milestone[] = [
     tag: "Today",
     description:
       "Combining human creative taste with disciplined distribution workflows to earn lasting brand trust.",
-    image: "/images/about/press/awards-stage.png",
+    image: "/images/about/press/awards-stage.jpg",
     alt: "Growthic 2026 leadership & recognition",
     imgClass: "object-cover object-[50%_20%] bg-[#0e1a3a]",
   },

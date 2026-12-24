@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 interface PressCard {
   id: string;
   image: string;
+  imagePosition?: string;
   headline: string;
   outlet: string;
   outletType: "pti" | "business_outline" | "theprint" | "springworks";
@@ -18,6 +19,7 @@ const pressItems: PressCard[] = [
   {
     id: "press-1",
     image: "/images/about/press/founder-feature.png",
+    imagePosition: "object-[center_65%]",
     headline: "Why Growthic is the Marketing Agency Everyone's Talking about",
     outlet: "Press Trust of India",
     outletType: "pti",
@@ -26,7 +28,8 @@ const pressItems: PressCard[] = [
   },
   {
     id: "press-2",
-    image: "/images/about/press/awards-stage.png",
+    image: "/images/about/press/awards-stage.jpg",
+    imagePosition: "object-center",
     headline: "Growthic Earns Spot Among Top Companies at Business Elite Awards",
     outlet: "Business Outline",
     outletType: "business_outline",
@@ -35,7 +38,8 @@ const pressItems: PressCard[] = [
   },
   {
     id: "press-3",
-    image: "/images/about/press/team-outdoor.png",
+    image: "/images/about/press/team-outdoor.jpg",
+    imagePosition: "object-center",
     headline: "Growthic to hire 50+ people in 2025 as a part of its growth strategy",
     outlet: "ThePrint",
     outletType: "theprint",
@@ -44,7 +48,8 @@ const pressItems: PressCard[] = [
   },
   {
     id: "press-4",
-    image: "/images/about/press/team-celebration.png",
+    image: "/images/about/press/team-celebration.jpg",
+    imagePosition: "object-[center_45%]",
     headline: "Growthic has been recognized as TSOW certified best workplace",
     outlet: "Springworks",
     outletType: "springworks",
@@ -129,7 +134,7 @@ export default function AboutPress() {
                   src={item.image}
                   alt={item.headline}
                   fill
-                  className="object-cover group-hover:scale-[1.02] transition-transform duration-500 ease-out"
+                  className={`object-cover ${item.imagePosition ?? "object-center"} group-hover:scale-[1.02] transition-transform duration-500 ease-out`}
                   sizes="(max-width: 768px) 100vw, 60vw"
                   priority={index === 0}
                 />
