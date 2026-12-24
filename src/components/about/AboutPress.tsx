@@ -11,6 +11,7 @@ interface PressCard {
   headline: string;
   outlet: string;
   outletType: "pti" | "business_outline" | "theprint" | "springworks";
+  href: string;
   colSpan: string;
   aspectRatio: string;
 }
@@ -23,6 +24,7 @@ const pressItems: PressCard[] = [
     headline: "Why Growthic is the Marketing Agency Everyone's Talking about",
     outlet: "Press Trust of India",
     outletType: "pti",
+    href: "https://www.ptinews.com/press-release/why-growthic-is-the-marketing-agency-everyone-s-talking-about/2793763",
     colSpan: "md:col-span-7",
     aspectRatio: "aspect-[2/1]",
   },
@@ -33,6 +35,7 @@ const pressItems: PressCard[] = [
     headline: "Growthic Earns Spot Among Top Companies at Business Elite Awards",
     outlet: "Business Outline",
     outletType: "business_outline",
+    href: "https://businessoutline.in/business-outline-announces-the-business-elite/",
     colSpan: "md:col-span-5",
     aspectRatio: "aspect-[4/3]",
   },
@@ -43,6 +46,7 @@ const pressItems: PressCard[] = [
     headline: "Growthic to hire 50+ people in 2025 as a part of its growth strategy",
     outlet: "ThePrint",
     outletType: "theprint",
+    href: "https://theprint.in/ani-press-releases/growthic-to-hire-50-people-in-2025-as-a-part-of-its-growth-strategy/2438225/",
     colSpan: "md:col-span-5",
     aspectRatio: "aspect-[4/3]",
   },
@@ -53,6 +57,7 @@ const pressItems: PressCard[] = [
     headline: "Growthic has been recognized as TSOW certified best workplace",
     outlet: "Springworks",
     outletType: "springworks",
+    href: "https://www.linkedin.com/posts/springrole_were-thrilled-to-announce-that-growthic-activity-7376594129033613312-U7Er",
     colSpan: "md:col-span-7",
     aspectRatio: "aspect-[2/1]",
   },
@@ -118,13 +123,17 @@ export default function AboutPress() {
           {/* Asymmetrical Bento Grid - Aligned to Site Horizontal Margins */}
           <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 lg:gap-10">
           {pressItems.map((item, index) => (
-            <motion.article
+            <motion.a
               key={item.id}
+              href={item.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.headline} (${item.outlet})`}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`${item.colSpan} flex flex-col justify-between bg-[#f6f8fb] border border-black/[0.04] rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-6 hover:border-black/[0.08] hover:shadow-lg transition-all duration-300 group`}
+              className={`${item.colSpan} flex flex-col justify-between bg-[#f6f8fb] border border-black/[0.04] rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-6 hover:border-black/[0.08] hover:shadow-lg transition-all duration-300 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2`}
             >
               {/* Media Image */}
               <div
@@ -148,12 +157,15 @@ export default function AboutPress() {
 
                 <div className="pt-3 sm:pt-4 border-t border-black/[0.04] flex items-center justify-between gap-4 min-h-[40px] sm:min-h-[44px]">
                   <BrandLogo type={item.outletType} outlet={item.outlet} />
-                  <span className="shrink-0 text-neutral-400 group-hover:text-neutral-700 transition-colors text-sm font-medium">
+                  <span
+                    aria-hidden="true"
+                    className="shrink-0 text-neutral-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 text-sm font-medium"
+                  >
                     ↗
                   </span>
                 </div>
               </div>
-            </motion.article>
+            </motion.a>
           ))}
           </div>
         </div>
