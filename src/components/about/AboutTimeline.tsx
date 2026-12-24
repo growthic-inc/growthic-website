@@ -93,100 +93,13 @@ const visionMilestone: Milestone = {
   tag: "Where We Are Reaching",
   description:
     "Becoming the long-term growth partner ambitious companies rely on when reputation and trust matter most.",
+  image: "/images/about/timeline-2034.jpg",
+  alt: "Growthic team looking out over the mountain horizon toward 2034",
+  imgClass: "object-cover object-[50%_60%]",
   isVision: true,
 };
 
 const allMilestones: Milestone[] = [...pastMilestones, visionMilestone];
-
-function VisionHorizonVisual({ compact = false }: { compact?: boolean }) {
-  return (
-    <div
-      className={`relative overflow-hidden border border-[#1a46ef]/15 bg-gradient-to-b from-[#e4f0ff] via-[#f4f8ff] to-white select-none ${
-        compact
-          ? "rounded-[18px] aspect-[16/10] w-full max-h-[210px] shadow-[0_8px_20px_rgba(26,70,239,0.06)]"
-          : "w-full max-w-[440px] h-[250px] lg:h-[285px] rounded-[22px] shadow-[0_10px_30px_rgba(26,70,239,0.07)] group-hover:shadow-[0_18px_40px_rgba(26,70,239,0.13)] group-hover:-translate-y-1 transition-all duration-400"
-      }`}
-    >
-      {/* Matching sitewide blueprint grid lines */}
-      <svg
-        aria-hidden="true"
-        className="absolute inset-0 w-full h-full pointer-events-none"
-        xmlns="http://www.w3.org/2000/svg"
-        style={{
-          maskImage:
-            "radial-gradient(ellipse 90% 85% at 50% 45%, rgba(0,0,0,1) 45%, rgba(0,0,0,0.2) 100%)",
-          WebkitMaskImage:
-            "radial-gradient(ellipse 90% 85% at 50% 45%, rgba(0,0,0,1) 45%, rgba(0,0,0,0.2) 100%)",
-        }}
-      >
-        <defs>
-          <pattern
-            id={compact ? "vision-grid-mobile" : "vision-grid-desktop"}
-            width="44"
-            height="44"
-            patternUnits="userSpaceOnUse"
-          >
-            <line x1="0" y1="22" x2="44" y2="22" stroke="rgb(0, 100, 194)" strokeWidth="0.85" opacity="0.12" />
-            <line x1="22" y1="0" x2="22" y2="44" stroke="rgb(0, 100, 194)" strokeWidth="0.85" opacity="0.12" />
-            <circle cx="22" cy="22" r="1.25" fill="rgb(0, 100, 194)" opacity="0.24" />
-          </pattern>
-        </defs>
-        <rect
-          width="100%"
-          height="100%"
-          fill={`url(#${compact ? "vision-grid-mobile" : "vision-grid-desktop"})`}
-        />
-      </svg>
-
-      {/* Frosted blue watermark matching About Awards typography */}
-      <div className="relative z-10 h-full flex items-center justify-center pb-5">
-        <span
-          className={`font-bold tracking-tight leading-none tabular-nums bg-gradient-to-b from-[#98c4fb] via-[#c7e0fd] to-transparent bg-clip-text text-transparent ${
-            compact ? "text-[76px]" : "text-[96px] lg:text-[116px]"
-          }`}
-        >
-          2034
-        </span>
-      </div>
-
-      {/* Subtle Growthic trajectory arc echoing the timeline rail */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 440 140"
-        className="absolute inset-x-0 bottom-0 w-full aspect-[440/140] pointer-events-none z-20"
-      >
-        <defs>
-          <linearGradient id={compact ? "vision-fill-mobile" : "vision-fill-desktop"} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#1a46ef" stopOpacity="0.12" />
-            <stop offset="100%" stopColor="#1a46ef" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M 0 124 C 115 120, 215 84, 368 28 L 368 140 L 0 140 Z"
-          fill={`url(#${compact ? "vision-fill-mobile" : "vision-fill-desktop"})`}
-        />
-        <path
-          d="M 0 124 C 115 120, 215 84, 368 28"
-          fill="none"
-          stroke="#1a46ef"
-          strokeWidth="2.5"
-          strokeLinecap="round"
-        />
-        <path
-          d="M 368 28 L 440 12"
-          fill="none"
-          stroke="#1a46ef"
-          strokeOpacity="0.35"
-          strokeWidth="2"
-          strokeDasharray="5 6"
-          strokeLinecap="round"
-        />
-        <circle cx="368" cy="28" r="9" fill="#dbeafe" />
-        <circle cx="368" cy="28" r="4.5" fill="#1a46ef" />
-      </svg>
-    </div>
-  );
-}
 
 export default function AboutTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -373,18 +286,14 @@ export default function AboutTimeline() {
           alignLeft ? "items-start" : "items-end"
         }`}
       >
-        {isFinalVision ? (
-          <VisionHorizonVisual />
-        ) : (
-          <div className="w-full max-w-[440px] h-[250px] lg:h-[285px] relative rounded-[22px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_10px_30px_rgba(0,0,0,0.06)] group-hover:shadow-[0_18px_40px_rgba(26,70,239,0.12)] group-hover:-translate-y-1 transition-all duration-400">
-            <img
-              src={item.image}
-              alt={item.alt || item.title}
-              className={`w-full h-full ${item.imgClass || "object-cover"} block transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-          </div>
-        )}
+        <div className="w-full max-w-[440px] h-[250px] lg:h-[285px] relative rounded-[22px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_10px_30px_rgba(0,0,0,0.06)] group-hover:shadow-[0_18px_40px_rgba(26,70,239,0.12)] group-hover:-translate-y-1 transition-all duration-400">
+          <img
+            src={item.image}
+            alt={item.alt || item.title}
+            className={`w-full h-full ${item.imgClass || "object-cover"} block transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+        </div>
       </motion.div>
     );
 
@@ -651,7 +560,15 @@ export default function AboutTimeline() {
                     {visionMilestone.description}
                   </p>
 
-                  <VisionHorizonVisual compact />
+                  {visionMilestone.image && (
+                    <div className="rounded-[18px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.05)] aspect-[16/10] w-full max-h-[210px]">
+                      <img
+                        src={visionMilestone.image}
+                        alt={visionMilestone.alt || visionMilestone.title}
+                        className={`w-full h-full ${visionMilestone.imgClass || "object-cover"} block`}
+                      />
+                    </div>
+                  )}
                 </div>
 
                 <motion.div
