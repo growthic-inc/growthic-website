@@ -98,6 +98,96 @@ const visionMilestone: Milestone = {
 
 const allMilestones: Milestone[] = [...pastMilestones, visionMilestone];
 
+function VisionHorizonVisual({ compact = false }: { compact?: boolean }) {
+  return (
+    <div
+      className={`relative overflow-hidden border border-[#1a46ef]/15 bg-gradient-to-b from-[#e4f0ff] via-[#f4f8ff] to-white select-none ${
+        compact
+          ? "rounded-[18px] aspect-[16/10] w-full max-h-[210px] shadow-[0_8px_20px_rgba(26,70,239,0.06)]"
+          : "w-full max-w-[440px] h-[250px] lg:h-[285px] rounded-[22px] shadow-[0_10px_30px_rgba(26,70,239,0.07)] group-hover:shadow-[0_18px_40px_rgba(26,70,239,0.13)] group-hover:-translate-y-1 transition-all duration-400"
+      }`}
+    >
+      {/* Matching sitewide blueprint grid lines */}
+      <svg
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+        xmlns="http://www.w3.org/2000/svg"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 90% 85% at 50% 45%, rgba(0,0,0,1) 45%, rgba(0,0,0,0.2) 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 90% 85% at 50% 45%, rgba(0,0,0,1) 45%, rgba(0,0,0,0.2) 100%)",
+        }}
+      >
+        <defs>
+          <pattern
+            id={compact ? "vision-grid-mobile" : "vision-grid-desktop"}
+            width="44"
+            height="44"
+            patternUnits="userSpaceOnUse"
+          >
+            <line x1="0" y1="22" x2="44" y2="22" stroke="rgb(0, 100, 194)" strokeWidth="0.85" opacity="0.12" />
+            <line x1="22" y1="0" x2="22" y2="44" stroke="rgb(0, 100, 194)" strokeWidth="0.85" opacity="0.12" />
+            <circle cx="22" cy="22" r="1.25" fill="rgb(0, 100, 194)" opacity="0.24" />
+          </pattern>
+        </defs>
+        <rect
+          width="100%"
+          height="100%"
+          fill={`url(#${compact ? "vision-grid-mobile" : "vision-grid-desktop"})`}
+        />
+      </svg>
+
+      {/* Frosted blue watermark matching About Awards typography */}
+      <div className="relative z-10 h-full flex items-center justify-center pb-5">
+        <span
+          className={`font-bold tracking-tight leading-none tabular-nums bg-gradient-to-b from-[#98c4fb] via-[#c7e0fd] to-transparent bg-clip-text text-transparent ${
+            compact ? "text-[76px]" : "text-[96px] lg:text-[116px]"
+          }`}
+        >
+          2034
+        </span>
+      </div>
+
+      {/* Subtle Growthic trajectory arc echoing the timeline rail */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 440 140"
+        className="absolute inset-x-0 bottom-0 w-full aspect-[440/140] pointer-events-none z-20"
+      >
+        <defs>
+          <linearGradient id={compact ? "vision-fill-mobile" : "vision-fill-desktop"} x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#1a46ef" stopOpacity="0.12" />
+            <stop offset="100%" stopColor="#1a46ef" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M 0 124 C 115 120, 215 84, 368 28 L 368 140 L 0 140 Z"
+          fill={`url(#${compact ? "vision-fill-mobile" : "vision-fill-desktop"})`}
+        />
+        <path
+          d="M 0 124 C 115 120, 215 84, 368 28"
+          fill="none"
+          stroke="#1a46ef"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+        />
+        <path
+          d="M 368 28 L 440 12"
+          fill="none"
+          stroke="#1a46ef"
+          strokeOpacity="0.35"
+          strokeWidth="2"
+          strokeDasharray="5 6"
+          strokeLinecap="round"
+        />
+        <circle cx="368" cy="28" r="9" fill="#dbeafe" />
+        <circle cx="368" cy="28" r="4.5" fill="#1a46ef" />
+      </svg>
+    </div>
+  );
+}
+
 export default function AboutTimeline() {
   const sectionRef = useRef<HTMLElement>(null);
   const desktopContainerRef = useRef<HTMLDivElement>(null);
@@ -256,9 +346,7 @@ export default function AboutTimeline() {
           </span>
           <span
             className={`px-3 py-1 rounded-full text-xs font-medium transition-colors duration-300 ${
-              isFinalVision
-                ? "bg-[#171717] text-white"
-                : isHovered
+              isHovered
                 ? "bg-[#1a46ef] text-white"
                 : "bg-[#eef4ff] text-[#1a46ef]"
             }`}
@@ -286,35 +374,7 @@ export default function AboutTimeline() {
         }`}
       >
         {isFinalVision ? (
-          <div className="w-full max-w-[440px] h-[250px] lg:h-[285px] relative rounded-[22px] overflow-hidden border border-[#1a46ef]/20 shadow-[0_16px_44px_rgba(26,70,239,0.16)] bg-gradient-to-br from-[#010617] via-[#041440] to-[#1a46ef] p-7 flex flex-col justify-between text-white group-hover:-translate-y-1 transition-all duration-400">
-            {/* Subtle architectural grid overlay */}
-            <div
-              className="absolute inset-0 opacity-20 pointer-events-none"
-              style={{
-                backgroundImage:
-                  "linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px)",
-                backgroundSize: "36px 36px",
-              }}
-            />
-            <div className="relative z-10 flex items-center justify-between">
-              <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md text-[11px] font-semibold tracking-[0.06em] uppercase text-white/90 border border-white/15">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#68a3ff]" />
-                Future Vision
-              </span>
-              <span className="text-xs font-medium text-white/60 tabular-nums">
-                Horizon 2034
-              </span>
-            </div>
-
-            <div className="relative z-10 space-y-1.5">
-              <div className="text-[44px] lg:text-[54px] font-bold tracking-tight leading-none text-white">
-                2034
-              </div>
-              <p className="text-sm text-white/80 leading-relaxed max-w-[320px]">
-                Building category-defining brand &amp; demand ecosystems at global scale.
-              </p>
-            </div>
-          </div>
+          <VisionHorizonVisual />
         ) : (
           <div className="w-full max-w-[440px] h-[250px] lg:h-[285px] relative rounded-[22px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_10px_30px_rgba(0,0,0,0.06)] group-hover:shadow-[0_18px_40px_rgba(26,70,239,0.12)] group-hover:-translate-y-1 transition-all duration-400">
             <img
@@ -580,7 +640,7 @@ export default function AboutTimeline() {
                     <span className="text-[32px] font-bold text-[#1a46ef] tracking-tight leading-none">
                       {visionMilestone.year}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#171717] text-white text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[#1a46ef] text-[11px] font-medium">
                       {visionMilestone.tag}
                     </span>
                   </div>
@@ -591,15 +651,7 @@ export default function AboutTimeline() {
                     {visionMilestone.description}
                   </p>
 
-                  <div className="rounded-[18px] overflow-hidden border border-[#1a46ef]/20 bg-gradient-to-br from-[#010617] via-[#041440] to-[#1a46ef] p-5 text-white space-y-2">
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 text-[10px] font-semibold tracking-wider uppercase text-white/90">
-                      Future Vision · Horizon 2034
-                    </span>
-                    <div className="text-3xl font-bold leading-none">2034</div>
-                    <p className="text-xs text-white/80 leading-relaxed">
-                      Building category-defining brand &amp; demand ecosystems at global scale.
-                    </p>
-                  </div>
+                  <VisionHorizonVisual compact />
                 </div>
 
                 <motion.div
