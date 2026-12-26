@@ -50,9 +50,6 @@ export default function SocialResponsibility() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex flex-col gap-2.5 text-white">
-              <span className="inline-flex items-center self-start px-3 py-1 rounded-full bg-white/15 border border-white/25 backdrop-blur-md text-xs font-medium tracking-wide">
-                In association with Robin Hood Army
-              </span>
               <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug max-w-lg">
                 The brands we build fund the meals we serve.
               </h3>
