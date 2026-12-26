@@ -348,7 +348,11 @@ export default function EmployerBrandingHero() {
           >
             {/* Heading */}
             <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl text-balance">
-              {hookHeading}
+              For companies competing for{" "}
+              <span className="font-inria italic font-bold text-[#2E5EF0]">
+                strong talent
+              </span>{" "}
+              as much as customers.
             </h2>
 
             {/* Description */}

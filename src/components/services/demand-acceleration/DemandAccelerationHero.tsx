@@ -508,7 +508,11 @@ export default function DemandAccelerationHero() {
           <div className="w-full flex flex-col items-center text-center gap-[30px]">
             {/* Heading (.framer-18r5cc7: Geist 500, 30px, line-height 128%) */}
             <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[rgb(38,38,38)] leading-[128%] max-w-3xl text-balance">
-              {hookHeading}
+              For businesses that{" "}
+              <span className="font-inria italic font-bold text-[#2E5EF0]">
+                need pipeline now,
+              </span>{" "}
+              not eventually.
             </h2>
 
             {/* Paragraph (.framer-5nkjmo p: 19px, line-height 150%) */}

@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import {
-  getCaseStudiesForService,
   getServiceBySlug,
   getServiceSeoConfig,
   getServices,
@@ -15,7 +14,6 @@ import EmployerBrandingPageClient from "@/components/services/employer-branding/
 import AuthorityBuildingPageClient from "@/components/services/authority-building/AuthorityBuildingPageClient";
 import DigitalPresencePageClient from "@/components/services/digital-presence/DigitalPresencePageClient";
 import DemandAccelerationPageClient from "@/components/services/demand-acceleration/DemandAccelerationPageClient";
-import ServiceCaseStudies from "@/components/services/ServiceCaseStudies";
 import ServiceFaqSection from "@/components/services/ServiceFaqSection";
 import { SHOW_FAQS } from "@/lib/features";
 import StructuredData from "@/components/seo/StructuredData";
@@ -168,9 +166,8 @@ export default async function ServiceDetailPage({
     );
   }
 
-  const [service, dynamicCaseStudies, wpSeo] = await Promise.all([
+  const [service, wpSeo] = await Promise.all([
     getServiceBySlug(slug),
-    getCaseStudiesForService(slug, { limit: 2 }),
     getServiceSeoConfig(slug),
   ]);
 
@@ -264,9 +261,6 @@ export default async function ServiceDetailPage({
             </div>
           </div>
         </div>
-
-        {/* Dynamic Case Studies matched to this WP service_line */}
-        <ServiceCaseStudies items={dynamicCaseStudies} variant="dark" />
 
         {/* Dynamic FAQs if managed in WordPress */}
         {SHOW_FAQS && (faqs.length > 0 || aeoSummary) && (

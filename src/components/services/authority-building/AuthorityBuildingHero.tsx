@@ -263,9 +263,9 @@ export default function AuthorityBuildingHero() {
           >
             {/* Heading */}
             <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl text-balance">
-              For leaders who&apos;ve{" "}
-              <span className="text-[#171717] font-semibold">
-                built something great but remain invisible
+              For leaders who&apos;ve built something great but{" "}
+              <span className="font-inria italic font-bold text-[#2E5EF0]">
+                remain invisible
               </span>{" "}
               outside their own company.
             </h2>

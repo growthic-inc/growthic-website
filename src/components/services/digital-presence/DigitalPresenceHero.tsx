@@ -148,7 +148,11 @@ export default function DigitalPresenceHero() {
           >
             {/* Heading */}
             <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl text-balance">
-              For brands whose website undersells everything else they&apos;re great at.
+              For brands whose website{" "}
+              <span className="font-inria italic font-bold text-[#2E5EF0]">
+                undersells
+              </span>{" "}
+              everything else they&apos;re great at.
             </h2>
 
             {/* Description */}

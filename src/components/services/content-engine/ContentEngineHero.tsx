@@ -168,7 +168,10 @@ export default function ContentEngineHero() {
           >
             {/* Heading */}
             <h2 className="text-xl sm:text-2xl lg:text-[30px] font-medium text-[#262626] leading-[1.28] tracking-[-0.01em] font-geist max-w-4xl text-balance">
-              {hookHeading}
+              For teams that are posting consistently but{" "}
+              <span className="font-inria italic font-bold text-[#2E5EF0]">
+                seeing nothing compound.
+              </span>
             </h2>
 
             {/* Description */}

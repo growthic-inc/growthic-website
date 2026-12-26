@@ -18,7 +18,7 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
 
   return (
     <section
-      className="relative w-full h-[90px] bg-[#2E5EF0] border-y border-[#050406]/10 overflow-hidden select-none flex items-center"
+      className="relative w-full h-[104px] bg-[#2E5EF0] border-y border-[#050406]/10 overflow-hidden select-none flex items-center"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -46,24 +46,24 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
         }}
       >
         <div
-          className="service-stats-track flex items-center gap-16 w-max shrink-0 pl-8 will-change-transform"
+          className="service-stats-track flex items-center gap-[72px] w-max shrink-0 pl-8 will-change-transform"
           style={{
             animationPlayState: isPaused ? "paused" : "running",
           }}
         >
           {tickerStats.map((stat, idx) => (
             <React.Fragment key={`${stat.label}-${idx}`}>
-              <div className="flex items-center gap-5 shrink-0">
-                <span className="text-[42px] sm:text-[48px] font-medium leading-none text-white font-geist tracking-tight">
+              <div className="flex items-center gap-6 shrink-0">
+                <span className="text-[48px] sm:text-[55px] font-medium leading-none text-white font-geist tracking-tight">
                   {stat.value}
                 </span>
-                <span className="text-[13px] sm:text-[14px] text-white/80 font-normal leading-[1.25em] font-geist max-w-[120px]">
+                <span className="text-[15px] sm:text-[16px] text-white/85 font-normal leading-[1.25em] font-geist max-w-[140px]">
                   {stat.label}
                 </span>
               </div>
 
               <div
-                className="w-[2px] h-[48px] shrink-0"
+                className="w-[2px] h-[56px] shrink-0"
                 style={{
                   background:
                     "linear-gradient(180deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.12) 51.35%, rgba(255, 255, 255, 0.02) 100%)",

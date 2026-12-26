@@ -6,8 +6,8 @@ import ServiceDeliverables from "../ServiceDeliverables";
 import ServiceUnlock from "../ServiceUnlock";
 import ServiceStatsBar from "../ServiceStatsBar";
 import ServiceWorkflow from "../ServiceWorkflow";
-import ServiceCaseStudies from "../ServiceCaseStudies";
 import ServiceFaqSection from "../ServiceFaqSection";
+import { SHOW_FAQS } from "@/lib/features";
 import CtaBanner from "@/components/CtaBanner";
 import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
 import { FaqItem, ServiceCaseStudyCard } from "@/lib/types";
@@ -19,12 +19,10 @@ interface DemandAccelerationPageClientProps {
 }
 
 export default function DemandAccelerationPageClient({
-  caseStudies,
   aeoSummary,
   faqs,
 }: DemandAccelerationPageClientProps) {
-  const { deliverables, unlock, stats, workflow, caseStudies: csConfig } =
-    demandAccelerationData;
+  const { deliverables, unlock, stats, workflow } = demandAccelerationData;
 
   return (
     <div className="bg-white min-h-screen text-[#111111] overflow-x-clip">
@@ -56,20 +54,13 @@ export default function DemandAccelerationPageClient({
         steps={workflow.steps}
       />
 
-      <ServiceCaseStudies
-        heading={csConfig.heading}
-        ctaText={csConfig.ctaText}
-        ctaHref="/our-work"
-        items={caseStudies ?? csConfig.items}
-      />
-
       <ServiceFaqSection
         serviceName={demandAccelerationData.title}
         aeoSummary={aeoSummary}
         faqs={faqs}
       />
 
-      <CtaBanner className="pt-0 pb-16 sm:pb-24" />
+      <CtaBanner className={SHOW_FAQS ? "pt-0 pb-16 sm:pb-24" : "pt-12 sm:pt-16 pb-16 sm:pb-24"} />
     </div>
   );
 }
