@@ -9,7 +9,7 @@ interface CardItem {
 }
 
 const defaultCards: CardItem[] = [
-  { id: "team-hero", image: "/images/team-and-culture/hero-profile.png", title: "Growthic Studio" },
+  { id: "team-imc", image: "/images/about/gallery-4.png", title: "Growthic Team at IMC" },
   { id: "team-celebration", image: "/images/about/press/team-celebration.jpg", title: "Team Celebration" },
   { id: "team-moment-1", image: "/images/career/team-moment-1.jpg", title: "Life at Growthic" },
   { id: "team-outdoor", image: "/images/about/press/team-outdoor.jpg", title: "Team Offsite" },
