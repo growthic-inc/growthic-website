@@ -142,7 +142,7 @@ export default function CareerOpenings({
             <button
               type="button"
               onClick={() => {}}
-              className="absolute right-1 top-1 bottom-1 px-5 rounded-[6px] bg-[#2E5EF0] hover:bg-[#204ad0] text-white text-[14px] sm:text-[15px] font-medium transition-colors"
+              className="absolute right-1 top-1 bottom-1 px-6 rounded-[8px] bg-[#2E5EF0] hover:bg-[#204ad0] text-white text-[15px] font-medium transition-colors"
             >
               Search
             </button>
@@ -160,7 +160,7 @@ export default function CareerOpenings({
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2.5 min-h-[42px] inline-flex items-center justify-center rounded-[6px] text-[14px] font-medium transition-all duration-200 cursor-pointer ${
+                    className={`px-4 sm:px-5 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-[8px] text-[14.5px] font-medium transition-all duration-200 cursor-pointer ${
                       isActive
                         ? "bg-[#2E5EF0] text-white shadow-sm"
                         : "bg-[#f5f5f4] text-[#222222] hover:bg-[#eaeaea]"
@@ -226,7 +226,7 @@ export default function CareerOpenings({
                   setSelectedCategory("All Jobs");
                   setSearchQuery("");
                 }}
-                className="mt-5 px-5 py-2 rounded-full bg-[#2E5EF0] text-white text-[14px] font-medium hover:bg-[#204ad0] transition-colors"
+                className="mt-5 px-6 py-3 min-h-[44px] rounded-full bg-[#2E5EF0] text-white text-[15px] font-medium hover:bg-[#204ad0] transition-colors"
               >
                 Reset Filters
               </button>

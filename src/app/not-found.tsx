@@ -30,7 +30,7 @@ export default function NotFound() {
         <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[#1a46ef] hover:bg-blue-600 text-white font-medium text-sm transition-all shadow-sm"
+            className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#1a46ef] hover:bg-blue-600 text-white font-medium text-[15px] sm:text-base transition-all shadow-sm"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Home
@@ -38,7 +38,7 @@ export default function NotFound() {
 
           <Link
             href="/services"
-            className="inline-flex items-center px-6 py-3 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-sm transition-colors"
+            className="inline-flex items-center px-7 py-3.5 min-h-[48px] rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-[15px] sm:text-base transition-colors"
           >
             Explore Services
           </Link>

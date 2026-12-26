@@ -53,7 +53,7 @@ export default function ServicesCatalogGrid({
               key={cat}
               type="button"
               onClick={() => onSelectCategory(cat)}
-              className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-[7px] text-[11px] font-semibold transition-all duration-200 cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 min-h-[42px] rounded-[9px] text-[13.5px] sm:text-[14px] font-medium transition-all duration-200 cursor-pointer ${
                 isActive
                   ? "bg-[#151515] text-white shadow-sm"
                   : "bg-[#ECEDEF] text-[#51545B] hover:bg-[#E2E3E6] hover:-translate-y-0.5"
@@ -144,15 +144,15 @@ export default function ServicesCatalogGrid({
                     </div>
 
                     {/* Action Row */}
-                    <div className="flex items-center gap-3.5 pt-1 flex-wrap">
+                    <div className="flex items-center gap-4 pt-1 flex-wrap">
                       <Link
                         href={service.link}
-                        className="inline-flex items-center justify-center gap-3 px-4 py-2.5 bg-[#0051FF] hover:bg-[#003FD1] text-white rounded-[7px] text-[11px] font-semibold tracking-wide transition-all duration-200 hover:gap-4 hover:-translate-y-0.5 shadow-sm"
+                        className="inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[46px] bg-[#0051FF] hover:bg-[#003FD1] text-white rounded-[10px] text-[14.5px] sm:text-[15px] font-semibold tracking-[-0.01em] transition-all duration-200 hover:gap-3.5 hover:-translate-y-0.5 shadow-sm"
                       >
                         <span>View service</span>
-                        <ArrowDiagonalIcon className="w-3.5 h-3.5" />
+                        <ArrowDiagonalIcon className="w-4 h-4" />
                       </Link>
-                      <span className="text-[10px] text-[#A5A8B0]">
+                      <span className="text-[13px] text-[#71747D]">
                         Let&apos;s build something great
                       </span>
                     </div>
@@ -173,12 +173,12 @@ export default function ServicesCatalogGrid({
                   />
 
                   {/* Small Blue/White Arrow Button at top-right of image */}
-                  <span className="absolute top-3 right-3 w-8 h-8 rounded-[8px] bg-white/95 backdrop-blur-sm text-[#17191F] flex items-center justify-center transition-all duration-300 group-hover:bg-[#0051FF] group-hover:text-white group-hover:rotate-45 shadow-sm">
-                    <ArrowDiagonalIcon className="w-3.5 h-3.5" />
+                  <span className="absolute top-3 right-3 w-10 h-10 rounded-[10px] bg-white/95 backdrop-blur-sm text-[#17191F] flex items-center justify-center transition-all duration-300 group-hover:bg-[#0051FF] group-hover:text-white group-hover:rotate-45 shadow-sm">
+                    <ArrowDiagonalIcon className="w-4 h-4" />
                   </span>
 
                   {/* Category Badge at bottom-left of image */}
-                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-[7px] bg-white/95 backdrop-blur-sm text-[#41444C] text-[10px] font-semibold shadow-sm">
+                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] bg-white/95 backdrop-blur-sm text-[#41444C] text-[11.5px] font-semibold shadow-sm">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#39CE69]" />
                     {service.category} service
                   </span>

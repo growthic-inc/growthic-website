@@ -123,7 +123,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
             setFormData({ name: "", email: "", phone: "", bio: "", privacy: false });
             setFileData(null);
           }}
-          className="mt-5 px-5 py-2 rounded-full bg-[#16a34a] text-white text-xs font-medium hover:bg-[#15803d] transition-colors cursor-pointer"
+          className="mt-5 px-6 py-3 min-h-[44px] rounded-full bg-[#16a34a] text-white text-[14.5px] sm:text-[15px] font-medium hover:bg-[#15803d] transition-colors cursor-pointer"
         >
           Submit another response
         </button>
@@ -277,7 +277,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 w-full h-11 rounded-lg bg-[#2E5EF0] hover:bg-[#204ad0] text-white text-sm font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-70 cursor-pointer shadow-sm"
+          className="mt-2 w-full h-12 rounded-xl bg-[#2E5EF0] hover:bg-[#204ad0] text-white text-[15.5px] font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-70 cursor-pointer shadow-sm"
         >
           {loading ? (
             <>

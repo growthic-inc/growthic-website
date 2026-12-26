@@ -301,7 +301,7 @@ export default function ContactSection() {
                         setSubmitted(false);
                         setFormData({ name: "", email: "", phone: "", company: "", message: "" });
                       }}
-                      className="mt-4 px-6 py-2.5 rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-sm font-medium transition-colors"
+                      className="mt-4 px-7 py-3 min-h-[46px] rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[15px] font-medium transition-colors"
                     >
                       Send another message
                     </button>
@@ -418,7 +418,7 @@ export default function ContactSection() {
                         disabled={loading}
                         onMouseEnter={() => setIsSubmitHovered(true)}
                         onMouseLeave={() => setIsSubmitHovered(false)}
-                        className="w-full sm:w-auto min-w-[120px] px-8 py-3 rounded-full bg-[#2E5EF0] hover:bg-[#1A46EF] hover:opacity-90 text-[#F5F5F5] font-medium text-[14px] tracking-[-0.04em] transition-all duration-300 shadow-sm hover:shadow-lg active:scale-[0.98] shrink-0 flex items-center justify-center disabled:opacity-70 cursor-pointer"
+                        className="w-full sm:w-auto min-w-[148px] min-h-[48px] px-9 py-3.5 rounded-full bg-[#2E5EF0] hover:bg-[#1A46EF] hover:opacity-90 text-[#F5F5F5] font-medium text-[15.5px] sm:text-[16px] tracking-[-0.01em] transition-all duration-300 shadow-sm hover:shadow-lg active:scale-[0.98] shrink-0 flex items-center justify-center disabled:opacity-70 cursor-pointer"
                       >
                         {loading ? (
                           <Loader2 className="w-5 h-5 animate-spin text-white" />

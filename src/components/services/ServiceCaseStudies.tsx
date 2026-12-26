@@ -67,7 +67,7 @@ export default function ServiceCaseStudies({
             href={ctaHref}
             onMouseEnter={() => setIsBtnHovered(true)}
             onMouseLeave={() => setIsBtnHovered(false)}
-            className="group relative inline-flex items-center gap-3 pl-6 pr-1.5 py-1.5 rounded-full bg-[#2E5EF0] text-white text-sm sm:text-base font-medium shadow-[0_8px_20px_rgba(46,94,240,0.25)] hover:bg-[#2550d4] transition-colors duration-300 overflow-hidden"
+            className="group relative inline-flex items-center gap-3 pl-6 pr-1.5 py-1.5 min-h-[48px] rounded-full bg-[#2E5EF0] text-white text-[15px] sm:text-base font-medium shadow-[0_8px_20px_rgba(46,94,240,0.25)] hover:bg-[#2550d4] transition-colors duration-300 overflow-hidden"
           >
             <span className="relative block h-[1.4em] overflow-hidden">
               <motion.span
@@ -87,7 +87,7 @@ export default function ServiceCaseStudies({
               </motion.span>
             </span>
 
-            <span className="w-9 h-9 rounded-full bg-white text-[#0B0B0C] flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-full bg-white text-[#0B0B0C] flex items-center justify-center shrink-0">
               <ArrowUpRight
                 className={`w-4 h-4 transition-transform duration-300 ${
                   isBtnHovered ? "translate-x-0.5 -translate-y-0.5" : ""

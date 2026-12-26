@@ -47,10 +47,10 @@ export default function ServicesGrid() {
           </div>
           <Link
             href="/services"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-300 text-xs font-semibold uppercase tracking-wider text-neutral-900 hover:bg-neutral-50 transition-colors"
+            className="inline-flex items-center gap-2 px-7 py-3 min-h-[46px] rounded-full border border-neutral-300 text-[14px] sm:text-[15px] font-semibold text-neutral-900 hover:bg-neutral-50 transition-colors"
           >
             <span>Learn More</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
+            <ArrowUpRight className="w-4 h-4" />
           </Link>
         </div>
 
@@ -69,10 +69,10 @@ export default function ServicesGrid() {
                 <span className="text-xs font-mono text-neutral-400">Full Execution</span>
                 <Link
                   href={`/services/${s.slug}`}
-                  className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-neutral-900 hover:text-[#2200ff]"
+                  className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-neutral-900 hover:text-[#2200ff] transition-colors"
                 >
                   <span>Explore</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  <ArrowUpRight className="w-4 h-4" />
                 </Link>
               </div>
             </div>

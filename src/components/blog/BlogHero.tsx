@@ -130,7 +130,7 @@ export default function BlogHero({
                 key={cat}
                 type="button"
                 onClick={() => onSelectCategory(cat)}
-                className={`px-4 sm:px-5 py-2.5 min-h-[42px] inline-flex items-center justify-center rounded-full text-xs sm:text-sm font-medium transition-all duration-200 cursor-pointer ${
+                className={`px-5 sm:px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-full text-sm sm:text-[15px] font-medium transition-all duration-200 cursor-pointer ${
                   isActive
                     ? "bg-[#1a46ef] text-white shadow-sm"
                     : "bg-[#dcecfe] hover:bg-[#cfe5fc] text-[#1e3a8a]"
