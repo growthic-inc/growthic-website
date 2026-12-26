@@ -180,7 +180,7 @@ export default function Footer() {
         {/* Bottom Bar: Copyright on Left, Legal Links and Made in Framer on Right */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[14.5px] sm:text-[15.5px] text-[#040409]">
           <p className="font-normal text-[#040409]">
-            All rights reserved &copy; 2026 Growthic.
+            All rights reserved &copy; 2027 Growthic.
           </p>
 
           <div className="flex flex-wrap items-center gap-6 sm:gap-8">

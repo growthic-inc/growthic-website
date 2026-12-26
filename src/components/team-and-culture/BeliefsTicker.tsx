@@ -93,9 +93,8 @@ function BeliefPill({
     }
     if (pillRef.current) {
       const rect = pillRef.current.getBoundingClientRect();
-      const cardW = 323;
+      const cardW = 332;
       const margin = 16;
-      // Match Framer right-leaning alignment under the pill while clamping safely inside viewport edges
       const preferredViewportX = rect.right - cardW + 40;
       const clampedViewportX = Math.max(
         margin,
@@ -117,19 +116,19 @@ function BeliefPill({
   return (
     <div
       ref={pillRef}
-      className={`relative shrink-0 select-none transition-all duration-200 ${
+      className={`relative shrink-0 select-none transition-all duration-300 ${
         highlighted ? "z-50" : "z-10"
       }`}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       onClick={() => onSelect?.(item)}
     >
-      {/* Pill Capsule matching Framer reference (#87ADFF border, #F3F3F3 hover fill, 200px radius, 30px 50px padding) */}
+      {/* Pill Capsule */}
       <div
-        className={`px-7 py-4 sm:px-[50px] sm:py-[30px] rounded-[200px] border border-[#87ADFF] transition-colors duration-200 cursor-pointer flex items-center justify-center ${
+        className={`px-7 py-4 sm:px-[50px] sm:py-[30px] rounded-[200px] border transition-all duration-300 cursor-pointer flex items-center justify-center ${
           highlighted
-            ? "bg-[#F3F3F3] text-[#101010]"
-            : "bg-transparent text-[#87ADFF]"
+            ? "bg-[#f4f8ff] border-[#2E5EF0]/60 text-[#111111] shadow-[0_10px_28px_rgba(46,94,240,0.1)] scale-[1.01]"
+            : "bg-transparent border-[#87ADFF] text-[#87ADFF]"
         }`}
       >
         <span className="text-2xl sm:text-5xl lg:text-[64px] font-extrabold tracking-[-0.02em] uppercase leading-[0.9em] whitespace-nowrap">
@@ -137,22 +136,28 @@ function BeliefPill({
         </span>
       </div>
 
-      {/* Desktop Hover Tooltip (Framer 323x174 #F3F3F3 floating card flush with pill bottom, viewport-clamped) */}
+      {/* Desktop Hover Tooltip (Elevated Growthic glass card with clear typography hierarchy, viewport-clamped) */}
       <AnimatePresence>
         {hovered && (
           <motion.div
             role="dialog"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.18, ease: [0.44, 0, 0.56, 1] }}
-            className="hidden md:flex absolute z-50 w-[323px] min-h-[174px] p-5 rounded-[10px] bg-[#F3F3F3] text-[#101010] shadow-[0_10px_20px_rgba(0,0,0,0.05)] pointer-events-none flex-col justify-between top-full whitespace-normal"
+            initial={{ opacity: 0, y: 10, scale: 0.96 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 6, scale: 0.97 }}
+            transition={{ type: "spring", stiffness: 360, damping: 28 }}
+            className="hidden md:flex absolute z-50 w-[332px] min-h-[164px] p-5 sm:p-6 rounded-[16px] bg-white border border-[#2E5EF0]/20 text-[#111111] shadow-[0_24px_54px_rgba(26,70,239,0.16)] pointer-events-none flex-col justify-between gap-4 top-[calc(100%+10px)] whitespace-normal"
             style={{ left: `${popoverLeftPx}px` }}
           >
-            <p className="text-base font-semibold text-[#101010] leading-[1.3em]">
-              {item.number}
-            </p>
-            <p className="text-base font-semibold text-[#101010] leading-[1.3em]">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[#2E5EF0] text-xs font-mono font-semibold">
+                {item.number}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#2E5EF0]" />
+                {item.title}
+              </span>
+            </div>
+            <p className="text-[14.5px] font-normal text-[#333642] leading-[1.55]">
               {item.description}
             </p>
           </motion.div>
@@ -220,7 +225,7 @@ export default function BeliefsTicker() {
               activeHoveredRow === 1 ? "z-50" : "z-10"
             } ${isPaused ? "[animation-play-state:paused]" : ""}`}
             style={{
-              animation: "marqueeLeft 48s linear infinite",
+              animation: "marqueeLeft 72s linear infinite",
             }}
           >
             {row1Double.map((item, idx) => (
@@ -248,7 +253,7 @@ export default function BeliefsTicker() {
               activeHoveredRow === 2 ? "z-50" : "z-10"
             } ${isPaused ? "[animation-play-state:paused]" : ""}`}
             style={{
-              animation: "marqueeRight 50s linear infinite",
+              animation: "marqueeRight 76s linear infinite",
             }}
           >
             {row2Double.map((item, idx) => (
@@ -268,14 +273,15 @@ export default function BeliefsTicker() {
 
       {/* Mobile Touch Detail Card */}
       <div className="md:hidden w-full max-w-md mx-auto px-5 mt-4">
-        <div className="rounded-[10px] bg-[#F3F3F3] p-5 shadow-sm space-y-2">
+        <div className="rounded-[14px] bg-white border border-[#2E5EF0]/18 p-5 shadow-[0_10px_30px_rgba(26,70,239,0.08)] space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-[#101010] tracking-wider">
-              {selectedBelief.number} &middot; {selectedBelief.title}
+            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2E5EF0] tracking-wider">
+              <span className="px-2 py-0.5 rounded-full bg-[#eef4ff] font-mono">{selectedBelief.number}</span>
+              <span>{selectedBelief.title}</span>
             </span>
             <span className="text-[11px] text-neutral-500">Tap any pill</span>
           </div>
-          <p className="text-sm font-semibold text-[#101010] leading-relaxed">
+          <p className="text-sm font-normal text-[#333642] leading-relaxed">
             {selectedBelief.description}
           </p>
         </div>
