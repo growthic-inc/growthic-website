@@ -17,13 +17,13 @@ export default function ServicesCatalogHero() {
         <div className="relative w-full h-full min-h-screen bg-white">
           <BlueprintGridOverlay />
           {/* Giant decorative typography: "SERVICES / SERVICES /"
-              Oversized translucent text at ~40% viewport height, continuous linear marquee */}
-          <div className="absolute top-[40%] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">
+              Positioned below the hero headline, subtitle, and filters so it scrolls cleanly behind card gaps without overlapping text */}
+          <div className="absolute top-[575px] sm:top-[max(585px,66%)] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">
             <div className="flex w-max animate-services-marquee">
-              <span className="shrink-0 pr-12 font-sans text-[clamp(120px,22vw,330px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.08]">
+              <span className="shrink-0 pr-12 font-sans text-[clamp(88px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.07]">
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
-              <span className="shrink-0 pr-12 font-sans text-[clamp(120px,22vw,330px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.08]">
+              <span className="shrink-0 pr-12 font-sans text-[clamp(88px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.07]">
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
             </div>
