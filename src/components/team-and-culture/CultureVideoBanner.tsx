@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 
 const YOUTUBE_VIDEO_ID = "KJNwgUPM8to";
@@ -9,14 +9,70 @@ export default function CultureVideoBanner() {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [isMuted, setIsMuted] = useState(true);
 
-  const sendPlayerCommand = (func: string, args: unknown[] = []) => {
+  const sendPlayerCommand = useCallback((func: string, args: unknown[] = []) => {
     const targetWindow = iframeRef.current?.contentWindow;
     if (!targetWindow) return;
     targetWindow.postMessage(
       JSON.stringify({ event: "command", func, args }),
       "*"
     );
-  };
+  }, []);
+
+  const disableSubtitles = useCallback(() => {
+    sendPlayerCommand("unloadModule", ["captions"]);
+    sendPlayerCommand("unloadModule", ["cc"]);
+    sendPlayerCommand("setOption", ["captions", "track", {}]);
+    sendPlayerCommand("setOption", ["cc", "track", {}]);
+  }, [sendPlayerCommand]);
+
+  const registerYouTubeListeners = useCallback(() => {
+    const targetWindow = iframeRef.current?.contentWindow;
+    if (!targetWindow) return;
+    targetWindow.postMessage(JSON.stringify({ event: "listening", id: 1 }), "*");
+    sendPlayerCommand("addEventListener", ["onReady"]);
+    sendPlayerCommand("addEventListener", ["onApiChange"]);
+    sendPlayerCommand("addEventListener", ["onStateChange"]);
+    disableSubtitles();
+  }, [disableSubtitles, sendPlayerCommand]);
+
+  useEffect(() => {
+    const handleMessage = (event: MessageEvent) => {
+      if (
+        typeof event.origin !== "string" ||
+        !event.origin.includes("youtube.com")
+      ) {
+        return;
+      }
+      try {
+        const data =
+          typeof event.data === "string" ? JSON.parse(event.data) : event.data;
+        if (
+          data?.event === "onReady" ||
+          data?.event === "onApiChange" ||
+          data?.event === "onStateChange" ||
+          data?.event === "initialDelivery"
+        ) {
+          disableSubtitles();
+        }
+      } catch {
+        // Ignore non-JSON postMessage payloads
+      }
+    };
+
+    window.addEventListener("message", handleMessage);
+
+    // Retry once YouTube initializes its async captions module
+    const timers = [600, 1500, 3000].map((delay) =>
+      setTimeout(() => {
+        registerYouTubeListeners();
+      }, delay)
+    );
+
+    return () => {
+      window.removeEventListener("message", handleMessage);
+      timers.forEach(clearTimeout);
+    };
+  }, [disableSubtitles, registerYouTubeListeners]);
 
   const toggleAudio = () => {
     const nextMuted = !isMuted;
@@ -27,10 +83,11 @@ export default function CultureVideoBanner() {
       sendPlayerCommand("setVolume", [100]);
       sendPlayerCommand("playVideo");
     }
+    disableSubtitles();
     setIsMuted(nextMuted);
   };
 
-  const embedSrc = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&enablejsapi=1`;
+  const embedSrc = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1`;
 
   return (
     <section className="relative w-full h-[300px] sm:h-[520px] lg:h-[760px] overflow-hidden bg-[#060913]">
@@ -47,6 +104,7 @@ export default function CultureVideoBanner() {
         <iframe
           ref={iframeRef}
           src={embedSrc}
+          onLoad={registerYouTubeListeners}
           title="Growthic Team and Culture Video"
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
