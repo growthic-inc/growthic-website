@@ -29,7 +29,7 @@ function GlowCard({ image, alt, index }: GlowCardProps) {
       onMouseMove={handleMouseMove}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={`sticky top-20 sm:top-24 lg:top-[120px] w-full aspect-[1287/738] rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.18)] transition-transform duration-300 ${
+      className={`sticky top-20 sm:top-24 lg:top-[120px] w-full aspect-[1287/738] rounded-[24px] sm:rounded-[28px] lg:rounded-[32px] overflow-visible transition-transform duration-300 ${
         index === 3 ? "mb-0" : "mb-16 sm:mb-20 lg:mb-24"
       }`}
       style={{
@@ -45,12 +45,12 @@ function GlowCard({ image, alt, index }: GlowCardProps) {
         }}
       />
 
-      {/* Card Image - Full Bleed edge-to-edge with no dark container border */}
+      {/* Card Image - Alpha-aware drop shadow prevents rectangular corner artifacts on curved PNGs */}
       <img
         src={image}
         alt={alt}
         draggable={false}
-        className="w-full h-full object-cover object-center select-none block"
+        className="w-full h-full object-cover object-center select-none block drop-shadow-[0_18px_38px_rgba(0,0,0,0.14)]"
       />
     </div>
   );
@@ -89,7 +89,7 @@ export default function SocialResponsibility() {
             className="text-4xl sm:text-5xl lg:text-[52px] font-semibold tracking-tight text-[#161616] leading-[1.1]"
           >
             Our Social{" "}
-            <span className="font-serif italic font-bold text-[#1A46EF]">
+            <span className="font-inria italic font-bold text-[#2E5EF0]">
               Responsibility
             </span>
           </motion.h2>

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 interface BeliefItem {
@@ -83,11 +83,24 @@ function BeliefPill({
   onSelect?: (item: BeliefItem) => void;
   isSelected?: boolean;
 }) {
+  const pillRef = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState(false);
+  const [popoverLeftPx, setPopoverLeftPx] = useState(0);
 
   const handleMouseEnter = () => {
     if (typeof window !== "undefined" && !window.matchMedia("(hover: hover)").matches) {
       return;
+    }
+    if (pillRef.current) {
+      const rect = pillRef.current.getBoundingClientRect();
+      const cardW = 320;
+      const margin = 20;
+      const pillCenter = rect.left + rect.width / 2;
+      const clampedViewportX = Math.max(
+        margin,
+        Math.min(window.innerWidth - cardW - margin, pillCenter - cardW / 2)
+      );
+      setPopoverLeftPx(clampedViewportX - rect.left);
     }
     setHovered(true);
     onHoverChange?.(true);
@@ -102,6 +115,7 @@ function BeliefPill({
 
   return (
     <div
+      ref={pillRef}
       className={`relative shrink-0 select-none py-2 transition-all duration-200 ${
         highlighted ? "z-50" : "z-10"
       }`}
@@ -111,10 +125,10 @@ function BeliefPill({
     >
       {/* Pill Capsule Button */}
       <div
-        className={`px-6 sm:px-12 py-3 sm:py-5 rounded-full border transition-colors duration-200 cursor-pointer flex items-center justify-center ${
+        className={`px-6 sm:px-12 py-3 sm:py-5 rounded-full border transition-all duration-200 cursor-pointer flex items-center justify-center ${
           highlighted
-            ? "bg-[#F3F3F3] border-[#D1D5DB] text-[#101010]"
-            : "bg-white border-[#87ADFF] text-[#87ADFF]"
+            ? "bg-[#2E5EF0] border-[#2E5EF0] text-white shadow-[0_12px_28px_rgba(46,94,240,0.22)]"
+            : "bg-white border-[#2E5EF0]/40 text-[#1A46EF] hover:border-[#2E5EF0]"
         }`}
       >
         <span className="text-2xl sm:text-5xl lg:text-[64px] font-extrabold tracking-[-0.02em] uppercase leading-none whitespace-nowrap">
@@ -122,24 +136,29 @@ function BeliefPill({
         </span>
       </div>
 
-      {/* Desktop Hover Tooltip (KPI Card) */}
+      {/* Desktop Hover Tooltip (Viewport-Clamped Info Card) */}
       <AnimatePresence>
         {hovered && (
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 8 }}
+            exit={{ opacity: 0, y: 6 }}
             transition={{ duration: 0.2, ease: [0.44, 0, 0.56, 1] }}
-            className="hidden md:flex absolute z-50 w-[323px] min-h-[174px] p-5 rounded-[10px] bg-[#F3F3F3] text-[#101010] shadow-[0px_10px_25px_rgba(0,0,0,0.12)] pointer-events-none flex-col justify-between top-[calc(100%+8px)] right-8 opacity-100"
-            style={{ opacity: 1 }}
+            className="hidden md:flex absolute z-50 w-[320px] min-h-[156px] p-5 rounded-[14px] bg-white border border-[#2E5EF0]/20 text-[#111111] shadow-[0_18px_44px_rgba(26,70,239,0.14)] pointer-events-none flex-col justify-between top-[calc(100%+10px)] whitespace-normal"
+            style={{ left: `${popoverLeftPx}px` }}
           >
-            {/* Number Index */}
-            <p className="text-sm font-bold text-[#101010] leading-none mb-3">
-              {item.number}
-            </p>
+            {/* Number Badge */}
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-xs font-mono font-semibold px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[#1a46ef]">
+                {item.number}
+              </span>
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#2E5EF0]/80">
+                {item.title}
+              </span>
+            </div>
 
             {/* Description Paragraph */}
-            <p className="text-sm font-semibold text-[#101010] leading-[1.35]">
+            <p className="text-sm font-medium text-[#2c2e35] leading-[1.45]">
               {item.description}
             </p>
           </motion.div>
@@ -176,7 +195,7 @@ export default function BeliefsTicker() {
           className="text-4xl sm:text-5xl lg:text-[52px] font-semibold tracking-tight text-[#161616] leading-[1.1]"
         >
           What We{" "}
-          <span className="font-serif italic font-bold text-[#1A46EF]">
+          <span className="font-inria italic font-bold text-[#2E5EF0]">
             Believe
           </span>
         </motion.h2>

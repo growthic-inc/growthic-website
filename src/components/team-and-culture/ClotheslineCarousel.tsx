@@ -9,15 +9,15 @@ interface CardItem {
 }
 
 const defaultCards: CardItem[] = [
-  { id: "default-item-0", image: "/images/team-and-culture/hero-profile.png" },
-  { id: "default-item-1", image: "/images/team-and-culture/hero-profile.png" },
-  { id: "default-item-2", image: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=800&q=80&auto=format&fit=crop" },
-  { id: "default-item-3", image: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=800&q=80&auto=format&fit=crop" },
-  { id: "default-item-4", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=800&q=80&auto=format&fit=crop" },
-  { id: "default-item-5", image: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=800&q=80&auto=format&fit=crop" },
-  { id: "default-item-6", image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80&auto=format&fit=crop" },
-  { id: "default-item-7", image: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=800&q=80&auto=format&fit=crop" },
-  { id: "default-item-8", image: "https://images.unsplash.com/photo-1488161628813-04466f872be2?w=800&q=80&auto=format&fit=crop" },
+  { id: "team-hero", image: "/images/team-and-culture/hero-profile.png", title: "Growthic Studio" },
+  { id: "team-celebration", image: "/images/about/press/team-celebration.jpg", title: "Team Celebration" },
+  { id: "team-moment-1", image: "/images/career/team-moment-1.jpg", title: "Life at Growthic" },
+  { id: "team-outdoor", image: "/images/about/press/team-outdoor.jpg", title: "Team Offsite" },
+  { id: "team-awards", image: "/images/about/press/awards-stage.jpg", title: "Awards Stage" },
+  { id: "team-gallery-1", image: "/images/about/gallery-1.png", title: "Culture Moment" },
+  { id: "team-moment-2", image: "/images/career/team-moment-2.jpg", title: "Behind the Scenes" },
+  { id: "team-gallery-2", image: "/images/about/gallery-2.png", title: "Creative Sprint" },
+  { id: "team-gallery-3", image: "/images/about/gallery-3.png", title: "Team Huddle" },
 ];
 
 function clamp(val: number, min: number, max: number): number {
@@ -389,7 +389,7 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
                   src={card.image}
                   alt={card.title || "Growthic Culture Photo"}
                   draggable={false}
-                  loading="lazy"
+                  loading="eager"
                   className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
                 />
               )}

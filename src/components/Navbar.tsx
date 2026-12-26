@@ -39,18 +39,34 @@ const solutionItems = [
   },
 ];
 
+const careerItems = [
+  {
+    title: "Open Roles & Perks",
+    description:
+      "Explore open positions, team benefits, and what working at Growthic looks like.",
+    href: "/career",
+  },
+  {
+    title: "Team and Culture",
+    description:
+      "Our shared operating values, creative rituals, and the people behind the work.",
+    href: "/team-and-culture",
+  },
+];
+
 const navLinks = [
   { label: "Solutions", href: "/services", hasDropdown: true },
   { label: "Our Work", href: "/our-work", hasDropdown: false },
   { label: "About", href: "/about", hasDropdown: false },
-  { label: "Career", href: "/career", hasDropdown: false },
+  { label: "Career", href: "/career", hasDropdown: true },
   { label: "Blogs", href: "/blogs", hasDropdown: false },
 ];
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
-  const [solutionsOpen, setSolutionsOpen] = useState(false);
+  const [mobileCareerOpen, setMobileCareerOpen] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState<"Solutions" | "Career" | null>(null);
   const [scrolled, setScrolled] = useState(false);
   const [ctaHovered, setCtaHovered] = useState(false);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -67,7 +83,7 @@ export default function Navbar() {
 
   // Close menus on route change
   useEffect(() => {
-    setSolutionsOpen(false);
+    setOpenDropdown(null);
     setMobileMenuOpen(false);
   }, [pathname]);
 
@@ -80,18 +96,18 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
-  const openSolutions = () => {
+  const openMenu = (menu: "Solutions" | "Career") => {
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
     }
-    setSolutionsOpen(true);
+    setOpenDropdown(menu);
   };
 
-  const scheduleCloseSolutions = () => {
+  const scheduleCloseMenus = () => {
     if (closeTimerRef.current) clearTimeout(closeTimerRef.current);
     closeTimerRef.current = setTimeout(() => {
-      setSolutionsOpen(false);
+      setOpenDropdown(null);
     }, 120);
   };
 
@@ -110,10 +126,17 @@ export default function Navbar() {
       return pathname.startsWith("/blogs") || pathname.startsWith("/blog");
     }
     if (href === "/career") {
-      return pathname.startsWith("/career");
+      return (
+        pathname.startsWith("/career") ||
+        pathname.startsWith("/team-and-culture") ||
+        pathname.startsWith("/culture")
+      );
     }
     return pathname === href;
   };
+
+  const solutionsOpen = openDropdown === "Solutions";
+  const careerOpen = openDropdown === "Career";
 
   return (
     <>
@@ -122,7 +145,7 @@ export default function Navbar() {
           - Transitions to clean frosted glass bar when scrolled so page copy never collides behind links */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 w-full h-20 sm:h-[88px] px-5 sm:px-10 flex items-center justify-center transition-all duration-300 ${
-          scrolled || solutionsOpen
+          scrolled || openDropdown !== null
             ? "bg-white/50 backdrop-blur-md backdrop-saturate-150 border-b border-black/[0.05] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
             : "bg-transparent border-b border-transparent"
         }`}
@@ -140,29 +163,31 @@ export default function Navbar() {
           {/* Center: Desktop Navigation Links with Framer Dark Pill Hover/Active */}
           <nav
             className="hidden lg:flex items-center gap-2"
-            onMouseLeave={scheduleCloseSolutions}
+            onMouseLeave={scheduleCloseMenus}
           >
             {navLinks.map((link) => {
               const active = isLinkActive(link.label, link.href);
-              const pillHighlighted =
-                (link.hasDropdown && solutionsOpen) || active;
+              const dropdownOpen =
+                (link.label === "Solutions" && solutionsOpen) ||
+                (link.label === "Career" && careerOpen);
+              const pillHighlighted = dropdownOpen || active;
 
               return (
                 <div
                   key={link.label}
                   className="relative"
                   onMouseEnter={() => {
-                    if (link.hasDropdown) {
-                      openSolutions();
+                    if (link.label === "Solutions" || link.label === "Career") {
+                      openMenu(link.label);
                     } else {
-                      setSolutionsOpen(false);
+                      setOpenDropdown(null);
                     }
                   }}
                 >
                   <Link
                     href={link.href}
-                    aria-expanded={link.hasDropdown ? solutionsOpen : undefined}
-                    onClick={() => setSolutionsOpen(false)}
+                    aria-expanded={link.hasDropdown ? dropdownOpen : undefined}
+                    onClick={() => setOpenDropdown(null)}
                     className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[16px] lg:text-[17.5px] font-normal tracking-[-0.01em] transition-all duration-200 ${
                       pillHighlighted
                         ? "bg-[#171717] text-white shadow-sm"
@@ -171,6 +196,54 @@ export default function Navbar() {
                   >
                     <span>{link.label}</span>
                   </Link>
+
+                  {/* Anchored Desktop Career Sub-Menu Dropdown */}
+                  <AnimatePresence>
+                    {link.label === "Career" && careerOpen && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -8, scale: 0.99 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -8, scale: 0.99 }}
+                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                        onMouseEnter={() => openMenu("Career")}
+                        onMouseLeave={scheduleCloseMenus}
+                        className="absolute top-[52px] left-1/2 -translate-x-1/2 w-[340px] pt-2 z-50 pointer-events-auto"
+                      >
+                        <div className="rounded-[22px] p-2.5 bg-white/95 backdrop-blur-2xl border border-black/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.09)] flex flex-col gap-1.5">
+                          {careerItems.map((item, idx) => {
+                            const isSubActive = pathname === item.href;
+                            return (
+                              <Link
+                                key={item.href}
+                                href={item.href}
+                                onClick={() => setOpenDropdown(null)}
+                                className={`group/item flex flex-col justify-between gap-1.5 rounded-2xl p-3.5 transition-all duration-200 border ${
+                                  isSubActive
+                                    ? "bg-[#f5f8ff] border-[#2E5EF0]/20 hover:bg-[#171717] hover:border-[#171717]"
+                                    : "border-transparent hover:bg-[#171717] hover:border-[#171717]"
+                                }`}
+                              >
+                                <div className="flex items-center justify-between gap-2">
+                                  <div className="flex items-center gap-2">
+                                    <span className="text-[12px] font-semibold tracking-wider text-[#2E5EF0] group-hover/item:text-[#60a5fa] transition-colors">
+                                      {String(idx + 1).padStart(2, "0")}
+                                    </span>
+                                    <span className="text-[15.5px] font-semibold text-[#171717] group-hover/item:text-white transition-colors">
+                                      {item.title}
+                                    </span>
+                                  </div>
+                                  <ArrowUpRight className="w-[16px] h-[16px] text-[#171717]/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
+                                </div>
+                                <p className="text-[13px] leading-[1.5] text-[#6d6d74] group-hover/item:text-white/75 font-normal transition-colors">
+                                  {item.description}
+                                </p>
+                              </Link>
+                            );
+                          })}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
                 </div>
               );
             })}
@@ -221,8 +294,8 @@ export default function Navbar() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -8, scale: 0.99 }}
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              onMouseEnter={openSolutions}
-              onMouseLeave={scheduleCloseSolutions}
+              onMouseEnter={() => openMenu("Solutions")}
+              onMouseLeave={scheduleCloseMenus}
               className="hidden lg:block absolute top-[74px] left-0 right-0 px-5 sm:px-10 pt-3 z-50 pointer-events-auto"
             >
               <div className="max-w-[1200px] mx-auto rounded-[24px] p-5 lg:p-6 bg-white/95 backdrop-blur-2xl border border-black/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.09)]">
@@ -231,7 +304,7 @@ export default function Navbar() {
                     <Link
                       key={item.href}
                       href={item.href}
-                      onClick={() => setSolutionsOpen(false)}
+                      onClick={() => setOpenDropdown(null)}
                       className="group/item flex flex-col justify-between gap-2.5 rounded-2xl p-4 hover:bg-[#171717] transition-all duration-200 border border-transparent hover:border-[#171717]"
                     >
                       <div className="flex items-center justify-between gap-2">
@@ -254,7 +327,7 @@ export default function Navbar() {
                   {/* 6th Grid Slot: Direct Overview Link */}
                   <Link
                     href="/services"
-                    onClick={() => setSolutionsOpen(false)}
+                    onClick={() => setOpenDropdown(null)}
                     className="group/all flex flex-col justify-between gap-2.5 rounded-2xl p-4 bg-[#f5f6f8] hover:bg-[#2E5EF0] transition-all duration-200 border border-black/[0.04] hover:border-[#2E5EF0]"
                   >
                     <div className="flex items-center justify-between gap-2">
@@ -345,6 +418,65 @@ export default function Navbar() {
                         <span>View All Solutions</span>
                         <ArrowUpRight className="w-4 h-4" />
                       </Link>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Expandable Career Accordion */}
+            <div>
+              <button
+                type="button"
+                onClick={() => setMobileCareerOpen((prev) => !prev)}
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
+                  isLinkActive("Career", "/career")
+                    ? "bg-[#171717] text-white"
+                    : "text-[#171717] hover:bg-black/[0.04]"
+                }`}
+                aria-expanded={mobileCareerOpen}
+              >
+                <span>Career</span>
+                <ChevronDown
+                  className={`w-4 h-4 transition-transform duration-200 ${
+                    mobileCareerOpen ? "rotate-180" : ""
+                  }`}
+                />
+              </button>
+
+              <AnimatePresence initial={false}>
+                {mobileCareerOpen && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: "auto", opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2 }}
+                    className="overflow-hidden"
+                  >
+                    <div className="mt-2 rounded-2xl p-2.5 space-y-1 bg-[#f7f8fa] border border-black/[0.06]">
+                      {careerItems.map((item, idx) => (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="group/mitem flex items-start justify-between gap-2 p-2.5 rounded-xl hover:bg-[#171717] transition-colors"
+                        >
+                          <div>
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-[11px] font-semibold text-[#2E5EF0] group-hover/mitem:text-[#60a5fa]">
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <span className="text-[14px] font-semibold text-[#171717] group-hover/mitem:text-white">
+                                {item.title}
+                              </span>
+                            </div>
+                            <div className="text-[12px] text-[#6d6d74] group-hover/mitem:text-white/75 leading-snug mt-0.5">
+                              {item.description}
+                            </div>
+                          </div>
+                          <ArrowUpRight className="w-4 h-4 text-[#171717] group-hover/mitem:text-white shrink-0 mt-0.5" />
+                        </Link>
+                      ))}
                     </div>
                   </motion.div>
                 )}
