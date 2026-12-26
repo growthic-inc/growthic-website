@@ -13,17 +13,6 @@ import {
 import { motion, AnimatePresence } from "framer-motion";
 import { JobPosting } from "@/lib/types";
 
-const CATEGORIES = [
-  "All Jobs",
-  "Designer",
-  "Developer",
-  "Marketing",
-  "Human Resources",
-  "Customer Support",
-  "Sales",
-  "Content",
-];
-
 const CATEGORY_SUMMARIES: Record<string, string> = {
   Designer:
     "Shape visual systems, digital products, and brand stories across client and Growthic initiatives.",
@@ -114,7 +103,6 @@ export default function CareerOpenings({
 }: {
   initialJobs?: JobPosting[];
 }) {
-  const [selectedCategory, setSelectedCategory] = useState("All Jobs");
   const [searchQuery, setSearchQuery] = useState("");
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
 
@@ -123,32 +111,18 @@ export default function CareerOpenings({
     [initialJobs]
   );
 
-  const categoryCounts = useMemo(() => {
-    const counts: Record<string, number> = { "All Jobs": allJobs.length };
-    allJobs.forEach((job) => {
-      counts[job.category] = (counts[job.category] || 0) + 1;
-    });
-    return counts;
-  }, [allJobs]);
-
   const filteredJobs = useMemo(() => {
-    return allJobs.filter((job) => {
-      const matchesCategory =
-        selectedCategory === "All Jobs" ||
-        job.category.toLowerCase() === selectedCategory.toLowerCase();
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return allJobs;
 
-      const query = searchQuery.trim().toLowerCase();
-      if (!query) return matchesCategory;
-
-      const matchesSearch =
+    return allJobs.filter(
+      (job) =>
         job.title.toLowerCase().includes(query) ||
         job.category.toLowerCase().includes(query) ||
         job.badges.some((b) => b.toLowerCase().includes(query)) ||
-        job.experience.toLowerCase().includes(query);
-
-      return matchesCategory && matchesSearch;
-    });
-  }, [allJobs, selectedCategory, searchQuery]);
+        job.experience.toLowerCase().includes(query)
+    );
+  }, [allJobs, searchQuery]);
 
   return (
     <section id="current-openings" className="w-full py-24 sm:py-32 bg-white">
@@ -172,10 +146,10 @@ export default function CareerOpenings({
           </p>
         </motion.div>
 
-        {/* Search & Filter Container */}
-        <div className="rounded-2xl bg-[#f7f9fc] border border-[#1a46ef]/10 p-5 sm:p-6 mb-8 sm:mb-10">
+        {/* Search Toolbar */}
+        <div className="rounded-2xl bg-[#f7f9fc] border border-[#1a46ef]/10 p-4 sm:p-5 mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center gap-4">
           {/* Search Bar */}
-          <div className="relative flex items-center w-full h-[54px] rounded-xl bg-white border border-black/[0.08] focus-within:border-[#2E5EF0] focus-within:ring-2 focus-within:ring-[#2E5EF0]/15 transition-all">
+          <div className="relative flex items-center w-full sm:w-auto sm:flex-1 shrink-0 h-[54px] rounded-xl bg-white border border-black/[0.08] focus-within:border-[#2E5EF0] focus-within:ring-2 focus-within:ring-[#2E5EF0]/15 transition-all">
             <Search className="absolute left-4 w-5 h-5 text-neutral-400 pointer-events-none" />
             <input
               type="text"
@@ -203,45 +177,10 @@ export default function CareerOpenings({
             </button>
           </div>
 
-          {/* Categories Row + Live Count */}
-          <div className="mt-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-2">
-              {CATEGORIES.map((cat) => {
-                const isActive = selectedCategory === cat;
-                const count = categoryCounts[cat] || 0;
-                return (
-                  <button
-                    key={cat}
-                    type="button"
-                    onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 sm:px-5 py-2.5 min-h-[44px] inline-flex items-center gap-2 rounded-[9px] text-[14.5px] font-medium transition-all duration-200 cursor-pointer ${
-                      isActive
-                        ? "bg-[#2E5EF0] text-white shadow-sm"
-                        : "bg-white text-[#222222] border border-black/[0.07] hover:border-[#2E5EF0]/30 hover:text-[#2E5EF0]"
-                    }`}
-                  >
-                    <span>{cat}</span>
-                    {count > 0 && (
-                      <span
-                        className={`text-xs px-1.5 py-0.5 rounded-full tabular-nums ${
-                          isActive
-                            ? "bg-white/20 text-white"
-                            : "bg-[#eef4ff] text-[#1a46ef]"
-                        }`}
-                      >
-                        {count}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-
-            <span className="text-sm text-[#555566] font-medium shrink-0 tabular-nums">
-              Showing {filteredJobs.length} open{" "}
-              {filteredJobs.length === 1 ? "role" : "roles"}
-            </span>
-          </div>
+          <span className="text-sm text-[#555566] font-medium shrink-0 tabular-nums px-1">
+            Showing {filteredJobs.length} open{" "}
+            {filteredJobs.length === 1 ? "role" : "roles"}
+          </span>
         </div>
 
         {/* Interactive Job Cards List */}
@@ -377,17 +316,14 @@ export default function CareerOpenings({
                   No positions found matching your criteria.
                 </p>
                 <p className="text-[15px] text-neutral-500 mt-2">
-                  Try selecting &quot;All Jobs&quot; or clearing your search term.
+                  Try adjusting or clearing your search term.
                 </p>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSelectedCategory("All Jobs");
-                    setSearchQuery("");
-                  }}
+                  onClick={() => setSearchQuery("")}
                   className="mt-5 px-6 py-3 min-h-[44px] rounded-full bg-[#2E5EF0] text-white text-[15px] font-medium hover:bg-[#204ad0] transition-colors cursor-pointer"
                 >
-                  Reset Filters
+                  Clear Search
                 </button>
               </motion.div>
             )}
