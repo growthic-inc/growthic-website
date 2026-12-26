@@ -145,15 +145,12 @@ function BeliefPill({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="hidden md:flex absolute z-50 w-[332px] min-h-[164px] p-5 sm:p-6 rounded-[16px] bg-white border border-[#2E5EF0]/20 text-[#111111] shadow-[0_24px_54px_rgba(26,70,239,0.16)] pointer-events-none flex-col justify-between gap-4 top-[calc(100%+10px)] whitespace-normal"
+            className="hidden md:flex absolute z-50 w-[332px] min-h-[144px] p-5 sm:p-6 rounded-[16px] bg-white border border-[#2E5EF0]/20 text-[#111111] shadow-[0_24px_54px_rgba(26,70,239,0.16)] pointer-events-none flex-col justify-between gap-3.5 top-[calc(100%+10px)] whitespace-normal"
             style={{ left: `${popoverLeftPx}px` }}
           >
-            <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[#2E5EF0] text-xs font-mono font-semibold">
-                {item.number}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#64748b]">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#2E5EF0]" />
+            <div className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-[#2E5EF0] shrink-0" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#1e3a8a]">
                 {item.title}
               </span>
             </div>
@@ -275,8 +272,8 @@ export default function BeliefsTicker() {
       <div className="md:hidden w-full max-w-md mx-auto px-5 mt-4">
         <div className="rounded-[14px] bg-white border border-[#2E5EF0]/18 p-5 shadow-[0_10px_30px_rgba(26,70,239,0.08)] space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#2E5EF0] tracking-wider">
-              <span className="px-2 py-0.5 rounded-full bg-[#eef4ff] font-mono">{selectedBelief.number}</span>
+            <span className="inline-flex items-center gap-2 text-xs font-bold text-[#1e3a8a] tracking-wider uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#2E5EF0] shrink-0" />
               <span>{selectedBelief.title}</span>
             </span>
             <span className="text-[11px] text-neutral-500">Tap any pill</span>
