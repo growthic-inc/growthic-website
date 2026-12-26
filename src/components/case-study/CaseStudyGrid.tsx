@@ -24,13 +24,8 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
             className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.02]"
           />
           {project.highlight && (
-            <div className="absolute top-3 left-3 px-3 py-1 bg-black/80 backdrop-blur-md rounded-full text-[11px] font-semibold text-white tracking-wide">
+            <div className="absolute top-3 left-3 px-3.5 py-1.5 bg-black/80 backdrop-blur-md rounded-full text-xs font-semibold text-white tracking-wide">
               {project.highlight}
-            </div>
-          )}
-          {project.client && (
-            <div className="absolute bottom-3 left-3 px-3 py-1 bg-white/95 backdrop-blur-md rounded-md text-[12px] font-medium text-neutral-900 shadow-sm">
-              {project.client}
             </div>
           )}
         </div>

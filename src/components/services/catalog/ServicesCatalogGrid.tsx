@@ -79,13 +79,7 @@ export default function ServicesCatalogGrid({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -15, scale: 0.98 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              whileHover={{
-                scale: 1.015,
-                y: -6,
-                transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-              }}
-              whileTap={{ scale: 0.995 }}
-              className="group relative w-full bg-white border border-[#E9EAED] rounded-[20px] shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:border-[#DADDE5] hover:shadow-[0_20px_50px_rgba(0,40,120,0.10)] transition-all duration-350 p-3 sm:p-4 md:p-5"
+              className="group relative w-full bg-white border border-[#E9EAED] rounded-[20px] shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:border-[#D5D9E2] hover:shadow-[0_14px_38px_rgba(0,40,120,0.07)] transition-all duration-300 p-3.5 sm:p-4 md:p-5"
             >
               {/* TWO-COLUMN HORIZONTAL LAYOUT
                   Left: ~65% (col-span-7 or 8 on desktop)
@@ -95,35 +89,35 @@ export default function ServicesCatalogGrid({
                 <div className="lg:col-span-7 xl:col-span-8 flex flex-col justify-between p-2 sm:p-3 md:p-4">
                   <div>
                     {/* Top Meta Badges */}
-                    <div className="flex items-center gap-2 flex-wrap mb-4 sm:mb-5">
-                      <span className="text-[10px] font-mono font-medium text-[#B0B2B8] mr-2">
+                    <div className="flex items-center gap-2.5 flex-wrap mb-4 sm:mb-5">
+                      <span className="text-xs font-mono font-medium text-[#71747D] mr-1">
                         {service.number}
                       </span>
-                      <span className="bg-[#EFEFF0] text-[#4E5056] px-2.5 py-1 rounded-[6px] text-[10px] font-semibold tracking-wide">
+                      <span className="bg-[#EFEFF0] text-[#4E5056] px-3 py-1 rounded-[7px] text-xs font-semibold tracking-wide">
                         {service.category}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 bg-[#E1F9E5] text-[#258342] px-2.5 py-1 rounded-[6px] text-[10px] font-semibold">
+                      <span className="inline-flex items-center gap-1.5 bg-[#E1F9E5] text-[#258342] px-3 py-1 rounded-[7px] text-xs font-semibold">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#36CB62]" />
                         {service.status}
                       </span>
                     </div>
 
                     {/* Service Heading */}
-                    <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-semibold text-[#17191F] tracking-[-1.2px] leading-[1.12] mb-3">
+                    <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#17191F] tracking-[-0.025em] leading-[1.12] mb-3.5">
                       {service.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-[13px] sm:text-[14px] leading-[1.65] text-[#71747D] max-w-[530px] mb-5">
+                    <p className="text-[15px] sm:text-base leading-[1.6] text-[#5B5E68] max-w-[560px] mb-6">
                       {service.description}
                     </p>
 
                     {/* Service Tags */}
-                    <div className="flex flex-wrap gap-1.5 mb-6">
+                    <div className="flex flex-wrap gap-2 mb-6">
                       {service.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-2.5 py-1.5 border border-[#E8E9EC] rounded-[6px] text-[#71747D] text-[10px] font-medium leading-none whitespace-nowrap transition-colors duration-200 hover:border-[#0051FF] hover:text-[#0051FF] hover:bg-[#F5F7FF]"
+                          className="px-3 py-1.5 border border-[#E8E9EC] rounded-[7px] text-[#5B5E68] text-xs sm:text-[12.5px] font-medium leading-none whitespace-nowrap transition-colors duration-200 hover:border-[#0051FF] hover:text-[#0051FF] hover:bg-[#F5F7FF]"
                         >
                           {tag}
                         </span>
@@ -134,11 +128,11 @@ export default function ServicesCatalogGrid({
                   {/* Bottom Partition: Divider + BEST FOR + Action CTA */}
                   <div>
                     {/* Thin Horizontal Divider */}
-                    <div className="border-t border-[#EDEEF0] pt-4 mb-4">
-                      <span className="block text-[9px] uppercase font-bold text-[#A5A8B0] tracking-[0.5px] mb-1.5">
+                    <div className="border-t border-[#EDEEF0] pt-4 mb-5">
+                      <span className="block text-[11px] uppercase font-bold text-[#8A8D98] tracking-[0.06em] mb-1.5">
                         BEST FOR
                       </span>
-                      <span className="text-[11px] sm:text-[12px] font-medium text-[#2C2E35] leading-relaxed block">
+                      <span className="text-sm sm:text-[15px] font-medium text-[#2C2E35] leading-relaxed block">
                         {service.bestFor}
                       </span>
                     </div>
@@ -152,37 +146,27 @@ export default function ServicesCatalogGrid({
                         <span>View service</span>
                         <ArrowDiagonalIcon className="w-4 h-4" />
                       </Link>
-                      <span className="text-[13px] text-[#71747D]">
+                      <span className="text-[13.5px] text-[#71747D]">
                         Let&apos;s build something great
                       </span>
                     </div>
                   </div>
                 </div>
 
-                {/* RIGHT COLUMN: ~35% width */}
-                <div
-                  className="lg:col-span-5 xl:col-span-4 relative min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] rounded-[14px] overflow-hidden"
+                {/* RIGHT COLUMN: ~35% width - Clean Uncluttered Service Visual */}
+                <Link
+                  href={service.link}
+                  aria-label={`View ${service.title}`}
+                  className="lg:col-span-5 xl:col-span-4 relative block min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] rounded-[14px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0051FF] focus-visible:ring-offset-2"
                   style={{ backgroundColor: service.color }}
                 >
-                  {/* Service Image filling container without distortion */}
                   <img
                     src={service.image}
                     alt={service.title}
                     loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.08]"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]"
                   />
-
-                  {/* Small Blue/White Arrow Button at top-right of image */}
-                  <span className="absolute top-3 right-3 w-10 h-10 rounded-[10px] bg-white/95 backdrop-blur-sm text-[#17191F] flex items-center justify-center transition-all duration-300 group-hover:bg-[#0051FF] group-hover:text-white group-hover:rotate-45 shadow-sm">
-                    <ArrowDiagonalIcon className="w-4 h-4" />
-                  </span>
-
-                  {/* Category Badge at bottom-left of image */}
-                  <span className="absolute bottom-3 left-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[8px] bg-white/95 backdrop-blur-sm text-[#41444C] text-[11.5px] font-semibold shadow-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#39CE69]" />
-                    {service.category} service
-                  </span>
-                </div>
+                </Link>
               </div>
             </motion.article>
           ))}
