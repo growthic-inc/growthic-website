@@ -45,12 +45,16 @@ const careerItems = [
     description:
       "Explore open positions, team benefits, and what working at Growthic looks like.",
     href: "/career",
+    image: "/images/about/press/team-celebration.jpg",
+    imageAlt: "Growthic team collaborating together in the studio",
   },
   {
     title: "Team and Culture",
     description:
       "Our shared operating values, creative rituals, and the people behind the work.",
     href: "/team-and-culture",
+    image: "/images/about/press/team-outdoor.jpg",
+    imageAlt: "Growthic team together outdoors during a retreat",
   },
 ];
 
@@ -196,54 +200,6 @@ export default function Navbar() {
                   >
                     <span>{link.label}</span>
                   </Link>
-
-                  {/* Anchored Desktop Career Sub-Menu Dropdown */}
-                  <AnimatePresence>
-                    {link.label === "Career" && careerOpen && (
-                      <motion.div
-                        initial={{ opacity: 0, y: -8, scale: 0.99 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -8, scale: 0.99 }}
-                        transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                        onMouseEnter={() => openMenu("Career")}
-                        onMouseLeave={scheduleCloseMenus}
-                        className="absolute top-[52px] left-1/2 -translate-x-1/2 w-[340px] pt-2 z-50 pointer-events-auto"
-                      >
-                        <div className="rounded-[22px] p-2.5 bg-white/95 backdrop-blur-2xl border border-black/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.09)] flex flex-col gap-1.5">
-                          {careerItems.map((item, idx) => {
-                            const isSubActive = pathname === item.href;
-                            return (
-                              <Link
-                                key={item.href}
-                                href={item.href}
-                                onClick={() => setOpenDropdown(null)}
-                                className={`group/item flex flex-col justify-between gap-1.5 rounded-2xl p-3.5 transition-all duration-200 border ${
-                                  isSubActive
-                                    ? "bg-[#f5f8ff] border-[#2E5EF0]/20 hover:bg-[#171717] hover:border-[#171717]"
-                                    : "border-transparent hover:bg-[#171717] hover:border-[#171717]"
-                                }`}
-                              >
-                                <div className="flex items-center justify-between gap-2">
-                                  <div className="flex items-center gap-2">
-                                    <span className="text-[12px] font-semibold tracking-wider text-[#2E5EF0] group-hover/item:text-[#60a5fa] transition-colors">
-                                      {String(idx + 1).padStart(2, "0")}
-                                    </span>
-                                    <span className="text-[15.5px] font-semibold text-[#171717] group-hover/item:text-white transition-colors">
-                                      {item.title}
-                                    </span>
-                                  </div>
-                                  <ArrowUpRight className="w-[16px] h-[16px] text-[#171717]/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
-                                </div>
-                                <p className="text-[13px] leading-[1.5] text-[#6d6d74] group-hover/item:text-white/75 font-normal transition-colors">
-                                  {item.description}
-                                </p>
-                              </Link>
-                            );
-                          })}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
                 </div>
               );
             })}
@@ -285,6 +241,66 @@ export default function Navbar() {
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
+
+        {/* Desktop Career Mega-Menu Dropdown (aligned with header container) */}
+        <AnimatePresence>
+          {careerOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -8, scale: 0.99 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -8, scale: 0.99 }}
+              transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+              onMouseEnter={() => openMenu("Career")}
+              onMouseLeave={scheduleCloseMenus}
+              className="hidden lg:block absolute top-[74px] left-0 right-0 px-5 sm:px-10 pt-3 z-50 pointer-events-auto"
+            >
+              <div className="max-w-[1200px] mx-auto rounded-[24px] p-5 lg:p-6 bg-white/95 backdrop-blur-2xl border border-black/[0.08] shadow-[0_24px_60px_rgba(0,0,0,0.09)]">
+                <div className="grid grid-cols-2 gap-4">
+                  {careerItems.map((item, idx) => {
+                    const isSubActive = pathname === item.href;
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={() => setOpenDropdown(null)}
+                        className={`group/item flex items-center gap-5 rounded-2xl p-3.5 transition-all duration-200 border ${
+                          isSubActive
+                            ? "bg-[#f5f8ff] border-[#2E5EF0]/20 hover:bg-[#171717] hover:border-[#171717]"
+                            : "border-transparent hover:bg-[#171717] hover:border-[#171717]"
+                        }`}
+                      >
+                        <div className="w-[180px] xl:w-[210px] h-[128px] rounded-xl overflow-hidden bg-neutral-100 shrink-0">
+                          <img
+                            src={item.image}
+                            alt={item.imageAlt}
+                            className="w-full h-full object-cover object-center transition-transform duration-300 group-hover/item:scale-105"
+                          />
+                        </div>
+
+                        <div className="flex-1 min-w-0 flex flex-col justify-between gap-2.5 pr-1">
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="flex items-center gap-2">
+                              <span className="text-[12px] font-semibold tracking-wider text-[#2E5EF0] group-hover/item:text-[#60a5fa] transition-colors">
+                                {String(idx + 1).padStart(2, "0")}
+                              </span>
+                              <span className="text-[16.5px] font-semibold text-[#171717] group-hover/item:text-white transition-colors">
+                                {item.title}
+                              </span>
+                            </div>
+                            <ArrowUpRight className="w-[17px] h-[17px] text-[#171717]/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
+                          </div>
+                          <p className="text-[14px] leading-[1.55] text-[#6d6d74] group-hover/item:text-white/75 font-normal transition-colors">
+                            {item.description}
+                          </p>
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Desktop Solutions Mega-Menu Dropdown */}
         <AnimatePresence>
@@ -459,9 +475,14 @@ export default function Navbar() {
                           key={item.href}
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="group/mitem flex items-start justify-between gap-2 p-2.5 rounded-xl hover:bg-[#171717] transition-colors"
+                          className="group/mitem flex items-center justify-between gap-3 p-2.5 rounded-xl hover:bg-[#171717] transition-colors"
                         >
-                          <div>
+                          <img
+                            src={item.image}
+                            alt={item.imageAlt}
+                            className="w-14 h-12 rounded-lg object-cover object-center shrink-0"
+                          />
+                          <div className="flex-1 min-w-0">
                             <div className="flex items-center gap-1.5">
                               <span className="text-[11px] font-semibold text-[#2E5EF0] group-hover/mitem:text-[#60a5fa]">
                                 {String(idx + 1).padStart(2, "0")}
@@ -474,7 +495,7 @@ export default function Navbar() {
                               {item.description}
                             </div>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#171717] group-hover/mitem:text-white shrink-0 mt-0.5" />
+                          <ArrowUpRight className="w-4 h-4 text-[#171717] group-hover/mitem:text-white shrink-0" />
                         </Link>
                       ))}
                     </div>
