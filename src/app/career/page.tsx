@@ -34,7 +34,7 @@ export default async function CareerPage() {
           })),
         })}
       />
-      {/* 1. Hero Section: Sky Atmosphere Gradient & Headline */}
+      {/* 1. Hero Section: Blueprint grid, headline & hanging clothesline carousel */}
       <CareerHero />
 
       {/* 2. Perks & Benefits: 'The Little Big Things' 2x2 Grid */}

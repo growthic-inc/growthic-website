@@ -28,7 +28,7 @@ export default function TeamAndCulturePage() {
             "Explore the culture, shared operating values, and creative craftsmanship at Growthic. Meet our builders and learn how we work.",
         })}
       />
-      {/* 1. Hero: Dot grid canvas, blur-reveal headline & hanging clothesline photo carousel */}
+      {/* 1. Hero: Blueprint grid canvas & headline */}
       <TeamCultureHero />
 
       {/* 2. Values: 'What We Stand For' 4-card grid */}

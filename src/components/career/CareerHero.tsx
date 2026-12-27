@@ -1,18 +1,25 @@
 "use client";
 
 import React from "react";
+import { motion } from "framer-motion";
+import ClotheslineCarousel from "./ClotheslineCarousel";
 import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
 
 export default function CareerHero() {
   return (
-    <section className="relative w-full min-h-[85vh] sm:min-h-[90vh] flex flex-col items-center justify-center text-center px-4 sm:px-6 pt-32 sm:pt-40 pb-20 overflow-hidden bg-white">
+    <section className="relative w-full min-h-[760px] md:min-h-[820px] lg:min-h-[880px] overflow-hidden flex flex-col justify-start pt-28 sm:pt-36 pb-6 sm:pb-10 bg-white">
       {/* Blueprint Grid & Atmospheric Dot Pattern with Smooth Vertical Fade */}
       <BlueprintGridOverlay />
 
-      {/* Main Content Area: Clean Static Display Typography */}
-      <div className="relative z-10 max-w-[1000px] mx-auto flex flex-col items-center">
+      {/* Main Content Area: Display Typography & Quick Jumps */}
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+        className="relative z-10 max-w-[1000px] mx-auto px-4 sm:px-6 flex flex-col items-center text-center"
+      >
         {/* Headline */}
-        <h1 className="text-[42px] sm:text-[64px] lg:text-[72px] font-bold tracking-tight leading-[1.1] max-w-4xl text-center text-[#040404]">
+        <h1 className="text-[38px] sm:text-[54px] lg:text-[62px] font-bold tracking-tight leading-[1.1] max-w-4xl text-center text-[#040404]">
           <span>Join the creative tribe</span>
           <br />
           <span className="font-sans font-bold text-black">at </span>
@@ -20,12 +27,12 @@ export default function CareerHero() {
         </h1>
 
         {/* Subtitle */}
-        <p className="text-[18px] sm:text-[24px] lg:text-[28px] font-medium text-[#444444] mt-6 sm:mt-8 max-w-2xl leading-relaxed">
+        <p className="text-[17px] sm:text-[20px] lg:text-[22px] font-medium text-[#444444] mt-4 sm:mt-5 max-w-2xl leading-relaxed">
           Work alongside writers, designers, and strategists building brands people genuinely trust.
         </p>
 
         {/* Quick jump to openings / culture */}
-        <div className="mt-10 sm:mt-12 flex items-center gap-4 flex-wrap justify-center z-20 pointer-events-auto">
+        <div className="mt-6 sm:mt-8 flex items-center gap-4 flex-wrap justify-center z-20 pointer-events-auto">
           <a
             href="#current-openings"
             className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#2E5EF0] hover:bg-[#204ad0] text-white font-medium text-[15px] sm:text-[16px] shadow-[0_4px_20px_rgba(46,94,240,0.25)] transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
@@ -39,6 +46,11 @@ export default function CareerHero() {
             Our Culture
           </a>
         </div>
+      </motion.div>
+
+      {/* Rope Curve Carousel directly beneath the Career hero headline & actions */}
+      <div className="relative z-10 w-full mt-2 sm:mt-4 md:mt-6">
+        <ClotheslineCarousel />
       </div>
     </section>
   );
