@@ -32,7 +32,7 @@ export default function StickyShowcase() {
           </div>
           <div className="rounded-2xl overflow-hidden border border-white/10 shadow-2xl">
             <img
-              src="https://framerusercontent.com/images/cJcrGpFbfDoKmVwqVEPgq3HYggU.png?width=1672&height=941"
+              src="/images/home/hero-showcase-2.png"
               alt="VIDORA Growth Engine"
               className="w-full h-auto object-cover"
             />

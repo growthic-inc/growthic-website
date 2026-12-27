@@ -208,7 +208,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
             {/* Logo */}
             <div className="w-full flex justify-center pt-1 sm:pt-2">
               <img
-                src="https://framerusercontent.com/images/zgStZXTeDHTPSru0WehArhufdaY.png?width=7079&height=1535"
+                src="/images/home/testimonials-visual.png"
                 alt="GROWTHIC"
                 className="w-[125px] sm:w-[135px] h-auto object-contain"
                 loading="eager"

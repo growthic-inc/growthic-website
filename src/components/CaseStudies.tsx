@@ -5,8 +5,7 @@ import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CaseStudyItem } from "@/lib/types";
 
-const NOISE_TEXTURE =
-  "https://framerusercontent.com/images/hiGYz6grmhAHSeZuNKHEuchTGTw.png?width=2848&height=1588";
+const NOISE_TEXTURE = "/images/home/case-study-noise.png";
 
 function CaseStudyStackCard({
   card,

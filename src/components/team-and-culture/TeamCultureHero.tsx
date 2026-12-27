@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import type { GalleryImageItem } from "@/lib/wordpress";
 
 interface CollageCard {
   id: string;
@@ -185,7 +186,25 @@ function CursorBadge({ cursor }: { cursor: RoleCursor }) {
  * 2.5D inverse mouse parallax, subtle organic idle float,
  * scroll-driven radial fly-out, and elevated shadow on hover.
  */
-export default function TeamCultureHero() {
+export default function TeamCultureHero({
+  galleryImages,
+}: {
+  galleryImages?: GalleryImageItem[];
+}) {
+  const cards = useMemo(() => {
+    if (!galleryImages || galleryImages.length === 0) {
+      return COLLAGE_CARDS;
+    }
+    return COLLAGE_CARDS.map((slot, idx) => {
+      const wpImg = galleryImages[idx % galleryImages.length];
+      return {
+        ...slot,
+        id: `${slot.id}-${wpImg.id || idx}`,
+        src: wpImg.url,
+        alt: wpImg.alt || slot.alt,
+      };
+    });
+  }, [galleryImages]);
   const sectionRef = useRef<HTMLElement>(null);
   const cardWrapperRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cursorRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -311,7 +330,7 @@ export default function TeamCultureHero() {
         </div>
 
         {/* Scattered Crisp Photo Cards (No Blur, No Numbers, Elevated on Hover) */}
-        {COLLAGE_CARDS.map((card, idx) => {
+        {cards.map((card, idx) => {
           const isHovered = hoveredId === card.id;
           const cardWidth = Math.round(card.width * stageScale);
           const cardHeight = Math.round(card.height * stageScale);
@@ -396,7 +415,7 @@ export default function TeamCultureHero() {
         </motion.div>
 
         <div className="mt-8 grid grid-cols-2 gap-3.5 max-w-[440px] mx-auto">
-          {COLLAGE_CARDS.slice(0, 6).map((card, i) => (
+          {cards.slice(0, 6).map((card, i) => (
             <div
               key={card.id}
               className={`rounded-[12px] overflow-hidden bg-white border border-black/[0.06] shadow-[0_10px_24px_-8px_rgba(17,24,39,0.16)] aspect-[1.44] transition-all duration-300 active:scale-[1.03] hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(26,70,239,0.24)] ${

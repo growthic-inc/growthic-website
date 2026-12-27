@@ -42,7 +42,7 @@ function mapWordPressBlogPost(post: any): BlogPost {
     content: post.content?.rendered || "",
     coverImage:
       post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-      "https://framerusercontent.com/images/l3Izv6WZLn9zodZjq0rIFfkkZA.png?width=1264&height=679",
+      "/images/blogs/blog-cover-wp-fallback.png",
     author: post._embedded?.author?.[0]?.name || "Growthic Team",
     date: new Date(post.date || Date.now()).toLocaleDateString("en-US", {
       month: "short",
@@ -335,7 +335,7 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
       postScreenshots.push({
         title: title || `Post Proof ${i}`,
         bucket: acf[`post_${i}_bucket`] || "Execution Proof",
-        image: img || "https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=80",
+        image: img || "/images/case-studies/post-proof-fallback.jpg",
         impressions: acf[`post_${i}_impressions`],
         comments: acf[`post_${i}_comments`],
         reposts: acf[`post_${i}_reposts`],
@@ -416,7 +416,7 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
     homepageImage ||
     clientAvatar ||
     analyticsScreenshot ||
-    "https://framerusercontent.com/images/ktcimUvwboXOgQi2AvOrS6Bj760.jpg?width=1600&height=1200";
+    "/images/brand/og-default.jpg";
 
   return {
     id: String(item.id),
@@ -901,31 +901,67 @@ export async function getJobBySlug(slug: string): Promise<JobPosting | null> {
   return jobs.find((j) => j.id === slug) || null;
 }
 
-/**
- * 7. Career Hero Hover Trail Gallery Fetcher
- */
-export async function getCareerHeroImages(): Promise<string[]> {
+export interface GalleryImageItem {
+  id: string;
+  url: string;
+  alt: string;
+}
+
+async function fetchWordPressGallery(
+  endpointPath: string,
+  revalidateTagName: string
+): Promise<GalleryImageItem[]> {
   if (!WP_BASE_URL) return [];
 
   try {
     const isDev = process.env.NODE_ENV === "development";
     const cacheBuster = `_t=${Date.now()}`;
-    const endpoint = `${WP_BASE_URL}/wp-json/growthic/v1/career-gallery?${cacheBuster}`;
+    const endpoint = `${WP_BASE_URL}/wp-json/growthic/v1/${endpointPath}?${cacheBuster}`;
     const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
       ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
-      : { next: { revalidate: 60, tags: ["career-gallery"] } };
+      : { next: { revalidate: 60, tags: [revalidateTagName] } };
 
     const res = await fetch(endpoint, fetchInit);
     if (!res.ok) return [];
     const data = await res.json();
-    const urls = Array.isArray(data?.images)
-      ? data.images
-          .map((img: any) => (typeof img === "string" ? img : img?.url || ""))
-          .filter((u: string) => Boolean(u && u.trim()))
-      : [];
-    return urls;
+    if (!Array.isArray(data?.images)) return [];
+
+    return data.images
+      .map((img: any, idx: number): GalleryImageItem | null => {
+        const url = typeof img === "string" ? img.trim() : String(img?.url || "").trim();
+        if (!url) return null;
+        const alt =
+          typeof img === "object" && img?.alt
+            ? String(img.alt).trim()
+            : `Growthic culture photo ${idx + 1}`;
+        const id =
+          typeof img === "object" && img?.id
+            ? String(img.id)
+            : `${revalidateTagName}-${idx + 1}`;
+        return { id, url, alt };
+      })
+      .filter((item: GalleryImageItem | null): item is GalleryImageItem => item !== null);
   } catch (err) {
-    console.warn("WordPress getCareerHeroImages fetch failed, using fallback:", err);
+    console.warn(`WordPress ${endpointPath} fetch failed, using fallback:`, err);
     return [];
   }
+}
+
+/**
+ * 7. Career Clothesline Gallery Fetcher (/wp-json/growthic/v1/career-gallery)
+ */
+export async function getCareerGalleryImages(): Promise<GalleryImageItem[]> {
+  return fetchWordPressGallery("career-gallery", "career-gallery");
+}
+
+export async function getCareerHeroImages(): Promise<string[]> {
+  const items = await getCareerGalleryImages();
+  return items.map((item) => item.url);
+}
+
+/**
+ * 8. Team & Culture Hero Collage Gallery Fetcher (/wp-json/growthic/v1/team-culture-gallery)
+ */
+export async function getTeamCultureGalleryImages(): Promise<GalleryImageItem[]> {
+  return fetchWordPressGallery("team-culture-gallery", "team-culture-gallery");
 }

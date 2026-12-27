@@ -40,7 +40,7 @@ export default function MarqueeBanner() {
             {/* Pill 1 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
               <img
-                src="https://framerusercontent.com/images/sar0zndwBHu0UN2yaxcXIV0.jpeg"
+                src="/images/home/marquee-1.jpg"
                 alt="Identity Showcase"
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -55,7 +55,7 @@ export default function MarqueeBanner() {
             {/* Pill 2 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
               <img
-                src="https://framerusercontent.com/images/NGwtJ8zUPWQYLrI0kkIcgFLW9Y0.jpeg"
+                src="/images/home/marquee-2.jpg"
                 alt="Refining Vision Showcase"
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -80,7 +80,7 @@ export default function MarqueeBanner() {
             {/* Pill 3 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
               <img
-                src="https://framerusercontent.com/images/MfkiaJ6qMvLyprWxYGXS3VkiW30.jpeg"
+                src="/images/home/marquee-3.jpg"
                 alt="Building Brand Showcase"
                 className="w-full h-full object-cover"
                 loading="eager"
@@ -95,7 +95,7 @@ export default function MarqueeBanner() {
             {/* Pill 4 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
               <img
-                src="https://framerusercontent.com/images/mZKYGiDk8AJRCPrJRdaOafMgmvs.jpeg"
+                src="/images/home/marquee-4.jpg"
                 alt="Inventing Showcase"
                 className="w-full h-full object-cover"
                 loading="eager"

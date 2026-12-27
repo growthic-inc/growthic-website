@@ -7,6 +7,7 @@ import BeliefsTicker from "@/components/team-and-culture/BeliefsTicker";
 import JoinCultureCta from "@/components/team-and-culture/JoinCultureCta";
 import CtaBanner from "@/components/CtaBanner";
 import StructuredData from "@/components/seo/StructuredData";
+import { getTeamCultureGalleryImages } from "@/lib/wordpress";
 import { buildPageMetadata, getWebPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -16,7 +17,9 @@ export const metadata = buildPageMetadata({
   path: "/team-and-culture",
 });
 
-export default function TeamAndCulturePage() {
+export default async function TeamAndCulturePage() {
+  const galleryImages = await getTeamCultureGalleryImages();
+
   return (
     <div className="bg-white min-h-screen">
       <StructuredData
@@ -29,7 +32,7 @@ export default function TeamAndCulturePage() {
         })}
       />
       {/* 1. Hero: Spatial canvas photo collage, drifting role cursors & headline */}
-      <TeamCultureHero />
+      <TeamCultureHero galleryImages={galleryImages} />
 
       {/* 2. Values: 'What We Stand For' 4-card grid */}
       <ValuesGrid />

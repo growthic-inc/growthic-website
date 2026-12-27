@@ -91,7 +91,7 @@ export default function WhyChooseUs() {
               className="absolute inset-0 z-0"
             >
               <img
-                src="https://framerusercontent.com/images/4NcnUGG4BB5O8cBgIYTKohgvTQ.png"
+                src="/images/home/why-authority-bg.png"
                 alt="Authority Engine background"
                 className="w-full h-full object-cover"
               />
@@ -103,7 +103,7 @@ export default function WhyChooseUs() {
               transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
               className="absolute inset-0 z-0 mix-blend-screen bg-cover bg-center pointer-events-none"
               style={{
-                backgroundImage: `url('https://framerusercontent.com/images/ObhIprFHo9UeHmUzfXBJphCY.png')`,
+                backgroundImage: `url('/images/home/why-authority-glow.png')`,
               }}
             />
 
@@ -128,7 +128,7 @@ export default function WhyChooseUs() {
                 className="w-full h-full relative"
               >
                 <img
-                  src="https://framerusercontent.com/images/Ro5KnkmWDPEnld3hnFJ9vzXU3xY.png"
+                  src="/images/home/why-turbine.png"
                   alt="Distribution Flywheel 3D turbine blades"
                   className="w-full h-full object-contain"
                 />
@@ -159,7 +159,7 @@ export default function WhyChooseUs() {
                 className="w-full h-full relative"
               >
                 <img
-                  src="https://framerusercontent.com/images/pLuUcaj4KkrCFvFJLTXFnuPlFOo.png"
+                  src="/images/home/why-pipeline-loop.png"
                   alt="Measurable Pipeline 3D chrome element"
                   className="w-full h-full object-contain"
                 />

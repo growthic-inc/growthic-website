@@ -154,7 +154,7 @@ export default function Navbar() {
           {/* Left: Brand Logo */}
           <Link href="/" className="flex items-center shrink-0 group min-w-[160px] lg:min-w-[200px] min-h-[44px]">
             <img
-              src="https://framerusercontent.com/images/ewah885Iwp9KrSwdjheEHOKx9M.png"
+              src="/images/brand/growthic-logo.png"
               alt="GROWTHIC"
               className="h-9 sm:h-10 lg:h-[42px] w-auto object-contain transition-opacity duration-200 group-hover:opacity-80"
             />

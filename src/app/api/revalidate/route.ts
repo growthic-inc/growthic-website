@@ -41,6 +41,9 @@ export async function POST(req: NextRequest) {
     if (tag === "career-gallery" || tag === "jobs") {
       revalidatePath("/career");
     }
+    if (tag === "team-culture-gallery") {
+      revalidatePath("/team-and-culture");
+    }
 
     // Default revalidate core pages if neither provided
     if (!tag && !path) {

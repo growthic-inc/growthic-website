@@ -249,8 +249,7 @@ export const employerBrandingData: EmployerBrandingData = {
         title: "Curated Media Targeting",
         description:
           "We build and prioritize a list of journalists, publications, and digital platforms that matter to your industry and audience.",
-        image:
-          "https://framerusercontent.com/images/D8h98KOCGKp13nuqhuv2w27gLg.png",
+        image: "/images/services/employer-branding/showcase-graphic.png",
       },
       {
         number: "03",

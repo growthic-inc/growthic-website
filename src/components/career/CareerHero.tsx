@@ -4,8 +4,21 @@ import React from "react";
 import { motion } from "framer-motion";
 import ClotheslineCarousel from "./ClotheslineCarousel";
 import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import type { GalleryImageItem } from "@/lib/wordpress";
 
-export default function CareerHero() {
+export default function CareerHero({
+  galleryImages,
+}: {
+  galleryImages?: GalleryImageItem[];
+}) {
+  const cards =
+    galleryImages && galleryImages.length > 0
+      ? galleryImages.map((img, i) => ({
+          id: img.id || `career-wp-${i}`,
+          image: img.url,
+          title: img.alt,
+        }))
+      : undefined;
   return (
     <section className="relative w-full min-h-[760px] md:min-h-[820px] lg:min-h-[880px] overflow-hidden flex flex-col justify-start pt-28 sm:pt-36 pb-6 sm:pb-10 bg-white">
       {/* Blueprint Grid & Atmospheric Dot Pattern with Smooth Vertical Fade */}
@@ -50,7 +63,7 @@ export default function CareerHero() {
 
       {/* Rope Curve Carousel directly beneath the Career hero headline & actions */}
       <div className="relative z-10 w-full mt-2 sm:mt-4 md:mt-6">
-        <ClotheslineCarousel />
+        <ClotheslineCarousel cards={cards} />
       </div>
     </section>
   );

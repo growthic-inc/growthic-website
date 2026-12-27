@@ -1,6 +1,9 @@
 <?php
 /**
- * Careers & HireZoot Module: Career Hover Trail Gallery, Media Library Field & Job Applications Bridge.
+ * Careers & Visual Galleries Module:
+ * - Drag-and-drop Media Library Galleries for /career (Clothesline) and /team-and-culture (Spatial Collage)
+ * - Attachment checkboxes in WordPress Media Library
+ * - HireZoot Job Applications REST Bridge
  */
 
 if (!defined('ABSPATH')) {
@@ -9,20 +12,69 @@ if (!defined('ABSPATH')) {
 
 class Growthic_Careers {
 
-    const OPTION_CAREER_HERO_GALLERY = 'growthic_career_hero_gallery';
+    const OPTION_CAREER_HERO_GALLERY  = 'growthic_career_hero_gallery';
+    const OPTION_TEAM_CULTURE_GALLERY = 'growthic_team_culture_gallery';
 
     public function __construct() {
         add_action('admin_menu', [$this, 'add_menu']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_media']);
+        add_action('admin_post_growthic_save_gallery', [$this, 'handle_save_gallery']);
         add_action('admin_post_growthic_save_career_gallery', [$this, 'handle_save_gallery']);
         add_action('update_option_' . self::OPTION_CAREER_HERO_GALLERY, [$this, 'revalidate_career_page'], 10, 0);
+        add_action('update_option_' . self::OPTION_TEAM_CULTURE_GALLERY, [$this, 'revalidate_team_culture_page'], 10, 0);
         add_filter('attachment_fields_to_edit', [$this, 'filter_attachment_field'], 10, 2);
         add_filter('attachment_fields_to_save', [$this, 'save_attachment_field'], 10, 2);
         add_action('rest_api_init', [$this, 'register_routes']);
     }
 
-    private function get_gallery_ids() {
-        $raw = (string) get_option(self::OPTION_CAREER_HERO_GALLERY, '');
+    /**
+     * Parameterized configuration for all Media Library-powered hero galleries.
+     */
+    private function get_gallery_configs() {
+        return [
+            'career' => [
+                'option'        => self::OPTION_CAREER_HERO_GALLERY,
+                'slug'          => 'growthic-career-gallery',
+                'menu_title'    => __('Career Gallery', 'growthic'),
+                'page_title'    => __('Career Clothesline Carousel Gallery', 'growthic'),
+                'description'   => __('Drag thumbnails to reorder how photos appear in the hanging clothesline carousel on /career. You can also toggle photos directly from the Media Library using the "Career Carousel" checkbox.', 'growthic'),
+                'field'         => 'growthic_career_trail',
+                'field_label'   => __('Career Carousel', 'growthic'),
+                'checkbox_text' => __('Include in Career Clothesline Carousel (/career)', 'growthic'),
+                'field_help'    => __('Checked images automatically appear in the hanging clothesline carousel on /career. Drag to reorder under Career Gallery.', 'growthic'),
+                'live_path'     => 'career',
+                'rest_route'    => '/career-gallery',
+                'reval_tag'     => 'career-gallery',
+                'action_tag'    => 'career_gallery_updated',
+                'modal_title'   => 'Select Career Clothesline Images',
+                'modal_button'  => 'Add to Career Gallery',
+                'save_button'   => __('Save Career Gallery', 'growthic'),
+                'empty_hint'    => __('No custom images selected yet. /career currently displays the built-in fallback photos.', 'growthic'),
+            ],
+            'team_culture' => [
+                'option'        => self::OPTION_TEAM_CULTURE_GALLERY,
+                'slug'          => 'growthic-team-culture-gallery',
+                'menu_title'    => __('Team & Culture Gallery', 'growthic'),
+                'page_title'    => __('Team & Culture Hero Collage Gallery', 'growthic'),
+                'description'   => __('Drag thumbnails to reorder photos in the interactive Spatial Canvas Collage on /team-and-culture (first 8 slots render on desktop, first 6 on mobile). You can also toggle photos directly from the Media Library.', 'growthic'),
+                'field'         => 'growthic_team_culture_collage',
+                'field_label'   => __('Team & Culture Hero', 'growthic'),
+                'checkbox_text' => __('Include in Team & Culture Spatial Collage (/team-and-culture)', 'growthic'),
+                'field_help'    => __('Checked images automatically populate the floating photo collage on /team-and-culture. Drag to reorder under Career Gallery -> Team & Culture Gallery.', 'growthic'),
+                'live_path'     => 'team-and-culture',
+                'rest_route'    => '/team-culture-gallery',
+                'reval_tag'     => 'team-culture-gallery',
+                'action_tag'    => 'team_culture_gallery_updated',
+                'modal_title'   => 'Select Team & Culture Collage Images',
+                'modal_button'  => 'Add to Team & Culture Gallery',
+                'save_button'   => __('Save Team & Culture Gallery', 'growthic'),
+                'empty_hint'    => __('No custom images selected yet. /team-and-culture currently displays the built-in fallback photos.', 'growthic'),
+            ],
+        ];
+    }
+
+    private function get_gallery_ids($option_name = self::OPTION_CAREER_HERO_GALLERY) {
+        $raw = (string) get_option($option_name, '');
         return array_values(array_filter(array_map('absint', explode(',', $raw))));
     }
 
@@ -32,19 +84,35 @@ class Growthic_Careers {
     }
 
     public function add_menu() {
+        $configs = $this->get_gallery_configs();
+        $career  = $configs['career'];
+        $team    = $configs['team_culture'];
+
         add_menu_page(
-            __('Career Gallery', 'growthic'),
-            __('Career Gallery', 'growthic'),
+            $career['menu_title'],
+            $career['menu_title'],
             'edit_posts',
-            'growthic-career-gallery',
-            [$this, 'render_gallery_page'],
+            $career['slug'],
+            [$this, 'render_career_gallery_page'],
             'dashicons-images-alt2',
             26
+        );
+
+        add_submenu_page(
+            $career['slug'],
+            $team['page_title'],
+            $team['menu_title'],
+            'edit_posts',
+            $team['slug'],
+            [$this, 'render_team_culture_gallery_page']
         );
     }
 
     public function enqueue_media($hook_suffix) {
-        if ($hook_suffix === 'toplevel_page_growthic-career-gallery') {
+        if (
+            strpos($hook_suffix, 'growthic-career-gallery') !== false ||
+            strpos($hook_suffix, 'growthic-team-culture-gallery') !== false
+        ) {
             wp_enqueue_media();
             wp_enqueue_script('jquery-ui-sortable');
         }
@@ -52,15 +120,22 @@ class Growthic_Careers {
 
     public function handle_save_gallery() {
         if (!current_user_can('edit_posts')) {
-            wp_die(__('You do not have permission to update Career Gallery images.', 'growthic'));
+            wp_die(__('You do not have permission to update gallery images.', 'growthic'));
         }
 
-        check_admin_referer('growthic_save_career_gallery_action', 'growthic_gallery_nonce');
+        check_admin_referer('growthic_save_gallery_action', 'growthic_gallery_nonce');
 
-        $raw_ids = isset($_POST['growthic_career_hero_gallery']) ? wp_unslash($_POST['growthic_career_hero_gallery']) : '';
-        update_option(self::OPTION_CAREER_HERO_GALLERY, $this->sanitize_gallery_ids($raw_ids));
+        $configs     = $this->get_gallery_configs();
+        $gallery_key = isset($_POST['gallery_key']) ? sanitize_key(wp_unslash($_POST['gallery_key'])) : 'career';
+        $cfg         = isset($configs[$gallery_key]) ? $configs[$gallery_key] : $configs['career'];
 
-        wp_safe_redirect(admin_url('admin.php?page=growthic-career-gallery&updated=1'));
+        $raw_ids = isset($_POST['gallery_ids'])
+            ? wp_unslash($_POST['gallery_ids'])
+            : (isset($_POST[$cfg['option']]) ? wp_unslash($_POST[$cfg['option']]) : '');
+
+        update_option($cfg['option'], $this->sanitize_gallery_ids($raw_ids));
+
+        wp_safe_redirect(admin_url('admin.php?page=' . $cfg['slug'] . '&updated=1'));
         exit;
     }
 
@@ -69,41 +144,51 @@ class Growthic_Careers {
             return $form_fields;
         }
 
-        $gallery_ids = $this->get_gallery_ids();
-        $is_checked  = in_array((int) $post->ID, $gallery_ids, true);
-        $field_name  = "attachments[{$post->ID}][growthic_career_trail]";
+        foreach ($this->get_gallery_configs() as $cfg) {
+            $gallery_ids = $this->get_gallery_ids($cfg['option']);
+            $is_checked  = in_array((int) $post->ID, $gallery_ids, true);
+            $field_key   = $cfg['field'];
+            $field_name  = "attachments[{$post->ID}][{$field_key}]";
 
-        $html  = '<input type="hidden" name="' . esc_attr($field_name) . '" value="0" />';
-        $html .= '<label style="display:inline-flex; align-items:center; gap:6px; font-weight:500;">';
-        $html .= '<input type="checkbox" name="' . esc_attr($field_name) . '" value="1" ' . checked($is_checked, true, false) . ' />';
-        $html .= esc_html__('Include in Career Hero Hover Trail (/career)', 'growthic');
-        $html .= '</label>';
+            $html  = '<input type="hidden" name="' . esc_attr($field_name) . '" value="0" />';
+            $html .= '<label style="display:inline-flex; align-items:center; gap:6px; font-weight:500;">';
+            $html .= '<input type="checkbox" name="' . esc_attr($field_name) . '" value="1" ' . checked($is_checked, true, false) . ' />';
+            $html .= esc_html($cfg['checkbox_text']);
+            $html .= '</label>';
 
-        $form_fields['growthic_career_trail'] = [
-            'label' => __('Career Page Trail', 'growthic'),
-            'input' => 'html',
-            'html'  => $html,
-            'helps' => __('Checked images automatically appear in the interactive cursor trail on /career. Drag to reorder under Career Gallery.', 'growthic'),
-        ];
+            $form_fields[$field_key] = [
+                'label' => $cfg['field_label'],
+                'input' => 'html',
+                'html'  => $html,
+                'helps' => $cfg['field_help'],
+            ];
+        }
 
         return $form_fields;
     }
 
     public function save_attachment_field($post, $attachment) {
-        if (!isset($attachment['growthic_career_trail']) || !wp_attachment_is_image($post['ID'])) {
+        if (!wp_attachment_is_image($post['ID'])) {
             return $post;
         }
 
-        $post_id     = (int) $post['ID'];
-        $gallery_ids = $this->get_gallery_ids();
-        $should_add  = ($attachment['growthic_career_trail'] === '1' || $attachment['growthic_career_trail'] === 'on');
+        $post_id = (int) $post['ID'];
+        foreach ($this->get_gallery_configs() as $cfg) {
+            $field_key = $cfg['field'];
+            if (!isset($attachment[$field_key])) {
+                continue;
+            }
 
-        if ($should_add && !in_array($post_id, $gallery_ids, true)) {
-            $gallery_ids[] = $post_id;
-            update_option(self::OPTION_CAREER_HERO_GALLERY, implode(',', $gallery_ids));
-        } elseif (!$should_add && in_array($post_id, $gallery_ids, true)) {
-            $gallery_ids = array_values(array_diff($gallery_ids, [$post_id]));
-            update_option(self::OPTION_CAREER_HERO_GALLERY, implode(',', $gallery_ids));
+            $gallery_ids = $this->get_gallery_ids($cfg['option']);
+            $should_add  = ($attachment[$field_key] === '1' || $attachment[$field_key] === 'on');
+
+            if ($should_add && !in_array($post_id, $gallery_ids, true)) {
+                $gallery_ids[] = $post_id;
+                update_option($cfg['option'], implode(',', $gallery_ids));
+            } elseif (!$should_add && in_array($post_id, $gallery_ids, true)) {
+                $gallery_ids = array_values(array_diff($gallery_ids, [$post_id]));
+                update_option($cfg['option'], implode(',', $gallery_ids));
+            }
         }
 
         return $post;
@@ -116,22 +201,39 @@ class Growthic_Careers {
         ]);
     }
 
-    public function render_gallery_page() {
-        $gallery_ids  = $this->get_gallery_ids();
+    public function revalidate_team_culture_page() {
+        Growthic_Headless_Infra::purge_litespeed_urls(['growthic/v1/team-culture-gallery']);
+        Growthic_Headless_Infra::dispatch_revalidation('team-culture-gallery', '/team-and-culture', [
+            'action' => 'team_culture_gallery_updated',
+        ]);
+    }
+
+    public function render_career_gallery_page() {
+        $this->render_gallery_admin_page('career');
+    }
+
+    public function render_team_culture_gallery_page() {
+        $this->render_gallery_admin_page('team_culture');
+    }
+
+    private function render_gallery_admin_page($gallery_key) {
+        $configs      = $this->get_gallery_configs();
+        $cfg          = $configs[$gallery_key];
+        $gallery_ids  = $this->get_gallery_ids($cfg['option']);
         $frontend_url = Growthic_Headless_Infra::get_frontend_url();
-        $live_career  = trailingslashit($frontend_url) . 'career';
+        $live_url     = trailingslashit($frontend_url) . $cfg['live_path'];
         $saved        = isset($_GET['updated']) && $_GET['updated'] === '1';
         ?>
         <div class="wrap">
             <h1 style="display:flex; align-items:center; gap:8px;">
                 <span class="dashicons dashicons-images-alt2"></span>
-                <?php _e('Career Hero Hover Trail Gallery', 'growthic'); ?>
+                <?php echo esc_html($cfg['page_title']); ?>
             </h1>
-            <p><?php _e('Drag thumbnails to reorder how photos appear in the interactive hover trail on /career. You can also toggle photos directly from the Media Library using the "Career Page Trail" checkbox.', 'growthic'); ?></p>
+            <p><?php echo esc_html($cfg['description']); ?></p>
 
             <?php if ($saved) : ?>
                 <div class="notice notice-success is-dismissible">
-                    <p><?php _e('Career Gallery saved and live cache revalidation triggered.', 'growthic'); ?></p>
+                    <p><?php _e('Gallery saved and live cache revalidation triggered.', 'growthic'); ?></p>
                 </div>
             <?php endif; ?>
 
@@ -147,21 +249,22 @@ class Growthic_Careers {
                 .growthic-drag-title { margin-top: 8px; font-size: 12px; color: #3c434a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
             </style>
 
-            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="growthic-career-gallery-form">
-                <input type="hidden" name="action" value="growthic_save_career_gallery" />
-                <?php wp_nonce_field('growthic_save_career_gallery_action', 'growthic_gallery_nonce'); ?>
-                <input type="hidden" id="growthic-career-gallery-input" name="<?php echo esc_attr(self::OPTION_CAREER_HERO_GALLERY); ?>" value="<?php echo esc_attr(implode(',', $gallery_ids)); ?>" />
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" id="growthic-gallery-form">
+                <input type="hidden" name="action" value="growthic_save_gallery" />
+                <input type="hidden" name="gallery_key" value="<?php echo esc_attr($gallery_key); ?>" />
+                <?php wp_nonce_field('growthic_save_gallery_action', 'growthic_gallery_nonce'); ?>
+                <input type="hidden" id="growthic-gallery-input" name="gallery_ids" value="<?php echo esc_attr(implode(',', $gallery_ids)); ?>" />
 
                 <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:16px;">
-                    <button type="button" class="button button-secondary button-large" id="growthic-career-gallery-add">
+                    <button type="button" class="button button-secondary button-large" id="growthic-gallery-add">
                         <span class="dashicons dashicons-plus-alt2" style="margin-top:4px;"></span>
                         <?php _e('Select / Add Images', 'growthic'); ?>
                     </button>
-                    <button type="button" class="button" id="growthic-career-gallery-clear" <?php echo empty($gallery_ids) ? 'style="display:none;"' : ''; ?>>
+                    <button type="button" class="button" id="growthic-gallery-clear" <?php echo empty($gallery_ids) ? 'style="display:none;"' : ''; ?>>
                         <?php _e('Clear All', 'growthic'); ?>
                     </button>
-                    <a href="<?php echo esc_url($live_career); ?>" target="_blank" rel="noopener noreferrer" class="button">
-                        <?php _e('View Live /career Page', 'growthic'); ?> &nearr;
+                    <a href="<?php echo esc_url($live_url); ?>" target="_blank" rel="noopener noreferrer" class="button">
+                        <?php printf(esc_html__('View Live /%s Page', 'growthic'), esc_html($cfg['live_path'])); ?> &nearr;
                     </a>
                     <span id="growthic-unsaved-badge" style="display:none; color:#996800; font-weight:600; font-size:13px;">&bull; <?php _e('Unsaved changes', 'growthic'); ?></span>
                 </div>
@@ -182,17 +285,17 @@ class Growthic_Careers {
                 </div>
 
                 <p id="growthic-empty-hint" class="description" <?php echo !empty($gallery_ids) ? 'style="display:none;"' : ''; ?>>
-                    <?php _e('No custom images selected yet — /career currently displays the built-in fallback photos.', 'growthic'); ?>
+                    <?php echo esc_html($cfg['empty_hint']); ?>
                 </p>
 
-                <?php submit_button(__('Save Career Gallery', 'growthic'), 'primary large'); ?>
+                <?php submit_button($cfg['save_button'], 'primary large'); ?>
             </form>
 
             <script>
             jQuery(function($) {
-                var $input = $('#growthic-career-gallery-input');
+                var $input = $('#growthic-gallery-input');
                 var $grid  = $('#growthic-drag-gallery');
-                var $clear = $('#growthic-career-gallery-clear');
+                var $clear = $('#growthic-gallery-clear');
                 var $empty = $('#growthic-empty-hint');
                 var $dirty = $('#growthic-unsaved-badge');
                 var frame;
@@ -226,10 +329,15 @@ class Growthic_Careers {
 
                 $grid.sortable({ items: '.growthic-drag-card', placeholder: 'growthic-drag-placeholder', tolerance: 'pointer', update: function() { syncOrder(true); } });
 
-                $('#growthic-career-gallery-add').on('click', function(e) {
+                $('#growthic-gallery-add').on('click', function(e) {
                     e.preventDefault();
                     if (frame) { frame.open(); return; }
-                    frame = wp.media({ title: 'Select Career Hover Trail Images', button: { text: 'Add to Career Gallery' }, library: { type: 'image' }, multiple: 'add' });
+                    frame = wp.media({
+                        title: <?php echo wp_json_encode($cfg['modal_title']); ?>,
+                        button: { text: <?php echo wp_json_encode($cfg['modal_button']); ?> },
+                        library: { type: 'image' },
+                        multiple: 'add'
+                    });
                     frame.on('select', function() {
                         var selection = frame.state().get('selection').toJSON();
                         selection.forEach(function(att) {
@@ -243,7 +351,7 @@ class Growthic_Careers {
                     frame.open();
                 });
 
-                $('#growthic-career-gallery-clear').on('click', function() { $grid.empty(); syncOrder(true); });
+                $('#growthic-gallery-clear').on('click', function() { $grid.empty(); syncOrder(true); });
                 $grid.on('click', '.growthic-remove-btn', function(e) { e.stopPropagation(); $(this).closest('.growthic-drag-card').remove(); syncOrder(true); });
             });
             </script>
@@ -258,6 +366,12 @@ class Growthic_Careers {
             'permission_callback' => '__return_true',
         ]);
 
+        register_rest_route('growthic/v1', '/team-culture-gallery', [
+            'methods'             => 'GET',
+            'callback'            => [$this, 'handle_team_culture_gallery'],
+            'permission_callback' => '__return_true',
+        ]);
+
         register_rest_route('growthic/v1', '/apply', [
             'methods'             => 'POST',
             'callback'            => [$this, 'handle_headless_apply'],
@@ -265,8 +379,8 @@ class Growthic_Careers {
         ]);
     }
 
-    public function handle_career_gallery() {
-        $ids    = $this->get_gallery_ids();
+    private function build_gallery_response($option_name) {
+        $ids    = $this->get_gallery_ids($option_name);
         $images = [];
 
         foreach ($ids as $id) {
@@ -286,6 +400,14 @@ class Growthic_Careers {
         $response->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
         $response->header('X-LiteSpeed-Cache-Control', 'no-cache');
         return $response;
+    }
+
+    public function handle_career_gallery() {
+        return $this->build_gallery_response(self::OPTION_CAREER_HERO_GALLERY);
+    }
+
+    public function handle_team_culture_gallery() {
+        return $this->build_gallery_response(self::OPTION_TEAM_CULTURE_GALLERY);
     }
 
     public function handle_headless_apply($request) {

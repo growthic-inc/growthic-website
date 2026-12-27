@@ -6,7 +6,7 @@ import CareerOpenings from "@/components/career/CareerOpenings";
 import CareerOpenApplication from "@/components/career/CareerOpenApplication";
 import CtaBanner from "@/components/CtaBanner";
 import StructuredData from "@/components/seo/StructuredData";
-import { getJobOpenings } from "@/lib/wordpress";
+import { getCareerGalleryImages, getJobOpenings } from "@/lib/wordpress";
 import { buildPageMetadata, getCollectionPageJsonLd } from "@/lib/seo";
 
 export const metadata = buildPageMetadata({
@@ -17,7 +17,10 @@ export const metadata = buildPageMetadata({
 });
 
 export default async function CareerPage() {
-  const jobs = await getJobOpenings();
+  const [jobs, galleryImages] = await Promise.all([
+    getJobOpenings(),
+    getCareerGalleryImages(),
+  ]);
 
   return (
     <div className="bg-white min-h-screen">
@@ -35,7 +38,7 @@ export default async function CareerPage() {
         })}
       />
       {/* 1. Hero Section: Blueprint grid, headline & hanging clothesline carousel */}
-      <CareerHero />
+      <CareerHero galleryImages={galleryImages} />
 
       {/* 2. Perks & Benefits: 'The Little Big Things' 2x2 Grid */}
       <CareerPerks />

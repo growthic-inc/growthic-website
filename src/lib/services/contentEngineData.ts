@@ -93,8 +93,7 @@ export const contentEngineData: ContentEngineData = {
   ],
   mockupVideo:
     "https://framerusercontent.com/assets/eeEUZGSEm2IWTc9JyQRuK6Opn1Q.mp4",
-  mockupPoster:
-    "https://framerusercontent.com/images/GfGkADagM4KEibNcIiRUWlfrR0.jpg",
+  mockupPoster: "/images/services/content-engine/hero-showcase.jpg",
   hookHeading: "For teams that are posting consistently but seeing nothing compound.",
   hookParagraph1:
     "We turn scattered, one-off content into a system, a mix of organic social, produced video, and authentic in-house",

@@ -10,14 +10,14 @@ import {
   useMotionValue,
 } from "framer-motion";
 
-// Framer's exact 6 showcase images for the 3D cylinder
+// 6 showcase images for the 3D cylinder
 const orbitImages = [
-  "https://framerusercontent.com/images/D2BTUd8HSVrNIyzbaniv6EbuMI.webp?width=1080&height=429",
-  "https://framerusercontent.com/images/cJcrGpFbfDoKmVwqVEPgq3HYggU.png?width=1672&height=941",
-  "https://framerusercontent.com/images/BhElKmpAH3HWOGRvmCqI3yiKIg.webp?width=1080&height=450",
-  "https://framerusercontent.com/images/TAoQ6tUf4vmAmYHqU7buK0c6qQ.png?width=961&height=817",
-  "https://framerusercontent.com/images/82xKZ6hfxsEN79CKXRBP6JSkrc.png?width=961&height=899",
-  "https://framerusercontent.com/images/5865TDeJhpEzkZ7HdsvW0hDpc.png?width=955&height=817",
+  "/images/home/hero-showcase-1.webp",
+  "/images/home/hero-showcase-2.png",
+  "/images/home/hero-showcase-3.webp",
+  "/images/home/hero-showcase-4.png",
+  "/images/home/hero-showcase-5.png",
+  "/images/home/hero-showcase-6.png",
 ];
 
 export default function Hero() {

@@ -37,8 +37,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       "Video Production",
     ],
     bestFor: "Founders, leaders and industry experts",
-    image:
-      "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=85",
+    image: "/images/services/catalog/authority-building.jpg",
     color: "#DDEBFA",
   },
   {
@@ -51,8 +50,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       "Create a powerful digital presence with websites that communicate your value, build trust and turn visitors into customers.",
     tags: ["Website Development", "SEO", "Website Copy", "UI/UX Design"],
     bestFor: "Brands looking to strengthen their online presence",
-    image:
-      "https://images.unsplash.com/photo-1688733720228-4f7a18681c4f?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: "/images/services/catalog/digital-presence.jpg",
     color: "#E3E9FF",
   },
   {
@@ -70,8 +68,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       "SEO & Website Copy",
     ],
     bestFor: "Brands that want consistent content and visibility",
-    image:
-      "https://images.unsplash.com/photo-1612548403247-aa2873e9422d?q=80&w=987&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: "/images/services/catalog/content-engine.jpg",
     color: "#DDF2F0",
   },
   {
@@ -89,8 +86,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       "UGC",
     ],
     bestFor: "Businesses focused on leads and customer acquisition",
-    image:
-      "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1000&q=85",
+    image: "/images/services/catalog/demand-acceleration.jpg",
     color: "#F6E9DC",
   },
   {
@@ -108,8 +104,7 @@ export const CATALOG_SERVICES: CatalogServiceItem[] = [
       "PR & Media Outreach",
     ],
     bestFor: "Companies building their employer identity",
-    image:
-      "https://plus.unsplash.com/premium_photo-1689701711439-e54f039f8d97?w=500&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
+    image: "/images/services/catalog/employer-branding.jpg",
     color: "#E9E5FF",
   },
 ];

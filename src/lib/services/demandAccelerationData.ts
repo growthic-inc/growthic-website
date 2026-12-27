@@ -107,12 +107,9 @@ export const demandAccelerationData: DemandAccelerationData = {
   heroVideo: {
     videoSrc:
       "https://framerusercontent.com/assets/DEIyNSvDkCTycSrALdypW3goY.mp4",
-    posterSrc:
-      "https://framerusercontent.com/images/eHIzyJRAjQwdFZt8n3vaevs.png",
-    phoneLeftSrc:
-      "https://framerusercontent.com/images/q96MJLgaNmhHCRhBWaRF7SxQ.png",
-    phoneRightSrc:
-      "https://framerusercontent.com/images/TbP3W1MNXA7R55thkkFkt6Y4.png",
+    posterSrc: "/images/services/demand-acceleration/showcase-1.png",
+    phoneLeftSrc: "/images/services/demand-acceleration/showcase-2.png",
+    phoneRightSrc: "/images/services/demand-acceleration/showcase-3.png",
   },
   floatingBadges: [
     {

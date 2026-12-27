@@ -16,7 +16,7 @@ export default function Footer() {
             {/* GROWTHIC Logo */}
             <Link href="/" className="inline-block">
               <img
-                src="https://framerusercontent.com/images/ewah885Iwp9KrSwdjheEHOKx9M.png"
+                src="/images/brand/growthic-logo.png"
                 alt="GROWTHIC"
                 className="h-[34px] w-auto object-contain"
                 loading="eager"

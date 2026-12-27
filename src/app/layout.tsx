@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     type: "website",
     images: [
       {
-        url: "https://framerusercontent.com/images/ktcimUvwboXOgQi2AvOrS6Bj760.jpg",
+        url: "/images/brand/og-default.jpg",
         width: 1200,
         height: 630,
         alt: "Growthic Brand & Distribution Architecture",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Growthic | Modern Growth & Brand Architecture",
     description: siteConfig.description,
-    images: ["https://framerusercontent.com/images/ktcimUvwboXOgQi2AvOrS6Bj760.jpg"],
+    images: ["/images/brand/og-default.jpg"],
   },
   robots: {
     index: true,

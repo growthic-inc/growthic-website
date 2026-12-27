@@ -387,7 +387,7 @@ Component co-creation involves designers and developers building design systems 
       "Why corporate jargon is failing and how leading tech executives are using transparent personal branding to drive 10x more inbound pipeline.",
     content:
       "In 2026, buyers don't trust faceless corporate logos. They trust people. The highest-converting channels are no longer gated whitepapers or soulless LinkedIn company pages - they are founder-led narratives.\n\nWhen founders share the messy middle - the architecture decisions, the product pivots, and the real lessons - audiences pay attention. Attention compounds into trust, and trust compounds into enterprise contracts.\n\nThree Rules for Modern Founder Branding:\n1. Never delegate your perspective\n2. Optimize for resonance over vanity reach\n3. Build systems, not one-off posts.",
-    coverImage: "https://framerusercontent.com/images/l3Izv6WZLn9zodZjq0rIFfkkZA.png?width=1264&height=679",
+    coverImage: "/images/blogs/blog-cover-wp-fallback.png",
     author: "Yugansh C.",
     date: "Sep 20, 2026",
     readTime: "5 min read",
@@ -401,7 +401,7 @@ Component co-creation involves designers and developers building design systems 
       "An inside look into how our production studio engineers hooks, pacing, and visual pattern interrupts that maintain 65%+ average percentage viewed.",
     content:
       "YouTube is not a video hosting platform; it is a satisfaction engine. The algorithm cares about two metrics above all else: Click-Through Rate (CTR) and Average Duration Viewed (ADV).\n\nYour thumbnail makes a promise. The first 15 seconds must validate that promise without burying the viewer in logos or intro music. Dive straight into the core tension.\n\nPattern Interrupts: Human attention spans reset every 4 to 7 seconds. Using subtle sound design, dynamic camera zooms, and on-screen graphical callouts keeps the visual flow stimulating and prevents drop-off.",
-    coverImage: "https://framerusercontent.com/images/FPw6RLkNIufGSHAl0mHWDmHkg.png?width=1264&height=679",
+    coverImage: "/images/blogs/blog-cover-extra-1.png",
     author: "Creative Team",
     date: "Sep 15, 2026",
     readTime: "7 min read",
@@ -415,7 +415,7 @@ Component co-creation involves designers and developers building design systems 
       "How to build automated content syndication workflows that turn a single cornerstone asset into 30 pieces of contextualized micro-content.",
     content:
       "Most marketing teams burn out because they treat every single piece of content as a ground-up creative task. The secret of top growth agencies is content atomization.\n\nThe Waterfall Method: Start with one long-form asset: a podcast, a technical teardown, or a live demo. Transcribe it, extract high-signal quotes, generate short-form video clips, and turn tactical lessons into carousels and threads. One input produces thirty high-leverage outputs.",
-    coverImage: "https://framerusercontent.com/images/cI1qWOyaYaQqH9R3P41ahyWJwo.png?width=1264&height=679",
+    coverImage: "/images/blogs/blog-cover-extra-2.png",
     author: "Strategy Ops",
     date: "Sep 08, 2026",
     readTime: "6 min read",
@@ -455,19 +455,19 @@ export const teamMembersData: TeamMember[] = [
     name: "Alex Vane",
     role: "Founding Partner & Creative Director",
     bio: "Ex-agency design director with 10+ years crafting visual systems for Silicon Valley unicorns.",
-    image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80",
+    image: "/images/testimonials/avatar-1.jpg",
   },
   {
     name: "Marcus Sterling",
     role: "Head of Growth & Algorithms",
     bio: "Scaled multiple YouTube channels to 1M+ subscribers and engineered organic systems driving over $40M in ARR.",
-    image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80",
+    image: "/images/testimonials/avatar-2.jpg",
   },
   {
     name: "Sophia Zhang",
     role: "Lead Motion & Visual Systems",
     bio: "Specializes in 3D product visualization, interactive web design, and cinematic brand narratives.",
-    image: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80",
+    image: "/images/testimonials/avatar-3.jpg",
   },
 ];
 
