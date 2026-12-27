@@ -99,6 +99,8 @@ function PegIcon({ color = "rgb(208, 114, 79)", metal = "rgb(228, 207, 166)" }) 
   );
 }
 
+const AUTOPLAY_SPEED = -28.6;
+
 export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: CardItem[] }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const cardElementsRef = useRef<(HTMLDivElement | null)[]>([]);
@@ -107,8 +109,8 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
   // Physics state
   const stateRef = useRef({
     pos: 0,
-    vel: -26,
-    velSmooth: -26,
+    vel: AUTOPLAY_SPEED,
+    velSmooth: AUTOPLAY_SPEED,
     lastTime: 0,
     dragging: false,
     captured: false,
@@ -181,7 +183,7 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
       st.lastTime = now;
 
       // Autoplay target speed (negative moves left)
-      const targetSpeed = st.hover && !st.dragging ? 0 : -26;
+      const targetSpeed = st.hover && !st.dragging ? 0 : AUTOPLAY_SPEED;
 
       if (st.dragging) {
         st.vel *= Math.exp(-dt * 9);
@@ -228,24 +230,6 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
     animId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animId);
   }, [dims.w, dims.h, totalSlots, step, cardWidth, drop, totalCards, ropeLine]);
-
-  // Trackpad / Wheel horizontal scrolling interaction
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      const delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
-      if (!delta) return;
-      e.preventDefault();
-      const st = stateRef.current;
-      st.pos -= delta;
-      st.vel = st.vel * 0.5 + clamp(-delta * 11, -1100, 1100);
-    };
-
-    el.addEventListener("wheel", handleWheel, { passive: false });
-    return () => el.removeEventListener("wheel", handleWheel);
-  }, []);
 
   // Pointer drag interactions with inertia
   const handlePointerDown = (e: React.PointerEvent) => {
