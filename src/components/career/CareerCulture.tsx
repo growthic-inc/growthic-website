@@ -135,7 +135,7 @@ export default function CareerCulture() {
   return (
     <section id="culture" className="relative w-full bg-white">
       {/* DESKTOP: Centered Pinned Runway so cards anchor in the center of large screens without empty bottom space */}
-      <div ref={runwayRef} className="hidden lg:block relative h-[220vh]">
+      <div ref={runwayRef} className="hidden lg:block relative h-[165vh]">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center pt-20 pb-8">
           <div className="w-full max-w-[1280px] mx-auto px-10">
             {/* Section Header */}
@@ -168,7 +168,7 @@ export default function CareerCulture() {
       </div>
 
       {/* TABLET / MOBILE: Clean 1/2-Col Responsive Grid */}
-      <div className="block lg:hidden py-20 sm:py-24 px-5 sm:px-10">
+      <div className="block lg:hidden py-12 sm:py-14 px-5 sm:px-10">
         <div className="text-center max-w-[800px] mx-auto mb-12">
           <h2 className="text-[36px] sm:text-[44px] font-medium text-[#262121] tracking-tight leading-[1.15]">
             Not Your Ordinary

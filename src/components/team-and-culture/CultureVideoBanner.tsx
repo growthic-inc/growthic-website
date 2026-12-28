@@ -90,7 +90,7 @@ export default function CultureVideoBanner() {
   const embedSrc = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1`;
 
   return (
-    <section className="relative w-full h-[300px] sm:h-[520px] lg:h-[760px] overflow-hidden bg-[#060913]">
+    <section className="relative w-full h-[56.25vw] min-h-[380px] sm:min-h-[580px] lg:h-[85vh] lg:min-h-[780px] max-h-[960px] overflow-hidden bg-[#060913]">
       {/* Fallback Poster while YouTube Player initializes */}
       <img
         src="/images/about/press/team-celebration.jpg"
@@ -108,7 +108,7 @@ export default function CultureVideoBanner() {
           title="Growthic Team and Culture Video"
           allow="autoplay; encrypted-media; picture-in-picture"
           allowFullScreen
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[max(100%,534px)] sm:w-[max(100%,925px)] lg:w-[max(100%,1352px)] aspect-video border-0 pointer-events-none"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[max(100%,177.78vh)] min-w-full min-h-full aspect-video border-0 pointer-events-none"
         />
       </div>
 

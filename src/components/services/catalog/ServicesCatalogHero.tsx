@@ -10,20 +10,20 @@ export default function ServicesCatalogHero() {
   const [activeCategory, setActiveCategory] = useState<CatalogCategory>("All");
 
   return (
-    <div className="relative w-full" style={{ overflow: "clip" }}>
+    <div className="relative w-full overflow-x-clip">
       {/* 1. STICKY LIGHT-BLUE BACKGROUND & OVERSIZED TRANSLUCENT DECORATIVE TYPOGRAPHY
           Pins to top: 0, covers the viewport, and stays fixed behind the service cards as you scroll */}
-      <div className="sticky top-0 h-screen w-full pointer-events-none -mb-[100vh] z-0 overflow-hidden select-none">
-        <div className="relative w-full h-full min-h-screen bg-white">
+      <div className="sticky top-0 h-[100svh] w-full pointer-events-none -mb-[100svh] z-0 overflow-hidden select-none">
+        <div className="relative w-full h-full min-h-[100svh] bg-white">
           <BlueprintGridOverlay />
           {/* Giant decorative typography: "SERVICES / SERVICES /"
-              Positioned below the hero headline, subtitle, and filters so it scrolls cleanly behind card gaps without overlapping text */}
-          <div className="absolute top-[575px] sm:top-[max(585px,66%)] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">
-            <div className="flex w-max animate-services-marquee">
-              <span className="shrink-0 pr-12 font-sans text-[clamp(88px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.07]">
+              Positioned below the hero headline, subtitle, and filters so it animates smoothly across desktop and mobile */}
+          <div className="absolute top-[410px] sm:top-[585px] md:top-[max(585px,66%)] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">
+            <div className="animate-services-marquee">
+              <span className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.07]">
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
-              <span className="shrink-0 pr-12 font-sans text-[clamp(88px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.07]">
+              <span aria-hidden="true" className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.07]">
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
             </div>
@@ -47,7 +47,7 @@ export default function ServicesCatalogHero() {
           >
             A{" "}
             <span
-              className="italic font-bold text-[#2E5EF0]"
+              className="italic font-bold text-[#2200FF]"
               style={{
                 fontFamily: '"Inria Serif", "Inria Serif Placeholder", serif',
               }}
@@ -78,25 +78,6 @@ export default function ServicesCatalogHero() {
           onSelectCategory={setActiveCategory}
         />
       </div>
-
-      <style jsx global>{`
-        @keyframes services-marquee {
-          0% {
-            transform: translateX(0);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-        .animate-services-marquee {
-          animation: services-marquee 32s linear infinite;
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .animate-services-marquee {
-            animation: none;
-          }
-        }
-      `}</style>
     </div>
   );
 }

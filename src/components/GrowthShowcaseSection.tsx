@@ -5,8 +5,8 @@ import { motion, useScroll, useTransform, useInView, animate } from "framer-moti
 import { CLIENT_LOGOS, type ClientLogoShape } from "@/lib/clientLogos";
 
 const LOGO_SIZE_CLASS: Record<ClientLogoShape, string> = {
-  wide: "h-8 sm:h-10 md:h-11 w-auto max-w-[165px] sm:max-w-[210px]",
-  square: "h-10 sm:h-12 md:h-[54px] w-auto max-w-[100px] sm:max-w-[130px]",
+  wide: "h-6 sm:h-7 md:h-8 w-auto max-w-[125px] sm:max-w-[155px]",
+  square: "h-7 sm:h-8 md:h-9 w-auto max-w-[75px] sm:max-w-[95px]",
 };
 
 // Clean semantic statement blocks (grouped by complete thoughts so responsive wrapping stays balanced without single-word orphans)
@@ -149,7 +149,7 @@ export default function GrowthShowcaseSection() {
               <div
                 key={trackIdx}
                 aria-hidden={trackIdx === 1}
-                className="flex items-center shrink-0 gap-14 sm:gap-20 pr-14 sm:pr-20"
+                className="flex items-center shrink-0 gap-12 sm:gap-16 pr-12 sm:pr-16"
               >
                 {CLIENT_LOGOS.map((logo, idx) => (
                   <div key={`${trackIdx}-${logo.id}-${idx}`} className="shrink-0 flex items-center justify-center">

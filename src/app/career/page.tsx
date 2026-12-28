@@ -53,7 +53,7 @@ export default async function CareerPage() {
       <CareerOpenApplication />
 
       {/* 6. Site-wide Reusable CTA Banner */}
-      <CtaBanner />
+      <CtaBanner className="pt-2 pb-12" />
     </div>
   );
 }

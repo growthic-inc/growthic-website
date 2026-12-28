@@ -125,7 +125,7 @@ export default function CareerOpenings({
   }, [allJobs, searchQuery]);
 
   return (
-    <section id="current-openings" className="w-full py-24 sm:py-32 bg-white">
+    <section id="current-openings" className="w-full py-12 sm:py-16 bg-white">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Heading */}
         <motion.div

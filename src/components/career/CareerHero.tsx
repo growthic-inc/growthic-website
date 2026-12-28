@@ -20,7 +20,7 @@ export default function CareerHero({
         }))
       : undefined;
   return (
-    <section className="relative w-full min-h-[760px] md:min-h-[820px] lg:min-h-[880px] overflow-hidden flex flex-col justify-start pt-28 sm:pt-36 pb-6 sm:pb-10 bg-white">
+    <section className="relative w-full min-h-[680px] md:min-h-[740px] lg:min-h-[780px] overflow-hidden flex flex-col justify-start pt-28 sm:pt-32 pb-2 sm:pb-4 bg-white">
       {/* Blueprint Grid & Atmospheric Dot Pattern with Smooth Vertical Fade */}
       <BlueprintGridOverlay />
 

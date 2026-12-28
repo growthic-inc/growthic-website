@@ -5,7 +5,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function CareerOpenApplication() {
   return (
-    <section className="w-full pt-20 sm:pt-28 pb-16 sm:pb-24 bg-white">
+    <section className="w-full pt-10 sm:pt-14 pb-8 sm:pb-12 bg-white">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 text-center">
         {/* Title */}
         <h2 className="text-[34px] sm:text-[46px] lg:text-[52px] font-medium text-[#262121] tracking-tight leading-[1.15] max-w-2xl mx-auto">

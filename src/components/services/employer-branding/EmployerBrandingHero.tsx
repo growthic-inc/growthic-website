@@ -107,7 +107,7 @@ export default function EmployerBrandingHero() {
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
-            className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.08em] text-[#2E5EF0]"
+            className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.08em] text-[#2200FF]"
           >
             {title}
           </motion.h1>
@@ -349,7 +349,7 @@ export default function EmployerBrandingHero() {
             {/* Heading */}
             <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl text-balance">
               For companies competing for{" "}
-              <span className="font-inria italic font-bold text-[#2E5EF0]">
+              <span className="font-inria italic font-bold text-[#2200FF]">
                 strong talent
               </span>{" "}
               as much as customers.

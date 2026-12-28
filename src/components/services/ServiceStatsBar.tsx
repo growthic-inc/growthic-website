@@ -57,7 +57,7 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
                 <span className="text-[48px] sm:text-[55px] font-medium leading-none text-white font-geist tracking-tight">
                   {stat.value}
                 </span>
-                <span className="text-[15px] sm:text-[16px] text-white/85 font-normal leading-[1.25em] font-geist max-w-[140px]">
+                <span className="text-[15px] sm:text-[16px] text-white/95 font-semibold leading-[1.25em] font-geist max-w-[140px]">
                   {stat.label}
                 </span>
               </div>

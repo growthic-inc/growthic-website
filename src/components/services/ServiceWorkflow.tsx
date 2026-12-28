@@ -115,7 +115,7 @@ export default function ServiceWorkflow({
           className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-12 mb-12 sm:mb-16"
         >
           <h2 className="text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.1em] tracking-tight">
-            <span className="font-inria italic text-[#2E5EF0]">
+            <span className="font-inria italic text-[#2200FF]">
               {headingHighlight}
             </span>
             <br />

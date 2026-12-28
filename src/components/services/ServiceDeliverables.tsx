@@ -175,20 +175,20 @@ export default function ServiceDeliverables({
           >
             {headingVariant === "authority" ? (
               <>
-                <span className="font-inria italic text-[#2E5EF0]">What We</span>
+                <span className="font-inria italic text-[#2200FF]">What We</span>
                 <br />
-                <span className="font-inria italic text-[#2E5EF0]">Build</span>{" "}
+                <span className="font-inria italic text-[#2200FF]">Build</span>{" "}
                 <span className="font-geist font-medium text-[#262121]">
                   {headingPart2}
                 </span>
               </>
             ) : (
               <>
-                <span className="font-inria italic text-[#2E5EF0]">
+                <span className="font-inria italic text-[#2200FF]">
                   {headingPart1}
                 </span>
                 <br />
-                <span className="font-inria italic text-[#2E5EF0]">
+                <span className="font-inria italic text-[#2200FF]">
                   {headingHighlight}
                 </span>{" "}
                 <span className="font-geist font-medium text-[#262121]">

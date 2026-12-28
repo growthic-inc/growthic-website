@@ -216,7 +216,10 @@ export default function TeamCultureHero({
   useEffect(() => {
     const updateScale = () => {
       const w = window.innerWidth;
-      setStageScale(clamp(w / 1400, 0.58, 1.05));
+      const h = window.innerHeight;
+      const scaleW = clamp(w / 1400, 0.58, 1.05);
+      const scaleH = clamp(h / 900, 0.68, 1.05);
+      setStageScale(Math.min(scaleW, scaleH));
     };
     updateScale();
     window.addEventListener("resize", updateScale);
@@ -306,13 +309,13 @@ export default function TeamCultureHero({
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative w-full md:min-h-[840px] lg:min-h-[900px] overflow-hidden bg-white"
+      className="relative w-full min-h-[100svh] overflow-hidden bg-white"
     >
       {/* Fading Light-Blue Blueprint Grid */}
       <BlueprintGridOverlay />
 
-      {/* Desktop & Tablet (md+): Interactive Spatial Canvas Collage */}
-      <div className="hidden md:block relative w-full h-[840px] lg:h-[900px]">
+      {/* Desktop & Tablet (md+): Interactive Spatial Canvas Collage filling the full first screen */}
+      <div className="hidden md:block relative w-full h-[100svh] min-h-[680px]">
         {/* Centered Hero Headline */}
         <div className="absolute left-1/2 top-[41%] -translate-x-1/2 -translate-y-1/2 z-30 w-[min(740px,54vw)] px-4 text-center pointer-events-none">
           <motion.h1
@@ -391,8 +394,8 @@ export default function TeamCultureHero({
         ))}
       </div>
 
-      {/* Mobile (< md): Clean Responsive Headline + Crisp Floating Grid */}
-      <div className="md:hidden relative z-10 px-5 pt-28 pb-12">
+      {/* Mobile (< md): Clean Responsive Headline + Crisp Floating Grid filling first screen */}
+      <div className="md:hidden relative z-10 min-h-[100svh] flex flex-col justify-center px-5 pt-24 pb-10">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

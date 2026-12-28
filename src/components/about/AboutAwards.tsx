@@ -173,19 +173,19 @@ export default function AboutAwards() {
                   isHovered ? "bg-neutral-50/70" : "bg-transparent"
                 }`}
               >
-                {/* Award Title: Muted by default, fully visible/dark on hover */}
+                {/* Award Title: Muted by default, blue and bold on hover */}
                 <h3
                   className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tight leading-snug transition-colors duration-250 ${
-                    isHovered ? "text-neutral-950 font-normal" : "text-neutral-400 font-light"
+                    isHovered ? "text-[#2200FF] font-semibold" : "text-neutral-400 font-light"
                   }`}
                 >
                   {award.title}
                 </h3>
 
-                {/* Award Year: Muted by default, fully visible/dark on hover */}
+                {/* Award Year: Muted by default, blue and bold on hover */}
                 <span
                   className={`text-base sm:text-lg md:text-xl tabular-nums shrink-0 transition-colors duration-250 ${
-                    isHovered ? "text-neutral-900 font-medium" : "text-neutral-400 font-normal"
+                    isHovered ? "text-[#2200FF] font-semibold" : "text-neutral-400 font-normal"
                   }`}
                 >
                   {award.year}

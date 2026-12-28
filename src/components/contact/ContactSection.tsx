@@ -221,7 +221,7 @@ export default function ContactSection() {
               custom={0.8}
               className="pt-2 w-full"
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 pt-6 border-t border-black/[0.08] max-w-xl">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 pt-6 border-t-2 border-black/25 max-w-xl">
                 <div>
                   <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
                     General &amp; Inquiries

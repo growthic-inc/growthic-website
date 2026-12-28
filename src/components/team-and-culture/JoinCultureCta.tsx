@@ -33,7 +33,9 @@ export default function JoinCultureCta() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="mt-5 text-base sm:text-lg text-neutral-600 font-normal leading-relaxed"
           >
-            We are always looking for sharp writers, designers, editors, and strategists who care deeply about craft and ownership.
+            We are always looking for sharp writers, designers, editors,{" "}
+            <br />
+            and strategists who care deeply about craft and ownership.
           </motion.p>
         </div>
 

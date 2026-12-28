@@ -105,12 +105,12 @@ export default function DemandAccelerationHero() {
           </span>
         </motion.div>
 
-        {/* Title: Inria Serif Italic 76px Brand Blue #2E5EF0 */}
+        {/* Title: Inria Serif Italic 76px Brand Blue #2200FF */}
         <motion.h1
           initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
-          className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.1em] text-[#2E5EF0]"
+          className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.1em] text-[#2200FF]"
         >
           {title}
         </motion.h1>
@@ -509,7 +509,7 @@ export default function DemandAccelerationHero() {
             {/* Heading (.framer-18r5cc7: Geist 500, 30px, line-height 128%) */}
             <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[rgb(38,38,38)] leading-[128%] max-w-3xl text-balance">
               For businesses that{" "}
-              <span className="font-inria italic font-bold text-[#2E5EF0]">
+              <span className="font-inria italic font-bold text-[#2200FF]">
                 need pipeline now,
               </span>{" "}
               not eventually.

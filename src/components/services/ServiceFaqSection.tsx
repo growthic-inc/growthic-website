@@ -37,7 +37,7 @@ export default function ServiceFaqSection({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5">
             <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-tight text-[#050406] leading-[1.12] font-geist">
-              <span className="font-inria italic font-bold text-[#2E5EF0]">
+              <span className="font-inria italic font-bold text-[#2200FF]">
                 {serviceName}
               </span>{" "}
               <br className="hidden sm:block" />

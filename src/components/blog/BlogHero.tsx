@@ -18,7 +18,7 @@ const headlineTokens = [
   { text: "Updates,", isAccent: false, isLineBreak: true },
   { text: "inspiration,", isAccent: false },
   { text: "and", isAccent: false },
-  { text: "more", isAccent: true, className: "italic font-serif font-normal" },
+  { text: "more", isAccent: true, className: "italic font-inria font-bold" },
 ];
 
 // Scroll-linked, word-by-word Color Shift component
@@ -85,7 +85,7 @@ export default function BlogHero({
 
       <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
         {/* Headline with Scroll-Linked Word-by-Word Color Shift Reveal */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-normal tracking-[-0.02em] leading-[1.1] select-none">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold tracking-[-0.02em] leading-[1.1] select-none">
           {headlineTokens.map((token, index) => (
             <React.Fragment key={`${token.text}-${index}`}>
               <ColorShiftWord

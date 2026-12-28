@@ -77,12 +77,12 @@ export default function ContentEngineHero() {
             </span>
           </motion.div>
 
-          {/* Hero Title (framer-dattac): Inria Serif Italic Bold in #2E5EF0 */}
+          {/* Hero Title (framer-dattac): Inria Serif Italic Bold in #2200FF */}
           <motion.h1
             initial={{ opacity: 0, y: 26 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
-            className="font-inria italic font-bold text-5xl sm:text-7xl lg:text-[76px] tracking-[-0.03em] text-[#2E5EF0] leading-[1.05]"
+            className="font-inria italic font-bold text-5xl sm:text-7xl lg:text-[76px] tracking-[-0.03em] text-[#2200FF] leading-[1.05]"
           >
             {title}
           </motion.h1>
@@ -169,7 +169,7 @@ export default function ContentEngineHero() {
             {/* Heading */}
             <h2 className="text-xl sm:text-2xl lg:text-[30px] font-medium text-[#262626] leading-[1.28] tracking-[-0.01em] font-geist max-w-4xl text-balance">
               For teams that are posting consistently but{" "}
-              <span className="font-inria italic font-bold text-[#2E5EF0]">
+              <span className="font-inria italic font-bold text-[#2200FF]">
                 seeing nothing compound.
               </span>
             </h2>

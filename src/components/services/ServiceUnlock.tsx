@@ -61,7 +61,7 @@ export default function ServiceUnlock({
                 {highlightInline ? (
                   <span className="font-geist font-medium">
                     {headingPart1}{" "}
-                    <span className="font-inria italic font-bold text-[#2E5EF0]">
+                    <span className="font-inria italic font-bold text-[#2200FF]">
                       {headingHighlight}
                     </span>
                     {headingPart2 && (
@@ -78,7 +78,7 @@ export default function ServiceUnlock({
                       <br />
                       {headingPart2}{" "}
                     </span>
-                    <span className="font-inria italic font-bold text-[#2E5EF0]">
+                    <span className="font-inria italic font-bold text-[#2200FF]">
                       {headingHighlight}
                     </span>
                   </>
@@ -86,7 +86,7 @@ export default function ServiceUnlock({
                   <>
                     <span className="font-geist font-medium">{headingPart1}</span>
                     <br />
-                    <span className="font-inria italic font-bold text-[#2E5EF0]">
+                    <span className="font-inria italic font-bold text-[#2200FF]">
                       {headingHighlight}
                     </span>
                   </>
