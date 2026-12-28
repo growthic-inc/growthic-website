@@ -90,7 +90,7 @@ export default function CultureVideoBanner() {
   const embedSrc = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1`;
 
   return (
-    <section className="relative w-full h-[56.25vw] min-h-[380px] sm:min-h-[580px] lg:h-[85vh] lg:min-h-[780px] max-h-[960px] overflow-hidden bg-[#060913]">
+    <section className="relative w-full h-[56.25vw] min-h-[400px] sm:min-h-[580px] lg:h-[92vh] lg:min-h-[860px] max-h-[1020px] overflow-hidden bg-[#060913]">
       {/* Fallback Poster while YouTube Player initializes */}
       <img
         src="/images/about/press/team-celebration.jpg"

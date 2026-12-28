@@ -8,7 +8,7 @@ import { SHOW_FAQS } from "@/lib/features";
 
 export default function ServicesMainPageClient() {
   return (
-    <div className="bg-white min-h-screen text-[#111111]" style={{ overflowX: "clip" }}>
+    <div className="bg-white min-h-screen text-[#111111]">
       {/* 1. Unified Hero Atmosphere: Gradient Background + Giant Marquee Ticker + H1 + Subtitle + Interactive Catalog */}
       <ServicesCatalogHero />
 

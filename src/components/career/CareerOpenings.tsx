@@ -133,7 +133,7 @@ export default function CareerOpenings({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-12 sm:mb-14"
+          className="text-center mb-8 sm:mb-10"
         >
           <h2 className="text-[36px] sm:text-[48px] lg:text-[52px] font-medium text-[#262121] tracking-tight leading-[1.15]">
             Current{" "}

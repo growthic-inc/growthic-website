@@ -22,20 +22,6 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <style jsx>{`
-        @keyframes service-stats-marquee {
-          from {
-            transform: translate3d(0%, 0, 0);
-          }
-          to {
-            transform: translate3d(-50%, 0, 0);
-          }
-        }
-        .service-stats-track {
-          animation: service-stats-marquee 26s linear infinite;
-        }
-      `}</style>
-
       <div
         className="w-full h-full overflow-hidden flex items-center relative"
         style={{

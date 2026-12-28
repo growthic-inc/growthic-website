@@ -135,7 +135,7 @@ export default function CareerCulture() {
   return (
     <section id="culture" className="relative w-full bg-white">
       {/* DESKTOP: Centered Pinned Runway so cards anchor in the center of large screens without empty bottom space */}
-      <div ref={runwayRef} className="hidden lg:block relative h-[165vh]">
+      <div ref={runwayRef} className="hidden lg:block relative h-[145vh]">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center pt-20 pb-8">
           <div className="w-full max-w-[1280px] mx-auto px-10">
             {/* Section Header */}

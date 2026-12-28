@@ -10,7 +10,7 @@ export default function ServicesCatalogHero() {
   const [activeCategory, setActiveCategory] = useState<CatalogCategory>("All");
 
   return (
-    <div className="relative w-full overflow-x-clip">
+    <div className="relative w-full">
       {/* 1. STICKY LIGHT-BLUE BACKGROUND & OVERSIZED TRANSLUCENT DECORATIVE TYPOGRAPHY
           Pins to top: 0, covers the viewport, and stays fixed behind the service cards as you scroll */}
       <div className="sticky top-0 h-[100svh] w-full pointer-events-none -mb-[100svh] z-0 overflow-hidden select-none">

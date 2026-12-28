@@ -62,12 +62,12 @@ export default function ServiceFaqSection({
                       aria-expanded={isOpen}
                       className="w-full flex items-start justify-between gap-4 text-left group cursor-pointer"
                     >
-                      <h3 className="text-lg sm:text-xl font-medium text-[#111111] group-hover:text-[#2E5EF0] transition-colors">
+                      <h3 className="text-lg sm:text-xl font-medium text-[#111111] group-hover:text-[#2200FF] transition-colors">
                         {faq.question}
                       </h3>
                       <ChevronDown
                         className={`w-5 h-5 text-neutral-500 shrink-0 mt-1 transition-transform duration-300 ${
-                          isOpen ? "rotate-180 text-[#2E5EF0]" : ""
+                          isOpen ? "rotate-180 text-[#2200FF]" : ""
                         }`}
                       />
                     </button>

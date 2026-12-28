@@ -62,7 +62,9 @@
   width: max-content;
   will-change: transform;
   backface-visibility: hidden;
-  animation: testimonial-ticker 96s linear infinite;
+  -webkit-backface-visibility: hidden;
+  -webkit-animation: testimonial-ticker 135s linear infinite;
+  animation: testimonial-ticker 135s linear infinite;
 }
 
 .animate-testimonial-ticker:hover,
@@ -97,6 +99,28 @@
     -webkit-animation: none;
     animation: none;
   }
+}
+
+/* Service Impact Stats Bar Marquee */
+@keyframes service-stats-marquee {
+  0% {
+    -webkit-transform: translate3d(0%, 0, 0);
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    -webkit-transform: translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.service-stats-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  -webkit-animation: service-stats-marquee 30s linear infinite;
+  animation: service-stats-marquee 30s linear infinite;
 }
 
 /* Client Logos True Seamless Infinite Loop */
