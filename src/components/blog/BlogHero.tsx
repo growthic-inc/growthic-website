@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useRef } from "react";
+import React from "react";
 import { Search } from "lucide-react";
 import { motion, useScroll, useTransform, useSpring, MotionValue } from "framer-motion";
 import { blogCategories } from "@/lib/blogData";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import PageHero from "@/components/ui/PageHero";
 
 interface BlogHeroProps {
   selectedCategory: string;
@@ -13,15 +13,13 @@ interface BlogHeroProps {
   onSearchChange: (q: string) => void;
 }
 
-// Headline tokens for dynamic word-by-word color shift reveal
 const headlineTokens = [
   { text: "Updates,", isAccent: false, isLineBreak: true },
   { text: "inspiration,", isAccent: false },
   { text: "and", isAccent: false },
-  { text: "more", isAccent: true, className: "italic font-inria font-bold" },
+  { text: "more", isAccent: true, className: "text-hero-accent" },
 ];
 
-// Scroll-linked, word-by-word Color Shift component
 function ColorShiftWord({
   word,
   isAccent,
@@ -41,20 +39,16 @@ function ColorShiftWord({
   const start = (index / Math.max(1, total)) * (1 - windowSize);
   const end = Math.min(1, start + windowSize);
 
-  // High-contrast readability from initial load, deepening slightly on scroll
   const color = useTransform(
     progress,
     [start, end],
     isAccent
-      ? ["rgba(26, 70, 239, 0.85)", "rgb(26, 70, 239)"]
-      : ["rgba(17, 17, 17, 0.85)", "rgb(17, 17, 17)"]
+      ? ["rgba(34, 0, 255, 0.88)", "rgb(34, 0, 255)"]
+      : ["rgba(10, 10, 10, 0.88)", "rgb(10, 10, 10)"]
   );
 
   return (
-    <motion.span
-      style={{ color }}
-      className={`inline-block ${className}`}
-    >
+    <motion.span style={{ color }} className={`inline-block ${className}`}>
       {word}
     </motion.span>
   );
@@ -68,7 +62,6 @@ export default function BlogHero({
 }: BlogHeroProps) {
   const { scrollY } = useScroll();
 
-  // Scroll progression mapping across the hero scroll runway (0px -> 220px)
   const rawProgress = useTransform(scrollY, [0, 220], [0, 1]);
   const smoothProgress = useSpring(rawProgress, {
     stiffness: 180,
@@ -77,15 +70,14 @@ export default function BlogHero({
   });
 
   return (
-    <section
-      className="relative w-full pt-36 sm:pt-40 md:pt-44 pb-16 md:pb-20 overflow-hidden bg-white"
-    >
-      {/* Fading Blueprint Grid & Compact Cobalt Sky matching Homepage */}
-      <BlueprintGridOverlay skyVariant="compact" />
-
-      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
-        {/* Headline with Scroll-Linked Word-by-Word Color Shift Reveal */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-[64px] font-bold tracking-[-0.02em] leading-[1.1] select-none">
+    <PageHero
+      variant="standard"
+      align="center"
+      skyVariant="compact"
+      animate={false}
+      className="pt-36 sm:pt-40 md:pt-44 pb-16 md:pb-20"
+      title={
+        <span className="select-none">
           {headlineTokens.map((token, index) => (
             <React.Fragment key={`${token.text}-${index}`}>
               <ColorShiftWord
@@ -99,14 +91,16 @@ export default function BlogHero({
               {token.isLineBreak ? <br /> : " "}
             </React.Fragment>
           ))}
-        </h1>
-
-        {/* Subtitle */}
-        <p className="mt-4 sm:mt-5 text-sm sm:text-base text-neutral-600 max-w-lg mx-auto leading-relaxed">
+        </span>
+      }
+      subtitle={
+        <>
           Frameworks, playbooks, and strategic breakdowns
           <br className="hidden sm:inline" /> to turn brand presence into measurable growth.
-        </p>
-
+        </>
+      }
+    >
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center">
         {/* Search Bar */}
         <div className="relative max-w-md mx-auto mt-7 mb-7">
           <div className="relative flex items-center">
@@ -116,24 +110,23 @@ export default function BlogHero({
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search..."
-              className="w-full pl-11 pr-4 py-2.5 rounded-full bg-white/75 backdrop-blur-md border border-neutral-300/80 text-sm text-neutral-800 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-[#1a46ef]/20 focus:border-[#1a46ef] transition-all shadow-sm"
+              className="w-full pl-11 pr-4 py-2.5 rounded-pill bg-white/75 backdrop-blur-md border border-neutral-300/80 text-sm text-ink placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-brand/20 focus:border-brand transition-all shadow-tok-sm"
             />
           </div>
         </div>
 
-        {/* Filter Pills */}
+        {/* Category Filter Chips */}
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
           {blogCategories.map((cat) => {
             const isActive = selectedCategory === cat;
             return (
               <button
                 key={cat}
-                type="button"
                 onClick={() => onSelectCategory(cat)}
-                className={`px-5 sm:px-6 py-2.5 min-h-[44px] inline-flex items-center justify-center rounded-full text-sm sm:text-[15px] font-medium transition-all duration-200 cursor-pointer ${
+                className={`px-4 py-2 rounded-pill text-xs sm:text-sm font-medium transition-all duration-fast cursor-pointer ${
                   isActive
-                    ? "bg-[#1a46ef] text-white shadow-sm"
-                    : "bg-[#dcecfe] hover:bg-[#cfe5fc] text-[#1e3a8a]"
+                    ? "bg-brand text-white shadow-brand"
+                    : "bg-white/70 text-ink-muted hover:text-ink hover:bg-white border border-border backdrop-blur-sm"
                 }`}
               >
                 {cat}
@@ -142,6 +135,6 @@ export default function BlogHero({
           })}
         </div>
       </div>
-    </section>
+    </PageHero>
   );
 }

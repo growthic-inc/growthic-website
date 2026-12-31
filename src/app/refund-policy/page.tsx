@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/mockData";
+import HeroBackground from "@/components/ui/HeroBackground";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export const metadata = buildPageMetadata({
   title: "Refund Policy",
@@ -12,23 +14,24 @@ export const metadata = buildPageMetadata({
 
 export default function RefundPolicyPage() {
   return (
-    <article className="min-h-screen bg-white text-[#121218] pt-32 pb-24">
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
+    <article className="relative min-h-screen bg-surface text-ink pt-32 pb-24 overflow-hidden">
+      <HeroBackground skyVariant="compact" />
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="max-w-3xl space-y-10">
           <header className="space-y-3 border-b border-neutral-200 pb-8">
-            <span className="text-xs uppercase tracking-widest text-[#1a46ef] font-semibold">
+            <Eyebrow variant="pill" className="uppercase tracking-widest font-semibold text-xs">
               Legal &amp; Compliance
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-black">
+            </Eyebrow>
+            <h1 className="text-style-h1-compact">
               Refund Policy
             </h1>
-            <p className="text-sm text-neutral-500">
+            <p className="text-sm text-ink-muted">
               Applies to Growthic Services &middot; Governing Law: India
             </p>
-            <p className="text-base text-neutral-700 leading-relaxed pt-2">
+            <p className="text-style-body pt-2">
               This Refund Policy outlines how cancellations, billing adjustments, and refund requests
               are handled for services delivered by <strong>Growthic</strong> (
-              <Link href="/" className="text-[#1a46ef] underline underline-offset-2">
+              <Link href="/" className="text-brand underline underline-offset-2 hover:text-brand-hover">
                 thegrowthic.com
               </Link>
               ). All formal commercial engagements are primarily governed by the executed Statement

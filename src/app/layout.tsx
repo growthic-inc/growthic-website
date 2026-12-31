@@ -1,11 +1,34 @@
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
+import { Geist, Inria_Serif, Sora } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
 import { siteConfig } from "@/lib/mockData";
 import { FRONTEND_URL, getOrganizationJsonLd } from "@/lib/seo";
+
+const geistSans = Geist({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-geist-sans",
+  display: "swap",
+});
+
+const inriaSerif = Inria_Serif({
+  subsets: ["latin"],
+  weight: ["700"],
+  style: ["italic"],
+  variable: "--font-inria-serif",
+  display: "swap",
+});
+
+const soraFont = Sora({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sora-sans",
+  display: "swap",
+});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -73,7 +96,11 @@ export default function RootLayout({
   const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geistSans.variable} ${inriaSerif.variable} ${soraFont.variable}`}
+    >
       <head>
         <script
           type="application/ld+json"
@@ -102,7 +129,7 @@ export default function RootLayout({
           </>
         )}
       </head>
-      <body suppressHydrationWarning className="min-h-screen bg-white text-[#111111] flex flex-col antialiased">
+      <body suppressHydrationWarning className="min-h-screen bg-surface text-ink font-sans flex flex-col antialiased">
         <SmoothScroll>
           <Navbar />
           <main className="flex-1">{children}</main>

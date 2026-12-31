@@ -2,6 +2,8 @@ import React from "react";
 import Link from "next/link";
 import { buildPageMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/mockData";
+import HeroBackground from "@/components/ui/HeroBackground";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export const metadata = buildPageMetadata({
   title: "Privacy Policy",
@@ -12,25 +14,26 @@ export const metadata = buildPageMetadata({
 
 export default function PrivacyPage() {
   return (
-    <article className="min-h-screen bg-white text-[#121218] pt-32 pb-24">
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
+    <article className="relative min-h-screen bg-surface text-ink pt-32 pb-24 overflow-hidden">
+      <HeroBackground skyVariant="compact" />
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="max-w-3xl space-y-10">
           <header className="space-y-3 border-b border-neutral-200 pb-8">
-            <span className="text-xs uppercase tracking-widest text-[#1a46ef] font-semibold">
+            <Eyebrow variant="pill" className="uppercase tracking-widest font-semibold text-xs">
               Legal &amp; Compliance
-            </span>
-            <h1 className="text-3xl sm:text-5xl font-bold tracking-tight text-black">
+            </Eyebrow>
+            <h1 className="text-style-h1-compact">
               Privacy Notice
             </h1>
-            <p className="text-sm text-neutral-500">
+            <p className="text-sm text-ink-muted">
               Last updated: 13/08/2025
             </p>
-            <p className="text-base text-neutral-700 leading-relaxed pt-2">
+            <p className="text-style-body pt-2">
               This Privacy Notice for <strong>Growthic</strong> (&ldquo;we,&rdquo;
               &ldquo;us,&rdquo; or &ldquo;our&rdquo;) describes how and why we might access,
               collect, store, use, and/or share (&ldquo;process&rdquo;) your personal information
               when you use our services (&ldquo;Services&rdquo;), including visiting{" "}
-              <Link href="/" className="text-[#1a46ef] underline underline-offset-2">
+              <Link href="/" className="text-brand underline underline-offset-2 hover:text-brand-hover">
                 https://thegrowthic.com
               </Link>{" "}
               or engaging with us on marketing, content, branding, and consulting workflows. If you

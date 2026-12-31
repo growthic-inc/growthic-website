@@ -4,7 +4,8 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Star, CheckCircle2, Loader2 } from "lucide-react";
-import ContactGridBackground from "./ContactGridBackground";
+import HeroBackground from "@/components/ui/HeroBackground";
+import Eyebrow from "@/components/ui/Eyebrow";
 import RollingText from "@/components/ui/RollingText";
 import { siteConfig } from "@/lib/mockData";
 import { CLIENT_LOGOS, type ClientLogoShape } from "@/lib/clientLogos";
@@ -108,10 +109,10 @@ export default function ContactSection() {
 
   return (
     <section
-      className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-x-clip bg-white"
+      className="relative w-full pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-x-clip bg-surface"
     >
-      {/* Interactive Canvas Dot-Matrix Grid with Mouse Proximity Effect matching Framer Dots_1 */}
-      <ContactGridBackground />
+      {/* Shared Interactive Canvas Dot-Matrix Grid */}
+      <HeroBackground interactive skyVariant="standard" />
 
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="flex flex-col lg:flex-row items-start justify-between gap-12 lg:gap-14">
@@ -123,18 +124,19 @@ export default function ContactSection() {
               initial="hidden"
               animate="visible"
               custom={0.3}
-              className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium tracking-tight text-[#0099FF] bg-[#0099FF]/[0.08] select-none"
             >
-              Let&apos;s get started
+              <Eyebrow variant="pill" className="text-xs sm:text-sm">
+                Let&apos;s get started
+              </Eyebrow>
             </motion.div>
 
-            {/* 2. Headline <h2> (delay 0.4s) */}
+            {/* 2. Headline <h1> (delay 0.4s) */}
             <motion.h1
               variants={springVariants}
               initial="hidden"
               animate="visible"
               custom={0.4}
-              className="text-4xl sm:text-5xl lg:text-[48px] font-medium tracking-[-0.04em] text-[#232323] leading-[1.3]"
+              className="text-style-h1-compact"
             >
               The first step to
               <br />
@@ -149,7 +151,7 @@ export default function ContactSection() {
               initial="hidden"
               animate="visible"
               custom={0.5}
-              className="text-base sm:text-[18px] font-medium text-[#1b1b1b]/60 tracking-[-0.04em] leading-[1.6] max-w-lg"
+              className="text-style-body-lg max-w-lg"
             >
               Share your goals below and our team will get in touch with you within 48 hours or less. That is our promise.
             </motion.p>
@@ -250,7 +252,7 @@ export default function ContactSection() {
                   </span>
                   <a
                     href="mailto:contact@thegrowthic.com"
-                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-[#1A46EF] transition-colors"
+                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-brand transition-colors"
                   >
                     contact@thegrowthic.com
                   </a>
@@ -261,7 +263,7 @@ export default function ContactSection() {
                   </span>
                   <a
                     href="mailto:nick.s@thegrowthic.com"
-                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-[#1A46EF] transition-colors"
+                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-brand transition-colors"
                   >
                     nick.s@thegrowthic.com
                   </a>
@@ -272,7 +274,7 @@ export default function ContactSection() {
                   </span>
                   <a
                     href="mailto:hr@thegrowthic.com"
-                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-[#1A46EF] transition-colors"
+                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-brand transition-colors"
                   >
                     hr@thegrowthic.com
                   </a>
@@ -459,7 +461,7 @@ export default function ContactSection() {
                         disabled={loading}
                         onMouseEnter={() => setIsSubmitHovered(true)}
                         onMouseLeave={() => setIsSubmitHovered(false)}
-                        className="w-full sm:w-auto min-w-[148px] min-h-[48px] px-9 py-3.5 rounded-full bg-[#2E5EF0] hover:bg-[#1A46EF] hover:opacity-90 text-[#F5F5F5] font-medium text-[15.5px] sm:text-[16px] tracking-[-0.01em] transition-all duration-300 shadow-sm hover:shadow-lg active:scale-[0.98] shrink-0 flex items-center justify-center disabled:opacity-70 cursor-pointer"
+                        className="w-full sm:w-auto min-w-[148px] min-h-[48px] px-9 py-3.5 rounded-pill bg-brand hover:bg-brand-hover text-[#F5F5F5] font-medium text-[15.5px] sm:text-[16px] tracking-[-0.01em] transition-all duration-base shadow-tok-sm hover:shadow-brand active:scale-[0.98] shrink-0 flex items-center justify-center disabled:opacity-70 cursor-pointer"
                       >
                         {loading ? (
                           <Loader2 className="w-5 h-5 animate-spin text-white" />

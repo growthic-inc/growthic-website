@@ -1,10 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
 import ServicesCatalogGrid from "./ServicesCatalogGrid";
 import { CatalogCategory } from "@/lib/services/servicesCatalogData";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import HeroBackground from "@/components/ui/HeroBackground";
+import PageHero from "@/components/ui/PageHero";
 
 export default function ServicesCatalogHero() {
   const [activeCategory, setActiveCategory] = useState<CatalogCategory>("All");
@@ -14,16 +14,18 @@ export default function ServicesCatalogHero() {
       {/* 1. STICKY LIGHT-BLUE BACKGROUND & OVERSIZED TRANSLUCENT DECORATIVE TYPOGRAPHY
           Pins to top: 0, covers the viewport, and stays fixed behind the service cards as you scroll */}
       <div className="sticky top-0 h-[100svh] w-full pointer-events-none -mb-[100svh] z-0 overflow-hidden select-none">
-        <div className="relative w-full h-full min-h-[100svh] bg-white">
-          <BlueprintGridOverlay />
-          {/* Giant decorative typography: "SERVICES / SERVICES /"
-              Positioned below the hero headline, subtitle, and filters so it animates smoothly across desktop and mobile */}
+        <div className="relative w-full h-full min-h-[100svh] bg-surface">
+          <HeroBackground skyVariant="standard" />
+          {/* Giant decorative typography: "SERVICES / SERVICES /" */}
           <div className="absolute top-[410px] sm:top-[585px] md:top-[max(585px,66%)] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">
             <div className="animate-services-marquee">
-              <span className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.07]">
+              <span className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-brand/[0.07]">
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
-              <span aria-hidden="true" className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-[#0051FF]/[0.07]">
+              <span
+                aria-hidden="true"
+                className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-brand/[0.07]"
+              >
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
             </div>
@@ -31,53 +33,30 @@ export default function ServicesCatalogHero() {
         </div>
       </div>
 
-      {/* 2. FOREGROUND CONTENT: Complete Hero Header + Service Cards Stack */}
-      <div className="relative z-10 w-full pt-32 sm:pt-36 md:pt-40 pb-20 sm:pb-28">
-        {/* Large, Centred Hero Heading & Subtitle */}
-        <div className="relative w-full max-w-[1280px] mx-auto px-5 sm:px-10 text-center mb-5 sm:mb-6">
-          {/* Centred Two-Line Heading - 64px Geist 500, letter-spacing -0.03em */}
-          <motion.h1
-            initial={{ opacity: 0, y: 22 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="text-4xl sm:text-5xl md:text-[64px] font-medium text-[#0A0A0A] tracking-[-0.03em] leading-[1.2] font-sans"
-            style={{
-              fontFamily: '"Geist", "Geist Placeholder", sans-serif',
-            }}
-          >
-            A{" "}
-            <span
-              className="italic font-bold text-[#2200FF]"
-              style={{
-                fontFamily: '"Inria Serif", "Inria Serif Placeholder", serif',
-              }}
-            >
-              full-service
-            </span>
+      {/* 2. FOREGROUND CONTENT: Shared Hero Header + Service Cards Stack */}
+      <PageHero
+        variant="standard"
+        align="center"
+        skyVariant="none"
+        className="bg-transparent pt-32 sm:pt-36 md:pt-40 pb-20 sm:pb-28"
+        headerClassName="mb-5 sm:mb-6"
+        subtitleClassName="md:max-w-[820px] md:whitespace-nowrap"
+        title={
+          <>
+            A <span className="text-hero-accent">full-service</span>
             <br />
             digital innovation partner
-          </motion.h1>
-
-          {/* Centred Subtitle below heading - 18px line-height 1.5em, single line at desktop */}
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="mt-4 sm:mt-5 text-[17px] sm:text-[18px] text-[#0A0A0A] leading-[1.5em] max-w-full md:max-w-[820px] mx-auto font-sans whitespace-normal md:whitespace-nowrap"
-            style={{
-              fontFamily: '"Geist", "Geist Placeholder", sans-serif',
-            }}
-          >
-            Five specialized growth systems engineered to turn market obscurity into category leadership and predictable revenue.
-          </motion.p>
+          </>
+        }
+        subtitle="Five specialized growth systems engineered to turn market obscurity into category leadership and predictable revenue."
+      >
+        <div className="relative z-10 w-full mt-5 sm:mt-6">
+          <ServicesCatalogGrid
+            activeCategory={activeCategory}
+            onSelectCategory={setActiveCategory}
+          />
         </div>
-
-        {/* Category Filters Toolbar & Two-Column Service Cards */}
-        <ServicesCatalogGrid
-          activeCategory={activeCategory}
-          onSelectCategory={setActiveCategory}
-        />
-      </div>
+      </PageHero>
     </div>
   );
 }

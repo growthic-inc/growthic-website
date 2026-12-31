@@ -3,7 +3,8 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { employerBrandingData } from "@/lib/services/employerBrandingData";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import PageHero from "@/components/ui/PageHero";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function EmployerBrandingHero() {
   const {
@@ -53,76 +54,21 @@ export default function EmployerBrandingHero() {
   ];
 
   return (
-    <section
-      className="relative w-full pt-32 sm:pt-40 lg:pt-44 pb-20 sm:pb-28 lg:pb-32 overflow-hidden bg-white"
+    <PageHero
+      variant="service"
+      align="center"
+      skyVariant="standard"
+      className="pb-20 sm:pb-28 lg:pb-32"
+      eyebrow={
+        <Eyebrow icon="node" spinning>
+          {badge}
+        </Eyebrow>
+      }
+      title={title}
+      subtitle={subtitle}
+      subtitleClassName="text-ink/85"
     >
-      {/* Fading Blueprint Grid matching Homepage & /about */}
-      <BlueprintGridOverlay />
-
       <div className="relative z-10 w-full flex flex-col items-center">
-        {/* Top Header Group */}
-        <div className="flex flex-col items-center text-center max-w-[1072px] px-4 sm:px-6">
-          {/* Solutions Tag with Anti-Clockwise Rotating Icon */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2.5 mb-4 select-none"
-          >
-            <motion.div
-              animate={{ rotate: -360 }}
-              transition={{
-                repeat: Infinity,
-                duration: 4,
-                ease: "linear",
-              }}
-              className="w-5 h-5 flex items-center justify-center shrink-0 origin-center"
-            >
-              <svg
-                className="w-5 h-5 text-[#575757]"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  d="M 3.958 0 C 2.485 0 1.291 1.194 1.291 2.667 C 1.291 3.415 1.602 4.09 2.1 4.575 L 0 8.249 L 1.159 8.908 L 3.261 5.23 C 3.484 5.29 3.715 5.333 3.958 5.333 C 5.43 5.333 6.624 4.139 6.624 2.667 C 6.624 1.194 5.43 0 3.958 0 Z M 3.958 4 C 3.221 4 2.624 3.403 2.624 2.667 C 2.624 1.93 3.221 1.333 3.958 1.333 C 4.694 1.333 5.291 1.93 5.291 2.667 C 5.291 3.403 4.694 4 3.958 4 Z"
-                  transform="translate(6.042 2.667)"
-                />
-                <path
-                  d="M 5.239 2 C 4.941 0.852 3.908 0 2.667 0 C 1.194 0 0 1.194 0 2.667 C 0 4.139 1.194 5.333 2.667 5.333 C 3.908 5.333 4.941 4.481 5.239 3.333 L 9.393 3.333 L 9.393 2 Z M 2.667 4 C 1.93 4 1.333 3.403 1.333 2.667 C 1.333 1.93 1.93 1.333 2.667 1.333 C 3.403 1.333 4 1.93 4 2.667 C 4 3.403 3.403 4 2.667 4 Z"
-                  transform="translate(2 12)"
-                />
-                <path
-                  d="M 3.958 3.575 C 3.715 3.575 3.484 3.618 3.261 3.679 L 1.159 0 L 0 0.66 L 2.1 4.333 C 1.602 4.818 1.291 5.492 1.291 6.242 C 1.291 7.714 2.485 8.908 3.958 8.908 C 5.43 8.908 6.624 7.714 6.624 6.242 C 6.624 4.769 5.43 3.575 3.958 3.575 Z M 3.958 7.575 C 3.221 7.575 2.624 6.978 2.624 6.242 C 2.624 5.505 3.221 4.908 3.958 4.908 C 4.694 4.908 5.291 5.505 5.291 6.242 C 5.291 6.978 4.694 7.575 3.958 7.575 Z"
-                  transform="translate(11.376 8.425)"
-                />
-              </svg>
-            </motion.div>
-            <span className="text-base sm:text-[18px] font-medium text-[#575757] tracking-tight">
-              {badge}
-            </span>
-          </motion.div>
-
-          {/* Headline: Inria Serif Italic 76px Brand Blue */}
-          <motion.h1
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", bounce: 0, delay: 0.4, duration: 1 }}
-            className="font-inria text-4xl sm:text-6xl md:text-7xl lg:text-[76px] font-bold italic tracking-[-0.03em] leading-[1.08em] text-[#2200FF]"
-          >
-            {title}
-          </motion.h1>
-
-          {/* Subtitle */}
-          <motion.p
-            initial={{ opacity: 0, y: 26 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ type: "spring", bounce: 0, delay: 0.6, duration: 1 }}
-            className="mt-4 sm:mt-5 text-base sm:text-[18px] text-[#0A0A0A]/85 max-w-2xl leading-[1.5em]"
-          >
-            {subtitle}
-          </motion.p>
-        </div>
-
         {/* Video & Phone Mockup Showcase Box */}
         <div
           ref={stageRef}
@@ -381,6 +327,6 @@ export default function EmployerBrandingHero() {
           </motion.div>
         </div>
       </div>
-    </section>
+    </PageHero>
   );
 }

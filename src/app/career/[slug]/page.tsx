@@ -10,6 +10,8 @@ import StructuredData from "@/components/seo/StructuredData";
 import { buildPageMetadata, getJobPostingJsonLd } from "@/lib/seo";
 import ArticleBody from "@/components/ui/ArticleBody";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
+import HeroBackground from "@/components/ui/HeroBackground";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export async function generateStaticParams() {
   const jobs = await getJobOpenings();
@@ -64,12 +66,13 @@ export default async function JobDetailPage({
         })}
       />
       {/* Top Banner / Sky Atmosphere */}
-      <section className="relative w-full pt-28 sm:pt-36 pb-12 sm:pb-16 bg-white border-b border-black/[0.06] overflow-hidden">
-        <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
+      <section className="relative w-full pt-28 sm:pt-36 pb-12 sm:pb-16 bg-surface border-b border-black/[0.06] overflow-hidden">
+        <HeroBackground skyVariant="compact" />
+        <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           {/* Back Navigation */}
           <Link
             href="/career#current-openings"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-500 hover:text-[#2E5EF0] transition-colors mb-6 group"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-ink-muted hover:text-brand transition-colors mb-6 group"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             <span>Back to All Openings</span>
@@ -78,10 +81,10 @@ export default async function JobDetailPage({
           {/* Job Header */}
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium bg-[#dbeafe] text-[#1e40af]">
+              <Eyebrow variant="pill" className="text-xs font-medium">
                 <Sparkles className="w-3 h-3" />
                 {job.category}
-              </span>
+              </Eyebrow>
               {job.badges.map((badge, idx) => (
                 <span
                   key={idx}
@@ -92,7 +95,7 @@ export default async function JobDetailPage({
               ))}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-tight text-[#040404]">
+            <h1 className="text-style-h1-compact">
               {job.title}
             </h1>
 

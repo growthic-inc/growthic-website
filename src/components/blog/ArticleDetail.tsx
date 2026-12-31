@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import ContactGridBackground from "@/components/contact/ContactGridBackground";
+import HeroBackground from "@/components/ui/HeroBackground";
 import CtaBanner from "@/components/CtaBanner";
 import ArticleBody from "@/components/ui/ArticleBody";
 import { BlogPost } from "@/lib/types";
@@ -66,8 +66,8 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
       <div
         className="relative w-full pt-32 sm:pt-40 pb-16 sm:pb-24 overflow-hidden bg-white"
       >
-        {/* Interactive Canvas Dot Grid & Compact Cobalt Sky matching Homepage */}
-        <ContactGridBackground skyVariant="compact" />
+        {/* Shared Interactive Dot-Matrix Grid & Compact Cobalt Sky */}
+        <HeroBackground interactive skyVariant="compact" />
 
         <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           {/* Breadcrumbs */}
@@ -98,7 +98,7 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", duration: 0.8, delay: 0.2 }}
-            className="text-3xl sm:text-5xl lg:text-[54px] font-medium tracking-[-0.04em] text-[#232323] leading-[1.18] max-w-4xl"
+            className="text-style-h1-compact max-w-4xl"
           >
             {post.title}
           </motion.h1>

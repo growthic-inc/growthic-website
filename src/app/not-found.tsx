@@ -1,6 +1,8 @@
 import React from "react";
-import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import HeroBackground from "@/components/ui/HeroBackground";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Button from "@/components/ui/Button";
 
 export const metadata = {
   title: "Page Not Found",
@@ -13,37 +15,33 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <div className="min-h-screen bg-white text-[#111111] flex flex-col items-center justify-center px-6 pt-24 pb-16 text-center">
-      <div className="max-w-md space-y-6">
-        <span className="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-[#1a46ef] bg-[#1a46ef]/10">
-          404 Error
-        </span>
+    <section className="relative min-h-screen bg-surface text-ink flex flex-col items-center justify-center px-6 pt-24 pb-16 text-center overflow-hidden">
+      <HeroBackground skyVariant="standard" />
 
-        <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-950 font-sans">
+      <div className="relative z-10 max-w-md space-y-6 flex flex-col items-center">
+        <Eyebrow variant="pill" className="uppercase tracking-wider font-semibold text-xs">
+          404 Error
+        </Eyebrow>
+
+        <h1 className="text-style-h1-compact">
           Lost in distribution?
         </h1>
 
-        <p className="text-base sm:text-lg text-neutral-600 leading-relaxed">
+        <p className="text-style-body-lg">
           The page you are looking for has moved, been archived, or does not exist. Let us get you back on track.
         </p>
 
-        <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 px-7 py-3.5 min-h-[48px] rounded-full bg-[#1a46ef] hover:bg-blue-600 text-white font-medium text-[15px] sm:text-base transition-all shadow-sm"
-          >
+        <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <Button href="/" variant="primary">
             <ArrowLeft className="w-4 h-4" />
             Back to Home
-          </Link>
+          </Button>
 
-          <Link
-            href="/services"
-            className="inline-flex items-center px-7 py-3.5 min-h-[48px] rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-medium text-[15px] sm:text-base transition-colors"
-          >
+          <Button href="/services" variant="secondary">
             Explore Services
-          </Link>
+          </Button>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

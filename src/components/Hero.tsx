@@ -9,6 +9,7 @@ import {
   useSpring,
   useMotionValue,
 } from "framer-motion";
+import HeroBackground from "@/components/ui/HeroBackground";
 
 // 6 showcase images for the 3D cylinder
 const orbitImages = [
@@ -167,19 +168,17 @@ export default function Hero() {
     <div ref={containerRef} className="relative w-full h-[155vh] sm:h-[170vh] select-none">
       {/* Sticky Pinned Viewport */}
       <div className="sticky top-0 w-full h-screen overflow-hidden flex flex-col items-center justify-center bg-white">
-        {/* Consistent Cobalt-to-White Sky Gradient Layer (matches globals.css --growthic-sky-standard) */}
-        <motion.div
-          style={{ opacity: bgOpacity }}
-          className="growthic-hero-sky h-full will-change-[opacity]"
-        />
-        {/* Atmospheric Dawn Sun Glow */}
-        <motion.div
-          style={{
+        {/* Consistent Atmospheric Sky, Glow, and Blueprint Grid via shared HeroBackground */}
+        <HeroBackground
+          skyVariant="standard"
+          fullHeightSky
+          skyStyle={{ opacity: bgOpacity }}
+          glowStyle={{
             opacity: dawnGlowOpacity,
             scale: dawnGlowScale,
             y: dawnGlowY,
           }}
-          className="growthic-dawn-glow"
+          gridStyle={{ opacity: gridOpacity }}
         />
 
         {/* Atmospheric Horizon Light Bloom */}
@@ -189,56 +188,6 @@ export default function Hero() {
           }}
           className="absolute bottom-10 left-1/2 -translate-x-1/2 w-[900px] sm:w-[1400px] h-[300px] rounded-full bg-gradient-to-t from-white/80 via-sky-100/30 to-transparent blur-2xl pointer-events-none z-0"
         />
-
-        {/* Blueprint Coordinate Grid Overlay with soft bottom fade */}
-        <motion.div
-          style={{
-            opacity: gridOpacity,
-            maskImage:
-              "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.3) 84%, rgba(0, 0, 0, 0) 100%)",
-            WebkitMaskImage:
-              "linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.85) 55%, rgba(0, 0, 0, 0.3) 84%, rgba(0, 0, 0, 0) 100%)",
-          }}
-          className="absolute inset-0 pointer-events-none z-0"
-        >
-          <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern
-                id="framer-grid-hero-unified"
-                width="60"
-                height="60"
-                patternUnits="userSpaceOnUse"
-              >
-                <line
-                  x1="0"
-                  y1="30"
-                  x2="60"
-                  y2="30"
-                  stroke="rgb(0, 100, 194)"
-                  strokeWidth="0.9"
-                  opacity="0.135"
-                />
-                <line
-                  x1="30"
-                  y1="0"
-                  x2="30"
-                  y2="60"
-                  stroke="rgb(0, 100, 194)"
-                  strokeWidth="0.9"
-                  opacity="0.135"
-                />
-                <circle
-                  cx="30"
-                  cy="30"
-                  r="1.6"
-                  fill="rgb(0, 100, 194)"
-                  opacity="0.28"
-                />
-              </pattern>
-            </defs>
-            <rect width="100%" height="100%" fill="url(#framer-grid-hero-unified)" />
-          </svg>
-        </motion.div>
 
         {/* Hero Headline: Centered on initial load, slowly fades away and drifts up with zero reflow */}
         <motion.div
@@ -252,12 +201,11 @@ export default function Hero() {
           className="absolute inset-0 flex flex-col items-center justify-center z-10 px-4 pt-16 pb-[22vh] sm:pt-20 sm:pb-[26vh] will-change-transform"
         >
           <div className="w-full max-w-4xl px-4 text-center">
-            <h1 className="text-[58px] sm:text-[84px] md:text-[98px] font-bold text-black tracking-[-0.03em] leading-[1.04] mb-0 font-sans">
+            <h1 className="text-style-display mb-4 sm:mb-5">
               Making
-            </h1>
-            <h1 className="text-[58px] sm:text-[84px] md:text-[98px] font-bold text-black tracking-[-0.03em] leading-[1.04] mb-4 sm:mb-5 font-sans">
+              <br />
               Brands{" "}
-              <span className="font-serif italic font-normal text-[#2200ff]">
+              <span className="text-hero-accent">
                 Grow
               </span>
             </h1>

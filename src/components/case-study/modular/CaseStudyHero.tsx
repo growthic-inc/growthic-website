@@ -4,24 +4,23 @@ import React from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, TrendingUp } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import HeroBackground from "@/components/ui/HeroBackground";
+import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
   const headline = cs.headline || cs.title;
 
   return (
-    <section className="relative pt-24 sm:pt-32 pb-14 overflow-hidden bg-white">
-      {/* Background Atmosphere matching Homepage */}
-      <div className="absolute top-0 inset-x-0 h-[620px] pointer-events-none -z-10">
-        <BlueprintGridOverlay skyVariant="compact" />
-      </div>
+    <section className="relative pt-24 sm:pt-32 pb-14 overflow-hidden bg-surface">
+      {/* Shared Atmospheric Sky & Blueprint Grid (z-0 inside bg-surface section, fixing B3) */}
+      <HeroBackground skyVariant="compact" />
 
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
+      <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Breadcrumb Navigation */}
         <div className="mb-8">
           <Link
             href="/our-work"
-            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-600 hover:text-[#2E5EF0] transition-colors group"
+            className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-neutral-600 hover:text-brand transition-colors group"
           >
             <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
             <span>Back to Our Work</span>
@@ -32,10 +31,10 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
           {/* Left Column: Narrative Headline & Metric */}
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="px-3.5 py-1 rounded-full text-xs font-semibold uppercase tracking-wider bg-[#2E5EF0]/10 text-[#2E5EF0] border border-[#2E5EF0]/20">
+              <Eyebrow variant="pill" className="uppercase tracking-wider font-semibold text-xs">
                 Our Work
-              </span>
-              <span className="px-3 py-1 rounded-full text-xs font-medium text-neutral-600 bg-white border border-neutral-200/80 shadow-xs">
+              </Eyebrow>
+              <span className="px-3 py-1 rounded-pill text-xs font-medium text-ink-muted bg-surface border border-border shadow-tok-sm">
                 {cs.category}
               </span>
               {cs.year && (
@@ -46,13 +45,13 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
             </div>
 
             {/* Headline */}
-            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-bold tracking-tight text-[#040404] leading-[1.08]">
+            <h1 className="text-style-h1-compact">
               {headline}
             </h1>
 
             {/* Subhead / Client Intro */}
             {cs.subtitle && (
-              <p className="text-base sm:text-lg text-neutral-600 font-normal leading-relaxed max-w-xl">
+              <p className="text-style-body-lg max-w-xl">
                 {cs.subtitle}
               </p>
             )}

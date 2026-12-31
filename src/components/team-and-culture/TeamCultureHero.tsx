@@ -2,7 +2,7 @@
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import BlueprintGridOverlay from "@/components/ui/BlueprintGridOverlay";
+import HeroBackground from "@/components/ui/HeroBackground";
 import type { GalleryImageItem } from "@/lib/wordpress";
 
 interface CollageCard {
@@ -133,17 +133,17 @@ const ROLE_CURSORS: RoleCursor[] = [
   {
     id: "writers",
     label: "Writers",
-    color: "#1A46EF",
-    leftPct: 28,
-    topPct: 57,
+    color: "#2E5EF0",
+    leftPct: 23,
+    topPct: 62,
     phase: 0.4,
   },
   {
     id: "designers",
     label: "Designers",
     color: "#2E5EF0",
-    leftPct: 70,
-    topPct: 56,
+    leftPct: 77,
+    topPct: 61,
     phase: 2.9,
   },
 ];
@@ -171,7 +171,7 @@ function CursorBadge({ cursor }: { cursor: RoleCursor }) {
         />
       </svg>
       <span
-        className="px-2.5 py-1 rounded-full text-[11px] font-medium tracking-wide text-white shadow-[0_6px_16px_rgba(26,70,239,0.26)]"
+        className="px-2.5 py-1 rounded-pill text-[11px] font-medium tracking-wide text-white shadow-brand"
         style={{ backgroundColor: cursor.color }}
       >
         {cursor.label}
@@ -309,29 +309,33 @@ export default function TeamCultureHero({
       ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
-      className="relative w-full min-h-[100svh] overflow-hidden bg-white"
+      className="relative w-full min-h-[100svh] overflow-hidden bg-surface"
     >
-      {/* Fading Light-Blue Blueprint Grid */}
-      <BlueprintGridOverlay />
+      {/* Shared Light-Blue Sky & Blueprint Grid */}
+      <HeroBackground skyVariant="standard" />
+
+      {/* Unified Hero Headline (single H1 across desktop & mobile viewports) */}
+      <div className="relative z-30 w-full max-w-[440px] md:max-w-[min(860px,56vw)] mx-auto px-5 pt-24 text-center md:px-4 md:pt-0 md:mx-0 md:absolute md:left-1/2 md:top-[41%] md:-translate-x-1/2 md:-translate-y-1/2 md:pointer-events-none">
+        <motion.h1
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="text-style-h1 text-balance"
+        >
+          We are an unconventional collective of writers, designers, and
+          strategists united by craft and{" "}
+          <span className="text-hero-accent">extreme ownership</span>
+        </motion.h1>
+
+        <div className="mt-4 flex md:hidden items-center justify-center gap-4">
+          {ROLE_CURSORS.map((cursor) => (
+            <CursorBadge key={cursor.id} cursor={cursor} />
+          ))}
+        </div>
+      </div>
 
       {/* Desktop & Tablet (md+): Interactive Spatial Canvas Collage filling the full first screen */}
       <div className="hidden md:block relative w-full h-[100svh] min-h-[680px]">
-        {/* Centered Hero Headline */}
-        <div className="absolute left-1/2 top-[41%] -translate-x-1/2 -translate-y-1/2 z-30 w-[min(740px,54vw)] px-4 text-center pointer-events-none">
-          <motion.h1
-            initial={{ opacity: 0, y: 18 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="font-geist font-medium text-[36px] lg:text-[46px] xl:text-[52px] leading-[1.14] tracking-[-0.02em] text-[#171717] text-balance"
-          >
-            We are an unconventional collective of writers, designers, and
-            strategists united by craft and{" "}
-            <span className="font-inria italic font-bold text-[#2E5EF0]">
-              extreme ownership
-            </span>
-          </motion.h1>
-        </div>
-
         {/* Scattered Crisp Photo Cards (No Blur, No Numbers, Elevated on Hover) */}
         {cards.map((card, idx) => {
           const isHovered = hoveredId === card.id;
@@ -394,30 +398,9 @@ export default function TeamCultureHero({
         ))}
       </div>
 
-      {/* Mobile (< md): Clean Responsive Headline + Crisp Floating Grid filling first screen */}
-      <div className="md:hidden relative z-10 min-h-[100svh] flex flex-col justify-center px-5 pt-24 pb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center max-w-[440px] mx-auto"
-        >
-          <h1 className="font-geist font-medium text-[31px] sm:text-[36px] leading-[1.16] tracking-[-0.02em] text-[#171717] text-balance">
-            We are an unconventional collective of writers, designers, and
-            strategists united by craft and{" "}
-            <span className="font-inria italic font-bold text-[#2E5EF0]">
-              extreme ownership
-            </span>
-          </h1>
-
-          <div className="mt-4 flex items-center justify-center gap-4">
-            {ROLE_CURSORS.map((cursor) => (
-              <CursorBadge key={cursor.id} cursor={cursor} />
-            ))}
-          </div>
-        </motion.div>
-
-        <div className="mt-8 grid grid-cols-2 gap-3.5 max-w-[440px] mx-auto">
+      {/* Mobile (< md): Clean Floating Grid below shared Headline */}
+      <div className="md:hidden relative z-10 px-5 pt-8 pb-10">
+        <div className="grid grid-cols-2 gap-3.5 max-w-[440px] mx-auto">
           {cards.slice(0, 6).map((card, i) => (
             <div
               key={card.id}

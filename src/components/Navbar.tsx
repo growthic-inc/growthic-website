@@ -270,7 +270,7 @@ export default function Navbar() {
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
                 className="absolute rounded-full border-2 border-[#2E5EF0] pointer-events-none"
               />
-              <span className="relative z-10 px-6 py-2.5 rounded-full bg-[#2E5EF0] group-hover:bg-[#1a46ef] text-white text-[15.5px] font-normal tracking-[-0.01em] transition-colors duration-200 shadow-[0_4px_14px_rgba(46,94,240,0.28)]">
+              <span className="relative z-10 px-6 py-2.5 rounded-full bg-brand group-hover:bg-brand-hover text-white text-[15.5px] font-normal tracking-[-0.01em] transition-colors duration-200 shadow-[0_4px_14px_rgba(46,94,240,0.28)]">
                 Let&apos;s Talk
               </span>
             </Link>
@@ -510,7 +510,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 rounded-full bg-[#2E5EF0] hover:bg-[#1a46ef] text-white text-[14.5px] font-medium flex items-center justify-center shadow-lg transition-colors"
+                className="w-full py-3 rounded-full bg-brand hover:bg-brand-hover text-white text-[14.5px] font-medium flex items-center justify-center shadow-lg transition-colors"
               >
                 Let&apos;s Talk
               </Link>
