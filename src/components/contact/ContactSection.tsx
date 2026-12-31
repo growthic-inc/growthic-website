@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { Star, CheckCircle2, Loader2 } from "lucide-react";
@@ -61,6 +61,8 @@ export default function ContactSection() {
   const [submitted, setSubmitted] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitHovered, setIsSubmitHovered] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const formLoadedAtRef = useRef<number>(0);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -69,15 +71,26 @@ export default function ContactSection() {
     message: "",
   });
 
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
     setLoading(true);
     try {
+      const elapsedMs = formLoadedAtRef.current
+        ? Date.now() - formLoadedAtRef.current
+        : 0;
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          _hp: honeypot,
+          _elapsed_ms: elapsedMs,
+        }),
       });
 
       const rawText = await res.text().catch(() => "");
@@ -346,6 +359,20 @@ export default function ContactSection() {
                       <strong className="text-[#232323] font-semibold">No pressure, no pitches.</strong>{" "}
                       Share where your business stands and we&apos;ll take it from there.
                     </p>
+
+                    {/* Honeypot field (hidden from assistive tech & keyboard focus) */}
+                    <div aria-hidden="true" className="sr-only">
+                      <label htmlFor="contact_notes_hp">Notes</label>
+                      <input
+                        id="contact_notes_hp"
+                        name="contact_notes_hp"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="new-password"
+                        value={honeypot}
+                        onChange={(e) => setHoneypot(e.target.value)}
+                      />
+                    </div>
 
                     {/* Name Field */}
                     <div className="flex flex-col gap-1.5">

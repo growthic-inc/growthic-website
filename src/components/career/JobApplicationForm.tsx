@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { CheckCircle2, Loader2, Send, UploadCloud, FileText, X } from "lucide-react";
 import { JobPosting } from "@/lib/types";
 
@@ -30,7 +30,13 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const formLoadedAtRef = useRef<number>(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    formLoadedAtRef.current = Date.now();
+  }, []);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFileError("");
@@ -93,6 +99,9 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
     setLoading(true);
 
     try {
+      const elapsedMs = formLoadedAtRef.current
+        ? Date.now() - formLoadedAtRef.current
+        : 0;
       const res = await fetch("/api/career/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -107,6 +116,8 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
           job_id: job.id,
           job_slug: job.id,
           job_title: job.title,
+          _hp: honeypot,
+          _elapsed_ms: elapsedMs,
         }),
       });
 
@@ -177,6 +188,20 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4.5">
+        {/* Honeypot field (hidden from assistive tech & keyboard focus) */}
+        <div aria-hidden="true" className="sr-only">
+          <label htmlFor="career_notes_hp">Additional Reference</label>
+          <input
+            id="career_notes_hp"
+            name="career_notes_hp"
+            type="text"
+            tabIndex={-1}
+            autoComplete="new-password"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+          />
+        </div>
+
         {/* Full Name */}
         <div>
           <label className="block text-xs font-medium text-neutral-800 mb-1.5">

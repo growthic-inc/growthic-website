@@ -9,9 +9,11 @@ if (!defined('ABSPATH')) {
 
 class Growthic_Headless_Infra {
 
-    const OPTION_FRONTEND_URL       = 'growthic_frontend_url';
-    const OPTION_SECRET_TOKEN       = 'growthic_revalidate_secret';
-    const OPTION_NOTIFICATION_EMAIL = 'growthic_notification_email';
+    const OPTION_FRONTEND_URL                = 'growthic_frontend_url';
+    const OPTION_SECRET_TOKEN                = 'growthic_revalidate_secret';
+    const OPTION_SUBMISSION_SECRET           = 'growthic_submission_secret';
+    const OPTION_REQUIRE_SIGNED_SUBMISSIONS  = 'growthic_require_signed_submissions';
+    const OPTION_NOTIFICATION_EMAIL          = 'growthic_notification_email';
 
     public function __construct() {
         add_action('rest_api_init', [$this, 'setup_cors'], 15);
@@ -29,6 +31,82 @@ class Growthic_Headless_Infra {
     public static function get_secret_token() {
         $token = get_option(self::OPTION_SECRET_TOKEN, '');
         return is_string($token) ? trim($token) : '';
+    }
+
+    public static function get_submission_secret() {
+        $token = get_option(self::OPTION_SUBMISSION_SECRET, '');
+        return is_string($token) ? trim($token) : '';
+    }
+
+    public static function require_signed_submissions() {
+        return (bool) get_option(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS, false);
+    }
+
+    public static function verify_submission_request($request) {
+        $configured = self::get_submission_secret();
+        if (empty($configured) || !method_exists($request, 'get_header')) {
+            return false;
+        }
+        $provided = trim((string) $request->get_header('x_growthic_submission_secret'));
+        if (empty($provided)) {
+            return false;
+        }
+        return hash_equals($configured, $provided);
+    }
+
+    /**
+     * Resolves visitor IP safely: trusts X-Growthic-Visitor-IP only when the
+     * Next.js server signature is verified; otherwise uses REMOTE_ADDR directly.
+     */
+    public static function get_submission_client_ip($request) {
+        if (self::verify_submission_request($request) && method_exists($request, 'get_header')) {
+            $forwarded = trim((string) $request->get_header('x_growthic_visitor_ip'));
+            if (!empty($forwarded) && filter_var($forwarded, FILTER_VALIDATE_IP)) {
+                return $forwarded;
+            }
+        }
+        $remote = sanitize_text_field($_SERVER['REMOTE_ADDR'] ?? '');
+        return filter_var($remote, FILTER_VALIDATE_IP) ? $remote : 'unknown';
+    }
+
+    /**
+     * Enforces optional signed submissions (when enabled in settings) and acts
+     * as the authoritative transient-backed per-IP rate limiter on WordPress.
+     */
+    public static function authorize_and_rate_limit($request, $bucket, $max_requests = 5, $window_seconds = 300) {
+        $is_signed = self::verify_submission_request($request);
+        if (self::require_signed_submissions() && !$is_signed) {
+            return new WP_Error(
+                'invalid_submission_signature',
+                __('Unauthorized form submission.', 'growthic'),
+                ['status' => 401]
+            );
+        }
+
+        $client_ip = self::get_submission_client_ip($request);
+        $key       = 'growthic_rl_' . md5($bucket . '|' . $client_ip);
+        $now       = time();
+        $cutoff    = $now - intval($window_seconds);
+
+        $timestamps = get_transient($key);
+        if (!is_array($timestamps)) {
+            $timestamps = [];
+        }
+        $recent = array_values(array_filter($timestamps, function ($ts) use ($cutoff) {
+            return is_int($ts) && $ts >= $cutoff;
+        }));
+
+        if (count($recent) >= intval($max_requests)) {
+            return new WP_Error(
+                'rate_limit_exceeded',
+                __('Too many submissions in a short time. Please wait a few minutes and try again.', 'growthic'),
+                ['status' => 429]
+            );
+        }
+
+        $recent[] = $now;
+        set_transient($key, $recent, intval($window_seconds));
+        return true;
     }
 
     public static function get_notification_email() {
@@ -62,7 +140,7 @@ class Growthic_Headless_Infra {
         wp_remote_post($endpoint, [
             'timeout'   => 5,
             'blocking'  => false,
-            'sslverify' => false,
+            'sslverify' => true,
             'headers'   => ['Content-Type' => 'application/json'],
             'body'      => json_encode($payload ?: ['action' => 'revalidated']),
         ]);
@@ -75,7 +153,7 @@ class Growthic_Headless_Infra {
             header('Access-Control-Allow-Origin: ' . esc_url_raw($frontend_url));
             header('Access-Control-Allow-Methods: GET, POST, OPTIONS, PUT, DELETE');
             header('Access-Control-Allow-Credentials: true');
-            header('Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce, X-Growthic-Secret');
+            header('Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce, X-Growthic-Secret, X-Growthic-Submission-Secret, X-Growthic-Visitor-IP');
             return $value;
         });
     }
@@ -250,6 +328,18 @@ class Growthic_Headless_Infra {
             'default'           => '',
         ]);
 
+        register_setting('growthic_headless_group', self::OPTION_SUBMISSION_SECRET, [
+            'type'              => 'string',
+            'sanitize_callback' => 'sanitize_text_field',
+            'default'           => '',
+        ]);
+
+        register_setting('growthic_headless_group', self::OPTION_REQUIRE_SIGNED_SUBMISSIONS, [
+            'type'              => 'boolean',
+            'sanitize_callback' => 'rest_sanitize_boolean',
+            'default'           => false,
+        ]);
+
         register_setting('growthic_headless_group', self::OPTION_NOTIFICATION_EMAIL, [
             'type'              => 'string',
             'sanitize_callback' => 'sanitize_email',
@@ -280,6 +370,23 @@ class Growthic_Headless_Infra {
                         <td>
                             <input name="<?php echo esc_attr(self::OPTION_SECRET_TOKEN); ?>" type="text" id="<?php echo esc_attr(self::OPTION_SECRET_TOKEN); ?>" value="<?php echo esc_attr(self::get_secret_token()); ?>" placeholder="<?php esc_attr_e('Paste generated secret matching WORDPRESS_PREVIEW_SECRET', 'growthic'); ?>" class="regular-text code" />
                             <p class="description"><?php _e('Required for draft previews and on-demand ISR revalidation. Must match <code>WORDPRESS_PREVIEW_SECRET</code> in Next.js.', 'growthic'); ?></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><label for="<?php echo esc_attr(self::OPTION_SUBMISSION_SECRET); ?>"><?php _e('Form Submission Signing Secret', 'growthic'); ?></label></th>
+                        <td>
+                            <input name="<?php echo esc_attr(self::OPTION_SUBMISSION_SECRET); ?>" type="password" autocomplete="new-password" id="<?php echo esc_attr(self::OPTION_SUBMISSION_SECRET); ?>" value="<?php echo esc_attr(self::get_submission_secret()); ?>" placeholder="<?php esc_attr_e('Separate secret matching WORDPRESS_SUBMISSION_SECRET', 'growthic'); ?>" class="regular-text code" />
+                            <p class="description"><?php _e('Authenticates form posts from Next.js via the <code>X-Growthic-Submission-Secret</code> header. Keep separate from the preview secret.', 'growthic'); ?></p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row"><?php _e('Require Signed Submissions', 'growthic'); ?></th>
+                        <td>
+                            <label for="<?php echo esc_attr(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS); ?>">
+                                <input name="<?php echo esc_attr(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS); ?>" type="checkbox" id="<?php echo esc_attr(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS); ?>" value="1" <?php checked(self::require_signed_submissions()); ?> />
+                                <?php _e('Reject unsigned direct POSTs to /contact and /apply', 'growthic'); ?>
+                            </label>
+                            <p class="description"><?php _e('Leave OFF until <code>WORDPRESS_SUBMISSION_SECRET</code> is deployed in Next.js, then turn ON.', 'growthic'); ?></p>
                         </td>
                     </tr>
                     <tr>

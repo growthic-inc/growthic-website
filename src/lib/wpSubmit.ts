@@ -1,6 +1,10 @@
 export type WpSubmitResult =
   | { ok: true; data: Record<string, unknown> }
-  | { ok: false; status: 502 | 503 | 504; message: string };
+  | {
+      ok: false;
+      status: 400 | 401 | 413 | 422 | 429 | 502 | 503 | 504;
+      message: string;
+    };
 
 /**
  * Resolves the configured WordPress base URL without trailing slash or /wp-json.
@@ -13,14 +17,18 @@ export function resolveWordPressBaseUrl(): string {
   return rawUrl.replace(/\/wp-json\/?$/, "").replace(/\/$/, "");
 }
 
+function getSubmissionSecret(): string {
+  return process.env.WORDPRESS_SUBMISSION_SECRET?.trim() || "";
+}
+
 /**
- * Sends a JSON submission to WordPress with a bounded timeout and uniform
- * 502/503/504 error classification (without embedding duplicate fallback emails).
+ * Sends a signed JSON submission to WordPress with a bounded timeout and
+ * uniform error classification (propagating safe validation/rate-limit statuses).
  */
 export async function postToWordPressEndpoint(
   endpointPath: string,
   payload: Record<string, unknown>,
-  options: { timeoutMs: number; entityLabel: string }
+  options: { timeoutMs: number; entityLabel: string; visitorIp?: string }
 ): Promise<WpSubmitResult> {
   const baseUrl = resolveWordPressBaseUrl();
   if (!baseUrl) {
@@ -34,12 +42,21 @@ export async function postToWordPressEndpoint(
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), options.timeoutMs);
 
+  const headers: Record<string, string> = {
+    "Content-Type": "application/json",
+  };
+  const secret = getSubmissionSecret();
+  if (secret) {
+    headers["X-Growthic-Submission-Secret"] = secret;
+    if (options.visitorIp) {
+      headers["X-Growthic-Visitor-IP"] = options.visitorIp;
+    }
+  }
+
   try {
     const wpRes = await fetch(`${baseUrl}${endpointPath}`, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
+      headers,
       body: JSON.stringify(payload),
       signal: controller.signal,
     });
@@ -57,6 +74,33 @@ export async function postToWordPressEndpoint(
     }
 
     console.error(`WordPress ${endpointPath} returned non-OK:`, wpRes.status);
+
+    if (wpRes.status === 429) {
+      return {
+        ok: false,
+        status: 429,
+        message: "Too many submissions in a short time. Please wait a few minutes and try again.",
+      };
+    }
+    if (wpRes.status === 413) {
+      return {
+        ok: false,
+        status: 413,
+        message: "Uploaded file exceeds the maximum allowed size.",
+      };
+    }
+    if (wpRes.status === 400 || wpRes.status === 422) {
+      const wpMessage =
+        typeof data.message === "string" && data.message.trim().length > 0 && data.message.length <= 240
+          ? data.message.trim()
+          : `Please check your ${options.entityLabel} details and try again.`;
+      return {
+        ok: false,
+        status: wpRes.status,
+        message: wpMessage,
+      };
+    }
+
     return {
       ok: false,
       status: 502,

@@ -156,25 +156,56 @@ class Growthic_Leads_CRM {
     }
 
     public function handle_contact($request) {
-        $params   = $request->get_json_params() ?: $request->get_params();
-        $name     = sanitize_text_field($params['name'] ?? '');
-        $email    = sanitize_email($params['email'] ?? '');
-        $phone    = sanitize_text_field($params['phone'] ?? '');
-        $company  = sanitize_text_field($params['company'] ?? '');
-        $service  = sanitize_text_field($params['service'] ?? $params['service_type'] ?? '');
-        $budget   = sanitize_text_field($params['budget'] ?? '');
-        $timeline = sanitize_text_field($params['timeline'] ?? $params['timeframe'] ?? '');
-        $message  = sanitize_textarea_field($params['message'] ?? '');
-
-        if (empty($email)) {
-            return new WP_Error('missing_email', __('Email is required.', 'growthic'), ['status' => 400]);
-        }
-        if (empty($name)) {
-            $name = 'Website Lead';
+        $gate = Growthic_Headless_Infra::authorize_and_rate_limit($request, 'contact', 5, 300);
+        if (is_wp_error($gate)) {
+            return $gate;
         }
 
-        $title   = $name . (!empty($company) ? ' (' . $company . ')' : '');
-        $post_id = wp_insert_post([
+        $params = $request->get_json_params() ?: $request->get_params();
+        if (!is_array($params)) {
+            return new WP_Error('invalid_payload', __('Invalid request payload.', 'growthic'), ['status' => 400]);
+        }
+
+        // Honest spam & timing checks (never fake success)
+        if (!empty($params['_hp'])) {
+            return new WP_Error('invalid_submission', __('We could not verify your submission. Please check your details and try again.', 'growthic'), ['status' => 400]);
+        }
+        if (isset($params['_elapsed_ms']) && intval($params['_elapsed_ms']) < 2000) {
+            return new WP_Error('too_fast', __('Please take a moment to review your details before submitting.', 'growthic'), ['status' => 400]);
+        }
+
+        $name     = sanitize_text_field((string) ($params['name'] ?? ''));
+        $email    = sanitize_email((string) ($params['email'] ?? ''));
+        $phone    = sanitize_text_field((string) ($params['phone'] ?? ''));
+        $company  = sanitize_text_field((string) ($params['company'] ?? ''));
+        $service  = sanitize_text_field((string) ($params['service'] ?? ''));
+        $budget   = sanitize_text_field((string) ($params['budget'] ?? ''));
+        $timeline = sanitize_text_field((string) ($params['timeline'] ?? ''));
+        $message  = sanitize_textarea_field((string) ($params['message'] ?? ''));
+
+        if (empty($name) || empty($email) || !is_email($email)) {
+            return new WP_Error('invalid_contact', __('Please enter your name and a valid email address.', 'growthic'), ['status' => 400]);
+        }
+
+        $bounds = [
+            'name'     => [strlen($name), 120],
+            'email'    => [strlen($email), 254],
+            'phone'    => [strlen($phone), 40],
+            'company'  => [strlen($company), 160],
+            'service'  => [strlen($service), 120],
+            'budget'   => [strlen($budget), 80],
+            'timeline' => [strlen($timeline), 80],
+            'message'  => [strlen($message), 4000],
+        ];
+        foreach ($bounds as $field => $pair) {
+            if ($pair[0] > $pair[1]) {
+                return new WP_Error('field_too_long', sprintf(__('Field %s exceeds maximum length.', 'growthic'), $field), ['status' => 400]);
+            }
+        }
+
+        $client_ip = Growthic_Headless_Infra::get_submission_client_ip($request);
+        $title     = $name . (!empty($company) ? ' (' . $company . ')' : '');
+        $post_id   = wp_insert_post([
             'post_title'   => $title,
             'post_content' => $message,
             'post_type'    => 'inquiries',
@@ -194,14 +225,7 @@ class Growthic_Leads_CRM {
         update_post_meta($post_id, '_growthic_inquiry_timeline', $timeline);
         update_post_meta($post_id, '_growthic_inquiry_message', $message);
         update_post_meta($post_id, '_growthic_inquiry_status', 'New');
-        update_post_meta($post_id, '_growthic_inquiry_ip', sanitize_text_field($_SERVER['REMOTE_ADDR'] ?? ''));
-
-        $reserved = ['name', 'email', 'phone', 'company', 'service', 'service_type', 'budget', 'timeline', 'timeframe', 'message'];
-        foreach ($params as $k => $v) {
-            if (!in_array($k, $reserved, true) && is_scalar($v)) {
-                update_post_meta($post_id, '_growthic_inquiry_custom_' . sanitize_key($k), sanitize_text_field($v));
-            }
-        }
+        update_post_meta($post_id, '_growthic_inquiry_ip', sanitize_text_field($client_ip));
 
         $notification_email = Growthic_Headless_Infra::get_notification_email();
         $subject            = 'New Website Lead: ' . $name . (!empty($company) ? ' (' . $company . ')' : '');

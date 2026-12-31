@@ -1,12 +1,24 @@
 import { NextRequest, NextResponse } from "next/server";
 import { postToWordPressEndpoint } from "@/lib/wpSubmit";
+import {
+  extractVisitorIp,
+  validateAndNormalizeContactPayload,
+  validateSpamSignals,
+} from "@/lib/formSecurity";
 
 const CONTACT_TIMEOUT_MS = 10_000;
 
 export async function POST(req: NextRequest) {
   let body: Record<string, unknown>;
   try {
-    body = await req.json();
+    const parsed = await req.json();
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return NextResponse.json(
+        { success: false, message: "Invalid request payload." },
+        { status: 400 }
+      );
+    }
+    body = parsed as Record<string, unknown>;
   } catch {
     return NextResponse.json(
       { success: false, message: "Invalid request payload." },
@@ -14,24 +26,18 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  const {
-    name,
-    email,
-    phone,
-    company,
-    service,
-    budget,
-    timeline,
-    message,
-    ...customFields
-  } = body as Record<string, unknown>;
-
-  const emailStr = typeof email === "string" ? email.trim() : "";
-  const nameStr = typeof name === "string" ? name.trim() : "";
-
-  if (!nameStr || !emailStr || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailStr)) {
+  const spamCheck = validateSpamSignals(body);
+  if (!spamCheck.ok) {
     return NextResponse.json(
-      { success: false, message: "Please enter your name and a valid email address." },
+      { success: false, message: spamCheck.message },
+      { status: 400 }
+    );
+  }
+
+  const validated = validateAndNormalizeContactPayload(body);
+  if (!validated.ok) {
+    return NextResponse.json(
+      { success: false, message: validated.message },
       { status: 400 }
     );
   }
@@ -39,17 +45,14 @@ export async function POST(req: NextRequest) {
   const result = await postToWordPressEndpoint(
     "/wp-json/growthic/v1/contact",
     {
-      name: nameStr,
-      email: emailStr,
-      phone,
-      company,
-      service,
-      budget,
-      timeline,
-      message,
-      ...customFields,
+      ...validated.payload,
+      _elapsed_ms: body._elapsed_ms,
     },
-    { timeoutMs: CONTACT_TIMEOUT_MS, entityLabel: "inquiry" }
+    {
+      timeoutMs: CONTACT_TIMEOUT_MS,
+      entityLabel: "inquiry",
+      visitorIp: extractVisitorIp(req.headers),
+    }
   );
 
   if (!result.ok) {
