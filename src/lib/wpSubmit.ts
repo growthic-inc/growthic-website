@@ -44,7 +44,7 @@ export async function postToWordPressEndpoint(
       signal: controller.signal,
     });
 
-    const rawText = await wpRes.text().catch(() => "");
+    const rawText = await wpRes.text();
     let data: Record<string, unknown> = {};
     try {
       data = rawText ? JSON.parse(rawText) : {};
@@ -64,15 +64,16 @@ export async function postToWordPressEndpoint(
     };
   } catch (err) {
     const isTimeout =
-      err instanceof Error &&
-      (err.name === "AbortError" || err.name === "TimeoutError");
+      controller.signal.aborted ||
+      (err instanceof Error &&
+        (err.name === "AbortError" || err.name === "TimeoutError"));
 
     if (isTimeout) {
       console.error(`WordPress ${endpointPath} timed out after ${options.timeoutMs}ms`);
       return {
         ok: false,
         status: 504,
-        message: `Your ${options.entityLabel} could not be confirmed because the server timed out. WordPress may already have saved it, so please avoid resending immediately and follow up directly if needed.`,
+        message: `Your ${options.entityLabel} could not be confirmed because the server timed out. We may already have received it, so please avoid resending immediately and follow up directly if needed.`,
       };
     }
 
