@@ -1,6 +1,7 @@
 import { cookies, draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextRequest, NextResponse } from "next/server";
+import { verifyPreviewSecret } from "@/lib/previewSecret";
 
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
@@ -9,13 +10,11 @@ export async function GET(request: NextRequest) {
   const id = searchParams.get("id");
   const type = searchParams.get("type") || "post";
 
-  const configuredSecret =
-    process.env.WORDPRESS_PREVIEW_SECRET || "growthic_secure_reval_token_2026";
-
-  if (secret !== configuredSecret) {
+  const auth = verifyPreviewSecret(secret);
+  if (!auth.ok) {
     return NextResponse.json(
-      { message: "Invalid preview secret token" },
-      { status: 401 }
+      { message: auth.message },
+      { status: auth.status }
     );
   }
 

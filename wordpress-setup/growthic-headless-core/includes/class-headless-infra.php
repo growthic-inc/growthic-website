@@ -27,7 +27,8 @@ class Growthic_Headless_Infra {
     }
 
     public static function get_secret_token() {
-        return get_option(self::OPTION_SECRET_TOKEN, 'growthic_secure_reval_token_2026');
+        $token = get_option(self::OPTION_SECRET_TOKEN, '');
+        return is_string($token) ? trim($token) : '';
     }
 
     public static function get_notification_email() {
@@ -87,7 +88,7 @@ class Growthic_Headless_Infra {
         $frontend_url = self::get_frontend_url();
         $secret_token = self::get_secret_token();
 
-        if (empty($frontend_url)) {
+        if (empty($frontend_url) || empty($secret_token)) {
             return $link;
         }
 
@@ -246,7 +247,7 @@ class Growthic_Headless_Infra {
         register_setting('growthic_headless_group', self::OPTION_SECRET_TOKEN, [
             'type'              => 'string',
             'sanitize_callback' => 'sanitize_text_field',
-            'default'           => 'growthic_secure_reval_token_2026',
+            'default'           => '',
         ]);
 
         register_setting('growthic_headless_group', self::OPTION_NOTIFICATION_EMAIL, [
@@ -277,8 +278,8 @@ class Growthic_Headless_Infra {
                     <tr>
                         <th scope="row"><label for="<?php echo esc_attr(self::OPTION_SECRET_TOKEN); ?>"><?php _e('Revalidation Secret Key', 'growthic'); ?></label></th>
                         <td>
-                            <input name="<?php echo esc_attr(self::OPTION_SECRET_TOKEN); ?>" type="text" id="<?php echo esc_attr(self::OPTION_SECRET_TOKEN); ?>" value="<?php echo esc_attr(self::get_secret_token()); ?>" class="regular-text code" />
-                            <p class="description"><?php _e('Must match <code>WORDPRESS_PREVIEW_SECRET</code> in your Next.js <code>.env.local</code>.', 'growthic'); ?></p>
+                            <input name="<?php echo esc_attr(self::OPTION_SECRET_TOKEN); ?>" type="text" id="<?php echo esc_attr(self::OPTION_SECRET_TOKEN); ?>" value="<?php echo esc_attr(self::get_secret_token()); ?>" placeholder="<?php esc_attr_e('Paste generated secret matching WORDPRESS_PREVIEW_SECRET', 'growthic'); ?>" class="regular-text code" />
+                            <p class="description"><?php _e('Required for draft previews and on-demand ISR revalidation. Must match <code>WORDPRESS_PREVIEW_SECRET</code> in Next.js.', 'growthic'); ?></p>
                         </td>
                     </tr>
                     <tr>

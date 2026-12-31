@@ -10,7 +10,7 @@ import { digitalPresenceData } from "@/lib/services/digitalPresenceData";
 import { employerBrandingData } from "@/lib/services/employerBrandingData";
 
 export const metadata: Metadata = buildPageMetadata({
-  title: "Services | Growthic - Brand, Content & Demand Architecture",
+  title: "Services - Brand, Content & Demand Architecture",
   description:
     "Explore Growthic's specialized capabilities across authority building, digital presence, content engines, demand acceleration, and employer branding.",
   path: "/services",

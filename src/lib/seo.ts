@@ -14,18 +14,57 @@ export const CMS_URL = (
   .replace(/\/$/, "");
 
 /**
- * Recursively replaces WordPress backend URLs with public frontend domain URLs
- * preventing domain poisoning in canonical tags, OpenGraph, and JSON-LD schema.
+ * Recursively replaces WordPress backend page/entity URLs with public frontend domain URLs
+ * while leaving WordPress media asset URLs (/wp-content/) intact on CMS_URL.
  */
+function rewriteCmsString(value: string): string {
+  if (!CMS_URL || !value.includes(CMS_URL)) return value;
+  const escaped = CMS_URL.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const pattern = new RegExp(`${escaped}(?!\\/wp-content\\/)`, "g");
+  return value.replace(pattern, FRONTEND_URL);
+}
+
 export function sanitizeHeadlessUrls<T>(data: T): T {
   if (!data) return data;
-  try {
-    const rawString = JSON.stringify(data);
-    const sanitized = rawString.replaceAll(CMS_URL, FRONTEND_URL);
-    return JSON.parse(sanitized);
-  } catch {
-    return data;
+  if (typeof data === "string") {
+    return rewriteCmsString(data) as unknown as T;
   }
+  if (Array.isArray(data)) {
+    return data.map((item) => sanitizeHeadlessUrls(item)) as unknown as T;
+  }
+  if (typeof data === "object") {
+    const out: Record<string, unknown> = {};
+    for (const [k, v] of Object.entries(data as Record<string, unknown>)) {
+      out[k] = sanitizeHeadlessUrls(v);
+    }
+    return out as T;
+  }
+  return data;
+}
+
+/**
+ * Normalizes page titles so Next.js root layout's "%s | Growthic" template never
+ * appends "| Growthic" twice when a Yoast SEO title or explicit title already contains it.
+ */
+export function resolveSeoTitle(rawTitle: string): {
+  metadataTitle: Metadata["title"];
+  fullTitle: string;
+} {
+  let cleaned = (rawTitle || "Growthic").replace(/\s+/g, " ").trim();
+  // Deduplicate repeated trailing brand segments such as "| Growthic | Growthic"
+  cleaned = cleaned.replace(/(\s*[|\-–]\s*Growthic){2,}$/i, " | Growthic");
+
+  if (/\bgrowthic\b/i.test(cleaned)) {
+    return {
+      metadataTitle: { absolute: cleaned },
+      fullTitle: cleaned,
+    };
+  }
+
+  return {
+    metadataTitle: cleaned,
+    fullTitle: `${cleaned} | Growthic`,
+  };
 }
 
 interface FallbackMetadataOptions {
@@ -54,7 +93,8 @@ export function mapYoastToMetadata(
   }
 
   const clean = sanitizeHeadlessUrls(yoast);
-  const title = clean.title || clean.og_title || fallback.title;
+  const rawTitle = clean.title || clean.og_title || fallback.title;
+  const { metadataTitle, fullTitle } = resolveSeoTitle(rawTitle);
   const description = clean.description || clean.og_description || fallback.description;
 
   const isNoindex =
@@ -71,7 +111,7 @@ export function mapYoastToMetadata(
         url: img.url,
         width: img.width || 1200,
         height: img.height || 630,
-        alt: title,
+        alt: fullTitle,
       }))
     : fallback.image
     ? [
@@ -79,13 +119,13 @@ export function mapYoastToMetadata(
           url: fallback.image,
           width: 1200,
           height: 630,
-          alt: title,
+          alt: fullTitle,
         },
       ]
     : [];
 
   return {
-    title,
+    title: metadataTitle,
     description,
     alternates: {
       canonical: clean.canonical || canonicalUrl,
@@ -102,7 +142,7 @@ export function mapYoastToMetadata(
       },
     },
     openGraph: {
-      title: clean.og_title || title,
+      title: resolveSeoTitle(clean.og_title || rawTitle).fullTitle,
       description: clean.og_description || description,
       url: clean.og_url || canonicalUrl,
       siteName: clean.og_site_name || "Growthic",
@@ -113,7 +153,7 @@ export function mapYoastToMetadata(
     },
     twitter: {
       card: (clean.twitter_card as any) || "summary_large_image",
-      title: clean.twitter_title || clean.og_title || title,
+      title: resolveSeoTitle(clean.twitter_title || clean.og_title || rawTitle).fullTitle,
       description: clean.twitter_description || clean.og_description || description,
       images: clean.twitter_image
         ? [clean.twitter_image]
@@ -130,19 +170,20 @@ export function mapYoastToMetadata(
  */
 export function buildPageMetadata(options: FallbackMetadataOptions): Metadata {
   const canonicalUrl = `${FRONTEND_URL}${options.path.startsWith("/") ? options.path : `/${options.path}`}`;
+  const { metadataTitle, fullTitle } = resolveSeoTitle(options.title);
   const images = options.image
     ? [
         {
           url: options.image,
           width: 1200,
           height: 630,
-          alt: options.title,
+          alt: fullTitle,
         },
       ]
     : [];
 
   return {
-    title: options.title,
+    title: metadataTitle,
     description: options.description,
     alternates: {
       canonical: canonicalUrl,
@@ -157,7 +198,7 @@ export function buildPageMetadata(options: FallbackMetadataOptions): Metadata {
       },
     },
     openGraph: {
-      title: options.title,
+      title: fullTitle,
       description: options.description,
       url: canonicalUrl,
       siteName: "Growthic",
@@ -168,7 +209,7 @@ export function buildPageMetadata(options: FallbackMetadataOptions): Metadata {
     },
     twitter: {
       card: "summary_large_image",
-      title: options.title,
+      title: fullTitle,
       description: options.description,
       images: images.length > 0 ? [images[0].url] : undefined,
     },

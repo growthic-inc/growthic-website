@@ -14,26 +14,26 @@ const CONTACT_LOGO_SIZE: Record<ClientLogoShape, string> = {
   square: "h-6",
 };
 
-// Real Growthic client avatars from thegrowthic.com
+// Real Growthic client avatars localized from thegrowthic.com
 const clientAvatars = [
   {
-    src: "https://thegrowthic.com/wp-content/uploads/2025/08/1707986744417-120x120.jpeg",
+    src: "/images/testimonials/devang-jain.jpeg",
     alt: "Devang Jain, Favcy VB",
   },
   {
-    src: "https://thegrowthic.com/wp-content/uploads/2025/08/1679307473931-120x120.jpeg",
+    src: "/images/testimonials/sovit-manjani.jpeg",
     alt: "Sovit Manjani, YUBHA",
   },
   {
-    src: "https://thegrowthic.com/wp-content/uploads/2025/07/Robert-Brown-Testimonial-Growthic.jpeg",
+    src: "/images/testimonials/robert-brown.jpeg",
     alt: "Robert Brown, BlueBox Finance UK",
   },
   {
-    src: "https://thegrowthic.com/wp-content/uploads/2025/07/Anupam-Roongta-SEBI-Registered-Research-Analyst-120x120.png",
+    src: "/images/testimonials/anupam-roongta.png",
     alt: "Anupam Roongta, Ex PhonePe",
   },
   {
-    src: "https://thegrowthic.com/wp-content/uploads/2025/07/Gauhar-Testimonial-Growthic.webp",
+    src: "/images/testimonials/gauhar-junnarkar.webp",
     alt: "Gauhar Junnarkar, Microsoft",
   },
 ];
@@ -58,6 +58,7 @@ const springVariants = {
 export default function ContactSection() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitHovered, setIsSubmitHovered] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
@@ -69,18 +70,39 @@ export default function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
     setLoading(true);
     try {
-      await fetch("/api/contact", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(formData),
       });
+
+      const rawText = await res.text().catch(() => "");
+      let data: { success?: boolean; message?: string } = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
+      }
+
+      if (!res.ok || data.success === false) {
+        setSubmitError(
+          data.message ||
+            `We could not send your message right now (HTTP ${res.status}). Your details are saved below so you can retry.`
+        );
+        return;
+      }
+
+      setSubmitted(true);
     } catch (err) {
       console.warn("Contact form submit notice:", err);
+      setSubmitError(
+        "Unable to connect right now. Your details are saved below so you can try again or email us directly."
+      );
     } finally {
       setLoading(false);
-      setSubmitted(true);
     }
   };
 
@@ -399,6 +421,25 @@ export default function ContactSection() {
                         className="w-full px-4 py-3.5 rounded-[12px] bg-[#1b1b1b]/[0.04] text-[#232323] placeholder:text-[#1b1b1b]/40 text-[14px] font-medium tracking-[-0.04em] border border-transparent focus:border-[#232323] focus:bg-white focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)] resize-none"
                       />
                     </div>
+
+                    {submitError && (
+                      <div
+                        role="alert"
+                        className="rounded-[12px] border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-700 leading-relaxed"
+                      >
+                        <p>{submitError}</p>
+                        <p className="mt-1 font-medium">
+                          Or reach us directly at{" "}
+                          <a
+                            href="mailto:contact@thegrowthic.com"
+                            className="underline hover:text-red-900"
+                          >
+                            contact@thegrowthic.com
+                          </a>
+                          .
+                        </p>
+                      </div>
+                    )}
 
                     {/* Agreement & Submit Row */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">

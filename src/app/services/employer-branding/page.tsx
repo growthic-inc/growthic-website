@@ -11,7 +11,7 @@ import {
 const ROUTE_DEFAULTS = {
   slug: "employer-branding",
   name: employerBrandingData.title,
-  defaultTitle: "Employer Branding | Growthic Services",
+  defaultTitle: "Employer Branding | Services",
   defaultDescription:
     "We make your company a place top talent actively wants to join, using the same personal branding, video, and PR playbook that builds customer trust, pointed instead at the people you're hiring.",
   deliverables: employerBrandingData.deliverables.cards,

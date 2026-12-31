@@ -8,6 +8,7 @@ import { getBlogPostJsonLd, mapYoastToMetadata } from "@/lib/seo";
 import YoastSchema from "@/components/seo/YoastSchema";
 import StructuredData from "@/components/seo/StructuredData";
 import DraftPreviewBanner from "@/components/seo/DraftPreviewBanner";
+import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 
 export async function generateStaticParams() {
   const posts = await getBlogPosts();
@@ -33,12 +34,12 @@ export async function generateMetadata({
 
   if (!post) {
     return {
-      title: "Article Not Found | Growthic",
+      title: "Article Not Found",
     };
   }
 
   return mapYoastToMetadata(post.yoast, {
-    title: `${post.title} | Growthic`,
+    title: post.title,
     description: post.excerpt,
     path: `/blogs/${resolvedParams.slug}`,
     image: post.coverImage,
@@ -61,6 +62,11 @@ export default async function BlogPostPage({
     notFound();
   }
 
+  const sanitizedPost = {
+    ...post,
+    content: sanitizeRichHtml(post.content),
+  };
+
   return (
     <>
       {post.yoast?.schema ? (
@@ -78,7 +84,7 @@ export default async function BlogPostPage({
           })}
         />
       )}
-      <ArticleDetail post={post} />
+      <ArticleDetail post={sanitizedPost} />
       {isDraft && <DraftPreviewBanner redirectPath={`/blogs/${resolvedParams.slug}`} />}
     </>
   );

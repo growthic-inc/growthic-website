@@ -11,7 +11,7 @@ import {
 const ROUTE_DEFAULTS = {
   slug: "content-engine",
   name: contentEngineData.title,
-  defaultTitle: "Content Engine | Growthic Services",
+  defaultTitle: "Content Engine | Services",
   defaultDescription:
     "We turn scattered, one-off content into a system, a mix of organic social, produced video, and authentic in-house UGC that keeps working long after it's published.",
   deliverables: contentEngineData.deliverables.cards,

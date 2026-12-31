@@ -1,12 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import ContactGridBackground from "@/components/contact/ContactGridBackground";
 import CtaBanner from "@/components/CtaBanner";
+import ArticleBody from "@/components/ui/ArticleBody";
 import { BlogPost } from "@/lib/types";
 import { recentPosts } from "@/lib/blogData";
 
@@ -53,87 +54,6 @@ function SocialIcon({ type }: { type: "x" | "linkedin" | "instagram" | "dribbble
         </svg>
       );
   }
-}
-
-// Render formatted content blocks (supporting headings, blockquotes, and paragraphs)
-function FormattedArticleContent({ content }: { content: string }) {
-  const blocks = content.split("\n\n");
-
-  return (
-    <div className="flex flex-col">
-      {blocks.map((block, idx) => {
-        const trimmed = block.trim();
-        if (!trimmed) return null;
-
-        // Level 2 Heading
-        if (trimmed.startsWith("## ")) {
-          return (
-            <h2
-              key={idx}
-              className="text-2xl sm:text-[28px] font-semibold text-[#232323] tracking-[-0.03em] mt-10 mb-4 leading-tight"
-            >
-              {trimmed.replace(/^##\s+/, "")}
-            </h2>
-          );
-        }
-
-        // Level 3 Heading
-        if (trimmed.startsWith("### ")) {
-          return (
-            <h3
-              key={idx}
-              className="text-xl sm:text-[22px] font-semibold text-[#232323] tracking-[-0.02em] mt-8 mb-3 leading-snug"
-            >
-              {trimmed.replace(/^###\s+/, "")}
-            </h3>
-          );
-        }
-
-        // Blockquote
-        if (trimmed.startsWith("> ")) {
-          const quoteLines = trimmed.split("\n");
-          const quoteText = quoteLines[0].replace(/^>\s+/, "").replace(/^["“]|["”]$/g, "");
-          const authorLine = quoteLines[1]?.replace(/^>\s+/, "");
-
-          return (
-            <blockquote
-              key={idx}
-              className="my-8 rounded-2xl bg-neutral-50/80 border border-neutral-200/80 p-6 sm:p-8 italic text-[17px] sm:text-[18px] text-[#232323] leading-relaxed shadow-sm"
-            >
-              <p>&ldquo;{quoteText}&rdquo;</p>
-              {authorLine && (
-                <footer className="mt-4 not-italic font-semibold text-sm text-[#1b1b1b]/80">
-                  {authorLine}
-                </footer>
-              )}
-            </blockquote>
-          );
-        }
-
-        // Italic dialogue / quote paragraph
-        if (trimmed.startsWith('"') || trimmed.startsWith('“')) {
-          return (
-            <p
-              key={idx}
-              className="text-[17px] sm:text-[18px] text-[#1b1b1b]/90 leading-[1.75] font-normal tracking-[-0.01em] mb-6 italic pl-4 border-l-2 border-[#0099FF]/40"
-            >
-              {trimmed}
-            </p>
-          );
-        }
-
-        // Regular paragraph
-        return (
-          <p
-            key={idx}
-            className="text-[17px] sm:text-[18px] text-[#1b1b1b]/80 leading-[1.75] font-normal tracking-[-0.01em] mb-6"
-          >
-            {trimmed}
-          </p>
-        );
-      })}
-    </div>
-  );
 }
 
 export default function ArticleDetail({ post }: ArticleDetailProps) {
@@ -216,8 +136,8 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
       {/* ================= 2. ARTICLE READING BODY ================= */}
       <section className="relative w-full bg-white">
         <div className="max-w-[760px] mx-auto px-6 pt-12 pb-20">
-          {/* Main Prose Content */}
-          <FormattedArticleContent content={post.content} />
+          {/* Main Prose Content (server-sanitized HTML via ArticleBody) */}
+          <ArticleBody html={post.content} variant="article" />
 
           {/* Follow Me Card (Matching Reference Design) */}
           <div className="mt-14 p-6 sm:p-7 rounded-[20px] bg-neutral-50/70 border border-neutral-200/80 max-w-sm">

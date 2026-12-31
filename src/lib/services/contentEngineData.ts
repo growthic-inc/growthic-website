@@ -86,14 +86,13 @@ export const contentEngineData: ContentEngineData = {
   subtitle:
     "We turn scattered content into a system that consistently grows and converts.",
   tickerVideos: [
-    "https://framerusercontent.com/assets/eeEUZGSEm2IWTc9JyQRuK6Opn1Q.mp4",
-    "https://framerusercontent.com/assets/CW2rXTpckdmXlYF2VgrsIJixf4.mp4",
-    "https://framerusercontent.com/assets/DgSg0dTQwvnRWWnLsMn4lMb72LM.mp4",
-    "https://framerusercontent.com/assets/mFFsbdk22eeUnUm1gwInFnj2HA.mp4",
+    "/videos/services/content-engine-showcase.mp4",
+    "/videos/services/content-engine-reel-2.mp4",
+    "/videos/services/content-engine-reel-3.mp4",
+    "/videos/services/content-engine-reel-4.mp4",
   ],
-  mockupVideo:
-    "https://framerusercontent.com/assets/eeEUZGSEm2IWTc9JyQRuK6Opn1Q.mp4",
-  mockupPoster: "/images/services/content-engine/hero-showcase.jpg",
+  mockupVideo: "/videos/services/content-engine-showcase.mp4",
+  mockupPoster: "/videos/services/content-engine-showcase-poster.jpg",
   hookHeading: "For teams that are posting consistently but seeing nothing compound.",
   hookParagraph1:
     "We turn scattered, one-off content into a system, a mix of organic social, produced video, and authentic in-house",

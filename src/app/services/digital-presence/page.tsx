@@ -11,7 +11,7 @@ import {
 const ROUTE_DEFAULTS = {
   slug: "digital-presence",
   name: digitalPresenceData.title,
-  defaultTitle: "Digital Presence | Growthic Services",
+  defaultTitle: "Digital Presence | Services",
   defaultDescription:
     "We build a digital home that converts a stranger's first impression into trust within seconds, fast, credible, and built to rank. This is the foundation every other solution sends its traffic back to.",
   deliverables: digitalPresenceData.deliverables.cards,

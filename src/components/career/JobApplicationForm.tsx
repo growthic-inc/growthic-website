@@ -8,6 +8,9 @@ interface JobApplicationFormProps {
   job: JobPosting;
 }
 
+const MAX_CV_BYTES = 3 * 1024 * 1024; // 3 MB raw limit (stays under Vercel's ~4.5 MB request body cap after base64)
+const FALLBACK_EMAIL = "contact@thegrowthic.com";
+
 export default function JobApplicationForm({ job }: JobApplicationFormProps) {
   const [formData, setFormData] = useState({
     name: "",
@@ -24,24 +27,29 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
   } | null>(null);
 
   const [fileError, setFileError] = useState("");
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFileError("");
+    setSubmitError(null);
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
       const validExtensions = [".pdf", ".doc", ".docx"];
-      const fileExt = file.name.substring(file.name.lastIndexOf(".")).toLowerCase();
+      const dotIdx = file.name.lastIndexOf(".");
+      const fileExt = dotIdx >= 0 ? file.name.slice(dotIdx).toLowerCase() : "";
 
       if (!validExtensions.includes(fileExt)) {
-        setFileError("Invalid file format. Please upload .pdf, .doc, or .docx");
+        setFileError("Invalid file format. Please upload .pdf, .doc, or .docx.");
+        if (fileInputRef.current) fileInputRef.current.value = "";
         return;
       }
 
-      if (file.size > 10 * 1024 * 1024) {
-        setFileError("File size exceeds 10MB limit.");
+      if (file.size > MAX_CV_BYTES) {
+        setFileError("File size exceeds the 3 MB limit. Please upload a smaller file.");
+        if (fileInputRef.current) fileInputRef.current.value = "";
         return;
       }
 
@@ -62,6 +70,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
 
   const handleRemoveFile = () => {
     setFileData(null);
+    setFileError("");
     if (fileInputRef.current) {
       fileInputRef.current.value = "";
     }
@@ -69,6 +78,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
 
     if (!fileData) {
       setFileError("Please upload your CV / Resume before submitting.");
@@ -76,14 +86,14 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
     }
 
     if (!formData.privacy) {
-      alert("Please agree to the data handling terms to proceed.");
+      setSubmitError("Please agree to the data handling terms to proceed.");
       return;
     }
 
     setLoading(true);
 
     try {
-      await fetch("/api/career/apply", {
+      const res = await fetch("/api/career/apply", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -99,11 +109,38 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
           job_title: job.title,
         }),
       });
+
+      const rawText = await res.text().catch(() => "");
+      let data: { success?: boolean; message?: string } = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
+      }
+
+      if (!res.ok || data.success === false) {
+        if (res.status === 413) {
+          setSubmitError(
+            data.message ||
+              "Your uploaded CV exceeds the 3 MB limit. Please upload a compressed file and try again."
+          );
+        } else {
+          setSubmitError(
+            data.message ||
+              `We could not submit your application right now (HTTP ${res.status}). Please retry or email your CV directly.`
+          );
+        }
+        return;
+      }
+
+      setSubmitted(true);
     } catch (err) {
       console.warn("Application submit notice:", err);
+      setSubmitError(
+        "Network error while submitting your application. Your entries are preserved so you can retry or email your CV directly."
+      );
     } finally {
       setLoading(false);
-      setSubmitted(true);
     }
   };
 
@@ -224,8 +261,8 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
               <p className="text-xs font-medium text-neutral-800">
                 <span className="text-[#2E5EF0] underline">Click to choose file</span> or drag & drop
               </p>
-              <p className="text-[11px] text-neutral-400 mt-1">
-                Allowed Type(s): .pdf, .doc, .docx (Max 10MB)
+              <p className="text-[11px] text-neutral-500 mt-1">
+                Allowed Type(s): .pdf, .doc, .docx (Max 3 MB)
               </p>
             </div>
           ) : (
@@ -272,6 +309,25 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
             </span>
           </label>
         </div>
+
+        {submitError && (
+          <div
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-3.5 py-3 text-xs text-red-700 leading-relaxed"
+          >
+            <p>{submitError}</p>
+            <p className="mt-1 font-medium">
+              Need a hand? Email your CV directly to{" "}
+              <a
+                href={`mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(`Application: ${job.title}`)}`}
+                className="underline hover:text-red-900"
+              >
+                {FALLBACK_EMAIL}
+              </a>
+              .
+            </p>
+          </div>
+        )}
 
         {/* Submit Button */}
         <button

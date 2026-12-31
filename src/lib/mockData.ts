@@ -145,7 +145,7 @@ export const testimonialsData: TestimonialItem[] = [
     author: "Devang Jain",
     role: "Founding Team",
     company: "Favcy VB",
-    avatar: "https://thegrowthic.com/wp-content/uploads/2025/08/1707986744417-120x120.jpeg",
+    avatar: "/images/testimonials/devang-jain.jpeg",
   },
   {
     id: "t-2",
@@ -154,7 +154,7 @@ export const testimonialsData: TestimonialItem[] = [
     author: "Sovit Manjani",
     role: "CEO",
     company: "YUBHA",
-    avatar: "https://thegrowthic.com/wp-content/uploads/2025/08/1679307473931-120x120.jpeg",
+    avatar: "/images/testimonials/sovit-manjani.jpeg",
   },
   {
     id: "t-3",
@@ -163,7 +163,7 @@ export const testimonialsData: TestimonialItem[] = [
     author: "Appurv Gupta",
     role: "Standup Comedian & Influencer",
     company: "Independent Creator",
-    avatar: "https://thegrowthic.com/wp-content/uploads/2025/08/1709292965163-120x120.jpeg",
+    avatar: "/images/testimonials/appurv-gupta.jpeg",
   },
   {
     id: "t-4",
@@ -172,7 +172,7 @@ export const testimonialsData: TestimonialItem[] = [
     author: "Robert Brown",
     role: "BDM",
     company: "BlueBox Finance UK",
-    avatar: "https://thegrowthic.com/wp-content/uploads/2025/07/Robert-Brown-Testimonial-Growthic.jpeg",
+    avatar: "/images/testimonials/robert-brown.jpeg",
   },
   {
     id: "t-5",
@@ -181,7 +181,7 @@ export const testimonialsData: TestimonialItem[] = [
     author: "Anupam Roongta",
     role: "Investor Education & Trainer",
     company: "Ex PhonePe",
-    avatar: "https://thegrowthic.com/wp-content/uploads/2025/07/Anupam-Roongta-SEBI-Registered-Research-Analyst-120x120.png",
+    avatar: "/images/testimonials/anupam-roongta.png",
   },
   {
     id: "t-6",
@@ -190,7 +190,7 @@ export const testimonialsData: TestimonialItem[] = [
     author: "Anu Lall",
     role: "Founder",
     company: "YogaSmith",
-    avatar: "https://thegrowthic.com/wp-content/uploads/2025/07/41eldNldBL-120x120.jpg",
+    avatar: "/images/testimonials/anu-lall.jpg",
   },
   {
     id: "t-7",
@@ -199,7 +199,7 @@ export const testimonialsData: TestimonialItem[] = [
     author: "Gauhar Junnarkar",
     role: "Principal Program Manager",
     company: "Microsoft",
-    avatar: "https://thegrowthic.com/wp-content/uploads/2025/07/Gauhar-Testimonial-Growthic.webp",
+    avatar: "/images/testimonials/gauhar-junnarkar.webp",
   },
 ];
 
@@ -386,7 +386,7 @@ Component co-creation involves designers and developers building design systems 
     excerpt:
       "Why corporate jargon is failing and how leading tech executives are using transparent personal branding to drive 10x more inbound pipeline.",
     content:
-      "In 2026, buyers don't trust faceless corporate logos. They trust people. The highest-converting channels are no longer gated whitepapers or soulless LinkedIn company pages - they are founder-led narratives.\n\nWhen founders share the messy middle - the architecture decisions, the product pivots, and the real lessons - audiences pay attention. Attention compounds into trust, and trust compounds into enterprise contracts.\n\nThree Rules for Modern Founder Branding:\n1. Never delegate your perspective\n2. Optimize for resonance over vanity reach\n3. Build systems, not one-off posts.",
+      "<p>In 2026, buyers don&apos;t trust faceless corporate logos. They trust people. The highest-converting channels are no longer gated whitepapers or soulless LinkedIn company pages. They are founder-led narratives.</p><p>When founders share the messy middle, the architecture decisions, the product pivots, and the real lessons, audiences pay attention. Attention compounds into trust, and trust compounds into enterprise contracts.</p><h3>Three Rules for Modern Founder Branding</h3><ol><li>Never delegate your perspective.</li><li>Optimize for resonance over vanity reach.</li><li>Build systems, not one-off posts.</li></ol>",
     coverImage: "/images/blogs/blog-cover-wp-fallback.png",
     author: "Yugansh C.",
     date: "Sep 20, 2026",
@@ -400,7 +400,7 @@ Component co-creation involves designers and developers building design systems 
     excerpt:
       "An inside look into how our production studio engineers hooks, pacing, and visual pattern interrupts that maintain 65%+ average percentage viewed.",
     content:
-      "YouTube is not a video hosting platform; it is a satisfaction engine. The algorithm cares about two metrics above all else: Click-Through Rate (CTR) and Average Duration Viewed (ADV).\n\nYour thumbnail makes a promise. The first 15 seconds must validate that promise without burying the viewer in logos or intro music. Dive straight into the core tension.\n\nPattern Interrupts: Human attention spans reset every 4 to 7 seconds. Using subtle sound design, dynamic camera zooms, and on-screen graphical callouts keeps the visual flow stimulating and prevents drop-off.",
+      "<p>YouTube is not a video hosting platform; it is a satisfaction engine. The algorithm cares about two metrics above all else: Click-Through Rate (CTR) and Average Duration Viewed (ADV).</p><p>Your thumbnail makes a promise. The first 15 seconds must validate that promise without burying the viewer in logos or intro music. Dive straight into the core tension.</p><p><strong>Pattern Interrupts:</strong> Human attention spans reset every 4 to 7 seconds. Using subtle sound design, dynamic camera zooms, and on-screen graphical callouts keeps the visual flow stimulating and prevents drop-off.</p>",
     coverImage: "/images/blogs/blog-cover-extra-1.png",
     author: "Creative Team",
     date: "Sep 15, 2026",
@@ -414,7 +414,7 @@ Component co-creation involves designers and developers building design systems 
     excerpt:
       "How to build automated content syndication workflows that turn a single cornerstone asset into 30 pieces of contextualized micro-content.",
     content:
-      "Most marketing teams burn out because they treat every single piece of content as a ground-up creative task. The secret of top growth agencies is content atomization.\n\nThe Waterfall Method: Start with one long-form asset: a podcast, a technical teardown, or a live demo. Transcribe it, extract high-signal quotes, generate short-form video clips, and turn tactical lessons into carousels and threads. One input produces thirty high-leverage outputs.",
+      "<p>Most marketing teams burn out because they treat every single piece of content as a ground-up creative task. The secret of top growth agencies is content atomization.</p><p><strong>The Waterfall Method:</strong> Start with one long-form asset: a podcast, a technical teardown, or a live demo. Transcribe it, extract high-signal quotes, generate short-form video clips, and turn tactical lessons into carousels and threads. One input produces thirty high-leverage outputs.</p>",
     coverImage: "/images/blogs/blog-cover-extra-2.png",
     author: "Strategy Ops",
     date: "Sep 08, 2026",

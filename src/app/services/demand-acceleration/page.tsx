@@ -11,7 +11,7 @@ import {
 const ROUTE_DEFAULTS = {
   slug: "demand-acceleration",
   name: demandAccelerationData.title,
-  defaultTitle: "Demand Acceleration | Growthic Services",
+  defaultTitle: "Demand Acceleration | Services",
   defaultDescription:
     "For businesses that need pipeline now, not eventually. We convert attention into measurable demand through performance campaigns, OTT/TV placements, and outdoor advertising backed by creative built to perform.",
   deliverables: demandAccelerationData.deliverables.cards,

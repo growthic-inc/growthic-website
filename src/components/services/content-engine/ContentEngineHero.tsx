@@ -111,22 +111,26 @@ export default function ContentEngineHero() {
               }}
               className="flex items-center gap-4 sm:gap-[18px] shrink-0"
             >
-              {marqueeVideos.map((src, index) => (
-                <div
-                  key={index}
-                  className="w-[220px] sm:w-[280px] lg:w-[300px] h-[300px] sm:h-[380px] lg:h-[400px] rounded-[16px] overflow-hidden bg-neutral-900/10 shadow-lg border border-white/60 shrink-0"
-                >
-                  <video
-                    src={src}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    preload="metadata"
-                    className="w-full h-full object-cover"
-                  />
-                </div>
-              ))}
+              {marqueeVideos.map((src, index) => {
+                const poster = src.replace(/\.mp4$/, "-poster.jpg");
+                return (
+                  <div
+                    key={index}
+                    className="w-[220px] sm:w-[280px] lg:w-[300px] h-[300px] sm:h-[380px] lg:h-[400px] rounded-[16px] overflow-hidden bg-neutral-900/10 shadow-lg border border-white/60 shrink-0"
+                  >
+                    <video
+                      src={src}
+                      poster={poster}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                );
+              })}
             </motion.div>
           </div>
 

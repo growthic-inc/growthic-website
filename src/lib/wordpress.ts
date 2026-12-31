@@ -30,8 +30,7 @@ const RAW_WP_URL =
 
 // Normalize URL (strip trailing slashes and /wp-json)
 const WP_BASE_URL = RAW_WP_URL.replace(/\/wp-json\/?$/, "").replace(/\/$/, "");
-const WP_PREVIEW_SECRET =
-  process.env.WORDPRESS_PREVIEW_SECRET || "growthic_secure_reval_token_2026";
+const WP_PREVIEW_SECRET = process.env.WORDPRESS_PREVIEW_SECRET?.trim() || "";
 
 function mapWordPressBlogPost(post: any): BlogPost {
   return {
@@ -59,7 +58,7 @@ async function fetchWordPressDraftPreview(
   type: "post" | "case-studies",
   identifier: { slug?: string; id?: string }
 ): Promise<any | null> {
-  if (!WP_BASE_URL) return null;
+  if (!WP_BASE_URL || !WP_PREVIEW_SECRET) return null;
 
   try {
     const params = new URLSearchParams({

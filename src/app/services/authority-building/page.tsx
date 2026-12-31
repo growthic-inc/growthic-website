@@ -11,7 +11,7 @@ import {
 const ROUTE_DEFAULTS = {
   slug: "authority-building",
   name: authorityBuildingData.title,
-  defaultTitle: "Authority Building | Growthic Services",
+  defaultTitle: "Authority Building | Services",
   defaultDescription:
     "We build you into the most recognized voice in your industry, through personal branding strategy, media placements, and long-form conversations that compound into trust.",
   deliverables: authorityBuildingData.deliverables.cards,

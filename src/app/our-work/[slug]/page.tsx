@@ -16,6 +16,8 @@ import CaseStudyBeforeAfter from "@/components/case-study/modular/CaseStudyBefor
 import CaseStudyFlywheel from "@/components/case-study/modular/CaseStudyFlywheel";
 import CaseStudySocialProof from "@/components/case-study/modular/CaseStudySocialProof";
 import CtaBanner from "@/components/CtaBanner";
+import ArticleBody from "@/components/ui/ArticleBody";
+import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import { Quote } from "lucide-react";
 
 export async function generateStaticParams() {
@@ -53,10 +55,10 @@ export async function generateMetadata({
   const { cs, isDraft } = await resolveCaseStudy(slug);
 
   if (!cs) {
-    return { title: "Our Work | Growthic" };
+    return { title: "Our Work" };
   }
 
-  const title = cs.seoTitle || `${cs.title} | Our Work | Growthic`;
+  const title = cs.seoTitle || `${cs.title} | Our Work`;
   const description =
     cs.seoDescription ||
     cs.subtitle ||
@@ -163,10 +165,10 @@ export default async function OurWorkDetailPage({
         </section>
       )}
 
-      {/* Rich WordPress Content Body (if present and non-empty) */}
+      {/* Rich WordPress Content Body (if present and non-empty, sanitized on server) */}
       {cs.content && cs.content.trim().length > 0 && (
-        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-12 prose prose-neutral max-w-none prose-headings:font-bold prose-headings:tracking-tight prose-a:text-[#2E5EF0]">
-          <div dangerouslySetInnerHTML={{ __html: cs.content }} />
+        <div className="max-w-[1000px] mx-auto px-4 sm:px-6 lg:px-8 py-12">
+          <ArticleBody html={sanitizeRichHtml(cs.content)} variant="case-study" />
         </div>
       )}
 

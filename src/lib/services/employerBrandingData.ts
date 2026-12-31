@@ -97,15 +97,13 @@ export const employerBrandingData: EmployerBrandingData = {
     "We make your company the place top talent wants to work at.",
   heroVideos: [
     {
-      video:
-        "https://framerusercontent.com/assets/DEIyNSvDkCTycSrALdypW3goY.mp4",
-      poster: "/images/services/employer-branding/hero-phone-center.png",
+      video: "/videos/services/growth-showcase-main.mp4",
+      poster: "/videos/services/growth-showcase-main-poster.jpg",
       rotation: 0,
     },
     {
-      video:
-        "https://framerusercontent.com/assets/H5yiV4AyPXX4u300SVSYtSQ2HOo.mp4",
-      poster: "/images/services/employer-branding/hero-phone-right.png",
+      video: "/videos/services/employer-branding-culture.mp4",
+      poster: "/videos/services/employer-branding-culture-poster.jpg",
       rotation: 10,
     },
     {

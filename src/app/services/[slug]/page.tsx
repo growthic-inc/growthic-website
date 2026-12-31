@@ -31,7 +31,7 @@ const CORE_ROUTE_MAP = {
   "authority-building": {
     slug: "authority-building",
     name: authorityBuildingData.title,
-    defaultTitle: "Authority Building | Growthic Services",
+    defaultTitle: "Authority Building | Services",
     defaultDescription: authorityBuildingData.subtitle,
     deliverables: authorityBuildingData.deliverables.cards,
     steps: authorityBuildingData.workflow.steps,
@@ -40,7 +40,7 @@ const CORE_ROUTE_MAP = {
   "content-engine": {
     slug: "content-engine",
     name: contentEngineData.title,
-    defaultTitle: "Content Engine | Growthic Services",
+    defaultTitle: "Content Engine | Services",
     defaultDescription: contentEngineData.subtitle,
     deliverables: contentEngineData.deliverables.cards,
     steps: contentEngineData.workflow.steps,
@@ -49,7 +49,7 @@ const CORE_ROUTE_MAP = {
   "demand-acceleration": {
     slug: "demand-acceleration",
     name: demandAccelerationData.title,
-    defaultTitle: "Demand Acceleration | Growthic Services",
+    defaultTitle: "Demand Acceleration | Services",
     defaultDescription: demandAccelerationData.subtitle,
     deliverables: demandAccelerationData.deliverables.cards,
     steps: demandAccelerationData.workflow.steps,
@@ -58,7 +58,7 @@ const CORE_ROUTE_MAP = {
   "digital-presence": {
     slug: "digital-presence",
     name: digitalPresenceData.title,
-    defaultTitle: "Digital Presence | Growthic Services",
+    defaultTitle: "Digital Presence | Services",
     defaultDescription: digitalPresenceData.subtitle,
     deliverables: digitalPresenceData.deliverables.cards,
     steps: digitalPresenceData.workflow.steps,
@@ -67,7 +67,7 @@ const CORE_ROUTE_MAP = {
   "employer-branding": {
     slug: "employer-branding",
     name: employerBrandingData.title,
-    defaultTitle: "Employer Branding | Growthic Services",
+    defaultTitle: "Employer Branding | Services",
     defaultDescription: employerBrandingData.subtitle,
     deliverables: employerBrandingData.deliverables.cards,
     steps: employerBrandingData.workflow.steps,
@@ -114,7 +114,7 @@ export async function generateMetadata({
 
   const title =
     wpSeo?.seoTitle ||
-    (service ? `${service.title} | Growthic Services` : "Service | Growthic");
+    (service ? `${service.title} | Services` : "Service");
   const description =
     wpSeo?.seoDescription ||
     wpSeo?.aeoSummary ||

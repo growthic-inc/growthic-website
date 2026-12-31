@@ -8,6 +8,8 @@ import JobApplicationForm from "@/components/career/JobApplicationForm";
 import CtaBanner from "@/components/CtaBanner";
 import StructuredData from "@/components/seo/StructuredData";
 import { buildPageMetadata, getJobPostingJsonLd } from "@/lib/seo";
+import ArticleBody from "@/components/ui/ArticleBody";
+import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 
 export async function generateStaticParams() {
   const jobs = await getJobOpenings();
@@ -24,12 +26,12 @@ export async function generateMetadata({
 
   if (!job) {
     return {
-      title: "Job Position | Growthic Careers",
+      title: "Job Position | Careers",
     };
   }
 
   return buildPageMetadata({
-    title: `${job.title} | Careers at Growthic`,
+    title: `${job.title} | Careers`,
     description: `Explore and apply for the ${job.title} position at Growthic. Join our high-agency growth, content, and brand engineering team.`,
     path: `/career/${resolvedParams.slug}`,
   });
@@ -120,10 +122,7 @@ export default async function JobDetailPage({
             {/* Left Column: Job Description & Overview */}
             <div className="lg:col-span-7 bg-white border border-black/[0.06] rounded-2xl p-6 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
               {job.description ? (
-                <div
-                  className="prose max-w-none text-[#222222] [&_h2]:text-2xl [&_h2]:font-semibold [&_h2]:mt-6 [&_h2]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:mt-6 [&_h3]:mb-3 [&_p]:text-neutral-600 [&_p]:leading-relaxed [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-4 [&_li]:text-neutral-600 [&_li]:mb-1.5"
-                  dangerouslySetInnerHTML={{ __html: job.description }}
-                />
+                <ArticleBody html={sanitizeRichHtml(job.description)} variant="job" />
               ) : (
                 <div className="space-y-6 text-[#222222]">
                   <div>

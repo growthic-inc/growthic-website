@@ -79,8 +79,7 @@ const testimonialsData: Testimonial[] = [
       "“I’m impressed by Growthic’s unique content creation approach. Their well-researched content resonates perfectly with my target audience, a distinction I haven’t seen in other organizations. The Growthic team has met our initial objectives with excellence, providing a fantastic overall experience.”",
     name: "Devang Jain",
     role: "Founding Team, Favcy VB",
-    avatar:
-      "https://thegrowthic.com/wp-content/uploads/2025/08/1707986744417-120x120.jpeg",
+    avatar: "/images/testimonials/devang-jain.jpeg",
   },
   {
     id: "sovit-manjani",
@@ -88,8 +87,7 @@ const testimonialsData: Testimonial[] = [
       "“After a meeting with Growthic, they grasped our trading nuances and targeted the right audience. Growthic excelled in strategy and content creation. In just a month, our LinkedIn visibility rose by 90%, and business page engagements increased by over 50%.”",
     name: "Sovit Manjani",
     role: "CEO, YUBHA",
-    avatar:
-      "https://thegrowthic.com/wp-content/uploads/2025/08/1679307473931-120x120.jpeg",
+    avatar: "/images/testimonials/sovit-manjani.jpeg",
   },
   {
     id: "appurv-gupta",
@@ -97,8 +95,7 @@ const testimonialsData: Testimonial[] = [
       "“I’ve worked with Growthic, though I’m quite active on all other platforms but LinkedIn is a thing with which I’m not very well comfortable with. It was a great experience and the growth hackers at Growthic know LinkedIn in and out, and helped me a lot in my LinkedIn journey.”",
     name: "Appurv Gupta",
     role: "Standup Comedian & Influencer",
-    avatar:
-      "https://thegrowthic.com/wp-content/uploads/2025/08/1709292965163-120x120.jpeg",
+    avatar: "/images/testimonials/appurv-gupta.jpeg",
   },
   {
     id: "robert-brown",
@@ -106,8 +103,7 @@ const testimonialsData: Testimonial[] = [
       "“I was very fortunate to come across Growthic’s team when looking to improve my LinkedIn content and engagement. Not only did they craft content right for my business, their strategies for increasing engagement with my connections were phenomenal.”",
     name: "Robert Brown",
     role: "BDM, BlueBox Finance UK",
-    avatar:
-      "https://thegrowthic.com/wp-content/uploads/2025/07/Robert-Brown-Testimonial-Growthic.jpeg",
+    avatar: "/images/testimonials/robert-brown.jpeg",
   },
   {
     id: "anupam-roongta",
@@ -115,8 +111,7 @@ const testimonialsData: Testimonial[] = [
       "“We have been using content services from Growthic for over two years now and we are very happy with the service. Growthic is creative, hardworking, and dependable, and their effort to go that extra mile shows in the results.”",
     name: "Anupam Roongta",
     role: "Ex PhonePe, Investor Education & Trainer",
-    avatar:
-      "https://thegrowthic.com/wp-content/uploads/2025/07/Anupam-Roongta-SEBI-Registered-Research-Analyst-120x120.png",
+    avatar: "/images/testimonials/anupam-roongta.png",
   },
   {
     id: "anu-lall",
@@ -124,8 +119,7 @@ const testimonialsData: Testimonial[] = [
       "“Team Growthic can effectively convey the strongest of sentiment with the mildest of words and the greatest punch. Their enthusiasm is infectious and it’s fun working with them. I would recommend hiring them without a doubt.”",
     name: "Anu Lall",
     role: "Founder, YogaSmith",
-    avatar:
-      "https://thegrowthic.com/wp-content/uploads/2025/07/41eldNldBL-120x120.jpg",
+    avatar: "/images/testimonials/anu-lall.jpg",
   },
   {
     id: "gauhar-junnarkar",
@@ -133,8 +127,7 @@ const testimonialsData: Testimonial[] = [
       "“Growthic’s team is an exceptional marketer. They deliver immense value in their coaching sessions. Their advice is relevant, straightforward and shows immediate results. I highly recommend Growthic if you are looking to up your presence on LinkedIn.”",
     name: "Gauhar Junnarkar",
     role: "Principal Program Manager, Microsoft",
-    avatar:
-      "https://thegrowthic.com/wp-content/uploads/2025/07/Gauhar-Testimonial-Growthic.webp",
+    avatar: "/images/testimonials/gauhar-junnarkar.webp",
   },
 ];
 
@@ -158,7 +151,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
             avatar:
               it.avatar ||
               testimonialsData[idx % testimonialsData.length]?.avatar ||
-              "https://thegrowthic.com/wp-content/uploads/2025/08/1707986744417-120x120.jpeg",
+              "/images/testimonials/devang-jain.jpeg",
           }))
         : [];
 

@@ -37,7 +37,7 @@ This directory contains everything you need to connect your WordPress site to th
 2. Enter your Next.js frontend URL:
    - **Local Testing**: `http://localhost:3000`
    - **Production**: `https://growthic.com` (or your Vercel deployment URL)
-3. Set your **Revalidation Secret Key** (default: `growthic_secure_reval_token_2026`).
+3. Set your **Revalidation Secret Key** (generate a strong random secret, for example via `openssl rand -hex 32`).
 4. Click **Save Headless Configuration**.
 
 ---
@@ -51,7 +51,7 @@ In your Next.js project root, open or create `.env.local` and add:
 WORDPRESS_API_URL=https://your-wordpress-domain.com/wp-json
 
 # Secret key matching the one saved in Settings > Growthic Headless
-WORDPRESS_PREVIEW_SECRET=growthic_secure_reval_token_2026
+WORDPRESS_PREVIEW_SECRET=replace-with-generated-32-byte-hex-secret
 ```
 
 ---

@@ -1,17 +1,17 @@
 import { NextRequest, NextResponse } from "next/server";
 import { revalidateTag, revalidatePath } from "next/cache";
+import { verifyPreviewSecret } from "@/lib/previewSecret";
 
 export async function POST(req: NextRequest) {
   try {
     const secret = req.nextUrl.searchParams.get("secret");
-    const configuredSecret =
-      process.env.WORDPRESS_PREVIEW_SECRET || "growthic_secure_reval_token_2026";
+    const auth = verifyPreviewSecret(secret);
 
-    // Verify secret authentication
-    if (secret !== configuredSecret) {
+    // Verify secret authentication (fail-closed when env secret missing or invalid)
+    if (!auth.ok) {
       return NextResponse.json(
-        { message: "Invalid revalidation secret token" },
-        { status: 401 }
+        { message: auth.status === 401 ? "Invalid revalidation secret token" : auth.message },
+        { status: auth.status }
       );
     }
 

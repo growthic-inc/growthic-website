@@ -105,9 +105,8 @@ export const demandAccelerationData: DemandAccelerationData = {
   subtitle:
     "We turn attention into measurable pipeline, fast.",
   heroVideo: {
-    videoSrc:
-      "https://framerusercontent.com/assets/DEIyNSvDkCTycSrALdypW3goY.mp4",
-    posterSrc: "/images/services/demand-acceleration/showcase-1.png",
+    videoSrc: "/videos/services/growth-showcase-main.mp4",
+    posterSrc: "/videos/services/growth-showcase-main-poster.jpg",
     phoneLeftSrc: "/images/services/demand-acceleration/showcase-2.png",
     phoneRightSrc: "/images/services/demand-acceleration/showcase-3.png",
   },
