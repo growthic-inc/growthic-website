@@ -36,11 +36,8 @@ export default function ServicesCatalogHero() {
       {/* 2. FOREGROUND CONTENT: Shared Hero Header + Service Cards Stack */}
       <PageHero
         variant="standard"
-        align="center"
         skyVariant="none"
-        className="bg-transparent pt-32 sm:pt-36 md:pt-40 pb-20 sm:pb-28"
-        headerClassName="mb-5 sm:mb-6"
-        subtitleClassName="md:max-w-[820px] md:whitespace-nowrap"
+        className="bg-transparent pb-20 sm:pb-28"
         title={
           <>
             A <span className="text-hero-accent">full-service</span>
@@ -50,7 +47,7 @@ export default function ServicesCatalogHero() {
         }
         subtitle="Five specialized growth systems engineered to turn market obscurity into category leadership and predictable revenue."
       >
-        <div className="relative z-10 w-full mt-5 sm:mt-6">
+        <div className="relative z-10 w-full mt-8 sm:mt-10">
           <ServicesCatalogGrid
             activeCategory={activeCategory}
             onSelectCategory={setActiveCategory}

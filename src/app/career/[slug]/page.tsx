@@ -81,7 +81,7 @@ export default async function JobDetailPage({
           {/* Job Header */}
           <div className="flex flex-col gap-4">
             <div className="flex flex-wrap items-center gap-2">
-              <Eyebrow variant="pill" className="text-xs font-medium">
+              <Eyebrow variant="pill">
                 <Sparkles className="w-3 h-3" />
                 {job.category}
               </Eyebrow>

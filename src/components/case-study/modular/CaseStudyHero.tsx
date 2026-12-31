@@ -31,7 +31,7 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
           {/* Left Column: Narrative Headline & Metric */}
           <div className="lg:col-span-7 space-y-6">
             <div className="flex flex-wrap items-center gap-2.5">
-              <Eyebrow variant="pill" className="uppercase tracking-wider font-semibold text-xs">
+              <Eyebrow variant="pill">
                 Our Work
               </Eyebrow>
               <span className="px-3 py-1 rounded-pill text-xs font-medium text-ink-muted bg-surface border border-border shadow-tok-sm">

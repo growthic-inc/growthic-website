@@ -3,7 +3,7 @@
 import React, { useEffect, useId, useRef } from "react";
 import { motion, MotionStyle } from "framer-motion";
 
-export type HeroSkyVariant = "standard" | "compact" | "none";
+export type HeroSkyVariant = "standard" | "compact";
 
 interface HeroBackgroundProps {
   /** Atmospheric sky gradient height behavior. */
@@ -217,13 +217,11 @@ export default function HeroBackground({
           className="growthic-hero-sky-compact will-change-[opacity]"
         />
       )}
-      {skyVariant !== "none" && (
-        <motion.div
-          aria-hidden="true"
-          style={glowStyle}
-          className="growthic-dawn-glow"
-        />
-      )}
+      <motion.div
+        aria-hidden="true"
+        style={glowStyle}
+        className="growthic-dawn-glow"
+      />
 
       {interactive ? (
         <div

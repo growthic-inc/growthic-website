@@ -31,7 +31,6 @@ export default function ContentEngineHero() {
   return (
     <PageHero
       variant="service"
-      align="center"
       skyVariant="standard"
       className="pb-20 sm:pb-28 lg:pb-32"
       eyebrow={
@@ -41,7 +40,6 @@ export default function ContentEngineHero() {
       }
       title={title}
       subtitle={subtitle}
-      subtitleClassName="max-w-[640px]"
     >
       <div className="relative z-10 w-full flex flex-col items-center">
         {/* Visual Showcase: Behind-Ticker + Center Phone Mockup (Full-width, sharp to viewport edges) */}

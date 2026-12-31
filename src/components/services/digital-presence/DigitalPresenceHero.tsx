@@ -24,7 +24,6 @@ export default function DigitalPresenceHero() {
   return (
     <PageHero
       variant="service"
-      align="center"
       skyVariant="standard"
       className="pb-16 sm:pb-24 lg:pb-28"
       eyebrow={
@@ -34,7 +33,6 @@ export default function DigitalPresenceHero() {
       }
       title={title}
       subtitle={subtitle}
-      subtitleClassName="text-ink/85"
     >
       <div className="relative z-10 w-full flex flex-col items-center">
         {/* Gallery Carousel Stage (Website Designs Ticker) */}

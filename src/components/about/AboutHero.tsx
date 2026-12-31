@@ -17,9 +17,8 @@ export default function AboutHero() {
   return (
     <PageHero
       variant="standard"
-      align="center"
       skyVariant="standard"
-      className="min-h-screen md:min-h-[860px] lg:min-h-[920px] flex flex-col justify-between pt-36 sm:pt-44 lg:pt-48 pb-0"
+      className="min-h-screen md:min-h-[860px] lg:min-h-[920px] flex flex-col justify-between pb-0"
       title={
         <>
           Building brands

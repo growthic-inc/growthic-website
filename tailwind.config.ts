@@ -1,3 +1,8 @@
+import plugin from "tailwindcss/plugin";
+
+/** Colour token as RGB channels, so opacity modifiers such as `bg-brand/20` work. */
+const token = (name: string) => `rgb(var(--color-${name}) / <alpha-value>)`;
+
 /** @type {import('tailwindcss').Config} */
 export default {
   content: [
@@ -16,32 +21,34 @@ export default {
       },
       colors: {
         brand: {
-          DEFAULT: "var(--color-brand)",
-          hover: "var(--color-brand-hover)",
-          tint: "var(--color-brand-tint)",
-          accent: "var(--color-brand-accent)",
+          DEFAULT: token("brand"),
+          hover: token("brand-hover"),
+          tint: "rgb(var(--color-brand) / 0.1)",
+          accent: token("brand-accent"),
           dark: "#040409",
           card: "#0d0e15",
           navy: "#0b0c2b",
-          blue: "var(--color-brand)",
+          blue: token("brand"),
           lime: "#bae64b",
         },
         ink: {
-          DEFAULT: "var(--color-ink)",
-          muted: "var(--color-ink-muted)",
+          DEFAULT: token("ink"),
+          muted: token("ink-muted"),
         },
         surface: {
-          DEFAULT: "var(--color-surface)",
-          subtle: "var(--color-surface-subtle)",
+          DEFAULT: token("surface"),
+          subtle: token("surface-subtle"),
         },
-        success: "var(--color-success)",
-        danger: "var(--color-error)",
+        success: token("success"),
+        danger: token("error"),
+        border: "rgb(var(--color-ink) / 0.08)",
       },
       borderRadius: {
-        sm: "var(--radius-sm)",
-        md: "var(--radius-md)",
-        lg: "var(--radius-lg)",
-        xl: "var(--radius-xl)",
+        // Prefixed so Tailwind's own rounded-sm/md/lg/xl keep their default sizes.
+        "tok-sm": "var(--radius-sm)",
+        "tok-md": "var(--radius-md)",
+        "tok-lg": "var(--radius-lg)",
+        "tok-xl": "var(--radius-xl)",
         pill: "var(--radius-pill)",
       },
       boxShadow: {
@@ -62,5 +69,10 @@ export default {
       },
     },
   },
-  plugins: [],
+  plugins: [
+    plugin(({ addVariant }) => {
+      // Enough height for full-screen hero compositions. Combine with a width, e.g. `xl:tall:block`.
+      addVariant("tall", "@media (min-height: 760px)");
+    }),
+  ],
 };

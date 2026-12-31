@@ -19,7 +19,7 @@ export default function TermsPage() {
       <div className="relative z-10 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="max-w-3xl space-y-10">
           <header className="space-y-3 border-b border-neutral-200 pb-8">
-            <Eyebrow variant="pill" className="uppercase tracking-widest font-semibold text-xs">
+            <Eyebrow variant="pill">
               Legal &amp; Compliance
             </Eyebrow>
             <h1 className="text-style-h1-compact">

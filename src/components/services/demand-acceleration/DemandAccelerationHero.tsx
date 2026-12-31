@@ -56,10 +56,8 @@ export default function DemandAccelerationHero() {
   return (
     <PageHero
       variant="service"
-      align="center"
       skyVariant="standard"
       className="flex flex-col items-center justify-start overflow-clip"
-      headerClassName="pb-[40px] sm:pb-[64px] lg:pb-[88px]"
       eyebrow={
         <Eyebrow icon="node" spinning>
           {badge}
@@ -67,16 +65,15 @@ export default function DemandAccelerationHero() {
       }
       title={title}
       subtitle={subtitle}
-      subtitleClassName="max-w-[620px] text-ink/85"
     >
       {/* 2. Video + Ticker Container */}
       <div
         ref={stageRef}
-        className="w-full max-w-[1050px] flex flex-col items-center justify-center gap-[30px] relative z-10 px-2 sm:px-4"
+        className="w-full max-w-[1050px] flex flex-col items-center justify-center gap-[30px] relative z-10 mt-10 sm:mt-16 lg:mt-[88px] px-2 sm:px-4"
       >
         {/* Responsive Stage Wrapper: Full 946x539 on desktop, cleanly scaled on mobile */}
         <div
-          className="relative flex justify-center items-center"
+          className="relative flex justify-center items-start"
           style={{
             width: "100%",
             maxWidth: "946px",

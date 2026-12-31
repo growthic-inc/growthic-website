@@ -315,7 +315,7 @@ export default function TeamCultureHero({
       <HeroBackground skyVariant="standard" />
 
       {/* Unified Hero Headline (single H1 across desktop & mobile viewports) */}
-      <div className="relative z-30 w-full max-w-[440px] md:max-w-[min(860px,56vw)] mx-auto px-5 pt-24 text-center md:px-4 md:pt-0 md:mx-0 md:absolute md:left-1/2 md:top-[41%] md:-translate-x-1/2 md:-translate-y-1/2 md:pointer-events-none">
+      <div className="relative z-30 w-full max-w-4xl mx-auto px-5 pt-32 sm:pt-40 lg:pt-44 text-center xl:tall:max-w-[800px] xl:tall:px-4 xl:tall:pt-0 xl:tall:mx-0 xl:tall:absolute xl:tall:left-1/2 xl:tall:top-[47%] xl:tall:-translate-x-1/2 xl:tall:-translate-y-1/2 xl:tall:pointer-events-none">
         <motion.h1
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -327,15 +327,15 @@ export default function TeamCultureHero({
           <span className="text-hero-accent">extreme ownership</span>
         </motion.h1>
 
-        <div className="mt-4 flex md:hidden items-center justify-center gap-4">
+        <div className="mt-4 flex xl:tall:hidden items-center justify-center gap-4">
           {ROLE_CURSORS.map((cursor) => (
             <CursorBadge key={cursor.id} cursor={cursor} />
           ))}
         </div>
       </div>
 
-      {/* Desktop & Tablet (md+): Interactive Spatial Canvas Collage filling the full first screen */}
-      <div className="hidden md:block relative w-full h-[100svh] min-h-[680px]">
+      {/* Desktop (xl + tall, where the headline has room between the cards): Interactive Spatial Canvas Collage filling the full first screen */}
+      <div className="hidden xl:tall:block relative w-full h-[100svh] min-h-[760px]">
         {/* Scattered Crisp Photo Cards (No Blur, No Numbers, Elevated on Hover) */}
         {cards.map((card, idx) => {
           const isHovered = hoveredId === card.id;
@@ -398,9 +398,9 @@ export default function TeamCultureHero({
         ))}
       </div>
 
-      {/* Mobile (< md): Clean Floating Grid below shared Headline */}
-      <div className="md:hidden relative z-10 px-5 pt-8 pb-10">
-        <div className="grid grid-cols-2 gap-3.5 max-w-[440px] mx-auto">
+      {/* Smaller screens: Clean Floating Grid below shared Headline */}
+      <div className="xl:tall:hidden relative z-10 px-5 pt-8 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3.5 md:gap-5 max-w-[440px] md:max-w-4xl mx-auto">
           {cards.slice(0, 6).map((card, i) => (
             <div
               key={card.id}

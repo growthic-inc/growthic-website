@@ -125,7 +125,7 @@ export default function ContactSection() {
               animate="visible"
               custom={0.3}
             >
-              <Eyebrow variant="pill" className="text-xs sm:text-sm">
+              <Eyebrow variant="pill">
                 Let&apos;s get started
               </Eyebrow>
             </motion.div>

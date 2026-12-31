@@ -32,7 +32,7 @@ export default function Eyebrow({
         )}
       >
         {icon === "node" && <GrowthicNodeIcon className="w-4 h-4 fill-brand shrink-0" />}
-        <span>{children}</span>
+        <span className="inline-flex items-center gap-1.5">{children}</span>
       </span>
     );
   }

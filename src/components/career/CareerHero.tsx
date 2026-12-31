@@ -23,9 +23,8 @@ export default function CareerHero({
   return (
     <PageHero
       variant="standard"
-      align="center"
       skyVariant="standard"
-      className="min-h-[680px] md:min-h-[740px] lg:min-h-[780px] flex flex-col justify-start pt-28 sm:pt-32 pb-2 sm:pb-4"
+      className="min-h-[680px] md:min-h-[740px] lg:min-h-[780px] flex flex-col justify-start pb-2 sm:pb-4"
       title={
         <>
           Join the creative tribe

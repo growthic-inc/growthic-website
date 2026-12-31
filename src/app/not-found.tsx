@@ -19,7 +19,7 @@ export default function NotFound() {
       <HeroBackground skyVariant="standard" />
 
       <div className="relative z-10 max-w-md space-y-6 flex flex-col items-center">
-        <Eyebrow variant="pill" className="uppercase tracking-wider font-semibold text-xs">
+        <Eyebrow variant="pill">
           404 Error
         </Eyebrow>
 
