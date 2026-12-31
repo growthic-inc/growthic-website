@@ -151,7 +151,7 @@ export default function Hero() {
       return;
     }
 
-    const step = () => {
+    const heroInertiaStep = () => {
       if (!isActiveRef.current || isDraggingRef.current) {
         inertiaRafRef.current = null;
         return;
@@ -165,10 +165,10 @@ export default function Hero() {
 
       dragRotation.set(dragRotation.get() + dragRef.current.velocity);
       dragRef.current.velocity *= 0.92;
-      inertiaRafRef.current = requestAnimationFrame(step);
+      inertiaRafRef.current = requestAnimationFrame(heroInertiaStep);
     };
 
-    inertiaRafRef.current = requestAnimationFrame(step);
+    inertiaRafRef.current = requestAnimationFrame(heroInertiaStep);
   }, [dragRotation]);
 
   // Pointer drag handling for 3D carousel (clicks without drag open Case Studies)

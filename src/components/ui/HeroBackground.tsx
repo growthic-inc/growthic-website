@@ -172,12 +172,13 @@ export default function HeroBackground({
       }
 
       if (!animationFrameId) {
-        animationFrameId = requestAnimationFrame(() => {
+        const heroBackgroundHoverFrame = () => {
           animationFrameId = null;
           if (isActiveRef.current) {
             render();
           }
-        });
+        };
+        animationFrameId = requestAnimationFrame(heroBackgroundHoverFrame);
       }
     };
 
