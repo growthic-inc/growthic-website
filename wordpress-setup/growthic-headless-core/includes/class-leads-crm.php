@@ -188,14 +188,14 @@ class Growthic_Leads_CRM {
         }
 
         $bounds = [
-            'name'     => [strlen($name), 120],
-            'email'    => [strlen($email), 254],
-            'phone'    => [strlen($phone), 40],
-            'company'  => [strlen($company), 160],
-            'service'  => [strlen($service), 120],
-            'budget'   => [strlen($budget), 80],
-            'timeline' => [strlen($timeline), 80],
-            'message'  => [strlen($message), 4000],
+            'name'     => [Growthic_Headless_Infra::char_length($name), 120],
+            'email'    => [Growthic_Headless_Infra::char_length($email), 254],
+            'phone'    => [Growthic_Headless_Infra::char_length($phone), 40],
+            'company'  => [Growthic_Headless_Infra::char_length($company), 160],
+            'service'  => [Growthic_Headless_Infra::char_length($service), 120],
+            'budget'   => [Growthic_Headless_Infra::char_length($budget), 80],
+            'timeline' => [Growthic_Headless_Infra::char_length($timeline), 80],
+            'message'  => [Growthic_Headless_Infra::char_length($message), 4000],
         ];
         foreach ($bounds as $field => $pair) {
             if ($pair[0] > $pair[1]) {
@@ -210,10 +210,12 @@ class Growthic_Leads_CRM {
             'post_content' => $message,
             'post_type'    => 'inquiries',
             'post_status'  => 'publish',
-        ]);
+        ], true);
 
-        if (is_wp_error($post_id)) {
-            return $post_id;
+        if (is_wp_error($post_id) || empty($post_id) || intval($post_id) <= 0) {
+            return is_wp_error($post_id)
+                ? $post_id
+                : new WP_Error('inquiry_insert_failed', __('Unable to save inquiry.', 'growthic'), ['status' => 500]);
         }
 
         update_post_meta($post_id, '_growthic_inquiry_name', $name);

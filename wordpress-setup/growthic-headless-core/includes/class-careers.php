@@ -25,6 +25,7 @@ class Growthic_Careers {
         add_action('add_meta_boxes_awsm_job_application', [$this, 'register_resume_metabox']);
         add_filter('manage_awsm_job_application_posts_columns', [$this, 'add_resume_column']);
         add_action('manage_awsm_job_application_posts_custom_column', [$this, 'render_resume_column'], 10, 2);
+        add_action('before_delete_post', [$this, 'cleanup_private_resume_on_delete']);
         add_action('update_option_' . self::OPTION_CAREER_HERO_GALLERY, [$this, 'revalidate_career_page'], 10, 0);
         add_action('update_option_' . self::OPTION_TEAM_CULTURE_GALLERY, [$this, 'revalidate_team_culture_page'], 10, 0);
         add_filter('attachment_fields_to_edit', [$this, 'filter_attachment_field'], 10, 2);
@@ -471,17 +472,87 @@ class Growthic_Careers {
         return $this->build_gallery_response(self::OPTION_TEAM_CULTURE_GALLERY);
     }
 
+    private function normalize_dir_path($path) {
+        $resolved = @realpath($path);
+        $target   = $resolved !== false ? $resolved : (string) $path;
+        return rtrim(str_replace('\\', '/', $target), '/');
+    }
+
+    private function is_path_within($candidate, $parent) {
+        $candidate = rtrim(str_replace('\\', '/', (string) $candidate), '/');
+        $parent    = rtrim(str_replace('\\', '/', (string) $parent), '/');
+        if (empty($parent) || $parent === '/') {
+            return false;
+        }
+        return $candidate === $parent || strpos($candidate . '/', $parent . '/') === 0;
+    }
+
+    private function get_outside_webroot_dir() {
+        $abs_norm = $this->normalize_dir_path(ABSPATH);
+        $doc_norm = !empty($_SERVER['DOCUMENT_ROOT'])
+            ? $this->normalize_dir_path($_SERVER['DOCUMENT_ROOT'])
+            : '';
+
+        $parent = dirname($abs_norm);
+        for ($i = 0; $i < 5; $i++) {
+            if (empty($parent) || $parent === '/' || $parent === '.') {
+                return '';
+            }
+            $in_doc = !empty($doc_norm) && $this->is_path_within($parent, $doc_norm);
+            $in_abs = $this->is_path_within($parent, $abs_norm);
+            if (!$in_doc && !$in_abs) {
+                return $parent . '/growthic-private-resumes';
+            }
+            $next = dirname($parent);
+            if ($next === $parent) {
+                return '';
+            }
+            $parent = $next;
+        }
+        return '';
+    }
+
     private function get_allowed_private_resume_roots() {
         $roots = [];
-        $outside_root = rtrim(dirname(ABSPATH), '/\\') . '/growthic-private-resumes';
-        $roots[] = ['type' => 'outside_webroot', 'dir' => $outside_root];
+        $outside_root = $this->get_outside_webroot_dir();
+        if (!empty($outside_root)) {
+            $roots[] = ['type' => 'outside_webroot', 'dir' => $outside_root];
+        }
+
+        // Legacy fallback check only in case files existed in dirname(ABSPATH) from 1.6.0
+        $legacy_parent_root = $this->normalize_dir_path(dirname(ABSPATH)) . '/growthic-private-resumes';
+        $doc_norm           = !empty($_SERVER['DOCUMENT_ROOT']) ? $this->normalize_dir_path($_SERVER['DOCUMENT_ROOT']) : '';
+        if (!empty($legacy_parent_root) && $legacy_parent_root !== $outside_root && (empty($doc_norm) || !$this->is_path_within($legacy_parent_root, $doc_norm))) {
+            $roots[] = ['type' => 'outside_webroot', 'dir' => $legacy_parent_root];
+        }
 
         $uploads = wp_upload_dir();
         if (!empty($uploads['basedir'])) {
-            $uploads_root = rtrim($uploads['basedir'], '/\\') . '/growthic-private-resumes';
+            $uploads_root = rtrim(str_replace('\\', '/', $uploads['basedir']), '/') . '/growthic-private-resumes';
             $roots[] = ['type' => 'protected_uploads', 'dir' => $uploads_root];
         }
         return $roots;
+    }
+
+    public function cleanup_private_resume_on_delete($post_id) {
+        if (get_post_type($post_id) !== 'awsm_job_application') {
+            return;
+        }
+        $stored_path = (string) get_post_meta($post_id, 'awsm_private_resume_path', true);
+        if (empty($stored_path)) {
+            return;
+        }
+        $real_file = @realpath($stored_path);
+        if (!$real_file || !is_file($real_file)) {
+            return;
+        }
+        foreach ($this->get_allowed_private_resume_roots() as $root) {
+            $real_root = @realpath($root['dir']);
+            if ($real_root && strpos($real_file, rtrim($real_root, '/\\') . DIRECTORY_SEPARATOR) === 0) {
+                @unlink($real_file);
+                break;
+            }
+        }
     }
 
     private function harden_protected_directory($dir) {
@@ -705,9 +776,14 @@ class Growthic_Careers {
         }
 
         $legacy_url = (string) get_post_meta($post->ID, 'awsm_attachment_url', true);
-        if (!empty($legacy_url)) {
+        $attach_id  = absint(get_post_meta($post->ID, 'awsm_attachment_id', true));
+        if ($attach_id > 0 || $this->is_local_upload_url($legacy_url)) {
             echo '<p class="description">' . esc_html__('Legacy public resume URL detected. Run Private CV Storage migration to move it.', 'growthic') . '</p>';
             echo '<a href="' . esc_url(admin_url('admin.php?page=growthic-private-resumes')) . '" class="button">' . esc_html__('Open Migration Tool', 'growthic') . '</a>';
+            return;
+        }
+        if (!empty($legacy_url)) {
+            echo '<p><a href="' . esc_url($legacy_url) . '" target="_blank" rel="noopener noreferrer">' . esc_html__('View External Portfolio Link', 'growthic') . '</a></p>';
             return;
         }
 
@@ -732,6 +808,25 @@ class Growthic_Careers {
         }
     }
 
+    private function normalize_url_for_compare($url) {
+        return preg_replace('#^https?://#i', '', trim((string) $url));
+    }
+
+    private function is_local_upload_url($url) {
+        $url = trim((string) $url);
+        if (empty($url)) {
+            return false;
+        }
+        $uploads     = wp_upload_dir();
+        $uploads_url = !empty($uploads['baseurl']) ? rtrim($uploads['baseurl'], '/') : '';
+        if (empty($uploads_url)) {
+            return false;
+        }
+        $norm_url  = $this->normalize_url_for_compare($url);
+        $norm_base = $this->normalize_url_for_compare($uploads_url);
+        return strpos($norm_url, $norm_base . '/') === 0;
+    }
+
     private function find_legacy_public_resume_app_ids() {
         $posts = get_posts([
             'post_type'   => 'awsm_job_application',
@@ -747,7 +842,7 @@ class Growthic_Careers {
             }
             $attach_id  = absint(get_post_meta($pid, 'awsm_attachment_id', true));
             $attach_url = (string) get_post_meta($pid, 'awsm_attachment_url', true);
-            if ($attach_id > 0 || !empty($attach_url)) {
+            if ($attach_id > 0 || $this->is_local_upload_url($attach_url)) {
                 $legacy_ids[] = $pid;
             }
         }
@@ -795,12 +890,16 @@ class Growthic_Careers {
         $uploads      = wp_upload_dir();
         $uploads_base = !empty($uploads['basedir']) ? realpath($uploads['basedir']) : '';
         $uploads_url  = !empty($uploads['baseurl']) ? rtrim($uploads['baseurl'], '/') : '';
+        $norm_base_url = $this->normalize_url_for_compare($uploads_url);
 
         $legacy_ids = $this->find_legacy_public_resume_app_ids();
         $migrated   = 0;
         $skipped    = 0;
         $failed     = 0;
 
+        // Pass 1: Stage & write an independent private copy for EVERY application
+        // BEFORE deleting any shared public attachment or file.
+        $groups = [];
         foreach ($legacy_ids as $app_id) {
             $existing_private = (string) get_post_meta($app_id, 'awsm_private_resume_path', true);
             if (!empty($existing_private) && file_exists($existing_private)) {
@@ -812,9 +911,10 @@ class Growthic_Careers {
             $attach_url = (string) get_post_meta($app_id, 'awsm_attachment_url', true);
             $source     = $attach_id ? get_attached_file($attach_id) : '';
 
-            if ((!$source || !file_exists($source)) && $attach_url && $uploads_base && $uploads_url && strpos($attach_url, $uploads_url) === 0) {
-                $rel    = ltrim(substr($attach_url, strlen($uploads_url)), '/');
-                $source = $uploads_base . DIRECTORY_SEPARATOR . str_replace(['..', "\0"], '', $rel);
+            if ((!$source || !file_exists($source)) && $uploads_base && $norm_base_url && $this->is_local_upload_url($attach_url)) {
+                $norm_attach = $this->normalize_url_for_compare($attach_url);
+                $rel         = ltrim(substr($norm_attach, strlen($norm_base_url)), '/');
+                $source      = $uploads_base . DIRECTORY_SEPARATOR . str_replace(['..', "\0"], '', $rel);
             }
 
             $real_src = $source ? realpath($source) : false;
@@ -836,21 +936,57 @@ class Growthic_Careers {
                 continue;
             }
 
-            update_post_meta($app_id, 'awsm_private_resume_path', $saved['path']);
-            update_post_meta($app_id, 'awsm_private_resume_filename', sanitize_file_name(basename($real_src)));
-            update_post_meta($app_id, 'awsm_private_resume_mime', $saved['mime']);
-            update_post_meta($app_id, 'awsm_private_resume_storage', $saved['storage']);
+            $group_key = $attach_id > 0 ? ('att:' . $attach_id) : ('file:' . $real_src);
+            if (!isset($groups[$group_key])) {
+                $groups[$group_key] = [
+                    'attach_id' => $attach_id,
+                    'real_src'  => $real_src,
+                    'items'     => [],
+                ];
+            }
+            $groups[$group_key]['items'][] = [
+                'app_id'   => $app_id,
+                'saved'    => $saved,
+                'filename' => sanitize_file_name(basename($real_src)),
+            ];
+        }
+
+        // Pass 2: Delete original public attachments/files; only mark apps migrated
+        // when original deletion succeeds (rollback newly copied private files otherwise).
+        foreach ($groups as $group) {
+            $attach_id = $group['attach_id'];
+            $real_src  = $group['real_src'];
 
             if ($attach_id > 0) {
-                wp_delete_attachment($attach_id, true);
-            } elseif (file_exists($real_src)) {
-                @unlink($real_src);
+                $deleted = wp_delete_attachment($attach_id, true);
+                $delete_ok = !empty($deleted) && !is_wp_error($deleted);
+            } else {
+                $delete_ok = !file_exists($real_src) || @unlink($real_src);
             }
-            delete_post_meta($app_id, 'awsm_attachment_id');
-            delete_post_meta($app_id, 'awsm_attachment_url');
-            delete_post_meta($app_id, 'awsm_applicant_resume_url');
-            delete_post_meta($app_id, 'awsm_applicant_resume');
-            $migrated++;
+
+            if (!$delete_ok) {
+                foreach ($group['items'] as $item) {
+                    if (!empty($item['saved']['path']) && file_exists($item['saved']['path'])) {
+                        @unlink($item['saved']['path']);
+                    }
+                    $failed++;
+                }
+                continue;
+            }
+
+            foreach ($group['items'] as $item) {
+                $app_id = $item['app_id'];
+                update_post_meta($app_id, 'awsm_private_resume_path', $item['saved']['path']);
+                update_post_meta($app_id, 'awsm_private_resume_filename', $item['filename']);
+                update_post_meta($app_id, 'awsm_private_resume_mime', $item['saved']['mime']);
+                update_post_meta($app_id, 'awsm_private_resume_storage', $item['saved']['storage']);
+
+                delete_post_meta($app_id, 'awsm_attachment_id');
+                delete_post_meta($app_id, 'awsm_attachment_url');
+                delete_post_meta($app_id, 'awsm_applicant_resume_url');
+                delete_post_meta($app_id, 'awsm_applicant_resume');
+                $migrated++;
+            }
         }
 
         wp_safe_redirect(add_query_arg([
@@ -890,7 +1026,12 @@ class Growthic_Careers {
         if (empty($name) || empty($email) || !is_email($email)) {
             return new WP_Error('missing_required_fields', __('Please provide your full name and a valid email address.', 'growthic'), ['status' => 400]);
         }
-        if (strlen($name) > 120 || strlen($email) > 254 || strlen($phone) > 40 || strlen($bio) > 4000) {
+        if (
+            Growthic_Headless_Infra::char_length($name) > 120 ||
+            Growthic_Headless_Infra::char_length($email) > 254 ||
+            Growthic_Headless_Infra::char_length($phone) > 40 ||
+            Growthic_Headless_Infra::char_length($bio) > 4000
+        ) {
             return new WP_Error('field_too_long', __('One or more fields exceed the maximum allowed length.', 'growthic'), ['status' => 400]);
         }
 
@@ -942,11 +1083,13 @@ class Growthic_Careers {
             'post_content' => $bio,
             'post_type'    => 'awsm_job_application',
             'post_status'  => 'publish',
-        ]);
+        ], true);
 
-        if (is_wp_error($app_id)) {
+        if (is_wp_error($app_id) || empty($app_id) || intval($app_id) <= 0) {
             @unlink($saved_resume['path']);
-            return $app_id;
+            return is_wp_error($app_id)
+                ? $app_id
+                : new WP_Error('application_insert_failed', __('Unable to save application.', 'growthic'), ['status' => 500]);
         }
 
         if ($job_id) {
@@ -967,7 +1110,6 @@ class Growthic_Careers {
         $notification_email  = Growthic_Headless_Infra::get_notification_email();
         $subject             = 'New Job Application: ' . $name . ' (' . $job_title . ')';
         $wp_edit_url         = admin_url('post.php?post=' . $app_id . '&action=edit');
-        $private_download    = $this->build_private_resume_download_url($app_id);
 
         $html = '<!DOCTYPE html><html><head><meta charset="utf-8"></head><body style="margin:0;padding:24px;background:#f4f6f8;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',Roboto,Helvetica,Arial,sans-serif;color:#1e293b;">';
         $html .= '<div style="max-width:600px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 16px rgba(0,0,0,0.06);border:1px solid #e2e8f0;">';
@@ -975,11 +1117,11 @@ class Growthic_Careers {
         $html .= '<div style="padding:32px;"><table style="width:100%;border-collapse:collapse;margin-bottom:24px;">';
 
         $app_fields = [
-            'Position'   => esc_html($job_title),
-            'Candidate'  => esc_html($name),
-            'Email'      => '<a href="mailto:' . esc_attr($email) . '" style="color:#0099ff;text-decoration:none;font-weight:600;">' . esc_html($email) . '</a>',
-            'Phone'      => !empty($phone) ? '<a href="tel:' . esc_attr($phone) . '" style="color:#0099ff;text-decoration:none;">' . esc_html($phone) . '</a>' : '<span style="color:#94a3b8;">—</span>',
-            'Resume / CV' => '<a href="' . esc_url($wp_edit_url) . '" style="color:#0099ff;text-decoration:none;font-weight:600;">Open Private CV in HireZoot</a> &nbsp;|&nbsp; <a href="' . esc_url($private_download) . '" style="color:#0099ff;text-decoration:none;">Direct Admin Download</a>',
+            'Position'    => esc_html($job_title),
+            'Candidate'   => esc_html($name),
+            'Email'       => '<a href="mailto:' . esc_attr($email) . '" style="color:#0099ff;text-decoration:none;font-weight:600;">' . esc_html($email) . '</a>',
+            'Phone'       => !empty($phone) ? '<a href="tel:' . esc_attr($phone) . '" style="color:#0099ff;text-decoration:none;">' . esc_html($phone) . '</a>' : '<span style="color:#94a3b8;">—</span>',
+            'Resume / CV' => '<a href="' . esc_url($wp_edit_url) . '" style="color:#0099ff;text-decoration:none;font-weight:600;">Open Application in HireZoot</a>',
         ];
         foreach ($app_fields as $l => $v) {
             $html .= '<tr style="border-bottom:1px solid #f1f5f9;"><td style="padding:10px 12px;font-size:13px;font-weight:600;color:#64748b;width:140px;">' . $l . '</td><td style="padding:10px 12px;font-size:14px;color:#0f172a;">' . $v . '</td></tr>';
