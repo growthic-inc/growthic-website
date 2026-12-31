@@ -3,6 +3,7 @@
 import React, { useRef } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 import Magnetic from "@/components/Magnetic";
 
 const metricsData = [
@@ -29,6 +30,8 @@ const metricsData = [
 export default function RealPerformanceMetrics() {
   const runwayRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const { isActive } = useAnimationActive(runwayRef);
+  const loopActive = !prefersReducedMotion && isActive;
 
   // 1. Scroll progression for the pinned section
   const { scrollYProgress } = useScroll({
@@ -76,9 +79,9 @@ export default function RealPerformanceMetrics() {
           {/* Growth Signals Badge with Infinite 360° Clockwise Linear Rotation */}
           <div className="inline-flex items-center gap-2 text-[#555566] text-[14px] font-normal mb-4 sm:mb-6 select-none">
             <motion.div
-              animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+              animate={!loopActive ? undefined : { rotate: 360 }}
               transition={
-                prefersReducedMotion
+                !loopActive
                   ? undefined
                   : { duration: 8, ease: "linear", repeat: Infinity }
               }

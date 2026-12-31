@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { UnlockItem } from "@/lib/services/authorityBuildingData";
 import Marquee from "@/components/ui/Marquee";
 
@@ -32,6 +32,7 @@ export default function ServiceUnlock({
   items,
 }: ServiceUnlockProps) {
   const [isCtaHovered, setIsCtaHovered] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const tickerItems = [...items, ...items, ...items, ...items];
 
@@ -42,9 +43,9 @@ export default function ServiceUnlock({
           {/* Left Column */}
           <div className="flex-1 min-w-0 flex flex-col justify-between items-start self-stretch pr-0 lg:pr-8 py-2">
             <motion.div
-              initial={{ opacity: 0, y: 150 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 150 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: false, amount: 0 }}
+              viewport={{ once: Boolean(prefersReducedMotion), amount: 0 }}
               transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
             >
               <motion.h2

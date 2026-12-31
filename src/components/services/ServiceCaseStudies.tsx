@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { ServiceCaseStudyCard } from "@/lib/types";
 
@@ -27,6 +27,7 @@ export default function ServiceCaseStudies({
   variant = "light",
 }: ServiceCaseStudiesProps) {
   const [isBtnHovered, setIsBtnHovered] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   if (!items || items.length === 0) {
     return null;
@@ -52,9 +53,9 @@ export default function ServiceCaseStudies({
           className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-12 sm:mb-16"
         >
           <motion.h2
-            initial={{ opacity: 0, y: 150 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 150 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0 }}
+            viewport={{ once: Boolean(prefersReducedMotion), amount: 0 }}
             transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
             className={`text-3xl sm:text-5xl lg:text-[52px] font-medium tracking-tight leading-tight font-geist will-change-transform ${
               isDark ? "text-white" : "text-[#050406]"

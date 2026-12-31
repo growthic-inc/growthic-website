@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 import Magnetic from "@/components/Magnetic";
 import GrowthicNodeIcon from "@/components/ui/GrowthicNodeIcon";
 
@@ -11,6 +12,8 @@ export default function WhyChooseUs() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isMdUp, setIsMdUp] = useState(false);
   const prefersReducedMotion = useReducedMotion();
+  const { isActive } = useAnimationActive(sectionRef);
+  const loopActive = !prefersReducedMotion && isActive;
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -88,9 +91,9 @@ export default function WhyChooseUs() {
           >
             {/* Background silk gradient image with subtle breathing scale effect */}
             <motion.div
-              animate={prefersReducedMotion ? undefined : { scale: [1, 1.04, 1] }}
+              animate={!loopActive ? undefined : { scale: [1, 1.04, 1] }}
               transition={
-                prefersReducedMotion
+                !loopActive
                   ? undefined
                   : { duration: 10, repeat: Infinity, ease: "easeInOut" }
               }
@@ -107,9 +110,9 @@ export default function WhyChooseUs() {
 
             {/* Overlay shader/silk glow texture with animated shimmer */}
             <motion.div
-              animate={prefersReducedMotion ? undefined : { opacity: [0.35, 0.65, 0.35] }}
+              animate={!loopActive ? undefined : { opacity: [0.35, 0.65, 0.35] }}
               transition={
-                prefersReducedMotion
+                !loopActive
                   ? undefined
                   : { duration: 7, repeat: Infinity, ease: "easeInOut" }
               }
@@ -135,9 +138,9 @@ export default function WhyChooseUs() {
             {/* Rotating 3D Fan / Turbine Graphic */}
             <div className="absolute -top-[190px] left-1/2 -translate-x-1/2 w-[400px] h-[442px] pointer-events-none z-0">
               <motion.div
-                animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+                animate={!loopActive ? undefined : { rotate: 360 }}
                 transition={
-                  prefersReducedMotion
+                  !loopActive
                     ? undefined
                     : { duration: 16, repeat: Infinity, ease: "linear" }
                 }
@@ -172,9 +175,9 @@ export default function WhyChooseUs() {
             {/* Rotating 3D Chrome Curved Loop */}
             <div className="absolute -top-[140px] -right-[90px] w-[345px] h-[348px] pointer-events-none z-0">
               <motion.div
-                animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+                animate={!loopActive ? undefined : { rotate: -360 }}
                 transition={
-                  prefersReducedMotion
+                  !loopActive
                     ? undefined
                     : { duration: 16, repeat: Infinity, ease: "linear" }
                 }

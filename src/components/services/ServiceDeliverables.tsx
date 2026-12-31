@@ -6,6 +6,7 @@ import {
   motion,
   AnimatePresence,
   useMotionValue,
+  useReducedMotion,
   useSpring,
 } from "framer-motion";
 import { DeliverableCard } from "@/lib/services/authorityBuildingData";
@@ -161,15 +162,17 @@ export default function ServiceDeliverables({
   subtitle,
   cards,
 }: ServiceDeliverablesProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <section className="relative w-full py-20 sm:py-28 lg:py-32 bg-white border-b border-neutral-100">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Title Block matching Framer H + B repeatable scroll reveal */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-12 mb-14 sm:mb-16">
           <motion.h2
-            initial={{ opacity: 0, y: 150 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 150 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: false, amount: 0 }}
+            viewport={{ once: Boolean(prefersReducedMotion), amount: 0 }}
             transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
             className="text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.1em] tracking-tight will-change-transform"
           >
