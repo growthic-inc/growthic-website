@@ -9,7 +9,7 @@ interface JobApplicationFormProps {
 }
 
 const MAX_CV_BYTES = 3 * 1024 * 1024; // 3 MB raw limit (stays under Vercel's ~4.5 MB request body cap after base64)
-const FALLBACK_EMAIL = "contact@thegrowthic.com";
+const FALLBACK_EMAIL = "hr@thegrowthic.com";
 
 export default function JobApplicationForm({ job }: JobApplicationFormProps) {
   const [formData, setFormData] = useState({

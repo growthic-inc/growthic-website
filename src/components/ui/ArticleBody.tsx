@@ -52,7 +52,11 @@ export default function ArticleBody({
 
   return (
     <div
-      className={cn(VARIANT_CLASSES[variant], className)}
+      className={cn(
+        "[&_iframe]:w-full [&_iframe]:h-auto [&_iframe]:aspect-video [&_iframe]:rounded-2xl [&_iframe]:my-8 [&_iframe]:border-0",
+        VARIANT_CLASSES[variant],
+        className
+      )}
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );

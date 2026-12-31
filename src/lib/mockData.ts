@@ -243,58 +243,32 @@ export const blogPostsData: BlogPost[] = [
     slug: "how-designers-and-developers-can-actually-collaborate",
     excerpt:
       "Discover proven strategies to bridge the designer-developer gap. Learn how top teams eliminate handoff friction and ship better products faster through true collaboration.",
-    content: `## The handoff from hell
-
-Sarah spent three weeks perfecting the micro-interactions. Every animation curve, every state change, every pixel pushed to create the perfect user experience. She annotated everything, wrote detailed specs, and delivered a pristine Figma file. Two weeks later, she saw the implementation. It looked like her design's distant cousin who'd been in a bar fight.
-
-"That's not technically feasible," the developer explained. "These animations would tank performance. This layout breaks on mobile. That component doesn't exist in our system."
-
-Sarah's story happens every week across product teams. The handoff gap sticks around despite better tools and tighter sprints because designers and engineers approach the same screen from completely different angles.
-
-### The two cultures problem
-
-Designers and developers might work on the same products, but they inhabit different universes. Designers think in possibilities, developers in constraints. Designers optimize for delight, developers for performance. Designers see fluid experiences, developers see state machines. Neither perspective is wrong - both are essential. The tragedy occurs when they never truly merge.
-
-This divide runs deeper than job functions. Design education emphasizes exploration, critique, and endless iteration. Engineering education rewards efficiency, precision, and definitive solutions. By the time they meet in the workplace, they're speaking different languages about different values using different tools.
-
-### Why traditional handoffs fail
-
-The traditional workflow - designers design, developers develop - assumes a clean boundary that doesn't exist. Modern products are too complex for waterfall handoffs. Edge cases multiply exponentially. Platform differences compound. Performance requirements conflict with aesthetic goals. No specification document can capture every nuance.
-
-Static mockups lie by omission. They show happy paths, not error states. They assume ideal content, not real-world messiness. They present desktop perfection while hiding mobile complexity. Developers fill these gaps with assumptions, usually wrong ones from a design perspective.
-
-Even the best documentation falls short. Designers document what they think developers need. Developers need what designers never thought to document. The gap between intention and implementation widens with each assumption.
-
-### The collaboration revolution
-
-Forward-thinking teams are abandoning handoffs for true collaboration. This isn't just "developers in design reviews" or "designers learning to code." It's fundamental integration throughout the process.
-
-At Stripe, designers and developers pair from project inception. They sketch together, prototype together, and solve problems together. There's no handoff because there's no separation. This approach initially feels inefficient - two people doing one job - but eliminates the waste of misunderstanding and rework.
-
-Linear takes this further with "design engineering" roles - hybrids who think like designers but implement like developers. They bridge the gap by being the gap. Their prototypes aren't throwaway explorations but production-ready foundations. They speak both languages fluently, translating between worlds.
-
-### Tools that actually help
-
-The tools revolution promised to solve collaboration but often made it worse. Designers gained powerful tools that developers couldn't access. Developers built systems designers couldn't influence. More tools meant more silos.
-
-The new generation of tools breaks these barriers. Figma's developer handoff features go beyond measurements to show actual code. Design tokens create shared languages for design decisions. Component libraries synchronize design and code. But tools alone don't bridge gaps - they just make bridging possible.
-
-The most impactful tool isn't software - it's shared understanding. When designers understand technical constraints and developers understand design principles, collaboration becomes natural. This requires investment in cross-functional education, not just better handoff tools.
-
-### The psychology of collaboration
-
-The deepest barriers aren't technical - they're psychological. Designers fear developers will compromise their vision. Developers fear designers will demand the impossible. Both fear being misunderstood, undervalued, or blamed when things go wrong.
-
-Breaking these barriers requires vulnerability. Designers must admit when they don't understand technical constraints. Developers must acknowledge when they don't grasp design nuances. Both must embrace being beginners in each other's domains.
-
-> "The breakthrough came when we stopped trying to be right and started trying to understand. Once developers felt heard about technical constraints and designers felt respected about user needs, solutions emerged naturally."
-> Alex Kim, Director of Product Design at SaaS Startup
-
-Successful teams develop collaborative patterns that replace traditional handoffs. Design pairing sessions where designers and developers work simultaneously - designer in Figma, developer in code, both solving the same problem. Technical design reviews where developers join early design explorations, flagging constraints before they become conflicts.
-
-Prototype-driven development uses high-fidelity prototypes as specifications. Instead of static mockups, designers create interactive prototypes that demonstrate behavior. Developers implement against these living specs, reducing ambiguity.
-
-Component co-creation involves designers and developers building design systems together. Each component gets designed and coded simultaneously, ensuring feasibility and fidelity. The result: components that are both beautiful and buildable.`,
+    content: `<h2>The handoff from hell</h2>
+<p>Sarah spent three weeks perfecting the micro-interactions. Every animation curve, every state change, every pixel pushed to create the perfect user experience. She annotated everything, wrote detailed specs, and delivered a pristine Figma file. Two weeks later, she saw the implementation. It looked like her design&apos;s distant cousin who&apos;d been in a bar fight.</p>
+<blockquote><p>&ldquo;That&apos;s not technically feasible,&rdquo; the developer explained. &ldquo;These animations would tank performance. This layout breaks on mobile. That component doesn&apos;t exist in our system.&rdquo;</p></blockquote>
+<p>Sarah&apos;s story happens every week across product teams. The handoff gap sticks around despite better tools and tighter sprints because designers and engineers approach the same screen from completely different angles.</p>
+<h3>The two cultures problem</h3>
+<p>Designers and developers might work on the same products, but they inhabit different universes. Designers think in possibilities, developers in constraints. Designers optimize for delight, developers for performance. Designers see fluid experiences, developers see state machines. Neither perspective is wrong; both are essential. The tragedy occurs when they never truly merge.</p>
+<p>This divide runs deeper than job functions. Design education emphasizes exploration, critique, and endless iteration. Engineering education rewards efficiency, precision, and definitive solutions. By the time they meet in the workplace, they&apos;re speaking different languages about different values using different tools.</p>
+<h3>Why traditional handoffs fail</h3>
+<p>The traditional workflow of designers designing and developers developing assumes a clean boundary that doesn&apos;t exist. Modern products are too complex for waterfall handoffs. Edge cases multiply exponentially. Platform differences compound. Performance requirements conflict with aesthetic goals. No specification document can capture every nuance.</p>
+<p>Static mockups lie by omission. They show happy paths, not error states. They assume ideal content, not real-world messiness. They present desktop perfection while hiding mobile complexity. Developers fill these gaps with assumptions, usually wrong ones from a design perspective.</p>
+<p>Even the best documentation falls short. Designers document what they think developers need. Developers need what designers never thought to document. The gap between intention and implementation widens with each assumption.</p>
+<h3>The collaboration revolution</h3>
+<p>Forward-thinking teams are abandoning handoffs for true collaboration. This isn&apos;t just &ldquo;developers in design reviews&rdquo; or &ldquo;designers learning to code.&rdquo; It&apos;s fundamental integration throughout the process.</p>
+<p>At Stripe, designers and developers pair from project inception. They sketch together, prototype together, and solve problems together. There&apos;s no handoff because there&apos;s no separation. This approach initially feels inefficient because two people share the same problem, yet it eliminates the waste of misunderstanding and rework.</p>
+<p>Linear takes this further with &ldquo;design engineering&rdquo; roles, hybrids who think like designers but implement like developers. They bridge the gap by being the gap. Their prototypes aren&apos;t throwaway explorations but production-ready foundations. They speak both languages fluently, translating between worlds.</p>
+<h3>Tools that actually help</h3>
+<p>The tools revolution promised to solve collaboration but often made it worse. Designers gained powerful tools that developers couldn&apos;t access. Developers built systems designers couldn&apos;t influence. More tools meant more silos.</p>
+<p>The new generation of tools breaks these barriers. Figma&apos;s developer handoff features go beyond measurements to show actual code. Design tokens create shared languages for design decisions. Component libraries synchronize design and code. Still, tools alone don&apos;t bridge gaps; they just make bridging possible.</p>
+<p>The most impactful tool isn&apos;t software; it&apos;s shared understanding. When designers understand technical constraints and developers understand design principles, collaboration becomes natural. This requires investment in cross-functional education, not just better handoff tools.</p>
+<h3>The psychology of collaboration</h3>
+<p>The deepest barriers aren&apos;t technical; they&apos;re psychological. Designers fear developers will compromise their vision. Developers fear designers will demand the impossible. Both fear being misunderstood, undervalued, or blamed when things go wrong.</p>
+<p>Breaking these barriers requires vulnerability. Designers must admit when they don&apos;t understand technical constraints. Developers must acknowledge when they don&apos;t grasp design nuances. Both must embrace being beginners in each other&apos;s domains.</p>
+<blockquote><p>&ldquo;The breakthrough came when we stopped trying to be right and started trying to understand. Once developers felt heard about technical constraints and designers felt respected about user needs, solutions emerged naturally.&rdquo;</p><footer>Alex Kim, Director of Product Design at SaaS Startup</footer></blockquote>
+<p>Successful teams develop collaborative patterns that replace traditional handoffs. Design pairing sessions let designers and developers work simultaneously, one in Figma and one in code, solving the same problem together. Technical design reviews bring developers into early explorations to flag constraints before they become conflicts.</p>
+<p>Prototype-driven development uses high-fidelity prototypes as specifications. Instead of static mockups, designers create interactive prototypes that demonstrate behavior. Developers implement against these living specs, reducing ambiguity.</p>
+<p>Component co-creation involves designers and developers building design systems together. Each component gets designed and coded simultaneously, ensuring feasibility and fidelity. The result is components that are both beautiful and buildable.</p>`,
     coverImage: "/images/blogs/how-designers-collaborate-hero.png",
     author: "Joseph Alexander",
     date: "March 28, 2024",
@@ -307,7 +281,7 @@ Component co-creation involves designers and developers building design systems 
     slug: "why-faster-isnt-always-better",
     excerpt:
       "Speed is prized in modern innovation, but velocity without alignment breaks products. Here is how leading teams balance pacing with intentional craft.",
-    content: `Velocity without alignment breaks products. Here is how leading teams balance pacing with intentional craft. Moving quickly is an asset only when the destination is clear. When product teams move fast in the wrong direction, rework compounds and technical debt mounts.\n\nGreat teams slow down at the problem definition stage so they can accelerate during execution.`,
+    content: `<p>Velocity without alignment breaks products. Here is how leading teams balance pacing with intentional craft. Moving quickly is an asset only when the destination is clear. When product teams move fast in the wrong direction, rework compounds and technical debt mounts.</p><p>Great teams slow down at the problem definition stage so they can accelerate during execution.</p>`,
     coverImage: "/images/blogs/why-faster.jpg",
     author: "Joseph Alexander",
     date: "March 2024",
@@ -320,7 +294,7 @@ Component co-creation involves designers and developers building design systems 
     slug: "designing-for-human-connection",
     excerpt:
       "In an era of automated interface delivery, emotional resonance is the real differentiator. Explore how empathy-first design drives retention.",
-    content: `In an era of automated interface delivery, emotional resonance is the real differentiator. Explore how empathy-first design drives retention.\n\nWhen interfaces feel tactile, respectful, and thoughtfully paced, users form an emotional bond with the software that utility alone cannot create.`,
+    content: `<p>In an era of automated interface delivery, emotional resonance is the real differentiator. Explore how empathy-first design drives retention.</p><p>When interfaces feel tactile, respectful, and thoughtfully paced, users form an emotional bond with the software that utility alone cannot create.</p>`,
     coverImage: "/images/blogs/human-connection.jpg",
     author: "Sarah Jenkins",
     date: "March 2024",
@@ -333,7 +307,7 @@ Component co-creation involves designers and developers building design systems 
     slug: "beyond-minimalism-whats-next-in-web-design",
     excerpt:
       "Flat minimalism ran its course over the past decade. Custom typography, subtle depth, and tactile layouts are taking its place.",
-    content: `Flat minimalism ran its course over the past decade. Custom typography, subtle depth, and tactile layouts are taking its place.\n\nDepth, lighting, physical affordances, and custom typography are returning to web experiences as browsers handle real-time shaders and smooth motion with ease.`,
+    content: `<p>Flat minimalism ran its course over the past decade. Custom typography, subtle depth, and tactile layouts are taking its place.</p><p>Depth, lighting, physical affordances, and custom typography are returning to web experiences as browsers handle real-time shaders and smooth motion with ease.</p>`,
     coverImage: "/images/blogs/beyond-minimalism.jpg",
     author: "Douglas Miller",
     date: "March 2024",
@@ -346,7 +320,7 @@ Component co-creation involves designers and developers building design systems 
     slug: "when-to-rebrand-signs-your-identity-is-holding-you-back",
     excerpt:
       "Brand equity takes years to earn, but an outdated visual identity can hold back your next stage of growth. Here are the signs it is time for a refresh.",
-    content: `Brand equity takes years to earn, but an outdated visual identity can hold back your next stage of growth. Here are the signs it is time for a refresh.\n\nWhen your product outgrows its early positioning, buyers notice the mismatch. Updating your identity brings your public presence in line with the company you are today.`,
+    content: `<p>Brand equity takes years to earn, but an outdated visual identity can hold back your next stage of growth. Here are the signs it is time for a refresh.</p><p>When your product outgrows its early positioning, buyers notice the mismatch. Updating your identity brings your public presence in line with the company you are today.</p>`,
     coverImage: "/images/blogs/when-to-rebrand.jpg",
     author: "Elena Rostova",
     date: "March 2024",
@@ -359,7 +333,7 @@ Component co-creation involves designers and developers building design systems 
     slug: "the-design-subscription-model-why-make-the-switch",
     excerpt:
       "Design subscriptions are replacing traditional agency retainers and unpredictable project contracts. Learn why high-growth startups are switching.",
-    content: `Design subscriptions are replacing traditional agency retainers and unpredictable project contracts. Learn why high-growth startups are switching.\n\nPredictable monthly spend, asynchronous Slack/Figma communication, and pause-at-any-time flexibility provide the leverage of an in-house design team without the hiring overhead.`,
+    content: `<p>Design subscriptions are replacing traditional agency retainers and unpredictable project contracts. Learn why high-growth startups are switching.</p><p>Predictable monthly spend, asynchronous Slack/Figma communication, and pause-at-any-time flexibility provide the leverage of an in-house design team without the hiring overhead.</p>`,
     coverImage: "/images/blogs/design-subscription.jpg",
     author: "Joseph Gautier",
     date: "March 2024",
@@ -372,7 +346,7 @@ Component co-creation involves designers and developers building design systems 
     slug: "building-brands-that-scale",
     excerpt:
       "Consistency across 100+ touchpoints requires more than a brand guidelines PDF. Discover how living design systems scale alongside your business.",
-    content: `Consistency across 100+ touchpoints requires more than a brand guidelines PDF. Discover how living design systems scale alongside your business.\n\nA living design system bridges Figma components with production React code, ensuring brand coherence from marketing landing pages to product dashboards.`,
+    content: `<p>Consistency across 100+ touchpoints requires more than a brand guidelines PDF. Discover how living design systems scale alongside your business.</p><p>A living design system bridges Figma components with production React code, ensuring brand coherence from marketing landing pages to product dashboards.</p>`,
     coverImage: "/images/blogs/building-brands.jpg",
     author: "Jason Warnecke",
     date: "March 2024",
