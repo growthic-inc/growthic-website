@@ -3,13 +3,14 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
 import Magnetic from "@/components/Magnetic";
 import GrowthicNodeIcon from "@/components/ui/GrowthicNodeIcon";
 
 export default function WhyChooseUs() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isMdUp, setIsMdUp] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 768px)");
@@ -87,8 +88,12 @@ export default function WhyChooseUs() {
           >
             {/* Background silk gradient image with subtle breathing scale effect */}
             <motion.div
-              animate={{ scale: [1, 1.04, 1] }}
-              transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+              animate={prefersReducedMotion ? undefined : { scale: [1, 1.04, 1] }}
+              transition={
+                prefersReducedMotion
+                  ? undefined
+                  : { duration: 10, repeat: Infinity, ease: "easeInOut" }
+              }
               className="absolute inset-0 z-0"
             >
               <Image
@@ -102,8 +107,12 @@ export default function WhyChooseUs() {
 
             {/* Overlay shader/silk glow texture with animated shimmer */}
             <motion.div
-              animate={{ opacity: [0.35, 0.65, 0.35] }}
-              transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+              animate={prefersReducedMotion ? undefined : { opacity: [0.35, 0.65, 0.35] }}
+              transition={
+                prefersReducedMotion
+                  ? undefined
+                  : { duration: 7, repeat: Infinity, ease: "easeInOut" }
+              }
               className="absolute inset-0 z-0 mix-blend-screen bg-cover bg-center pointer-events-none"
               style={{
                 backgroundImage: `url('/images/home/why-authority-glow.png')`,
@@ -126,8 +135,12 @@ export default function WhyChooseUs() {
             {/* Rotating 3D Fan / Turbine Graphic */}
             <div className="absolute -top-[190px] left-1/2 -translate-x-1/2 w-[400px] h-[442px] pointer-events-none z-0">
               <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+                animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+                transition={
+                  prefersReducedMotion
+                    ? undefined
+                    : { duration: 16, repeat: Infinity, ease: "linear" }
+                }
                 className="w-full h-full relative"
               >
                 <Image
@@ -159,8 +172,12 @@ export default function WhyChooseUs() {
             {/* Rotating 3D Chrome Curved Loop */}
             <div className="absolute -top-[140px] -right-[90px] w-[345px] h-[348px] pointer-events-none z-0">
               <motion.div
-                animate={{ rotate: -360 }}
-                transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
+                animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+                transition={
+                  prefersReducedMotion
+                    ? undefined
+                    : { duration: 16, repeat: Infinity, ease: "linear" }
+                }
                 className="w-full h-full relative"
               >
                 <Image

@@ -7,6 +7,7 @@ import { employerBrandingData } from "@/lib/services/employerBrandingData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Marquee from "@/components/ui/Marquee";
+import AmbientVideo from "@/components/ui/AmbientVideo";
 
 export default function EmployerBrandingHero() {
   const {
@@ -163,7 +164,7 @@ export default function EmployerBrandingHero() {
                   <div className="w-[78px] h-[22px] bg-[#18181b] rounded-full absolute top-[18px] left-1/2 -translate-x-1/2 z-30" />
 
                   <div className="w-full h-full rounded-[42px] overflow-hidden bg-black relative">
-                    <video
+                    <AmbientVideo
                       src={heroVideos[0]?.video}
                       poster={heroVideos[0]?.poster}
                       autoPlay

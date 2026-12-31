@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import {
   motion,
   useScroll,
@@ -25,6 +26,7 @@ const orbitImages = [
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   // Drag interaction states & MotionValues (zero React re-renders)
   const [isDragging, setIsDragging] = useState(false);
@@ -153,6 +155,11 @@ export default function Hero() {
 
   // Inertia momentum decay loop after drag release
   useEffect(() => {
+    if (prefersReducedMotion) {
+      dragRef.current.velocity = 0;
+      return;
+    }
+
     let animId: number;
     const loop = () => {
       if (!isDragging && Math.abs(dragRef.current.velocity) > 0.02) {
@@ -163,7 +170,7 @@ export default function Hero() {
     };
     animId = requestAnimationFrame(loop);
     return () => cancelAnimationFrame(animId);
-  }, [isDragging, dragRotation]);
+  }, [isDragging, dragRotation, prefersReducedMotion]);
 
   return (
     <div ref={containerRef} className="relative w-full h-[155vh] sm:h-[170vh] select-none">

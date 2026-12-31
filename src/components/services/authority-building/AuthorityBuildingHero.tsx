@@ -2,12 +2,13 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { authorityBuildingData } from "@/lib/services/authorityBuildingData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function AuthorityBuildingHero() {
+  const prefersReducedMotion = useReducedMotion();
   const {
     badge,
     title,
@@ -63,34 +64,38 @@ export default function AuthorityBuildingHero() {
             {/* Floating Apple Card (Left) */}
             {appleCard && (
               <motion.div
-                initial={{ opacity: 0.001, scale: 0.8 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  y: [0, 20],
-                }}
-                transition={{
-                  opacity: {
-                    type: "spring",
-                    damping: 58,
-                    stiffness: 400,
-                    mass: 1,
-                    delay: 0.8,
-                  },
-                  scale: {
-                    type: "spring",
-                    damping: 58,
-                    stiffness: 400,
-                    mass: 1,
-                    delay: 0.8,
-                  },
-                  y: {
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    duration: 2,
-                    ease: [0.54, 0.01, 0.51, 1],
-                  },
-                }}
+                initial={prefersReducedMotion ? false : { opacity: 0.001, scale: 0.8 }}
+                animate={
+                  prefersReducedMotion
+                    ? { opacity: 1, scale: 1, y: 0 }
+                    : { opacity: 1, scale: 1, y: [0, 20] }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        opacity: {
+                          type: "spring",
+                          damping: 58,
+                          stiffness: 400,
+                          mass: 1,
+                          delay: 0.8,
+                        },
+                        scale: {
+                          type: "spring",
+                          damping: 58,
+                          stiffness: 400,
+                          mass: 1,
+                          delay: 0.8,
+                        },
+                        y: {
+                          repeat: Infinity,
+                          repeatType: "mirror",
+                          duration: 2,
+                          ease: [0.54, 0.01, 0.51, 1],
+                        },
+                      }
+                }
                 style={{
                   boxShadow:
                     "0px 1.4096px 0.65px 1.08px rgba(0, 0, 0, 0.04), 0px -0.867px 7.59px 0px rgba(0, 0, 0, 0.02), inset 0px 0.54px 1.08px 0px rgba(0, 0, 0, 0.03), 0px 4.337px 20px 10px rgba(0, 0, 0, 0.04)",
@@ -130,34 +135,38 @@ export default function AuthorityBuildingHero() {
             {/* Floating Spotify Card (Right) */}
             {spotifyCard && (
               <motion.div
-                initial={{ opacity: 0.001, scale: 0.8 }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                  y: [0, -25],
-                }}
-                transition={{
-                  opacity: {
-                    type: "spring",
-                    damping: 58,
-                    stiffness: 400,
-                    mass: 1,
-                    delay: 0.8,
-                  },
-                  scale: {
-                    type: "spring",
-                    damping: 58,
-                    stiffness: 400,
-                    mass: 1,
-                    delay: 0.8,
-                  },
-                  y: {
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    duration: 2,
-                    ease: [0.54, 0.01, 0.51, 1],
-                  },
-                }}
+                initial={prefersReducedMotion ? false : { opacity: 0.001, scale: 0.8 }}
+                animate={
+                  prefersReducedMotion
+                    ? { opacity: 1, scale: 1, y: 0 }
+                    : { opacity: 1, scale: 1, y: [0, -25] }
+                }
+                transition={
+                  prefersReducedMotion
+                    ? { duration: 0 }
+                    : {
+                        opacity: {
+                          type: "spring",
+                          damping: 58,
+                          stiffness: 400,
+                          mass: 1,
+                          delay: 0.8,
+                        },
+                        scale: {
+                          type: "spring",
+                          damping: 58,
+                          stiffness: 400,
+                          mass: 1,
+                          delay: 0.8,
+                        },
+                        y: {
+                          repeat: Infinity,
+                          repeatType: "mirror",
+                          duration: 2,
+                          ease: [0.54, 0.01, 0.51, 1],
+                        },
+                      }
+                }
                 style={{
                   boxShadow:
                     "0px 1.4096px 0.65px 1.08px rgba(0, 0, 0, 0.04), 0px -0.867px 7.59px 0px rgba(0, 0, 0, 0.02), inset 0px 0.54px 1.08px 0px rgba(0, 0, 0, 0.03), 0px 4.337px 20px 10px rgba(0, 0, 0, 0.04)",

@@ -5,6 +5,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import SmoothScroll from "@/components/SmoothScroll";
+import MotionProvider from "@/components/MotionProvider";
 import { siteConfig } from "@/lib/mockData";
 import { FRONTEND_URL, getOrganizationJsonLd } from "@/lib/seo";
 
@@ -130,11 +131,13 @@ export default function RootLayout({
         )}
       </head>
       <body suppressHydrationWarning className="min-h-screen bg-surface text-ink font-sans flex flex-col antialiased">
-        <SmoothScroll>
-          <Navbar />
-          <main className="flex-1">{children}</main>
-          <Footer />
-        </SmoothScroll>
+        <MotionProvider>
+          <SmoothScroll>
+            <Navbar />
+            <main className="flex-1">{children}</main>
+            <Footer />
+          </SmoothScroll>
+        </MotionProvider>
       </body>
     </html>
   );

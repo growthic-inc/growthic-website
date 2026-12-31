@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import GrowthicNodeIcon from "@/components/ui/GrowthicNodeIcon";
 import { cn } from "@/lib/utils";
 
@@ -23,6 +23,8 @@ export default function Eyebrow({
   variant = "plain",
   className,
 }: EyebrowProps) {
+  const prefersReducedMotion = useReducedMotion();
+
   if (variant === "pill") {
     return (
       <span
@@ -45,7 +47,7 @@ export default function Eyebrow({
       )}
     >
       {icon === "node" &&
-        (spinning ? (
+        (spinning && !prefersReducedMotion ? (
           <motion.div
             animate={{ rotate: -360 }}
             transition={{ repeat: Infinity, duration: 4, ease: "linear" }}

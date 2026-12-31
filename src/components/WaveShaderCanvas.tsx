@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 // Fullscreen Quad Vertex Shader (WebGL2)
 const VS_WEBGL2 = `#version 300 es
@@ -172,6 +173,7 @@ export default function WaveShaderCanvas({
 }: WaveShaderCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [, setRenderMode] = useState<"webgl2" | "webgl1" | "canvas2d">("webgl2");
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -216,10 +218,10 @@ export default function WaveShaderCanvas({
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      let rafId: number;
+      let rafId = 0;
       const startTime = performance.now();
 
-      const render2D = (time: number) => {
+      const draw2D = (elapsed: number) => {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const w = (canvas.width = Math.max(
           1,
@@ -229,8 +231,6 @@ export default function WaveShaderCanvas({
           1,
           Math.floor((canvas.clientHeight || 500) * dpr)
         ));
-
-        const elapsed = (time - startTime) * 0.001;
 
         const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
         bgGrad.addColorStop(0, "#010513");
@@ -246,7 +246,17 @@ export default function WaveShaderCanvas({
         creaseGrad.addColorStop(1, "rgba(11, 66, 210, 0.45)");
         ctx.fillStyle = creaseGrad;
         ctx.fillRect(0, 0, w, h);
+      };
 
+      if (prefersReducedMotion) {
+        draw2D(0);
+        const ro2d = new ResizeObserver(() => draw2D(0));
+        ro2d.observe(canvas);
+        return () => ro2d.disconnect();
+      }
+
+      const render2D = (time: number) => {
+        draw2D((time - startTime) * 0.001);
         rafId = requestAnimationFrame(render2D);
       };
 
@@ -290,8 +300,36 @@ export default function WaveShaderCanvas({
     const uResLoc = gl.getUniformLocation(program, "u_resolution");
     const uSpeedLoc = gl.getUniformLocation(program, "u_speed");
 
-    let animId: number;
+    let animId = 0;
     const startTime = performance.now();
+
+    const drawWebGLFrame = (elapsed: number) => {
+      if (!gl) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
+      const curW = Math.max(
+        1,
+        Math.floor((canvas.clientWidth || canvas.parentElement?.clientWidth || 1200) * dpr)
+      );
+      const curH = Math.max(
+        1,
+        Math.floor((canvas.clientHeight || canvas.parentElement?.clientHeight || 500) * dpr)
+      );
+      if (canvas.width !== curW || canvas.height !== curH) {
+        canvas.width = curW;
+        canvas.height = curH;
+        gl.viewport(0, 0, curW, curH);
+      }
+
+      gl.useProgram(program);
+      if (isWebGL2 && vao) {
+        (gl as WebGL2RenderingContext).bindVertexArray(vao);
+      }
+      if (uTimeLoc) gl.uniform1f(uTimeLoc, elapsed);
+      if (uSpeedLoc) gl.uniform1f(uSpeedLoc, speed);
+      if (uResLoc) gl.uniform2f(uResLoc, canvas.width, canvas.height);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
 
     const updateSize = () => {
       if (!canvas || !gl) return;
@@ -310,6 +348,9 @@ export default function WaveShaderCanvas({
         canvas.height = height;
         gl.viewport(0, 0, width, height);
       }
+      if (prefersReducedMotion) {
+        drawWebGLFrame(0);
+      }
     };
 
     updateSize();
@@ -317,43 +358,16 @@ export default function WaveShaderCanvas({
     resizeObserver.observe(canvas);
     window.addEventListener("resize", updateSize);
 
-    const render = (time: number) => {
-      if (gl) {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2.0);
-        const curW = Math.max(
-          1,
-          Math.floor((canvas.clientWidth || canvas.parentElement?.clientWidth || 1200) * dpr)
-        );
-        const curH = Math.max(
-          1,
-          Math.floor((canvas.clientHeight || canvas.parentElement?.clientHeight || 500) * dpr)
-        );
-        if (canvas.width !== curW || canvas.height !== curH) {
-          canvas.width = curW;
-          canvas.height = curH;
-          gl.viewport(0, 0, curW, curH);
-        }
-
-        const elapsed = (time - startTime) * 0.001;
-
-        gl.useProgram(program);
-        if (isWebGL2 && vao) {
-          (gl as WebGL2RenderingContext).bindVertexArray(vao);
-        }
-        if (uTimeLoc) gl.uniform1f(uTimeLoc, elapsed);
-        if (uSpeedLoc) gl.uniform1f(uSpeedLoc, speed);
-        if (uResLoc) gl.uniform2f(uResLoc, canvas.width, canvas.height);
-
-        gl.drawArrays(gl.TRIANGLES, 0, 6);
-      }
-
+    if (!prefersReducedMotion) {
+      const render = (time: number) => {
+        drawWebGLFrame((time - startTime) * 0.001);
+        animId = requestAnimationFrame(render);
+      };
       animId = requestAnimationFrame(render);
-    };
-
-    animId = requestAnimationFrame(render);
+    }
 
     return () => {
-      cancelAnimationFrame(animId);
+      if (animId) cancelAnimationFrame(animId);
       resizeObserver.disconnect();
       window.removeEventListener("resize", updateSize);
       if (gl) {
@@ -364,7 +378,7 @@ export default function WaveShaderCanvas({
         if (program) gl.deleteProgram(program);
       }
     };
-  }, [speed]);
+  }, [speed, prefersReducedMotion]);
 
   return (
     <canvas

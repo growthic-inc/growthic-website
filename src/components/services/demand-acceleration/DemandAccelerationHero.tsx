@@ -7,6 +7,7 @@ import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Marquee from "@/components/ui/Marquee";
+import AmbientVideo from "@/components/ui/AmbientVideo";
 
 export default function DemandAccelerationHero() {
   const {
@@ -243,7 +244,7 @@ export default function DemandAccelerationHero() {
                     backgroundColor: "#000",
                   }}
                 >
-                  <video
+                  <AmbientVideo
                     src={heroVideo.videoSrc}
                     poster={heroVideo.posterSrc}
                     autoPlay

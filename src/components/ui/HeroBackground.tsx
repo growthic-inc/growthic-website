@@ -2,6 +2,7 @@
 
 import React, { useEffect, useId, useRef } from "react";
 import { motion, MotionStyle } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 export type HeroSkyVariant = "standard" | "compact";
 
@@ -48,6 +49,7 @@ export default function HeroBackground({
   const patternId = `growthic-grid-${rawId.replace(/:/g, "")}`;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   useEffect(() => {
     if (!interactive) return;
@@ -183,6 +185,13 @@ export default function HeroBackground({
     const resizeObserver = new ResizeObserver(updateSize);
     resizeObserver.observe(container);
 
+    if (prefersReducedMotion) {
+      updateSize();
+      return () => {
+        resizeObserver.disconnect();
+      };
+    }
+
     window.addEventListener("mousemove", handlePointerMove, { passive: true });
     window.addEventListener("mouseleave", handlePointerLeave, { passive: true });
 
@@ -194,7 +203,7 @@ export default function HeroBackground({
       window.removeEventListener("mouseleave", handlePointerLeave);
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [interactive]);
+  }, [interactive, prefersReducedMotion]);
 
   const boxHeightClass =
     skyVariant === "standard" && !fullHeightSky

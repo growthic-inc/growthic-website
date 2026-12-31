@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 interface CardItem {
   id: string;
@@ -106,6 +107,7 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
   const containerRef = useRef<HTMLDivElement>(null);
   const cardElementsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [dims, setDims] = useState({ w: 1200, h: 480 });
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   // Physics state
   const stateRef = useRef({
@@ -178,6 +180,32 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
 
     const totalTrack = totalSlots * step;
 
+    const positionCards = (includeSwing: boolean) => {
+      for (let i = 0; i < totalSlots; i++) {
+        const cardEl = cardElementsRef.current[i];
+        if (!cardEl) continue;
+
+        let slotPos = (i * step + st.pos + totalTrack / 2) % totalTrack;
+        if (slotPos < 0) slotPos += totalTrack;
+
+        const posX = dims.w / 2 + slotPos - totalTrack / 2;
+        const lineY = ropeLine.y(posX);
+        const lineTilt = ropeLine.tilt(posX) * 0.55;
+        const naturalJitter = (pseudoRandom((i % totalCards) + 1) * 2 - 1) * 1.4;
+        const sway = includeSwing ? st.swing[i] || 0 : 0;
+        const totalRot = lineTilt + naturalJitter + sway;
+
+        cardEl.style.transform = `translate3d(${(posX - cardWidth / 2).toFixed(2)}px, ${(lineY + drop).toFixed(2)}px, 0) rotate(${totalRot.toFixed(3)}deg)`;
+      }
+    };
+
+    if (prefersReducedMotion) {
+      st.swing.fill(0);
+      st.spin.fill(0);
+      positionCards(false);
+      return;
+    }
+
     const tick = (now: number) => {
       if (!st.lastTime) st.lastTime = now;
       const dt = Math.min(0.05, Math.max(0.001, (now - st.lastTime) / 1000));
@@ -207,30 +235,14 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
         st.spin[i] = r;
       }
 
-      // Position each card along the sagging rope curve
-      for (let i = 0; i < totalSlots; i++) {
-        const cardEl = cardElementsRef.current[i];
-        if (!cardEl) continue;
-
-        let slotPos = (i * step + st.pos + totalTrack / 2) % totalTrack;
-        if (slotPos < 0) slotPos += totalTrack;
-
-        const posX = dims.w / 2 + slotPos - totalTrack / 2;
-        const lineY = ropeLine.y(posX);
-        const lineTilt = ropeLine.tilt(posX) * 0.55;
-        const naturalJitter = (pseudoRandom((i % totalCards) + 1) * 2 - 1) * 1.4;
-        const sway = st.swing[i] || 0;
-        const totalRot = lineTilt + naturalJitter + sway;
-
-        cardEl.style.transform = `translate3d(${(posX - cardWidth / 2).toFixed(2)}px, ${(lineY + drop).toFixed(2)}px, 0) rotate(${totalRot.toFixed(3)}deg)`;
-      }
+      positionCards(true);
 
       animId = requestAnimationFrame(tick);
     };
 
     animId = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(animId);
-  }, [dims.w, dims.h, totalSlots, step, cardWidth, drop, totalCards, ropeLine]);
+  }, [dims.w, dims.h, totalSlots, step, cardWidth, drop, totalCards, ropeLine, prefersReducedMotion]);
 
   // Pointer drag interactions with inertia
   const handlePointerDown = (e: React.PointerEvent) => {

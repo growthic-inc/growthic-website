@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { UnlockItem } from "@/lib/services/authorityBuildingData";
 
 interface ServiceUnlockProps {
@@ -31,6 +31,7 @@ export default function ServiceUnlock({
   items,
 }: ServiceUnlockProps) {
   const [isCtaHovered, setIsCtaHovered] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   const tickerItems = [...items, ...items, ...items, ...items];
 
@@ -153,15 +154,19 @@ export default function ServiceUnlock({
                 }}
               >
                 <motion.div
-                  animate={{ y: ["0%", "-25%"] }}
-                  transition={{
-                    y: {
-                      repeat: Infinity,
-                      repeatType: "loop",
-                      duration: 20,
-                      ease: "linear",
-                    },
-                  }}
+                  animate={prefersReducedMotion ? { y: "0%" } : { y: ["0%", "-25%"] }}
+                  transition={
+                    prefersReducedMotion
+                      ? { duration: 0 }
+                      : {
+                          y: {
+                            repeat: Infinity,
+                            repeatType: "loop",
+                            duration: 20,
+                            ease: "linear",
+                          },
+                        }
+                  }
                   className="flex flex-col gap-4 sm:gap-5 w-full shrink-0 will-change-transform pt-1"
                 >
                   {tickerItems.map((item, idx) => (

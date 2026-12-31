@@ -6,6 +6,7 @@ import { contentEngineData } from "@/lib/services/contentEngineData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Marquee from "@/components/ui/Marquee";
+import AmbientVideo from "@/components/ui/AmbientVideo";
 
 export default function ContentEngineHero() {
   const {
@@ -55,7 +56,7 @@ export default function ContentEngineHero() {
                     key={index}
                     className="w-[220px] sm:w-[280px] lg:w-[300px] h-[300px] sm:h-[380px] lg:h-[400px] rounded-[16px] overflow-hidden bg-neutral-900/10 shadow-lg border border-white/60 shrink-0"
                   >
-                    <video
+                    <AmbientVideo
                       src={src}
                       poster={poster}
                       autoPlay
@@ -85,7 +86,7 @@ export default function ContentEngineHero() {
 
             {/* Screen Inner */}
             <div className="relative w-full h-full rounded-[26px] overflow-hidden bg-black flex flex-col items-center justify-center">
-              <video
+              <AmbientVideo
                 src={mockupVideo}
                 poster={mockupPoster}
                 autoPlay

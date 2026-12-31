@@ -3,10 +3,12 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Volume2, VolumeX } from "lucide-react";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 const YOUTUBE_VIDEO_ID = "KJNwgUPM8to";
 
 export default function CultureVideoBanner() {
+  const prefersReducedMotion = usePrefersReducedMotion();
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [isMuted, setIsMuted] = useState(true);
 
@@ -88,7 +90,15 @@ export default function CultureVideoBanner() {
     setIsMuted(nextMuted);
   };
 
-  const embedSrc = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1`;
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      sendPlayerCommand("pauseVideo");
+    }
+  }, [prefersReducedMotion, sendPlayerCommand]);
+
+  const embedSrc = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=${
+    prefersReducedMotion ? 0 : 1
+  }&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1`;
 
   return (
     <section className="relative w-full h-[56.25vw] min-h-[400px] sm:min-h-[580px] lg:h-[92vh] lg:min-h-[860px] max-h-[1020px] overflow-hidden bg-[#060913]">

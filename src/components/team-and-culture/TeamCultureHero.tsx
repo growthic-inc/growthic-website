@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import HeroBackground from "@/components/ui/HeroBackground";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import type { GalleryImageItem } from "@/lib/wordpress";
 
 interface CollageCard {
@@ -207,6 +208,7 @@ export default function TeamCultureHero({
     });
   }, [galleryImages]);
   const sectionRef = useRef<HTMLElement>(null);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const cardWrapperRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cursorRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -228,10 +230,19 @@ export default function TeamCultureHero({
   }, []);
 
   useEffect(() => {
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {
+      cardWrapperRefs.current.forEach((el) => {
+        if (!el) return;
+        el.style.transform = "translate3d(-50%, -50%, 0)";
+        el.style.opacity = "1";
+      });
+      cursorRefs.current.forEach((el) => {
+        if (!el) return;
+        el.style.transform = "translate3d(-50%, -50%, 0)";
+        el.style.opacity = "1";
+      });
+      return;
+    }
 
     let rafId = 0;
 
@@ -291,7 +302,7 @@ export default function TeamCultureHero({
 
     rafId = requestAnimationFrame(animate);
     return () => cancelAnimationFrame(rafId);
-  }, []);
+  }, [prefersReducedMotion]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = sectionRef.current?.getBoundingClientRect();
