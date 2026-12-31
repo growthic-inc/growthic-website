@@ -1,13 +1,12 @@
 import { MetadataRoute } from "next";
-import { getCaseStudies, getBlogPosts, getServices, getJobOpenings } from "@/lib/wordpress";
+import { getCaseStudies, getBlogPosts, getJobOpenings } from "@/lib/wordpress";
 import { FRONTEND_URL } from "@/lib/seo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [caseStudies, blogs, services, jobs] = await Promise.all([
-    getCaseStudies().catch(() => []),
-    getBlogPosts().catch(() => []),
-    getServices().catch(() => []),
-    getJobOpenings().catch(() => []),
+  const [caseStudies, blogs, jobs] = await Promise.all([
+    getCaseStudies(),
+    getBlogPosts(),
+    getJobOpenings(),
   ]);
 
   const byUrl = new Map<string, MetadataRoute.Sitemap[number]>();
@@ -69,23 +68,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 3. Dynamic WordPress Blog Articles
   for (const post of blogs) {
+    const modDate = post.publishedAtIso || post.date;
     addEntry(`/blogs/${post.slug}`, {
-      lastModified: new Date(post.date || Date.now()),
+      lastModified: modDate ? new Date(modDate) : new Date(),
       changeFrequency: "weekly",
       priority: 0.75,
     });
   }
 
-  // 4. Dynamic WordPress Services (deduplicated against static routes)
-  for (const s of services) {
-    if (!s.slug || s.slug.endsWith("-2")) continue;
-    addEntry(`/services/${s.slug}`, {
-      changeFrequency: "monthly",
-      priority: 0.85,
-    });
-  }
-
-  // 5. Dynamic WordPress Career Openings
+  // 4. Dynamic WordPress Career Openings (active, non-expired only)
   for (const job of jobs) {
     addEntry(`/career/${job.id}`, {
       changeFrequency: "weekly",

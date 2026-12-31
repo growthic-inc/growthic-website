@@ -44,7 +44,7 @@ export async function generateMetadata({
     path: `/blogs/${resolvedParams.slug}`,
     image: post.coverImage,
     type: "article",
-    publishedTime: post.date,
+    publishedTime: post.publishedAtIso || post.date,
     author: post.author,
     noindex: isDraft,
   });
@@ -61,6 +61,11 @@ export default async function BlogPostPage({
   if (!post) {
     notFound();
   }
+
+  const allPosts = await getBlogPosts();
+  const relatedPosts = allPosts
+    .filter((item) => item.slug !== post.slug)
+    .slice(0, 6);
 
   const sanitizedPost = {
     ...post,
@@ -79,12 +84,12 @@ export default async function BlogPostPage({
             description: post.excerpt,
             image: post.coverImage,
             author: post.author,
-            datePublished: post.date,
-            category: post.category,
+            datePublished: post.publishedAtIso || post.date,
+            category: post.category || undefined,
           })}
         />
       )}
-      <ArticleDetail post={sanitizedPost} />
+      <ArticleDetail post={sanitizedPost} relatedPosts={relatedPosts} />
       {isDraft && <DraftPreviewBanner redirectPath={`/blogs/${resolvedParams.slug}`} />}
     </>
   );

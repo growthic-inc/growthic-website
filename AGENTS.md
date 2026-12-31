@@ -26,7 +26,7 @@ Welcome to the **Growthic Web Live** repository. This is a Next.js (App Router) 
 
 3. **Hero & Scrollytelling Architecture (DO NOT BREAK)**:
    - File: `src/components/Hero.tsx`
-   - The hero uses a **single continuous viewport** inside a `h-[240vh]` runway (`sticky top-0 h-screen`).
+   - The hero uses a **single continuous viewport** inside a `h-[155vh] sm:h-[170vh]` runway (`sticky top-0 h-screen`).
    - DO NOT split the Hero into two separate HTML sections (it causes a horizontal color seam).
    - Headline scrolls up and cleanly switches to `display: "none"` at scroll progress `0.18`.
    - The 3D portfolio ring starts lower at scroll 0, centers up, and smoothly revolves 360 degrees as the user scrolls into the client metrics section (`GrowthShowcaseSection.tsx`).
@@ -40,8 +40,11 @@ Welcome to the **Growthic Web Live** repository. This is a Next.js (App Router) 
 - **Fallback data**: `src/lib/mockData.ts`
 - **Full Guide**: See `WORDPRESS_GUIDE.md` for CPT schema, ACF definitions, and API mapping.
 
-### Key WordPress Development Invariant:
-All data fetchers in `src/lib/wordpress.ts` MUST implement graceful fallback to `mockData.ts` using `try/catch` and checking `WORDPRESS_API_URL`. If the WordPress instance is not yet deployed, temporarily offline, or unauthenticated, the application must NEVER crash and must render mock data cleanly.
+### Key WordPress Development Invariant (D3 Policy):
+- **Mock data only when unconfigured locally**: Fall back to `mockData.ts` only when `WORDPRESS_API_URL` / `NEXT_PUBLIC_WORDPRESS_URL` is not configured locally (`VERCEL_ENV !== "production"`).
+- **Production env guard**: In Vercel production deployments (`VERCEL_ENV=production`), fail the build if `WORDPRESS_API_URL` is missing rather than publishing mock content.
+- **Empty stays empty**: If WordPress returns `200 []`, render an explicit empty state instead of substituting sample items.
+- **Errors fail loud / preserve last good ISR**: Required WordPress endpoints timeout cleanly, retry briefly on network/timeout/`429`/`5xx`, and throw on failure so initial builds fail rather than shipping mock data and ISR keeps serving the last good cached page. Only optional gallery endpoints (`career-gallery`, `team-culture-gallery`) tolerate HTTP `404` (`rest_no_route`) by falling back to built-in photos.
 
 ### Content Mapping:
 - **Blog Posts**: `/wp-json/wp/v2/posts?_embed` ➔ `src/app/blogs/page.tsx` & `src/app/blogs/[slug]/page.tsx`

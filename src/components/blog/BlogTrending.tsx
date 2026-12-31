@@ -4,7 +4,6 @@ import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { trendingPost as fallbackTrendingPost } from "@/lib/blogData";
 import { BlogPost } from "@/lib/types";
 
 interface BlogTrendingProps {
@@ -12,7 +11,13 @@ interface BlogTrendingProps {
 }
 
 export default function BlogTrending({ post }: BlogTrendingProps) {
-  const currentPost = post || fallbackTrendingPost;
+  if (!post) return null;
+  const currentPost = post;
+  const displayCategory =
+    currentPost.category &&
+    currentPost.category.toLowerCase() !== "uncategorized"
+      ? currentPost.category
+      : "";
 
   return (
     <section className="relative w-full py-12 md:py-16 bg-white overflow-x-clip">
@@ -74,11 +79,13 @@ export default function BlogTrending({ post }: BlogTrendingProps) {
                 {currentPost.excerpt}
               </p>
 
-              <div>
-                <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#dcecfe] text-[#1e3a8a]">
-                  {currentPost.category}
-                </span>
-              </div>
+              {displayCategory && (
+                <div>
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#dcecfe] text-[#1e3a8a]">
+                    {displayCategory}
+                  </span>
+                </div>
+              )}
             </div>
           </div>
           </Link>

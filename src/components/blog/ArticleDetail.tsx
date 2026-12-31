@@ -9,10 +9,10 @@ import HeroBackground from "@/components/ui/HeroBackground";
 import CtaBanner from "@/components/CtaBanner";
 import ArticleBody from "@/components/ui/ArticleBody";
 import { BlogPost } from "@/lib/types";
-import { recentPosts } from "@/lib/blogData";
 
 interface ArticleDetailProps {
   post: BlogPost;
+  relatedPosts?: BlogPost[];
 }
 
 // Social platform icons matching Framer
@@ -56,9 +56,39 @@ function SocialIcon({ type }: { type: "x" | "linkedin" | "instagram" | "dribbble
   }
 }
 
-export default function ArticleDetail({ post }: ArticleDetailProps) {
-  // Filter out current post from more insights
-  const moreInsights = recentPosts.filter((p) => p.slug !== post.slug).slice(0, 6);
+export default function ArticleDetail({
+  post,
+  relatedPosts = [],
+}: ArticleDetailProps) {
+  const moreInsights = relatedPosts
+    .filter((p) => p.slug !== post.slug)
+    .slice(0, 6);
+  const displayCategory =
+    post.category && post.category.toLowerCase() !== "uncategorized"
+      ? post.category
+      : "";
+
+  const socialProfiles: Array<{
+    type: "linkedin" | "x" | "instagram";
+    label: string;
+    href: string;
+  }> = [
+    {
+      type: "linkedin",
+      label: "Growthic on LinkedIn",
+      href: "https://www.linkedin.com/company/thegrowthic/",
+    },
+    {
+      type: "x",
+      label: "Growthic on X",
+      href: "https://x.com/thegrowthic",
+    },
+    {
+      type: "instagram",
+      label: "Growthic on Instagram",
+      href: "https://instagram.com/thegrowthic",
+    },
+  ];
 
   return (
     <article className="relative w-full bg-white">
@@ -80,13 +110,17 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
             <Link href="/blogs" className="hover:text-[#232323] transition-colors">
               Blog
             </Link>
-            <span>/</span>
-            <Link
-              href={`/blogs`}
-              className="hover:text-[#232323] transition-colors"
-            >
-              {post.category}
-            </Link>
+            {displayCategory && (
+              <>
+                <span>/</span>
+                <Link
+                  href="/blogs"
+                  className="hover:text-[#232323] transition-colors"
+                >
+                  {displayCategory}
+                </Link>
+              </>
+            )}
             <span>/</span>
             <span className="text-[#232323] truncate max-w-[200px] sm:max-w-md">
               {post.title}
@@ -148,16 +182,18 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
               Tactical playbooks and frameworks on brand architecture, distribution, and authority scaling.
             </p>
             <div className="flex items-center gap-2.5">
-              {(["x", "linkedin", "instagram", "dribbble", "behance"] as const).map((platform, i) => (
+              {socialProfiles.map((profile) => (
                 <motion.a
-                  key={platform}
-                  href={`#`}
+                  key={profile.type}
+                  href={profile.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
                   className="w-8 h-8 rounded-full bg-white border border-neutral-200/80 flex items-center justify-center text-neutral-700 hover:text-black hover:border-black/30 transition-colors shadow-sm"
-                  aria-label={platform}
+                  aria-label={profile.label}
                 >
-                  <SocialIcon type={platform} />
+                  <SocialIcon type={profile.type} />
                 </motion.a>
               ))}
             </div>
@@ -166,59 +202,61 @@ export default function ArticleDetail({ post }: ArticleDetailProps) {
       </section>
 
       {/* ================= 3. MORE INSIGHTS SECTION ================= */}
-      <section className="relative w-full bg-white pb-24 sm:pb-32 border-t border-neutral-100 pt-16 sm:pt-20">
-        <div className="max-w-[760px] mx-auto px-6">
-          {/* Header Row */}
-          <div className="flex items-center justify-between mb-8 sm:mb-10">
-            <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#232323]">
-              More insights
-            </h3>
-            <Link
-              href="/blogs"
-              className="inline-flex items-center gap-1 text-sm font-medium text-[#1b1b1b]/60 hover:text-[#232323] transition-colors group"
-            >
-              <span>View all</span>
-              <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-            </Link>
-          </div>
-
-          {/* List of Insight Cards */}
-          <div className="flex flex-col gap-3 sm:gap-3.5">
-            {moreInsights.map((insight) => (
+      {moreInsights.length > 0 && (
+        <section className="relative w-full bg-white pb-24 sm:pb-32 border-t border-neutral-100 pt-16 sm:pt-20">
+          <div className="max-w-[760px] mx-auto px-6">
+            {/* Header Row */}
+            <div className="flex items-center justify-between mb-8 sm:mb-10">
+              <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#232323]">
+                More insights
+              </h3>
               <Link
-                key={insight.id}
-                href={`/blogs/${insight.slug}`}
-                className="group flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-[20px] border border-neutral-200/80 hover:border-neutral-300 bg-white hover:shadow-md transition-all duration-200"
+                href="/blogs"
+                className="inline-flex items-center gap-1 text-sm font-medium text-[#1b1b1b]/60 hover:text-[#232323] transition-colors group"
               >
-                {/* Left thumbnail & title info */}
-                <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
-                  <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] overflow-hidden bg-neutral-100 shrink-0 border border-neutral-100">
-                    <Image
-                      src={insight.coverImage}
-                      alt={insight.title}
-                      fill
-                      className="object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <div className="flex flex-col min-w-0">
-                    <h4 className="text-base sm:text-[17px] font-semibold text-[#232323] group-hover:text-[#0099FF] transition-colors leading-snug truncate">
-                      {insight.title}
-                    </h4>
-                    <span className="text-xs sm:text-sm text-[#1b1b1b]/50 mt-1 font-medium">
-                      {insight.date}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Right arrow */}
-                <div className="shrink-0 text-neutral-400 group-hover:text-[#232323] pr-2 transition-colors">
-                  <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
-                </div>
+                <span>View all</span>
+                <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
               </Link>
-            ))}
+            </div>
+
+            {/* List of Insight Cards */}
+            <div className="flex flex-col gap-3 sm:gap-3.5">
+              {moreInsights.map((insight) => (
+                <Link
+                  key={insight.id}
+                  href={`/blogs/${insight.slug}`}
+                  className="group flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-[20px] border border-neutral-200/80 hover:border-neutral-300 bg-white hover:shadow-md transition-all duration-200"
+                >
+                  {/* Left thumbnail & title info */}
+                  <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
+                    <div className="relative w-14 h-14 sm:w-16 sm:h-16 rounded-[14px] overflow-hidden bg-neutral-100 shrink-0 border border-neutral-100">
+                      <Image
+                        src={insight.coverImage}
+                        alt={insight.title}
+                        fill
+                        className="object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <div className="flex flex-col min-w-0">
+                      <h4 className="text-base sm:text-[17px] font-semibold text-[#232323] group-hover:text-[#0099FF] transition-colors leading-snug truncate">
+                        {insight.title}
+                      </h4>
+                      <span className="text-xs sm:text-sm text-[#1b1b1b]/50 mt-1 font-medium">
+                        {insight.date}
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Right arrow */}
+                  <div className="shrink-0 text-neutral-400 group-hover:text-[#232323] pr-2 transition-colors">
+                    <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                  </div>
+                </Link>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ================= 4. FLUID SHADER CTA BANNER ================= */}
       <CtaBanner />

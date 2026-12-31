@@ -2,10 +2,10 @@
 
 import React from "react";
 import { Search } from "lucide-react";
-import { blogCategories } from "@/lib/blogData";
 import PageHero from "@/components/ui/PageHero";
 
 interface BlogHeroProps {
+  categories: string[];
   selectedCategory: string;
   onSelectCategory: (cat: string) => void;
   searchQuery: string;
@@ -13,6 +13,7 @@ interface BlogHeroProps {
 }
 
 export default function BlogHero({
+  categories,
   selectedCategory,
   onSelectCategory,
   searchQuery,
@@ -52,26 +53,28 @@ export default function BlogHero({
           </div>
         </div>
 
-        {/* Category Filter Chips */}
-        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
-          {blogCategories.map((cat) => {
-            const isActive = selectedCategory === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => onSelectCategory(cat)}
-                className={`inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-pill text-xs sm:text-sm font-medium transition-all duration-fast cursor-pointer ${
-                  isActive
-                    ? "bg-brand text-white shadow-brand"
-                    : "bg-white/70 text-ink-muted hover:text-ink hover:bg-white border border-border backdrop-blur-sm"
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
+        {/* Category Filter Chips (hidden when there are no real categories) */}
+        {categories.length > 0 && (
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+            {categories.map((cat) => {
+              const isActive = selectedCategory === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => onSelectCategory(cat)}
+                  className={`inline-flex items-center justify-center min-h-[44px] px-4 py-2 rounded-pill text-xs sm:text-sm font-medium transition-all duration-fast cursor-pointer ${
+                    isActive
+                      ? "bg-brand text-white shadow-brand"
+                      : "bg-white/70 text-ink-muted hover:text-ink hover:bg-white border border-border backdrop-blur-sm"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
+          </div>
+        )}
       </div>
     </PageHero>
   );

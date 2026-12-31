@@ -30,57 +30,6 @@ const CATEGORY_SUMMARIES: Record<string, string> = {
     "Craft high-clarity editorial, founder narratives, and content systems people genuinely want to read.",
 };
 
-const JOB_POSTINGS: JobPosting[] = [
-  {
-    id: "mid-ui-ux-designer",
-    title: "Mid Level UI/UX Designer",
-    category: "Designer",
-    experience: "1 - 3 Years",
-    badges: ["Active Hiring", "Hybrid Flexible"],
-    link: "#",
-  },
-  {
-    id: "digital-marketing-specialist",
-    title: "Digital Marketing Specialist",
-    category: "Marketing",
-    experience: "1 - 3 Years",
-    badges: ["Active Hiring", "Full Time"],
-    link: "#",
-  },
-  {
-    id: "junior-hr-executive",
-    title: "Junior HR Executive",
-    category: "Human Resources",
-    experience: "1 - 2 Years",
-    badges: ["Active Hiring", "On Site"],
-    link: "#",
-  },
-  {
-    id: "customer-support-associate",
-    title: "Customer Support Associate",
-    category: "Customer Support",
-    experience: "2 - 3 Years",
-    badges: ["Active Hiring", "Remote"],
-    link: "#",
-  },
-  {
-    id: "business-development-manager",
-    title: "Business Development Manager",
-    category: "Sales",
-    experience: "2 - 4 Years",
-    badges: ["Active Hiring", "Hybrid"],
-    link: "#",
-  },
-  {
-    id: "content-writer-editor",
-    title: "Content Writer & Editor",
-    category: "Content",
-    experience: "2 - 4 Years",
-    badges: ["Active Hiring", "Part Time"],
-    link: "#",
-  },
-];
-
 function formatJobSummary(job: JobPosting): string {
   if (job.description) {
     const clean = job.description
@@ -107,7 +56,7 @@ export default function CareerOpenings({
   const [expandedJobId, setExpandedJobId] = useState<string | null>(null);
 
   const allJobs = useMemo(
-    () => (initialJobs && initialJobs.length > 0 ? initialJobs : JOB_POSTINGS),
+    () => (initialJobs ? initialJobs.filter((j) => !j.isExpired) : []),
     [initialJobs]
   );
 
@@ -226,25 +175,43 @@ export default function CareerOpenings({
                           {job.title}
                         </Link>
 
-                        {/* Meta Details */}
-                        <div className="mt-3.5 flex flex-wrap items-center gap-4 sm:gap-6 text-[13.5px] sm:text-[14.5px] text-[#555566]">
-                          <span className="inline-flex items-center gap-1.5">
-                            <Briefcase className="w-4 h-4 text-[#2E5EF0]" />
-                            {job.experience}
-                          </span>
-                          <span className="inline-flex items-center gap-1.5">
-                            <MapPin className="w-4 h-4 text-[#2E5EF0]" />
-                            Hybrid / New Delhi
-                          </span>
-                          {job.badges.map((badge, bIdx) => (
-                            <span
-                              key={bIdx}
-                              className="inline-flex items-center px-3 py-1 rounded-[7px] bg-[#f5f7fa] border border-black/[0.06] text-[13px] text-[#2c2e35] font-medium"
-                            >
-                              {badge}
-                            </span>
-                          ))}
-                        </div>
+                        {/* Meta Details (only real, verified fields from CMS) */}
+                        {(job.experience ||
+                          job.location ||
+                          job.badges.filter(
+                            (b) =>
+                              b.toLowerCase() !==
+                              (job.location || "").toLowerCase()
+                          ).length > 0) && (
+                          <div className="mt-3.5 flex flex-wrap items-center gap-4 sm:gap-6 text-[13.5px] sm:text-[14.5px] text-[#555566]">
+                            {job.experience && (
+                              <span className="inline-flex items-center gap-1.5">
+                                <Briefcase className="w-4 h-4 text-[#2E5EF0]" />
+                                {job.experience}
+                              </span>
+                            )}
+                            {job.location && (
+                              <span className="inline-flex items-center gap-1.5">
+                                <MapPin className="w-4 h-4 text-[#2E5EF0]" />
+                                {job.location}
+                              </span>
+                            )}
+                            {job.badges
+                              .filter(
+                                (badge) =>
+                                  badge.toLowerCase() !==
+                                  (job.location || "").toLowerCase()
+                              )
+                              .map((badge, bIdx) => (
+                                <span
+                                  key={bIdx}
+                                  className="inline-flex items-center px-3 py-1 rounded-[7px] bg-[#f5f7fa] border border-black/[0.06] text-[13px] text-[#2c2e35] font-medium"
+                                >
+                                  {badge}
+                                </span>
+                              ))}
+                          </div>
+                        )}
                       </div>
 
                       {/* Right Actions: Quick Role Preview + Primary Apply CTA */}
@@ -305,6 +272,27 @@ export default function CareerOpenings({
                   </motion.article>
                 );
               })
+            ) : allJobs.length === 0 ? (
+              <motion.div
+                key="no-openings"
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="text-center py-16 px-6 bg-[#f7f9fc] rounded-2xl border border-[#1a46ef]/10"
+              >
+                <p className="text-[19px] font-semibold text-[#111111]">
+                  No open positions right now.
+                </p>
+                <p className="text-[15px] text-neutral-600 mt-2 max-w-md mx-auto leading-relaxed">
+                  We aren&apos;t actively hiring for listed roles today, but we&apos;re always glad to meet strong writers, designers, and strategists. Send your portfolio to{" "}
+                  <a
+                    href="mailto:hr@thegrowthic.com"
+                    className="text-[#2E5EF0] font-medium underline underline-offset-2"
+                  >
+                    hr@thegrowthic.com
+                  </a>
+                  .
+                </p>
+              </motion.div>
             ) : (
               <motion.div
                 key="empty-jobs"

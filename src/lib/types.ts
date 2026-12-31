@@ -196,8 +196,10 @@ export interface BlogPost {
   coverImage: string;
   author: string;
   date: string;
+  publishedAtIso?: string;
   readTime: string;
   category: string;
+  categories?: string[];
   yoast?: any;
 }
 
@@ -222,4 +224,11 @@ export interface JobPosting {
   badges: string[];
   link?: string;
   description?: string;
+  datePosted?: string;
+  validThrough?: string;
+  employmentType?: string;
+  jobTypeLabel?: string;
+  location?: string;
+  isRemote?: boolean;
+  isExpired?: boolean;
 }

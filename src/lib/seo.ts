@@ -616,14 +616,30 @@ export function getBlogPostJsonLd(input: {
 }
 
 /**
- * Structured JobPosting + BreadcrumbList schema for /career/[slug]
+ * Structured JobPosting + BreadcrumbList schema for /career/[slug].
+ * Returns null if neither a real location nor an explicit remote flag exists
+ * so search engines never receive fabricated job metadata.
  */
 export function getJobPostingJsonLd(input: {
   id: string;
   title: string;
   description: string;
   category?: string;
+  datePosted?: string;
+  validThrough?: string;
+  employmentType?: string;
+  location?: string;
+  isRemote?: boolean;
 }) {
+  const hasRealLocation = Boolean(
+    input.location && input.location.trim().toLowerCase() !== "remote"
+  );
+  const hasRemote = Boolean(input.isRemote);
+
+  if (!hasRealLocation && !hasRemote) {
+    return null;
+  }
+
   const path = `/career/${input.id}`;
   const url = `${FRONTEND_URL}${path}`;
   return {
@@ -634,23 +650,27 @@ export function getJobPostingJsonLd(input: {
         "@id": `${url}/#job`,
         title: input.title,
         description: input.description,
-        employmentType: "FULL_TIME",
+        ...(input.datePosted ? { datePosted: input.datePosted } : {}),
+        ...(input.validThrough ? { validThrough: input.validThrough } : {}),
+        ...(input.employmentType ? { employmentType: input.employmentType } : {}),
         hiringOrganization: {
           "@type": "Organization",
           name: "Growthic",
           sameAs: FRONTEND_URL,
         },
-        jobLocationType: "TELECOMMUTE",
-        jobLocation: {
-          "@type": "Place",
-          address: {
-            "@type": "PostalAddress",
-            streetAddress: "1201, Pearl Omaxe Tower, Netaji Subhash Place",
-            addressLocality: "Delhi",
-            postalCode: "110034",
-            addressCountry: "IN",
-          },
-        },
+        ...(hasRemote ? { jobLocationType: "TELECOMMUTE" } : {}),
+        ...(hasRealLocation && input.location
+          ? {
+              jobLocation: {
+                "@type": "Place",
+                address: {
+                  "@type": "PostalAddress",
+                  addressLocality: input.location.trim(),
+                  addressCountry: "IN",
+                },
+              },
+            }
+          : {}),
         ...(input.category ? { occupationalCategory: input.category } : {}),
       },
       buildBreadcrumbList(

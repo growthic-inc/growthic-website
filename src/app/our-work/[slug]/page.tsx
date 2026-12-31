@@ -1,6 +1,6 @@
 import React from "react";
 import { cookies, draftMode } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
 import { getCaseStudies, getCaseStudyBySlug } from "@/lib/wordpress";
 import { buildPageMetadata, getCaseStudyJsonLd } from "@/lib/seo";
@@ -22,19 +22,9 @@ import { Quote } from "lucide-react";
 
 export async function generateStaticParams() {
   const wpCaseStudies = await getCaseStudies();
-  const slugs = new Set<string>();
-  for (const cs of wpCaseStudies) {
-    if (cs.slug) slugs.add(cs.slug);
-    if (cs.id) slugs.add(cs.id);
-    if (cs.aliases) {
-      for (const alias of cs.aliases) slugs.add(alias);
-    }
-    if (cs.clientName) {
-      const clientSlug = cs.clientName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-");
-      if (clientSlug) slugs.add(clientSlug);
-    }
-  }
-  return Array.from(slugs).map((slug) => ({ slug }));
+  return wpCaseStudies
+    .filter((cs) => Boolean(cs.slug))
+    .map((cs) => ({ slug: cs.slug }));
 }
 
 async function resolveCaseStudy(slug: string) {
@@ -70,7 +60,7 @@ export async function generateMetadata({
   return buildPageMetadata({
     title,
     description,
-    path: `/our-work/${slug}`,
+    path: `/our-work/${cs.slug}`,
     image,
     type: "article",
     noindex: isDraft || cs.noindex,
@@ -89,6 +79,10 @@ export default async function OurWorkDetailPage({
     notFound();
   }
 
+  if (!isDraft && cs.slug && slug !== cs.slug) {
+    permanentRedirect(`/our-work/${cs.slug}`);
+  }
+
   const schemaDescription =
     cs.seoDescription ||
     cs.subtitle ||
@@ -102,7 +96,7 @@ export default async function OurWorkDetailPage({
     <article className="min-h-screen bg-white text-[#121218] overflow-x-clip">
       <StructuredData
         data={getCaseStudyJsonLd({
-          slug,
+          slug: cs.slug,
           title: cs.seoTitle || `${cs.clientCompany || cs.title} Case Study`,
           description: schemaDescription,
           image: schemaImage,

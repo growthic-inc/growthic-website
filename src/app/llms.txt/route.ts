@@ -15,9 +15,9 @@ export const revalidate = 300;
 
 export async function GET() {
   const [caseStudies, blogs, showcaseConfig] = await Promise.all([
-    getCaseStudies().catch(() => []),
-    getBlogPosts().catch(() => []),
-    getServiceShowcaseConfig().catch(() => []),
+    getCaseStudies(),
+    getBlogPosts(),
+    getServiceShowcaseConfig(),
   ]);
 
   const showcaseBySlug = new Map(
@@ -89,15 +89,6 @@ export async function GET() {
       }
     }
     */
-    lines.push("");
-  }
-
-  // Include any additional WP-only service lines added beyond the 5 core slugs
-  const coreSlugs = new Set(coreServices.map((s) => s.slug));
-  for (const wp of showcaseConfig) {
-    if (coreSlugs.has(wp.slug.toLowerCase())) continue;
-    lines.push(`### [${wp.name}](${FRONTEND_URL}/services/${wp.slug})`);
-    lines.push(`- Overview: ${wp.aeoSummary || wp.seoDescription || wp.description || wp.name}`);
     lines.push("");
   }
 

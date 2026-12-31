@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef } from "react";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { TestimonialItem } from "@/lib/types";
+import { testimonialsData as curatedTestimonialsData } from "@/lib/mockData";
 
 const TRUST_TAGLINE =
   "We help founders and teams turn real work into brands people trust.";
@@ -64,72 +65,13 @@ function ScrollGreyToBlackText({
   );
 }
 
-interface Testimonial {
+interface TestimonialCardData {
   id: string;
   quote: string;
   name: string;
   role: string;
   avatar: string;
 }
-
-const testimonialsData: Testimonial[] = [
-  {
-    id: "devang-jain",
-    quote:
-      "“I’m impressed by Growthic’s unique content creation approach. Their well-researched content resonates perfectly with my target audience, a distinction I haven’t seen in other organizations. The Growthic team has met our initial objectives with excellence, providing a fantastic overall experience.”",
-    name: "Devang Jain",
-    role: "Founding Team, Favcy VB",
-    avatar: "/images/testimonials/devang-jain.jpeg",
-  },
-  {
-    id: "sovit-manjani",
-    quote:
-      "“After a meeting with Growthic, they grasped our trading nuances and targeted the right audience. Growthic excelled in strategy and content creation. In just a month, our LinkedIn visibility rose by 90%, and business page engagements increased by over 50%.”",
-    name: "Sovit Manjani",
-    role: "CEO, YUBHA",
-    avatar: "/images/testimonials/sovit-manjani.jpeg",
-  },
-  {
-    id: "appurv-gupta",
-    quote:
-      "“I’ve worked with Growthic, though I’m quite active on all other platforms but LinkedIn is a thing with which I’m not very well comfortable with. It was a great experience and the growth hackers at Growthic know LinkedIn in and out, and helped me a lot in my LinkedIn journey.”",
-    name: "Appurv Gupta",
-    role: "Standup Comedian & Influencer",
-    avatar: "/images/testimonials/appurv-gupta.jpeg",
-  },
-  {
-    id: "robert-brown",
-    quote:
-      "“I was very fortunate to come across Growthic’s team when looking to improve my LinkedIn content and engagement. Not only did they craft content right for my business, their strategies for increasing engagement with my connections were phenomenal.”",
-    name: "Robert Brown",
-    role: "BDM, BlueBox Finance UK",
-    avatar: "/images/testimonials/robert-brown.jpeg",
-  },
-  {
-    id: "anupam-roongta",
-    quote:
-      "“We have been using content services from Growthic for over two years now and we are very happy with the service. Growthic is creative, hardworking, and dependable, and their effort to go that extra mile shows in the results.”",
-    name: "Anupam Roongta",
-    role: "Ex PhonePe, Investor Education & Trainer",
-    avatar: "/images/testimonials/anupam-roongta.png",
-  },
-  {
-    id: "anu-lall",
-    quote:
-      "“Team Growthic can effectively convey the strongest of sentiment with the mildest of words and the greatest punch. Their enthusiasm is infectious and it’s fun working with them. I would recommend hiring them without a doubt.”",
-    name: "Anu Lall",
-    role: "Founder, YogaSmith",
-    avatar: "/images/testimonials/anu-lall.jpg",
-  },
-  {
-    id: "gauhar-junnarkar",
-    quote:
-      "“Growthic’s team is an exceptional marketer. They deliver immense value in their coaching sessions. Their advice is relevant, straightforward and shows immediate results. I highly recommend Growthic if you are looking to up your presence on LinkedIn.”",
-    name: "Gauhar Junnarkar",
-    role: "Principal Program Manager, Microsoft",
-    avatar: "/images/testimonials/gauhar-junnarkar.webp",
-  },
-];
 
 export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
   const [isPaused, setIsPaused] = useState(false);
@@ -140,30 +82,19 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
     offset: ["start 0.90", "center 0.45"],
   });
 
-  const testimonials = useMemo(() => {
-    const wpItems: Testimonial[] =
-      items && items.length > 0
-        ? items.map((it, idx) => ({
-            id: it.id || String(idx),
-            quote: it.quote,
-            name: it.author,
-            role: it.company ? `${it.role}, ${it.company}` : it.role,
-            avatar:
-              it.avatar ||
-              testimonialsData[idx % testimonialsData.length]?.avatar ||
-              "/images/testimonials/devang-jain.jpeg",
-          }))
-        : [];
-
-    // Use WordPress exclusively once 3+ live testimonials exist; otherwise merge curated real client proof so the marquee never repeats a single card 4x
-    if (wpItems.length >= 3) return wpItems;
-
-    const seen = new Set(wpItems.map((w) => w.name.toLowerCase()));
-    const supplemented = [
-      ...wpItems,
-      ...testimonialsData.filter((t) => !seen.has(t.name.toLowerCase())),
-    ];
-    return supplemented;
+  const testimonials: TestimonialCardData[] = useMemo(() => {
+    const sourceItems =
+      items && items.length > 0 ? items : curatedTestimonialsData;
+    return sourceItems.map((it, idx) => ({
+      id: it.id || String(idx),
+      quote: it.quote,
+      name: it.author,
+      role: it.company ? `${it.role}, ${it.company}` : it.role,
+      avatar:
+        it.avatar ||
+        curatedTestimonialsData[idx % curatedTestimonialsData.length]?.avatar ||
+        "/images/testimonials/devang-jain.jpeg",
+    }));
   }, [items]);
 
   // Duplicate items into two identical sets for a mathematically seamless infinite loop

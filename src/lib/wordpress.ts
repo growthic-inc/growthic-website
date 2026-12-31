@@ -15,7 +15,6 @@ import {
 } from "./types";
 import {
   blogPostsData,
-  servicesData,
   caseStudiesData,
   testimonialsData,
   faqsData,
@@ -23,33 +22,223 @@ import {
 } from "./mockData";
 import { realCaseStudiesData } from "./caseStudiesRealData";
 
-const RAW_WP_URL =
-  process.env.WORDPRESS_API_URL ||
-  process.env.NEXT_PUBLIC_WORDPRESS_URL ||
-  "";
+function getRawWordPressUrl(): string {
+  return (
+    process.env.WORDPRESS_API_URL ||
+    process.env.NEXT_PUBLIC_WORDPRESS_URL ||
+    ""
+  );
+}
 
-// Normalize URL (strip trailing slashes and /wp-json)
-const WP_BASE_URL = RAW_WP_URL.replace(/\/wp-json\/?$/, "").replace(/\/$/, "");
-const WP_PREVIEW_SECRET = process.env.WORDPRESS_PREVIEW_SECRET?.trim() || "";
+/**
+ * Resolve normalized WP origin URL.
+ * Guard: fails loudly in Vercel production builds if WORDPRESS_API_URL is missing
+ * so a misconfigured production deployment never silently publishes mock data.
+ */
+function getWordPressBaseUrl(): string {
+  const base = getRawWordPressUrl()
+    .replace(/\/wp-json\/?$/, "")
+    .replace(/\/$/, "");
+  if (!base && process.env.VERCEL_ENV === "production") {
+    throw new Error(
+      "WORDPRESS_API_URL is required when VERCEL_ENV=production. Refusing to continue with mock content."
+    );
+  }
+  return base;
+}
+
+function getPreviewSecret(): string {
+  return process.env.WORDPRESS_PREVIEW_SECRET?.trim() || "";
+}
+
+const DEFAULT_WP_TIMEOUT_MS = 8000;
+const RETRYABLE_STATUSES = new Set([429]);
+
+class WordPressHttpError extends Error {
+  status: number;
+  url: string;
+  bodySnippet: string;
+
+  constructor(status: number, url: string, bodySnippet = "") {
+    super(`WordPress API returned HTTP ${status} for ${url}`);
+    this.name = "WordPressHttpError";
+    this.status = status;
+    this.url = url;
+    this.bodySnippet = bodySnippet;
+  }
+}
+
+let activeWpRequests = 0;
+const wpWaitQueue: Array<() => void> = [];
+
+function getMaxWpConcurrency(): number {
+  return process.env.NEXT_PHASE === "phase-production-build" ? 2 : 4;
+}
+
+async function withWpConcurrency<T>(fn: () => Promise<T>): Promise<T> {
+  const limit = getMaxWpConcurrency();
+  if (activeWpRequests >= limit) {
+    await new Promise<void>((resolve) => wpWaitQueue.push(resolve));
+  }
+  activeWpRequests += 1;
+  try {
+    return await fn();
+  } finally {
+    activeWpRequests -= 1;
+    const next = wpWaitQueue.shift();
+    if (next) next();
+  }
+}
+
+function isRetryableError(err: unknown): boolean {
+  if (err instanceof WordPressHttpError) {
+    return err.status >= 500 || RETRYABLE_STATUSES.has(err.status);
+  }
+  return true;
+}
+
+async function wpFetchResponse(
+  url: string,
+  init: RequestInit & { next?: { revalidate?: number; tags?: string[] } }
+): Promise<Response> {
+  const timeoutMs = Number(process.env.WP_FETCH_TIMEOUT_MS) || DEFAULT_WP_TIMEOUT_MS;
+  const maxAttempts = 3;
+  let lastError: unknown;
+
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const res = await withWpConcurrency(() =>
+        fetch(url, {
+          ...init,
+          signal: AbortSignal.timeout(timeoutMs),
+        })
+      );
+      if (!res.ok) {
+        const snippet = await res
+          .text()
+          .then((t) => t.slice(0, 200))
+          .catch(() => "");
+        throw new WordPressHttpError(res.status, url, snippet);
+      }
+      return res;
+    } catch (err) {
+      lastError = err;
+      if (attempt < maxAttempts && isRetryableError(err)) {
+        await new Promise((resolve) => setTimeout(resolve, 300 * attempt));
+        continue;
+      }
+      throw err;
+    }
+  }
+
+  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+}
+
+async function wpFetchJson<T = any>(
+  url: string,
+  init: RequestInit & { next?: { revalidate?: number; tags?: string[] } }
+): Promise<T> {
+  const res = await wpFetchResponse(url, init);
+  return (await res.json()) as T;
+}
+
+function decodeHtmlEntities(input: string): string {
+  if (!input) return "";
+  return input
+    .replace(/&#(\d+);/g, (_, dec) => {
+      const code = Number(dec);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : _;
+    })
+    .replace(/&#x([0-9a-f]+);/gi, (_, hex) => {
+      const code = parseInt(hex, 16);
+      return Number.isFinite(code) ? String.fromCodePoint(code) : _;
+    })
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#039;|&apos;/gi, "'")
+    .replace(/&hellip;/gi, "...")
+    .replace(/&ndash;/gi, "-")
+    .replace(/&mdash;/gi, "-");
+}
+
+function normalizeWpDateIso(rawDate?: string): string | undefined {
+  if (!rawDate || !rawDate.trim()) return undefined;
+  const trimmed = rawDate.trim();
+  const candidate =
+    /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(trimmed)
+      ? `${trimmed}Z`
+      : trimmed;
+  const ms = Date.parse(candidate);
+  if (Number.isNaN(ms)) return undefined;
+  return new Date(ms).toISOString();
+}
+
+function calculateReadTime(html: string): string {
+  const text = html.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+  const words = text ? text.split(" ").length : 0;
+  const minutes = Math.max(1, Math.ceil(words / 200));
+  return `${minutes} min read`;
+}
+
+function extractBlogCategories(post: any): string[] {
+  const embeddedTerms = post?._embedded?.["wp:term"];
+  if (!Array.isArray(embeddedTerms)) return [];
+
+  const names: string[] = [];
+  const seen = new Set<string>();
+  for (const group of embeddedTerms) {
+    if (!Array.isArray(group)) continue;
+    for (const term of group) {
+      if (term?.taxonomy !== "category") continue;
+      const slug = String(term.slug || "").toLowerCase().trim();
+      const name = decodeHtmlEntities(String(term.name || "").trim());
+      if (!name || slug === "uncategorized" || name.toLowerCase() === "uncategorized") {
+        continue;
+      }
+      const key = name.toLowerCase();
+      if (!seen.has(key)) {
+        seen.add(key);
+        names.push(name);
+      }
+    }
+  }
+  return names;
+}
 
 function mapWordPressBlogPost(post: any): BlogPost {
+  const contentHtml = post.content?.rendered || "";
+  const categories = extractBlogCategories(post);
+  const publishedAtIso = normalizeWpDateIso(post.date_gmt || post.date);
+  const displayDate = publishedAtIso
+    ? new Date(publishedAtIso).toLocaleDateString("en-US", {
+        month: "short",
+        day: "numeric",
+        year: "numeric",
+      })
+    : "";
+
   return {
     id: String(post.id),
-    title: post.title?.rendered || "Untitled",
+    title: decodeHtmlEntities(
+      String(post.title?.rendered || "Untitled").replace(/<[^>]+>/g, "").trim()
+    ),
     slug: post.slug || String(post.id),
-    excerpt: post.excerpt?.rendered?.replace(/<[^>]+>/g, "").trim() || "",
-    content: post.content?.rendered || "",
+    excerpt: decodeHtmlEntities(
+      String(post.excerpt?.rendered || "").replace(/<[^>]+>/g, "").trim()
+    ),
+    content: contentHtml,
     coverImage:
       post._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
       "/images/blogs/blog-cover-wp-fallback.png",
-    author: post._embedded?.author?.[0]?.name || "Growthic Team",
-    date: new Date(post.date || Date.now()).toLocaleDateString("en-US", {
-      month: "short",
-      day: "numeric",
-      year: "numeric",
-    }),
-    readTime: "5 min read",
-    category: "Insights",
+    author: decodeHtmlEntities(post._embedded?.author?.[0]?.name || "Growthic Team"),
+    date: displayDate,
+    publishedAtIso,
+    readTime: calculateReadTime(contentHtml),
+    category: categories[0] || "",
+    categories,
     yoast: post.yoast_head_json || null,
   };
 }
@@ -58,22 +247,22 @@ async function fetchWordPressDraftPreview(
   type: "post" | "case-studies",
   identifier: { slug?: string; id?: string }
 ): Promise<any | null> {
-  if (!WP_BASE_URL || !WP_PREVIEW_SECRET) return null;
+  const baseUrl = getWordPressBaseUrl();
+  const previewSecret = getPreviewSecret();
+  if (!baseUrl || !previewSecret) return null;
 
   try {
     const params = new URLSearchParams({
-      secret: WP_PREVIEW_SECRET,
+      secret: previewSecret,
       type,
     });
     if (identifier.id) params.set("id", identifier.id);
     if (identifier.slug) params.set("slug", identifier.slug);
 
-    const res = await fetch(
-      `${WP_BASE_URL}/wp-json/growthic/v1/preview?${params.toString()}`,
+    return await wpFetchJson(
+      `${baseUrl}/wp-json/growthic/v1/preview?${params.toString()}`,
       { cache: "no-store" }
     );
-    if (!res.ok) return null;
-    return await res.json();
   } catch (err) {
     console.warn(`WordPress draft preview fetch failed (${type}):`, err);
     return null;
@@ -81,24 +270,44 @@ async function fetchWordPressDraftPreview(
 }
 
 /**
- * 1. Blog Posts Fetcher
+ * 1. Blog Posts Fetcher (paginated across X-WP-TotalPages; empty stays empty when CMS is configured)
  */
 export async function getBlogPosts(): Promise<BlogPost[]> {
-  if (!WP_BASE_URL) return blogPostsData;
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) return blogPostsData;
 
-  try {
-    const res = await fetch(`${WP_BASE_URL}/wp-json/wp/v2/posts?_embed&per_page=20`, {
-      next: { revalidate: 60, tags: ["post"] },
-    });
-    if (!res.ok) throw new Error(`WP posts returned status ${res.status}`);
-    const posts = await res.json();
-    if (!Array.isArray(posts) || posts.length === 0) return blogPostsData;
-
-    return posts.map(mapWordPressBlogPost);
-  } catch (err) {
-    console.warn("WordPress getBlogPosts fetch failed, using fallback:", err);
-    return blogPostsData;
+  const perPage = 50;
+  const fetchInit = { next: { revalidate: 60, tags: ["post"] } };
+  const firstRes = await wpFetchResponse(
+    `${baseUrl}/wp-json/wp/v2/posts?_embed&per_page=${perPage}&page=1`,
+    fetchInit
+  );
+  const totalPagesHeader = Number(firstRes.headers.get("x-wp-totalpages") || "1");
+  const totalPages = Math.min(Math.max(1, Number.isFinite(totalPagesHeader) ? totalPagesHeader : 1), 20);
+  const firstPosts = await firstRes.json();
+  if (!Array.isArray(firstPosts) || firstPosts.length === 0) {
+    return [];
   }
+
+  const allRaw: any[] = [...firstPosts];
+  if (totalPages > 1) {
+    const pageNumbers = Array.from({ length: totalPages - 1 }, (_, i) => i + 2);
+    const remainingPages = await Promise.all(
+      pageNumbers.map((page) =>
+        wpFetchJson<any[]>(
+          `${baseUrl}/wp-json/wp/v2/posts?_embed&per_page=${perPage}&page=${page}`,
+          fetchInit
+        )
+      )
+    );
+    for (const pageItems of remainingPages) {
+      if (Array.isArray(pageItems)) {
+        allRaw.push(...pageItems);
+      }
+    }
+  }
+
+  return allRaw.map(mapWordPressBlogPost);
 }
 
 export async function getBlogPostBySlug(
@@ -115,43 +324,49 @@ export async function getBlogPostBySlug(
     }
   }
 
-  const posts = await getBlogPosts();
-  return posts.find((p) => p.slug === slug) || null;
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) {
+    return blogPostsData.find((p) => p.slug === slug) || null;
+  }
+
+  const items = await wpFetchJson<any[]>(
+    `${baseUrl}/wp-json/wp/v2/posts?slug=${encodeURIComponent(slug)}&_embed`,
+    { next: { revalidate: 60, tags: ["post"] } }
+  );
+  if (!Array.isArray(items) || items.length === 0) {
+    return null;
+  }
+  return mapWordPressBlogPost(items[0]);
 }
 
 /**
  * 2. Services Fetcher
  */
 export async function getServices(): Promise<ServiceItem[]> {
-  if (!WP_BASE_URL) return servicesData;
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) return [];
 
-  try {
-    const res = await fetch(`${WP_BASE_URL}/wp-json/wp/v2/services?_embed&per_page=20`, {
-      next: { revalidate: 60, tags: ["services"] },
-    });
-    if (!res.ok) throw new Error(`WP services returned status ${res.status}`);
-    const items = await res.json();
-    if (!Array.isArray(items) || items.length === 0) return servicesData;
+  const items = await wpFetchJson<any[]>(
+    `${baseUrl}/wp-json/wp/v2/services?_embed&per_page=20`,
+    { next: { revalidate: 60, tags: ["services"] } }
+  );
+  if (!Array.isArray(items) || items.length === 0) return [];
 
-    return items.map((item: any, idx: number) => ({
-      id: String(item.id),
-      number: item.acf?.service_number || String(idx + 1).padStart(2, "0"),
-      title: item.title?.rendered || "Service",
-      slug: item.slug,
-      tagline: item.acf?.best_for || "",
-      description:
-        item.content?.rendered?.replace(/<[^>]+>/g, "").trim() ||
-        item.excerpt?.rendered?.replace(/<[^>]+>/g, "").trim() ||
-        "",
-      iconName: "Sparkles",
-      features: Array.isArray(item.acf?.bento_cards)
-        ? item.acf.bento_cards.map((b: any) => b.title || "")
-        : [],
-    }));
-  } catch (err) {
-    console.warn("WordPress getServices fetch failed, using fallback:", err);
-    return servicesData;
-  }
+  return items.map((item: any, idx: number) => ({
+    id: String(item.id),
+    number: item.acf?.service_number || String(idx + 1).padStart(2, "0"),
+    title: decodeHtmlEntities(item.title?.rendered || "Service"),
+    slug: item.slug,
+    tagline: item.acf?.best_for || "",
+    description:
+      item.content?.rendered?.replace(/<[^>]+>/g, "").trim() ||
+      item.excerpt?.rendered?.replace(/<[^>]+>/g, "").trim() ||
+      "",
+    iconName: "Sparkles",
+    features: Array.isArray(item.acf?.bento_cards)
+      ? item.acf.bento_cards.map((b: any) => b.title || "")
+      : [],
+  }));
 }
 
 export async function getServiceBySlug(slug: string): Promise<ServiceItem | null> {
@@ -163,32 +378,27 @@ let mediaCache: Map<number, string> = new Map();
 let mediaCacheTime = 0;
 
 async function getMediaMap(): Promise<Map<number, string>> {
-  if (!WP_BASE_URL) return mediaCache;
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) return mediaCache;
   const now = Date.now();
   // Cache for 30s in-memory
   if (mediaCache.size > 0 && now - mediaCacheTime < 30000) {
     return mediaCache;
   }
 
-  try {
-    const res = await fetch(`${WP_BASE_URL}/wp-json/wp/v2/media?per_page=100&_fields=id,source_url`, {
-      next: { revalidate: 60, tags: ["media"] },
-    });
-    if (res.ok) {
-      const items = await res.json();
-      if (Array.isArray(items)) {
-        const map = new Map<number, string>();
-        for (const m of items) {
-          if (m.id && m.source_url) {
-            map.set(Number(m.id), String(m.source_url));
-          }
-        }
-        mediaCache = map;
-        mediaCacheTime = now;
+  const items = await wpFetchJson<any[]>(
+    `${baseUrl}/wp-json/wp/v2/media?per_page=100&_fields=id,source_url`,
+    { next: { revalidate: 60, tags: ["media"] } }
+  );
+  if (Array.isArray(items)) {
+    const map = new Map<number, string>();
+    for (const m of items) {
+      if (m.id && m.source_url) {
+        map.set(Number(m.id), String(m.source_url));
       }
     }
-  } catch (e) {
-    console.warn("Failed to fetch WordPress media map:", e);
+    mediaCache = map;
+    mediaCacheTime = now;
   }
   return mediaCache;
 }
@@ -477,79 +687,75 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
  */
 export async function getCaseStudies(): Promise<CaseStudyItem[]> {
   const curated = [...realCaseStudiesData];
-  if (!WP_BASE_URL) return curated;
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) return curated;
 
-  try {
-    const isDev = process.env.NODE_ENV === "development";
-    const cacheQuery = isDev ? `&_t=${Date.now()}` : "";
-    const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
-      ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
-      : { next: { revalidate: 60, tags: ["case-studies"] } };
+  const isDev = process.env.NODE_ENV === "development";
+  const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
+    ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
+    : { next: { revalidate: 60, tags: ["case-studies"] } };
 
-    const [res, mediaMap] = await Promise.all([
-      fetch(`${WP_BASE_URL}/wp-json/wp/v2/case-studies?_embed&per_page=100${cacheQuery}`, fetchInit),
-      getMediaMap(),
-    ]);
+  const [items, mediaMap] = await Promise.all([
+    wpFetchJson<any[]>(
+      `${baseUrl}/wp-json/wp/v2/case-studies?_embed&per_page=100`,
+      fetchInit
+    ),
+    getMediaMap(),
+  ]);
 
-    if (!res.ok) throw new Error(`WP case-studies returned status ${res.status}`);
-    const items = await res.json();
-    if (!Array.isArray(items) || items.length === 0) return curated;
+  if (!Array.isArray(items) || items.length === 0) return curated;
 
-    const legacyTestIds = new Set(["51", "61", "65"]);
-    const curatedIndexByToken = new Map<string, number>();
-    curated.forEach((cs, idx) => {
-      curatedIndexByToken.set(cs.slug.toLowerCase(), idx);
-      curatedIndexByToken.set(cs.id.toLowerCase(), idx);
-      cs.aliases?.forEach((a) => curatedIndexByToken.set(a.toLowerCase(), idx));
-    });
+  const legacyTestIds = new Set(["51", "61", "65"]);
+  const curatedIndexByToken = new Map<string, number>();
+  curated.forEach((cs, idx) => {
+    curatedIndexByToken.set(cs.slug.toLowerCase(), idx);
+    curatedIndexByToken.set(cs.id.toLowerCase(), idx);
+    cs.aliases?.forEach((a) => curatedIndexByToken.set(a.toLowerCase(), idx));
+  });
 
-    const extraWp: CaseStudyItem[] = [];
-    for (const rawItem of items) {
-      const wpCs = mapWordPressCaseStudy(rawItem, mediaMap);
-      if (legacyTestIds.has(wpCs.id)) continue;
+  const extraWp: CaseStudyItem[] = [];
+  for (const rawItem of items) {
+    const wpCs = mapWordPressCaseStudy(rawItem, mediaMap);
+    if (legacyTestIds.has(wpCs.id)) continue;
 
-      const slugKey = wpCs.slug.toLowerCase();
-      const clientKey = wpCs.clientName
-        ? wpCs.clientName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-")
-        : "";
-      const matchedIdx =
-        curatedIndexByToken.get(slugKey) ??
-        (clientKey ? curatedIndexByToken.get(clientKey) : undefined);
+    const slugKey = wpCs.slug.toLowerCase();
+    const clientKey = wpCs.clientName
+      ? wpCs.clientName.toLowerCase().trim().replace(/[^a-z0-9]+/g, "-")
+      : "";
+    const matchedIdx =
+      curatedIndexByToken.get(slugKey) ??
+      (clientKey ? curatedIndexByToken.get(clientKey) : undefined);
 
-      if (matchedIdx !== undefined) {
-        // Merge WordPress placement & artwork controls cleanly onto the curated record
-        const base = curated[matchedIdx];
-        const hasWpHeroImage =
-          Boolean(rawItem?.acf?.hero_image) ||
-          Boolean(rawItem?._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
-        curated[matchedIdx] = {
-          ...base,
-          image: hasWpHeroImage ? wpCs.image : base.image,
-          ourWorkImage: wpCs.ourWorkImage || base.ourWorkImage,
-          homepageImage: wpCs.homepageImage || base.homepageImage,
-          showOnHomepage:
-            wpCs.showOnHomepage !== undefined ? wpCs.showOnHomepage : base.showOnHomepage,
-          homepageOrder: wpCs.homepageOrder ?? base.homepageOrder,
-          serviceLines:
-            wpCs.serviceLines && wpCs.serviceLines.length > 0
-              ? wpCs.serviceLines
-              : base.serviceLines,
-          seoTitle: wpCs.seoTitle || base.seoTitle,
-          seoDescription: wpCs.seoDescription || base.seoDescription,
-          seoImage: wpCs.seoImage || base.seoImage,
-          noindex: rawItem?.acf?.seo_noindex !== undefined ? wpCs.noindex : base.noindex,
-          isWordPressSource: true,
-        };
-      } else {
-        extraWp.push(wpCs);
-      }
+    if (matchedIdx !== undefined) {
+      // Merge WordPress placement & artwork controls cleanly onto the curated record
+      const base = curated[matchedIdx];
+      const hasWpHeroImage =
+        Boolean(rawItem?.acf?.hero_image) ||
+        Boolean(rawItem?._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
+      curated[matchedIdx] = {
+        ...base,
+        image: hasWpHeroImage ? wpCs.image : base.image,
+        ourWorkImage: wpCs.ourWorkImage || base.ourWorkImage,
+        homepageImage: wpCs.homepageImage || base.homepageImage,
+        showOnHomepage:
+          wpCs.showOnHomepage !== undefined ? wpCs.showOnHomepage : base.showOnHomepage,
+        homepageOrder: wpCs.homepageOrder ?? base.homepageOrder,
+        serviceLines:
+          wpCs.serviceLines && wpCs.serviceLines.length > 0
+            ? wpCs.serviceLines
+            : base.serviceLines,
+        seoTitle: wpCs.seoTitle || base.seoTitle,
+        seoDescription: wpCs.seoDescription || base.seoDescription,
+        seoImage: wpCs.seoImage || base.seoImage,
+        noindex: rawItem?.acf?.seo_noindex !== undefined ? wpCs.noindex : base.noindex,
+        isWordPressSource: true,
+      };
+    } else {
+      extraWp.push(wpCs);
     }
-
-    return [...curated, ...extraWp];
-  } catch (err) {
-    console.warn("WordPress getCaseStudies fetch failed, using verified dataset:", err);
-    return curated;
   }
+
+  return [...curated, ...extraWp];
 }
 
 /**
@@ -584,48 +790,41 @@ export async function getHomepageCaseStudies(limit = 3): Promise<CaseStudyItem[]
  * 3b. Service Line Showcase Config & Case Study Resolver (Curated Pins -> Service Line Taxonomy -> Legacy Category Bridge -> Fallback)
  */
 export async function getServiceShowcaseConfig(): Promise<ServiceShowcaseItem[]> {
-  if (!WP_BASE_URL) return [];
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) return [];
 
-  try {
-    const isDev = process.env.NODE_ENV === "development";
-    const cacheQuery = isDev ? `?_t=${Date.now()}` : "";
-    const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
-      ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
-      : { next: { revalidate: 60, tags: ["services", "case-studies"] } };
+  const isDev = process.env.NODE_ENV === "development";
+  const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
+    ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
+    : { next: { revalidate: 60, tags: ["services", "case-studies"] } };
 
-    const res = await fetch(
-      `${WP_BASE_URL}/wp-json/growthic/v1/service-case-studies${cacheQuery}`,
-      fetchInit
-    );
-    if (!res.ok) return [];
-    const data = await res.json();
-    if (!Array.isArray(data?.services)) return [];
+  const data = await wpFetchJson<any>(
+    `${baseUrl}/wp-json/growthic/v1/service-case-studies`,
+    fetchInit
+  );
+  if (!Array.isArray(data?.services)) return [];
 
-    return data.services.map((s: any) => ({
-      id: Number(s.id) || 0,
-      slug: String(s.slug || ""),
-      name: String(s.name || ""),
-      description: s.description ? String(s.description) : undefined,
-      pinnedIds: Array.isArray(s.pinnedIds)
-        ? s.pinnedIds.map((id: any) => Number(id)).filter((id: number) => id > 0)
-        : [],
-      seoTitle: s.seoTitle ? String(s.seoTitle) : undefined,
-      seoDescription: s.seoDescription ? String(s.seoDescription) : undefined,
-      seoImage: s.seoImage ? String(s.seoImage) : undefined,
-      aeoSummary: s.aeoSummary ? String(s.aeoSummary) : undefined,
-      faqs: Array.isArray(s.faqs)
-        ? s.faqs
-            .filter((f: any) => f && f.question && f.answer)
-            .map((f: any) => ({
-              question: String(f.question),
-              answer: String(f.answer),
-            }))
-        : [],
-    }));
-  } catch (err) {
-    console.warn("WordPress getServiceShowcaseConfig failed:", err);
-    return [];
-  }
+  return data.services.map((s: any) => ({
+    id: Number(s.id) || 0,
+    slug: String(s.slug || ""),
+    name: String(s.name || ""),
+    description: s.description ? String(s.description) : undefined,
+    pinnedIds: Array.isArray(s.pinnedIds)
+      ? s.pinnedIds.map((id: any) => Number(id)).filter((id: number) => id > 0)
+      : [],
+    seoTitle: s.seoTitle ? String(s.seoTitle) : undefined,
+    seoDescription: s.seoDescription ? String(s.seoDescription) : undefined,
+    seoImage: s.seoImage ? String(s.seoImage) : undefined,
+    aeoSummary: s.aeoSummary ? String(s.aeoSummary) : undefined,
+    faqs: Array.isArray(s.faqs)
+      ? s.faqs
+          .filter((f: any) => f && f.question && f.answer)
+          .map((f: any) => ({
+            question: String(f.question),
+            answer: String(f.answer),
+          }))
+      : [],
+  }));
 }
 
 export async function getServiceSeoConfig(
@@ -767,21 +966,17 @@ export async function getCaseStudyBySlug(
   });
   if (found) return found;
 
-  if (WP_BASE_URL) {
-    try {
-      const [res, mediaMap] = await Promise.all([
-        fetch(`${WP_BASE_URL}/wp-json/wp/v2/case-studies?slug=${slug}&_embed`, {
-          next: { revalidate: 60, tags: ["case-studies"] },
-        }),
-        getMediaMap(),
-      ]);
-      if (!res.ok) return null;
-      const data = await res.json();
-      if (Array.isArray(data) && data.length > 0) {
-        return mapWordPressCaseStudy(data[0], mediaMap);
-      }
-    } catch (e) {
-      console.warn("Direct getCaseStudyBySlug query failed:", e);
+  const baseUrl = getWordPressBaseUrl();
+  if (baseUrl) {
+    const [data, mediaMap] = await Promise.all([
+      wpFetchJson<any[]>(
+        `${baseUrl}/wp-json/wp/v2/case-studies?slug=${encodeURIComponent(slug)}&_embed`,
+        { next: { revalidate: 60, tags: ["case-studies"] } }
+      ),
+      getMediaMap(),
+    ]);
+    if (Array.isArray(data) && data.length > 0) {
+      return mapWordPressCaseStudy(data[0], mediaMap);
     }
   }
 
@@ -790,114 +985,288 @@ export async function getCaseStudyBySlug(
 
 /**
  * 4. Testimonials Fetcher
+ * Keeps the 7 curated testimonials combined with CMS testimonials (deduplicated) until all are migrated to WP.
  */
 export async function getTestimonials(): Promise<TestimonialItem[]> {
-  if (!WP_BASE_URL) return testimonialsData;
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) return testimonialsData;
 
-  try {
-    const res = await fetch(`${WP_BASE_URL}/wp-json/wp/v2/testimonials?per_page=20`, {
-      next: { revalidate: 60, tags: ["testimonials"] },
-    });
-    if (!res.ok) throw new Error(`WP testimonials returned status ${res.status}`);
-    const items = await res.json();
-    if (!Array.isArray(items) || items.length === 0) return testimonialsData;
+  const items = await wpFetchJson<any[]>(
+    `${baseUrl}/wp-json/wp/v2/testimonials?_embed&per_page=50`,
+    { next: { revalidate: 60, tags: ["testimonials"] } }
+  );
 
-    return items.map((item: any) => ({
-      id: String(item.id),
-      quote: item.acf?.quote || item.title?.rendered || "",
-      author: item.acf?.author_name || "Client",
-      role: item.acf?.author_role || "Executive",
-      company: item.acf?.company || "",
-    }));
-  } catch (err) {
-    console.warn("WordPress getTestimonials fetch failed, using fallback:", err);
-    return testimonialsData;
-  }
+  const wpMapped: TestimonialItem[] = Array.isArray(items)
+    ? items
+        .map((item: any): TestimonialItem | null => {
+          const quote = decodeHtmlEntities(
+            String(item.acf?.quote || item.title?.rendered || "").trim()
+          );
+          const author = decodeHtmlEntities(String(item.acf?.author_name || "").trim());
+          if (!quote || !author) return null;
+          return {
+            id: String(item.id),
+            quote,
+            author,
+            role: decodeHtmlEntities(String(item.acf?.author_role || "").trim()),
+            company: decodeHtmlEntities(String(item.acf?.company || "").trim()),
+            avatar:
+              item.acf?.avatar?.url ||
+              item._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+              undefined,
+          };
+        })
+        .filter((x: TestimonialItem | null): x is TestimonialItem => x !== null)
+    : [];
+
+  const seenAuthors = new Set(wpMapped.map((item) => item.author.toLowerCase().trim()));
+  const merged = [
+    ...wpMapped,
+    ...testimonialsData.filter(
+      (curated) => !seenAuthors.has(curated.author.toLowerCase().trim())
+    ),
+  ];
+  return merged;
 }
 
 /**
  * 5. FAQs Fetcher
  */
 export async function getFaqs(): Promise<FaqItem[]> {
-  if (!WP_BASE_URL) return faqsData;
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) return faqsData;
 
-  try {
-    const res = await fetch(`${WP_BASE_URL}/wp-json/wp/v2/faqs?per_page=30`, {
-      next: { revalidate: 60, tags: ["faqs"] },
-    });
-    if (!res.ok) throw new Error(`WP faqs returned status ${res.status}`);
-    const items = await res.json();
-    if (!Array.isArray(items) || items.length === 0) return faqsData;
+  const items = await wpFetchJson<any[]>(
+    `${baseUrl}/wp-json/wp/v2/faqs?per_page=30`,
+    { next: { revalidate: 60, tags: ["faqs"] } }
+  );
+  if (!Array.isArray(items) || items.length === 0) return [];
 
-    return items.map((item: any) => ({
-      question: item.title?.rendered || item.acf?.question || "Question",
-      answer:
-        item.content?.rendered?.replace(/<[^>]+>/g, "").trim() ||
+  return items.map((item: any) => ({
+    question: decodeHtmlEntities(
+      item.title?.rendered || item.acf?.question || "Question"
+    ),
+    answer: decodeHtmlEntities(
+      item.content?.rendered?.replace(/<[^>]+>/g, "").trim() ||
         item.acf?.answer ||
-        "",
-    }));
-  } catch (err) {
-    console.warn("WordPress getFaqs fetch failed, using fallback:", err);
-    return faqsData;
+        ""
+    ),
+  }));
+}
+
+function formatTaxonomySlugLabel(rawSlug: string): string {
+  return decodeHtmlEntities(rawSlug)
+    .replace(/[-_]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .replace(/\b[a-z]/g, (ch) => ch.toUpperCase());
+}
+
+function normalizeJobEmploymentType(rawType?: string): {
+  label?: string;
+  schemaType?: string;
+} {
+  if (!rawType) return {};
+  const cleaned = rawType.trim().toLowerCase().replace(/[_-]+/g, " ");
+  if (cleaned.includes("full time") || cleaned === "fulltime") {
+    return { label: "Full Time", schemaType: "FULL_TIME" };
   }
+  if (cleaned.includes("part time") || cleaned === "parttime") {
+    return { label: "Part Time", schemaType: "PART_TIME" };
+  }
+  if (cleaned.includes("intern")) {
+    return { label: "Internship", schemaType: "INTERN" };
+  }
+  if (cleaned.includes("contract") || cleaned.includes("freelance")) {
+    return { label: "Contract", schemaType: "CONTRACTOR" };
+  }
+  if (cleaned.includes("temp")) {
+    return { label: "Temporary", schemaType: "TEMPORARY" };
+  }
+  const formatted = formatTaxonomySlugLabel(rawType);
+  return formatted ? { label: formatted } : {};
+}
+
+function parseAwsmValidThrough(rawExpiry?: string): {
+  validThrough?: string;
+  isExpired: boolean;
+} {
+  if (!rawExpiry || !rawExpiry.trim()) {
+    return { validThrough: undefined, isExpired: false };
+  }
+  const trimmed = rawExpiry.trim();
+  const isDateOnly = /^\d{4}-\d{2}-\d{2}$/.test(trimmed);
+  const candidate = isDateOnly ? `${trimmed}T23:59:59Z` : trimmed;
+  const ms = Date.parse(candidate);
+  if (Number.isNaN(ms)) {
+    return { validThrough: undefined, isExpired: false };
+  }
+  const validThrough = isDateOnly ? trimmed : new Date(ms).toISOString();
+  return {
+    validThrough,
+    isExpired: ms < Date.now(),
+  };
+}
+
+function extractAwsmTaxonomyValues(item: any, prefix: string, taxonomy: string): string[] {
+  const results: string[] = [];
+  const seen = new Set<string>();
+  const add = (val?: string) => {
+    if (!val) return;
+    const formatted = formatTaxonomySlugLabel(val);
+    if (!formatted) return;
+    const key = formatted.toLowerCase();
+    if (!seen.has(key)) {
+      seen.add(key);
+      results.push(formatted);
+    }
+  };
+
+  const embeddedTerms = item?._embedded?.["wp:term"];
+  if (Array.isArray(embeddedTerms)) {
+    for (const group of embeddedTerms) {
+      if (!Array.isArray(group)) continue;
+      for (const term of group) {
+        if (term?.taxonomy === taxonomy && term?.name) {
+          add(String(term.name));
+        }
+      }
+    }
+  }
+
+  if (Array.isArray(item?.class_list)) {
+    for (const cls of item.class_list) {
+      if (typeof cls === "string" && cls.startsWith(prefix)) {
+        add(cls.slice(prefix.length));
+      }
+    }
+  }
+
+  return results;
+}
+
+function mapWordPressJobOpening(item: any): JobPosting {
+  const rawTitle = decodeHtmlEntities(
+    String(item.title?.rendered || "Open Role").replace(/<[^>]+>/g, "").trim()
+  );
+  const jobMeta = item?.job_meta || {};
+
+  const categories: string[] = Array.isArray(jobMeta.categories) && jobMeta.categories.length > 0
+    ? jobMeta.categories.map((c: any) => decodeHtmlEntities(String(c)))
+    : extractAwsmTaxonomyValues(item, "job-category-", "job-category");
+
+  let category = categories[0] || "";
+  if (!category) {
+    const tLower = rawTitle.toLowerCase();
+    if (tLower.includes("design") || tLower.includes("ui") || tLower.includes("ux")) {
+      category = "Designer";
+    } else if (tLower.includes("market") || tLower.includes("growth")) {
+      category = "Marketing";
+    } else if (tLower.includes("develop") || tLower.includes("engineer")) {
+      category = "Developer";
+    } else if (tLower.includes("hr") || tLower.includes("human resource")) {
+      category = "Human Resources";
+    } else if (tLower.includes("sale") || tLower.includes("business development")) {
+      category = "Sales";
+    } else if (tLower.includes("content") || tLower.includes("writer")) {
+      category = "Content";
+    } else if (tLower.includes("support")) {
+      category = "Customer Support";
+    } else {
+      category = "Open Roles";
+    }
+  }
+
+  const expFromMeta =
+    typeof jobMeta.experience === "string" ? jobMeta.experience.trim() : "";
+  const expMatch = rawTitle.match(/\|\s*([^|]+)$/);
+  const experience = expFromMeta || (expMatch ? expMatch[1].trim() : "");
+
+  const types: string[] = Array.isArray(jobMeta.types) && jobMeta.types.length > 0
+    ? jobMeta.types.map((t: any) => decodeHtmlEntities(String(t)))
+    : extractAwsmTaxonomyValues(item, "job-type-", "job-type");
+  const { label: jobTypeLabel, schemaType: employmentType } = normalizeJobEmploymentType(
+    types[0]
+  );
+
+  const locations: string[] = Array.isArray(jobMeta.locations) && jobMeta.locations.length > 0
+    ? jobMeta.locations.map((l: any) => decodeHtmlEntities(String(l)))
+    : extractAwsmTaxonomyValues(item, "job-location-", "job-location");
+
+  const hasRemoteSignal =
+    Boolean(jobMeta.is_remote) ||
+    locations.some((loc) =>
+      /\b(remote|anywhere|telecommute|work from home)\b/i.test(loc)
+    ) ||
+    types.some((t) => /\b(remote|telecommute)\b/i.test(t));
+
+  const nonRemoteLocation = locations.find(
+    (loc) => !/\b(remote|anywhere|telecommute|work from home)\b/i.test(loc)
+  );
+  const location = nonRemoteLocation || (hasRemoteSignal ? "Remote" : undefined);
+
+  const rawExpiry =
+    (typeof jobMeta.expiry === "string" ? jobMeta.expiry : "") ||
+    (typeof item?.meta?.awsm_job_expiry === "string" ? item.meta.awsm_job_expiry : "");
+  const { validThrough, isExpired } = parseAwsmValidThrough(rawExpiry);
+
+  const badges = [jobTypeLabel, location].filter((b): b is string => Boolean(b));
+  const slug = item.slug || String(item.id);
+
+  return {
+    id: slug,
+    title: rawTitle,
+    category,
+    experience,
+    badges,
+    link: `/career/${slug}`,
+    description: item.content?.rendered || item.excerpt?.rendered || "",
+    datePosted: normalizeWpDateIso(item.date_gmt || item.date),
+    validThrough,
+    employmentType,
+    jobTypeLabel,
+    location,
+    isRemote: hasRemoteSignal,
+    isExpired,
+  };
 }
 
 /**
- * 6. Job Openings Fetcher (HireZoot / AWSM Job Openings)
+ * 6. Job Openings Fetcher (AWSM Job Openings)
+ * Works seamlessly with both current live WP class_list/meta and updated plugin job_meta.
  */
-export async function getJobOpenings(): Promise<JobPosting[]> {
-  if (!WP_BASE_URL) return mockJobPostings;
-
-  try {
-    const res = await fetch(`${WP_BASE_URL}/wp-json/wp/v2/awsm_job_openings?_embed&per_page=50`, {
-      next: { revalidate: 60, tags: ["jobs"] },
-    });
-    if (!res.ok) throw new Error(`WP job openings returned status ${res.status}`);
-    const items = await res.json();
-    if (!Array.isArray(items) || items.length === 0) return mockJobPostings;
-
-    return items.map((item: any) => {
-      const rawTitle = item.title?.rendered || "Open Role";
-      let category = "Marketing";
-      const tLower = rawTitle.toLowerCase();
-      if (tLower.includes("design") || tLower.includes("ui") || tLower.includes("ux")) category = "Designer";
-      else if (tLower.includes("market") || tLower.includes("growth")) category = "Marketing";
-      else if (tLower.includes("develop") || tLower.includes("engineer")) category = "Developer";
-      else if (tLower.includes("hr") || tLower.includes("human resource")) category = "Human Resources";
-      else if (tLower.includes("sale") || tLower.includes("business development")) category = "Sales";
-      else if (tLower.includes("content") || tLower.includes("writer")) category = "Content";
-      else if (tLower.includes("support")) category = "Customer Support";
-
-      let experience = "1 - 3 Years";
-      const expMatch = rawTitle.match(/\|\s*([^|]+)$/);
-      if (expMatch) {
-        experience = expMatch[1].trim();
-      }
-
-      const badges = ["Active Hiring", "Full Time"];
-      if (tLower.includes("intern")) {
-        badges[1] = "Internship";
-      }
-
-      return {
-        id: item.slug || String(item.id),
-        title: rawTitle,
-        category,
-        experience,
-        badges,
-        link: item.link || `/career#current-openings`,
-        description: item.content?.rendered || item.excerpt?.rendered || "",
-      };
-    });
-  } catch (err) {
-    console.warn("WordPress getJobOpenings fetch failed, using fallback:", err);
-    return mockJobPostings;
+export async function getJobOpenings(options?: {
+  includeExpired?: boolean;
+}): Promise<JobPosting[]> {
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) {
+    return options?.includeExpired
+      ? mockJobPostings
+      : mockJobPostings.filter((j) => !j.isExpired);
   }
+
+  const items = await wpFetchJson<any[]>(
+    `${baseUrl}/wp-json/wp/v2/awsm_job_openings?_embed&per_page=50`,
+    { next: { revalidate: 60, tags: ["jobs"] } }
+  );
+  if (!Array.isArray(items) || items.length === 0) return [];
+
+  const mapped = items.map(mapWordPressJobOpening);
+  return options?.includeExpired ? mapped : mapped.filter((j) => !j.isExpired);
 }
 
 export async function getJobBySlug(slug: string): Promise<JobPosting | null> {
-  const jobs = await getJobOpenings();
-  return jobs.find((j) => j.id === slug) || null;
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) {
+    return mockJobPostings.find((j) => j.id === slug) || null;
+  }
+
+  const items = await wpFetchJson<any[]>(
+    `${baseUrl}/wp-json/wp/v2/awsm_job_openings?slug=${encodeURIComponent(slug)}&_embed`,
+    { next: { revalidate: 60, tags: ["jobs"] } }
+  );
+  if (!Array.isArray(items) || items.length === 0) return null;
+  return mapWordPressJobOpening(items[0]);
 }
 
 export interface GalleryImageItem {
@@ -910,19 +1279,17 @@ async function fetchWordPressGallery(
   endpointPath: string,
   revalidateTagName: string
 ): Promise<GalleryImageItem[]> {
-  if (!WP_BASE_URL) return [];
+  const baseUrl = getWordPressBaseUrl();
+  if (!baseUrl) return [];
+
+  const isDev = process.env.NODE_ENV === "development";
+  const endpoint = `${baseUrl}/wp-json/growthic/v1/${endpointPath}`;
+  const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
+    ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
+    : { next: { revalidate: 60, tags: [revalidateTagName] } };
 
   try {
-    const isDev = process.env.NODE_ENV === "development";
-    const cacheBuster = `_t=${Date.now()}`;
-    const endpoint = `${WP_BASE_URL}/wp-json/growthic/v1/${endpointPath}?${cacheBuster}`;
-    const fetchInit: RequestInit & { next?: { revalidate?: number; tags?: string[] } } = isDev
-      ? { cache: "no-store", headers: { "Cache-Control": "no-cache" } }
-      : { next: { revalidate: 60, tags: [revalidateTagName] } };
-
-    const res = await fetch(endpoint, fetchInit);
-    if (!res.ok) return [];
-    const data = await res.json();
+    const data = await wpFetchJson<any>(endpoint, fetchInit);
     if (!Array.isArray(data?.images)) return [];
 
     return data.images
@@ -941,8 +1308,13 @@ async function fetchWordPressGallery(
       })
       .filter((item: GalleryImageItem | null): item is GalleryImageItem => item !== null);
   } catch (err) {
-    console.warn(`WordPress ${endpointPath} fetch failed, using fallback:`, err);
-    return [];
+    if (err instanceof WordPressHttpError && err.status === 404) {
+      console.warn(
+        `WordPress optional gallery endpoint ${endpointPath} returned 404; using built-in photos.`
+      );
+      return [];
+    }
+    throw err;
   }
 }
 

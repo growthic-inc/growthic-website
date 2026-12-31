@@ -377,6 +377,53 @@ class Growthic_Careers {
             'callback'            => [$this, 'handle_headless_apply'],
             'permission_callback' => '__return_true',
         ]);
+
+        register_rest_field('awsm_job_openings', 'job_meta', [
+            'get_callback' => function ($post_arr) {
+                $post_id = intval($post_arr['id'] ?? 0);
+                if (!$post_id) {
+                    return null;
+                }
+
+                $read_terms = function ($taxonomy) use ($post_id) {
+                    if (!taxonomy_exists($taxonomy)) {
+                        return [];
+                    }
+                    $terms = wp_get_post_terms($post_id, $taxonomy, ['fields' => 'names']);
+                    if (is_wp_error($terms) || !is_array($terms)) {
+                        return [];
+                    }
+                    return array_values(array_filter(array_map('strval', $terms)));
+                };
+
+                $categories  = $read_terms('job-category');
+                $types       = $read_terms('job-type');
+                $locations   = $read_terms('job-location');
+                $expiry      = trim((string) get_post_meta($post_id, 'awsm_job_expiry', true));
+                $experience  = trim((string) get_post_meta($post_id, 'awsm_job_experience', true));
+                $remote_meta = get_post_meta($post_id, 'awsm_is_remote', true);
+
+                $is_remote = !empty($remote_meta);
+                if (!$is_remote) {
+                    foreach (array_merge($locations, $types) as $val) {
+                        if (preg_match('/\b(remote|anywhere|telecommute|work from home)\b/i', $val)) {
+                            $is_remote = true;
+                            break;
+                        }
+                    }
+                }
+
+                return [
+                    'categories' => $categories,
+                    'types'      => $types,
+                    'locations'  => $locations,
+                    'expiry'     => $expiry,
+                    'experience' => $experience,
+                    'is_remote'  => $is_remote,
+                ];
+            },
+            'schema' => null,
+        ]);
     }
 
     private function build_gallery_response($option_name) {
