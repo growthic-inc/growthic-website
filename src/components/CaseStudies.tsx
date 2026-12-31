@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useMemo } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { CaseStudyItem } from "@/lib/types";
@@ -26,11 +27,12 @@ function CaseStudyStackCard({
         href={card.link || `/our-work/${card.slug}`}
         className="block w-full h-full relative"
       >
-        <img
+        <Image
           src={card.homepageImage || card.image}
           alt={card.title}
-          className="w-full h-full object-cover object-[center_20%] block transition-transform duration-600 ease-out group-hover:scale-[1.02]"
-          loading="eager"
+          fill
+          sizes="(max-width: 768px) 95vw, 1100px"
+          className="object-cover object-[center_20%] transition-transform duration-600 ease-out group-hover:scale-[1.02]"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25 pointer-events-none" />
         <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex items-center justify-between gap-3">

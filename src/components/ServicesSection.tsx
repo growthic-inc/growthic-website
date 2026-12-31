@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useTransform, useSpring, useMotionValue } from "framer-motion";
@@ -105,11 +106,12 @@ function ServiceCard({ item, index }: { item: CatalogServiceItem; index: number 
           style={{ backgroundColor: item.color }}
           className="w-full md:w-[400px] h-[230px] sm:h-[260px] relative rounded-[16px] overflow-hidden shrink-0 z-10 border border-black/[0.05]"
         >
-          <img
+          <Image
             src={item.image}
             alt={item.title}
-            className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500 ease-out"
-            loading="eager"
+            fill
+            sizes="(max-width: 768px) 100vw, 400px"
+            className="object-cover transform group-hover:scale-105 transition-transform duration-500 ease-out"
           />
         </div>
       </Link>

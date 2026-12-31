@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 
 interface CardItem {
   id: string;
@@ -369,12 +370,14 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
               }}
             >
               {card.image && (
-                <img
+                <Image
                   src={card.image}
                   alt={card.title || "Growthic Culture Photo"}
-                  draggable={false}
+                  fill
+                  sizes="(max-width: 768px) 220px, 260px"
                   loading="eager"
-                  className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
+                  draggable={false}
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105 pointer-events-none"
                 />
               )}
               {/* Subtle inner shadow border */}

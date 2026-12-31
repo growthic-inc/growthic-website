@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, ChevronDown, Menu, X } from "lucide-react";
@@ -153,9 +154,13 @@ export default function Navbar() {
         <div className="relative w-full max-w-[1200px] flex items-center justify-between">
           {/* Left: Brand Logo */}
           <Link href="/" className="flex items-center shrink-0 group min-w-[160px] lg:min-w-[200px] min-h-[44px]">
-            <img
+            <Image
               src="/images/brand/growthic-logo.png"
               alt="GROWTHIC"
+              width={180}
+              height={42}
+              sizes="180px"
+              priority
               className="h-9 sm:h-10 lg:h-[42px] w-auto object-contain transition-opacity duration-200 group-hover:opacity-80"
             />
           </Link>

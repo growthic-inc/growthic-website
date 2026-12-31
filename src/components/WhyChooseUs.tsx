@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Magnetic from "@/components/Magnetic";
@@ -90,10 +91,12 @@ export default function WhyChooseUs() {
               transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
               className="absolute inset-0 z-0"
             >
-              <img
+              <Image
                 src="/images/home/why-authority-bg.png"
                 alt="Authority Engine background"
-                className="w-full h-full object-cover"
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover"
               />
             </motion.div>
 
@@ -127,10 +130,12 @@ export default function WhyChooseUs() {
                 transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
                 className="w-full h-full relative"
               >
-                <img
+                <Image
                   src="/images/home/why-turbine.png"
                   alt="Distribution Flywheel 3D turbine blades"
-                  className="w-full h-full object-contain"
+                  fill
+                  sizes="400px"
+                  className="object-contain"
                 />
               </motion.div>
             </div>
@@ -158,10 +163,12 @@ export default function WhyChooseUs() {
                 transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
                 className="w-full h-full relative"
               >
-                <img
+                <Image
                   src="/images/home/why-pipeline-loop.png"
                   alt="Measurable Pipeline 3D chrome element"
-                  className="w-full h-full object-contain"
+                  fill
+                  sizes="345px"
+                  className="object-contain"
                 />
               </motion.div>
             </div>

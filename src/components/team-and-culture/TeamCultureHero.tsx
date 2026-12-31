@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import HeroBackground from "@/components/ui/HeroBackground";
 import type { GalleryImageItem } from "@/lib/wordpress";
@@ -361,18 +362,19 @@ export default function TeamCultureHero({
               }}
             >
               <div
-                className={`w-full h-full rounded-[12px] overflow-hidden bg-white border transition-all duration-300 ease-out ${
+                className={`relative w-full h-full rounded-[12px] overflow-hidden bg-white border transition-all duration-300 ease-out ${
                   isHovered
                     ? "-translate-y-1.5 scale-[1.06] border-[#2E5EF0]/25 shadow-[0_26px_54px_-12px_rgba(26,70,239,0.28),0_8px_20px_-6px_rgba(17,24,39,0.14)]"
                     : "border-black/[0.06] shadow-[0_12px_28px_-10px_rgba(17,24,39,0.18)]"
                 }`}
               >
-                <img
+                <Image
                   src={card.src}
                   alt={card.alt}
+                  fill
+                  sizes="320px"
                   draggable={false}
-                  loading="eager"
-                  className="w-full h-full object-cover select-none pointer-events-none"
+                  className="object-cover select-none pointer-events-none"
                 />
               </div>
             </div>
@@ -404,16 +406,17 @@ export default function TeamCultureHero({
           {cards.slice(0, 6).map((card, i) => (
             <div
               key={card.id}
-              className={`rounded-[12px] overflow-hidden bg-white border border-black/[0.06] shadow-[0_10px_24px_-8px_rgba(17,24,39,0.16)] aspect-[1.44] transition-all duration-300 active:scale-[1.03] hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(26,70,239,0.24)] ${
+              className={`relative rounded-[12px] overflow-hidden bg-white border border-black/[0.06] shadow-[0_10px_24px_-8px_rgba(17,24,39,0.16)] aspect-[1.44] transition-all duration-300 active:scale-[1.03] hover:-translate-y-1 hover:shadow-[0_18px_36px_-10px_rgba(26,70,239,0.24)] ${
                 i % 2 === 1 ? "translate-y-3" : ""
               }`}
             >
-              <img
+              <Image
                 src={card.src}
                 alt={card.alt}
+                fill
+                sizes="(max-width: 768px) 48vw, 30vw"
                 draggable={false}
-                loading="eager"
-                className="w-full h-full object-cover"
+                className="object-cover"
               />
             </div>
           ))}

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
   motion,
@@ -281,11 +282,13 @@ export default function Hero() {
                             backfaceVisibility: "hidden",
                           }}
                         >
-                          <img
+                          <Image
                             src={src}
                             alt={`Cylinder Showcase ${idx + 1}`}
-                            className="w-full h-full object-cover pointer-events-none select-none"
-                            loading="eager"
+                            fill
+                            sizes="(max-width: 640px) 162px, 363px"
+                            priority={idx < 3}
+                            className="object-cover pointer-events-none select-none"
                             draggable={false}
                           />
                         </div>
@@ -299,11 +302,12 @@ export default function Hero() {
                             backfaceVisibility: "hidden",
                           }}
                         >
-                          <img
+                          <Image
                             src={src}
                             alt={`Cylinder Showcase Back ${idx + 1}`}
-                            className="w-full h-full object-cover pointer-events-none select-none"
-                            loading="eager"
+                            fill
+                            sizes="(max-width: 640px) 162px, 363px"
+                            className="object-cover pointer-events-none select-none"
                             draggable={false}
                           />
                         </div>

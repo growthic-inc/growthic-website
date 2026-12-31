@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
@@ -47,9 +48,12 @@ export default function JoinCultureCta() {
           transition={{ duration: 0.8 }}
           className="relative w-full"
         >
-          <img
+          <Image
             src="/images/team-and-culture/team-group.png"
             alt="Growthic Team Culture"
+            width={1440}
+            height={782}
+            sizes="(max-width: 1280px) 100vw, 1280px"
             className="w-full h-auto block select-none"
           />
 

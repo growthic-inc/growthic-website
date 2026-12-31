@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform, useSpring, useMotionTemplate } from "framer-motion";
 
 export default function MarqueeBanner() {
@@ -39,11 +40,13 @@ export default function MarqueeBanner() {
           <React.Fragment key={i}>
             {/* Pill 1 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
-              <img
+              <Image
                 src="/images/home/marquee-1.jpg"
                 alt="Identity Showcase"
-                className="w-full h-full object-cover"
+                fill
+                sizes="200px"
                 loading="eager"
+                className="object-cover"
               />
             </div>
 
@@ -54,11 +57,13 @@ export default function MarqueeBanner() {
 
             {/* Pill 2 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
-              <img
+              <Image
                 src="/images/home/marquee-2.jpg"
                 alt="Refining Vision Showcase"
-                className="w-full h-full object-cover"
+                fill
+                sizes="200px"
                 loading="eager"
+                className="object-cover"
               />
             </div>
 
@@ -79,11 +84,13 @@ export default function MarqueeBanner() {
           <React.Fragment key={i}>
             {/* Pill 3 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
-              <img
+              <Image
                 src="/images/home/marquee-3.jpg"
                 alt="Building Brand Showcase"
-                className="w-full h-full object-cover"
+                fill
+                sizes="200px"
                 loading="eager"
+                className="object-cover"
               />
             </div>
 
@@ -94,11 +101,13 @@ export default function MarqueeBanner() {
 
             {/* Pill 4 Image */}
             <div className="relative w-[180px] sm:w-[200px] h-[120px] sm:h-[144px] rounded-[16px] overflow-hidden shrink-0 shadow-sm">
-              <img
+              <Image
                 src="/images/home/marquee-4.jpg"
                 alt="Inventing Showcase"
-                className="w-full h-full object-cover"
+                fill
+                sizes="200px"
                 loading="eager"
+                className="object-cover"
               />
             </div>
 

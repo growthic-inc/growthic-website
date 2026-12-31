@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { CaseStudyProject } from "@/lib/caseStudyData";
@@ -17,11 +18,12 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
       {/* 1. Image Wrap */}
       <div className="w-full bg-white rounded-[16px] p-1 border border-neutral-200/70 shadow-[0_4px_16px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-300 group-hover:border-[#2E5EF0]/25 group-hover:shadow-[0_10px_28px_rgba(46,94,240,0.08)]">
         <div className="relative w-full aspect-[1.31646] rounded-[12px] overflow-hidden bg-neutral-100">
-          <img
+          <Image
             src={project.image}
             alt={project.title}
-            loading="lazy"
-            className="w-full h-full object-cover object-[center_20%] transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.02]"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            className="object-cover object-[center_20%] transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:scale-[1.02]"
           />
           {project.highlight && (
             <div className="absolute top-3 left-3 px-3.5 py-1.5 bg-black/80 backdrop-blur-md rounded-full text-xs font-semibold text-white tracking-wide">

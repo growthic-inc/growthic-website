@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
 import PageHero from "@/components/ui/PageHero";
@@ -128,10 +129,12 @@ export default function DemandAccelerationHero() {
                     position: "relative",
                   }}
                 >
-                  <img
+                  <Image
                     src={heroVideo.phoneLeftSrc}
                     alt="Demand Creative Left"
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="275px"
+                    className="object-cover"
                   />
                 </div>
               </div>
@@ -174,10 +177,12 @@ export default function DemandAccelerationHero() {
                     position: "relative",
                   }}
                 >
-                  <img
+                  <Image
                     src={heroVideo.phoneRightSrc}
                     alt="Demand Creative Right"
-                    className="w-full h-full object-cover"
+                    fill
+                    sizes="275px"
+                    className="object-cover"
                   />
                 </div>
               </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { HeartHandshake, Utensils } from "lucide-react";
 
@@ -43,10 +44,12 @@ export default function SocialResponsibility() {
             transition={{ duration: 0.5 }}
             className="lg:col-span-7 relative rounded-[24px] overflow-hidden border border-black/[0.06] bg-[#f4f8ff] h-[360px] sm:h-[420px] lg:h-[460px] shadow-[0_8px_30px_rgba(0,0,0,0.04)] group"
           >
-            <img
+            <Image
               src="/images/career/team-moment-1.jpg"
               alt="Growthic team serving meals at local community food drive"
-              className="absolute inset-0 w-full h-full object-cover object-[50%_38%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              fill
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover object-[50%_38%] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex flex-col gap-2.5 text-white">
@@ -133,10 +136,12 @@ export default function SocialResponsibility() {
             </div>
 
             <div className="lg:col-span-6 relative h-[260px] sm:h-[320px] lg:h-full overflow-hidden">
-              <img
+              <Image
                 src="/images/career/team-moment-2.jpg"
                 alt="Growthic team distributing warm food trays together"
-                className="absolute inset-0 w-full h-full object-cover object-[50%_28%]"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover object-[50%_28%]"
               />
             </div>
           </motion.div>

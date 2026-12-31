@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
 
 const galleryImages = [
@@ -36,11 +37,13 @@ export default function AboutHero() {
               key={idx}
               className="relative w-[180px] sm:w-[220px] md:w-[260px] aspect-[3/4] rounded-[22px] overflow-hidden bg-neutral-200 border border-black/5 shadow-tok-md group shrink-0 transition-transform duration-base hover:scale-[1.02]"
             >
-              <img
+              <Image
                 src={img.src}
                 alt={img.alt}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                fill
+                sizes="(max-width: 640px) 180px, (max-width: 768px) 220px, 260px"
                 loading="eager"
+                className="object-cover transition-transform duration-500 group-hover:scale-105"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-base" />
             </div>

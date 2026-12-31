@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect, useCallback } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 
 interface Milestone {
@@ -286,14 +287,18 @@ export default function AboutTimeline() {
           alignLeft ? "items-start" : "items-end"
         }`}
       >
-        <div className="w-full max-w-[440px] h-[250px] lg:h-[285px] relative rounded-[22px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_10px_30px_rgba(0,0,0,0.06)] group-hover:shadow-[0_18px_40px_rgba(26,70,239,0.12)] group-hover:-translate-y-1 transition-all duration-400">
-          <img
-            src={item.image}
-            alt={item.alt || item.title}
-            className={`w-full h-full ${item.imgClass || "object-cover"} block transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
-        </div>
+        {item.image && (
+          <div className="w-full max-w-[440px] h-[250px] lg:h-[285px] relative rounded-[22px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_10px_30px_rgba(0,0,0,0.06)] group-hover:shadow-[0_18px_40px_rgba(26,70,239,0.12)] group-hover:-translate-y-1 transition-all duration-400">
+            <Image
+              src={item.image}
+              alt={item.alt || item.title}
+              fill
+              sizes="440px"
+              className={`${item.imgClass || "object-cover"} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/15 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+          </div>
+        )}
       </motion.div>
     );
 
@@ -512,11 +517,13 @@ export default function AboutTimeline() {
                     </p>
 
                     {item.image && (
-                      <div className="rounded-[18px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.05)] aspect-[16/10] w-full max-h-[210px]">
-                        <img
+                      <div className="relative rounded-[18px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.05)] aspect-[16/10] w-full max-h-[210px]">
+                        <Image
                           src={item.image}
                           alt={item.alt || item.title}
-                          className={`w-full h-full ${item.imgClass || "object-cover"} block`}
+                          fill
+                          sizes="(max-width: 768px) 92vw, 440px"
+                          className={item.imgClass || "object-cover"}
                         />
                       </div>
                     )}
@@ -561,11 +568,13 @@ export default function AboutTimeline() {
                   </p>
 
                   {visionMilestone.image && (
-                    <div className="rounded-[18px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.05)] aspect-[16/10] w-full max-h-[210px]">
-                      <img
+                    <div className="relative rounded-[18px] overflow-hidden bg-neutral-100 border border-black/[0.06] shadow-[0_8px_20px_rgba(0,0,0,0.05)] aspect-[16/10] w-full max-h-[210px]">
+                      <Image
                         src={visionMilestone.image}
                         alt={visionMilestone.alt || visionMilestone.title}
-                        className={`w-full h-full ${visionMilestone.imgClass || "object-cover"} block`}
+                        fill
+                        sizes="(max-width: 768px) 92vw, 440px"
+                        className={visionMilestone.imgClass || "object-cover"}
                       />
                     </div>
                   )}

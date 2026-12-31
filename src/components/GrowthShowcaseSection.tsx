@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useRef, useState, useEffect } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform, useInView, animate } from "framer-motion";
 import { CLIENT_LOGOS, type ClientLogoShape } from "@/lib/clientLogos";
 
@@ -153,9 +154,11 @@ export default function GrowthShowcaseSection() {
               >
                 {CLIENT_LOGOS.map((logo, idx) => (
                   <div key={`${trackIdx}-${logo.id}-${idx}`} className="shrink-0 flex items-center justify-center">
-                    <img
+                    <Image
                       src={logo.src}
                       alt={logo.alt}
+                      width={155}
+                      height={36}
                       loading="eager"
                       className={`${LOGO_SIZE_CLASS[logo.shape]} object-contain opacity-90 hover:opacity-100 transition-opacity duration-200`}
                     />

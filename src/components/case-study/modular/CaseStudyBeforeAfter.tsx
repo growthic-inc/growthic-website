@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
 
@@ -27,11 +28,13 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
         {hasVisual && (
           <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden bg-white border border-neutral-200/80 shadow-md">
             <div className="p-3 sm:p-6 bg-[#f8fafc] flex items-center justify-center">
-              <img
-                src={cs.beforeAfterImage}
+              <Image
+                src={cs.beforeAfterImage!}
                 alt={cs.beforeAfterCaption || `${cs.title} visual evidence`}
+                width={1100}
+                height={700}
+                sizes="(max-width: 1024px) 100vw, 896px"
                 className="w-full h-auto max-h-[560px] object-contain rounded-xl"
-                loading="lazy"
               />
             </div>
             {cs.beforeAfterCaption && (

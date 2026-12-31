@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import TrajectoryChart from "./TrajectoryChart";
 import { CaseStudyItem } from "@/lib/types";
 
@@ -115,11 +116,13 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
               </span>
             </div>
             <div className="p-3 sm:p-6 bg-neutral-950/40 flex items-center justify-center">
-              <img
-                src={cs.analyticsScreenshot}
+              <Image
+                src={cs.analyticsScreenshot!}
                 alt="Verified Platform Analytics"
+                width={1200}
+                height={760}
+                sizes="(max-width: 1280px) 100vw, 1152px"
                 className="w-full h-auto max-h-[640px] object-contain rounded-xl"
-                loading="lazy"
               />
             </div>
           </div>

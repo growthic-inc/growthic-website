@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { Volume2, VolumeX } from "lucide-react";
 
 const YOUTUBE_VIDEO_ID = "KJNwgUPM8to";
@@ -92,11 +93,13 @@ export default function CultureVideoBanner() {
   return (
     <section className="relative w-full h-[56.25vw] min-h-[400px] sm:min-h-[580px] lg:h-[92vh] lg:min-h-[860px] max-h-[1020px] overflow-hidden bg-[#060913]">
       {/* Fallback Poster while YouTube Player initializes */}
-      <img
+      <Image
         src="/images/about/press/team-celebration.jpg"
         alt=""
+        fill
+        sizes="100vw"
         aria-hidden="true"
-        className="absolute inset-0 w-full h-full object-cover object-center opacity-50 pointer-events-none"
+        className="object-cover object-center opacity-50 pointer-events-none"
       />
 
       {/* Full-Bleed Responsive 16:9 YouTube Player Wrapper */}

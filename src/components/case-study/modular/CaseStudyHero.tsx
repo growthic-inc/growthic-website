@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, TrendingUp } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
@@ -95,9 +96,13 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
           {/* Right Column: Visual Showcase Card */}
           <div className="lg:col-span-5">
             <div className="relative rounded-2xl overflow-hidden border border-black/10 shadow-2xl bg-neutral-100 group">
-              <img
+              <Image
                 src={cs.image}
                 alt={cs.title}
+                width={900}
+                height={700}
+                sizes="(max-width: 1024px) 100vw, 45vw"
+                priority
                 className="w-full h-auto max-h-[520px] object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
 
@@ -106,9 +111,12 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
                 <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/95 backdrop-blur-md border border-black/5 shadow-lg flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     {cs.clientAvatar && (
-                      <img
+                      <Image
                         src={cs.clientAvatar}
                         alt={cs.clientName}
+                        width={48}
+                        height={48}
+                        sizes="48px"
                         className="w-12 h-12 rounded-xl object-contain sm:object-cover border border-neutral-200/80 shrink-0 bg-white p-0.5 shadow-sm"
                       />
                     )}

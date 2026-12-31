@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { siteConfig } from "@/lib/mockData";
 
 export default function Footer() {
@@ -15,11 +16,13 @@ export default function Footer() {
           <div className="max-w-[360px] space-y-4">
             {/* GROWTHIC Logo */}
             <Link href="/" className="inline-block">
-              <img
+              <Image
                 src="/images/brand/growthic-logo.png"
                 alt="GROWTHIC"
+                width={150}
+                height={34}
+                sizes="150px"
                 className="h-[34px] w-auto object-contain"
-                loading="eager"
               />
             </Link>
 

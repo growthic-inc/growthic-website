@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useMemo, useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { TestimonialItem } from "@/lib/types";
 import { testimonialsData as curatedTestimonialsData } from "@/lib/mockData";
@@ -135,11 +136,13 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
           <div className="relative z-20 shrink-0 w-full md:w-[350px] lg:w-[360px] h-[340px] sm:h-[380px] md:h-[500px] rounded-[16px] bg-[#1a3892] p-7 sm:p-9 flex flex-col justify-between items-center text-center text-white shadow-xl select-none">
             {/* Logo */}
             <div className="w-full flex justify-center pt-1 sm:pt-2">
-              <img
+              <Image
                 src="/images/home/testimonials-visual.png"
                 alt="GROWTHIC"
+                width={135}
+                height={44}
+                sizes="135px"
                 className="w-[125px] sm:w-[135px] h-auto object-contain"
-                loading="eager"
               />
             </div>
 
@@ -219,11 +222,13 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                   {/* Bottom User Profile */}
                   <div className="flex items-center gap-3.5 pt-4">
                     {item.avatar ? (
-                      <img
+                      <Image
                         src={item.avatar}
                         alt={item.name}
-                        className="w-[48px] h-[48px] rounded-full object-cover shrink-0 border border-black/5"
+                        width={48}
+                        height={48}
                         loading="eager"
+                        className="w-[48px] h-[48px] rounded-full object-cover shrink-0 border border-black/5"
                       />
                     ) : (
                       <div

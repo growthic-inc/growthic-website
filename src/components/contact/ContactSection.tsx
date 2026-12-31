@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { Star, CheckCircle2, Loader2 } from "lucide-react";
 import HeroBackground from "@/components/ui/HeroBackground";
 import Eyebrow from "@/components/ui/Eyebrow";
@@ -228,20 +229,26 @@ export default function ContactSection() {
                 >
                   <div className="flex items-center gap-12 pr-12 shrink-0">
                     {CLIENT_LOGOS.map((logo, idx) => (
-                      <img
+                      <Image
                         key={idx}
                         src={logo.src}
                         alt={logo.alt}
+                        width={120}
+                        height={24}
+                        loading="eager"
                         className={`${CONTACT_LOGO_SIZE[logo.shape]} w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100`}
                       />
                     ))}
                   </div>
                   <div className="flex items-center gap-12 pr-12 shrink-0" aria-hidden="true">
                     {CLIENT_LOGOS.map((logo, idx) => (
-                      <img
+                      <Image
                         key={`clone-${idx}`}
                         src={logo.src}
                         alt={logo.alt}
+                        width={120}
+                        height={24}
+                        loading="eager"
                         className={`${CONTACT_LOGO_SIZE[logo.shape]} w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100`}
                       />
                     ))}
@@ -347,9 +354,12 @@ export default function ContactSection() {
                   <form key="form" onSubmit={handleSubmit} className="flex flex-col gap-5">
                     {/* Growthic Logo Brand Header */}
                     <div className="pb-0.5">
-                      <img
+                      <Image
                         src="/images/contact-form-banner.png"
                         alt="Growthic"
+                        width={140}
+                        height={28}
+                        sizes="140px"
                         className="h-7 w-auto object-contain"
                       />
                     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { MessageSquare, Repeat2, Eye } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
 
@@ -52,10 +53,12 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
                     : "aspect-[16/10] bg-neutral-100"
                 }`}
               >
-                <img
+                <Image
                   src={post.image}
                   alt={post.title}
-                  loading="lazy"
+                  width={900}
+                  height={600}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   className={
                     post.fit === "contain"
                       ? "max-w-full max-h-[380px] w-auto h-auto object-contain rounded-lg shadow-xs border border-neutral-200/60 transition-transform duration-500 group-hover:scale-[1.02]"

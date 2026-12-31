@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { Mic, MessageCircle, Quote } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
 
@@ -39,10 +40,12 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                   className="rounded-2xl overflow-hidden bg-white border border-neutral-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group"
                 >
                   <div className="relative aspect-[4/3] overflow-hidden bg-[#f4f6fa] flex items-center justify-center p-2">
-                    <img
+                    <Image
                       src={pod.image}
                       alt={pod.title}
-                      className="w-full h-full object-contain group-hover:scale-[1.03] transition-transform duration-500 rounded-lg"
+                      fill
+                      sizes="(max-width: 768px) 100vw, 33vw"
+                      className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500 rounded-lg"
                     />
                   </div>
                   <div className="p-5 flex flex-col justify-between flex-1">

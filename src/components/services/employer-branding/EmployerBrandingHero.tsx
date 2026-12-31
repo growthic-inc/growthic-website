@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { employerBrandingData } from "@/lib/services/employerBrandingData";
 import PageHero from "@/components/ui/PageHero";
@@ -107,10 +108,12 @@ export default function EmployerBrandingHero() {
                   className="w-[265px] h-[510px] rounded-[52px] bg-[#18181b] p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.16)] select-none"
                 >
                   <div className="w-full h-full rounded-[42px] overflow-hidden bg-black relative">
-                    <img
+                    <Image
                       src={heroVideos[2]?.poster}
                       alt="Employer brand portrait"
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="265px"
+                      className="object-cover"
                     />
                   </div>
                 </motion.div>
@@ -131,10 +134,12 @@ export default function EmployerBrandingHero() {
                   className="w-[265px] h-[510px] rounded-[52px] bg-[#18181b] p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.16)] select-none"
                 >
                   <div className="w-full h-full rounded-[42px] overflow-hidden bg-black relative">
-                    <img
+                    <Image
                       src={heroVideos[1]?.poster}
                       alt="Team culture outdoor"
-                      className="w-full h-full object-cover"
+                      fill
+                      sizes="265px"
+                      className="object-cover"
                     />
                   </div>
                 </motion.div>

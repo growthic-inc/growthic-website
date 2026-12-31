@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -160,11 +161,12 @@ export default function ServicesCatalogGrid({
                   className="lg:col-span-5 xl:col-span-4 relative block min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] rounded-[14px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0051FF] focus-visible:ring-offset-2"
                   style={{ backgroundColor: service.color }}
                 >
-                  <img
+                  <Image
                     src={service.image}
                     alt={service.title}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 420px"
+                    className="object-cover transition-transform duration-500 ease-[cubic-bezier(0.2,0.7,0.2,1)] group-hover:scale-[1.03]"
                   />
                 </Link>
               </div>
