@@ -827,6 +827,67 @@ class Growthic_Careers {
         return strpos($norm_url, $norm_base . '/') === 0;
     }
 
+    private function collect_attachment_files($attach_id, $primary_file = '', $uploads_base = '') {
+        $files = [];
+        $add_if_safe = function ($path) use (&$files, $uploads_base) {
+            if (empty($path) || !is_string($path)) {
+                return;
+            }
+            $clean = str_replace(["\0", '..'], '', $path);
+            $real  = @realpath($clean);
+            $target = $real !== false ? $real : $clean;
+            if (!empty($uploads_base) && !$this->is_path_within($target, $uploads_base)) {
+                return;
+            }
+            if (!in_array($target, $files, true)) {
+                $files[] = $target;
+            }
+        };
+
+        if (!empty($primary_file)) {
+            $add_if_safe($primary_file);
+        }
+
+        if ($attach_id > 0) {
+            $attached = get_attached_file($attach_id);
+            if ($attached) {
+                $add_if_safe($attached);
+            }
+            if (function_exists('wp_get_original_image_path')) {
+                $orig = wp_get_original_image_path($attach_id);
+                if ($orig) {
+                    $add_if_safe($orig);
+                }
+            }
+            $meta = wp_get_attachment_metadata($attach_id);
+            $base_ref = $attached ?: $primary_file;
+            if (is_array($meta) && !empty($base_ref)) {
+                $dir = dirname($base_ref);
+                if (!empty($meta['original_image'])) {
+                    $add_if_safe($dir . DIRECTORY_SEPARATOR . basename($meta['original_image']));
+                }
+                if (!empty($meta['sizes']) && is_array($meta['sizes'])) {
+                    foreach ($meta['sizes'] as $size_info) {
+                        if (!empty($size_info['file'])) {
+                            $add_if_safe($dir . DIRECTORY_SEPARATOR . basename($size_info['file']));
+                        }
+                    }
+                }
+            }
+            $backups = get_post_meta($attach_id, '_wp_attachment_backup_sizes', true);
+            if (is_array($backups) && !empty($base_ref)) {
+                $dir = dirname($base_ref);
+                foreach ($backups as $b_info) {
+                    if (!empty($b_info['file'])) {
+                        $add_if_safe($dir . DIRECTORY_SEPARATOR . basename($b_info['file']));
+                    }
+                }
+            }
+        }
+
+        return $files;
+    }
+
     private function find_legacy_public_resume_app_ids() {
         $posts = get_posts([
             'post_type'   => 'awsm_job_application',
@@ -836,13 +897,16 @@ class Growthic_Careers {
         ]);
         $legacy_ids = [];
         foreach ($posts as $pid) {
-            $private_path = (string) get_post_meta($pid, 'awsm_private_resume_path', true);
-            if (!empty($private_path) && file_exists($private_path)) {
-                continue;
-            }
-            $attach_id  = absint(get_post_meta($pid, 'awsm_attachment_id', true));
-            $attach_url = (string) get_post_meta($pid, 'awsm_attachment_url', true);
-            if ($attach_id > 0 || $this->is_local_upload_url($attach_url)) {
+            $attach_id      = absint(get_post_meta($pid, 'awsm_attachment_id', true));
+            $attach_url     = (string) get_post_meta($pid, 'awsm_attachment_url', true);
+            $tracked_legacy = get_post_meta($pid, 'awsm_legacy_public_files', true);
+
+            $has_legacy_meta =
+                $attach_id > 0 ||
+                $this->is_local_upload_url($attach_url) ||
+                (!empty($tracked_legacy) && is_array($tracked_legacy));
+
+            if ($has_legacy_meta) {
                 $legacy_ids[] = $pid;
             }
         }
@@ -853,32 +917,85 @@ class Growthic_Careers {
         if (!current_user_can('manage_options')) {
             wp_die(__('Insufficient permissions.', 'growthic'));
         }
-        $legacy_ids   = $this->find_legacy_public_resume_app_ids();
-        $legacy_count = count($legacy_ids);
-        $migrated     = isset($_GET['migrated']) ? absint($_GET['migrated']) : null;
-        $skipped      = isset($_GET['skipped']) ? absint($_GET['skipped']) : null;
-        $failed       = isset($_GET['failed']) ? absint($_GET['failed']) : null;
+        $legacy_ids     = $this->find_legacy_public_resume_app_ids();
+        $legacy_count   = count($legacy_ids);
+        $active_storage = $this->resolve_writable_private_resume_dir();
+        $migrated       = isset($_GET['migrated']) ? absint($_GET['migrated']) : null;
+        $skipped        = isset($_GET['skipped']) ? absint($_GET['skipped']) : null;
+        $failed         = isset($_GET['failed']) ? absint($_GET['failed']) : null;
+        $still_public   = isset($_GET['still_public']) ? absint($_GET['still_public']) : 0;
         ?>
         <div class="wrap">
             <h1><?php _e('Private CV Storage &amp; Legacy Migration', 'growthic'); ?></h1>
-            <?php if ($migrated !== null) : ?>
-                <div class="notice notice-success is-dismissible"><p>
-                    <?php echo esc_html(sprintf('Migration finished: %d moved, %d skipped, %d failed.', $migrated, intval($skipped), intval($failed))); ?>
+
+            <?php if ($active_storage) : ?>
+                <p>
+                    <strong><?php _e('Active Storage Type:', 'growthic'); ?></strong>
+                    <code><?php echo esc_html($active_storage['type']); ?></code>
+                    &nbsp;|&nbsp;
+                    <strong><?php _e('Active Directory:', 'growthic'); ?></strong>
+                    <code><?php echo esc_html($active_storage['dir']); ?></code>
+                </p>
+                <?php if ($active_storage['type'] === 'protected_uploads') : ?>
+                    <div class="notice notice-warning"><p>
+                        <strong><?php _e('Uploads Fallback Active:', 'growthic'); ?></strong>
+                        <?php _e('A writable directory outside the document root was not available, so private CVs are saved inside the hardened uploads fallback directory using random filenames.', 'growthic'); ?>
+                    </p></div>
+                <?php endif; ?>
+            <?php else : ?>
+                <div class="notice notice-error"><p>
+                    <?php _e('No writable private CV storage directory is currently available.', 'growthic'); ?>
                 </p></div>
             <?php endif; ?>
-            <p><?php _e('New candidate resumes are stored outside the public media library with random filenames and served only to authenticated HR users.', 'growthic'); ?></p>
-            <p><strong><?php _e('Legacy applications with public CV URLs or attachments:', 'growthic'); ?></strong> <code><?php echo esc_html($legacy_count); ?></code></p>
+
+            <?php if ($migrated !== null) : ?>
+                <div class="notice <?php echo $failed > 0 ? 'notice-warning' : 'notice-success'; ?> is-dismissible"><p>
+                    <?php echo esc_html(sprintf('Migration batch complete: %d moved, %d skipped, %d failed. %d remaining.', $migrated, intval($skipped), intval($failed), $legacy_count)); ?>
+                    <?php if ($still_public > 0) : ?>
+                        <br /><strong><?php echo esc_html(sprintf('%d item(s): private copy saved, public file still exists — kept listed for retry.', $still_public)); ?></strong>
+                    <?php endif; ?>
+                </p></div>
+            <?php endif; ?>
+
+            <div class="notice notice-info"><p>
+                <?php _e('New candidate resumes are saved with random filenames and served only through authenticated admin downloads. Batches process up to 20 applications per click.', 'growthic'); ?>
+                <br /><strong><?php _e('Hostinger CDN Reminder:', 'growthic'); ?></strong>
+                <?php _e('After completing migration, purge the Hostinger CDN / LiteSpeed cache from Hostinger hPanel so any previously cached public file URLs are invalidated.', 'growthic'); ?>
+            </p></div>
+
+            <p><strong><?php _e('Remaining applications with legacy public CVs:', 'growthic'); ?></strong> <code><?php echo esc_html($legacy_count); ?></code></p>
             <?php if ($legacy_count > 0) : ?>
                 <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
                     <?php wp_nonce_field('growthic_migrate_resumes'); ?>
                     <input type="hidden" name="action" value="growthic_migrate_resumes" />
-                    <?php submit_button(__('Move Existing CVs to Private Storage', 'growthic'), 'primary'); ?>
+                    <?php submit_button(__('Move Next Batch (Up to 20 CVs) to Private Storage', 'growthic'), 'primary'); ?>
                 </form>
             <?php else : ?>
-                <p><em><?php _e('All existing applications are already private or have no legacy public CV.', 'growthic'); ?></em></p>
+                <p><em><?php _e('All existing applications are private or have no legacy public CV remaining.', 'growthic'); ?></em></p>
             <?php endif; ?>
         </div>
         <?php
+    }
+
+    private function verify_saved_private_copy($path, $expected_size, $expected_sha256) {
+        if (empty($path)) {
+            return false;
+        }
+        clearstatcache(true, $path);
+        if (!is_file($path) || !is_readable($path)) {
+            return false;
+        }
+        $actual_size = filesize($path);
+        if ($expected_size !== null && intval($expected_size) > 0 && intval($actual_size) !== intval($expected_size)) {
+            return false;
+        }
+        if (!empty($expected_sha256)) {
+            $actual_hash = hash_file('sha256', $path);
+            if (!$actual_hash || !hash_equals($expected_sha256, $actual_hash)) {
+                return false;
+            }
+        }
+        return intval($actual_size) > 0;
     }
 
     public function handle_migrate_resumes() {
@@ -887,113 +1004,194 @@ class Growthic_Careers {
         }
         check_admin_referer('growthic_migrate_resumes');
 
-        $uploads      = wp_upload_dir();
-        $uploads_base = !empty($uploads['basedir']) ? realpath($uploads['basedir']) : '';
-        $uploads_url  = !empty($uploads['baseurl']) ? rtrim($uploads['baseurl'], '/') : '';
+        $uploads       = wp_upload_dir();
+        $uploads_base  = !empty($uploads['basedir']) ? realpath($uploads['basedir']) : '';
+        $uploads_url   = !empty($uploads['baseurl']) ? rtrim($uploads['baseurl'], '/') : '';
         $norm_base_url = $this->normalize_url_for_compare($uploads_url);
 
-        $legacy_ids = $this->find_legacy_public_resume_app_ids();
-        $migrated   = 0;
-        $skipped    = 0;
-        $failed     = 0;
+        $all_legacy_ids = $this->find_legacy_public_resume_app_ids();
+        $batch_ids      = array_slice($all_legacy_ids, 0, 20);
+        $migrated       = 0;
+        $skipped        = 0;
+        $failed         = 0;
+        $still_public   = 0;
 
-        // Pass 1: Stage & write an independent private copy for EVERY application
-        // BEFORE deleting any shared public attachment or file.
-        $groups = [];
-        foreach ($legacy_ids as $app_id) {
-            $existing_private = (string) get_post_meta($app_id, 'awsm_private_resume_path', true);
-            if (!empty($existing_private) && file_exists($existing_private)) {
-                $skipped++;
-                continue;
+        // Track full map of attachment_id => count of all legacy apps referencing it so
+        // we never delete a shared attachment until every referencing app has a verified private copy.
+        $all_ref_counts = [];
+        foreach ($all_legacy_ids as $pid) {
+            $aid = absint(get_post_meta($pid, 'awsm_attachment_id', true));
+            if ($aid > 0) {
+                $all_ref_counts[$aid] = ($all_ref_counts[$aid] ?? 0) + 1;
             }
+        }
 
-            $attach_id  = absint(get_post_meta($app_id, 'awsm_attachment_id', true));
-            $attach_url = (string) get_post_meta($app_id, 'awsm_attachment_url', true);
-            $source     = $attach_id ? get_attached_file($attach_id) : '';
+        // Steps (a) & (b): Write private copy + verify size & SHA-256 -> persist private path + old file list cleanly.
+        $ready_groups = [];
+        foreach ($batch_ids as $app_id) {
+            $attach_id       = absint(get_post_meta($app_id, 'awsm_attachment_id', true));
+            $attach_url      = (string) get_post_meta($app_id, 'awsm_attachment_url', true);
+            $tracked_legacy  = get_post_meta($app_id, 'awsm_legacy_public_files', true);
+            $existing_path   = (string) get_post_meta($app_id, 'awsm_private_resume_path', true);
+            $existing_size   = get_post_meta($app_id, 'awsm_private_resume_size', true);
+            $existing_sha256 = (string) get_post_meta($app_id, 'awsm_private_resume_sha256', true);
 
+            $source = $attach_id ? get_attached_file($attach_id) : '';
             if ((!$source || !file_exists($source)) && $uploads_base && $norm_base_url && $this->is_local_upload_url($attach_url)) {
                 $norm_attach = $this->normalize_url_for_compare($attach_url);
                 $rel         = ltrim(substr($norm_attach, strlen($norm_base_url)), '/');
                 $source      = $uploads_base . DIRECTORY_SEPARATOR . str_replace(['..', "\0"], '', $rel);
             }
-
-            $real_src = $source ? realpath($source) : false;
-            if (!$real_src || !$uploads_base || strpos($real_src, rtrim($uploads_base, '/\\') . DIRECTORY_SEPARATOR) !== 0 || !is_file($real_src)) {
-                $failed++;
-                continue;
+            $real_src = ($source && $uploads_base) ? realpath($source) : false;
+            if ($real_src && !$this->is_path_within($real_src, $uploads_base)) {
+                $real_src = false;
             }
 
-            $ext    = strtolower(pathinfo($real_src, PATHINFO_EXTENSION));
-            $binary = @file_get_contents($real_src);
-            if ($binary === false || !in_array($ext, ['pdf', 'doc', 'docx'], true) || !$this->validate_resume_binary($ext, $binary)) {
-                $failed++;
-                continue;
+            $files_to_delete = is_array($tracked_legacy) ? $tracked_legacy : [];
+            foreach ($this->collect_attachment_files($attach_id, $real_src ?: '', $uploads_base ?: '') as $cf) {
+                if (!in_array($cf, $files_to_delete, true)) {
+                    $files_to_delete[] = $cf;
+                }
             }
 
-            $saved = $this->save_private_resume_bytes($ext, $binary);
-            if (is_wp_error($saved)) {
-                $failed++;
-                continue;
+            $has_valid_private = $this->verify_saved_private_copy($existing_path, $existing_size ?: null, $existing_sha256);
+
+            if (!$has_valid_private) {
+                if (!$real_src || !is_file($real_src)) {
+                    $failed++;
+                    continue;
+                }
+                $ext    = strtolower(pathinfo($real_src, PATHINFO_EXTENSION));
+                $binary = @file_get_contents($real_src);
+                if ($binary === false || !in_array($ext, ['pdf', 'doc', 'docx'], true) || !$this->validate_resume_binary($ext, $binary)) {
+                    $failed++;
+                    continue;
+                }
+
+                $src_size   = strlen($binary);
+                $src_sha256 = hash('sha256', $binary);
+                $saved      = $this->save_private_resume_bytes($ext, $binary);
+                if (is_wp_error($saved)) {
+                    $failed++;
+                    continue;
+                }
+
+                // Step (a) verify size & SHA-256 on disk
+                if (!$this->verify_saved_private_copy($saved['path'], $src_size, $src_sha256)) {
+                    @unlink($saved['path']);
+                    $failed++;
+                    continue;
+                }
+
+                // Step (b) persist private metadata BEFORE deleting original; keep old attachment meta
+                update_post_meta($app_id, 'awsm_private_resume_path', $saved['path']);
+                update_post_meta($app_id, 'awsm_private_resume_filename', sanitize_file_name(basename($real_src)));
+                update_post_meta($app_id, 'awsm_private_resume_mime', $saved['mime']);
+                update_post_meta($app_id, 'awsm_private_resume_storage', $saved['storage']);
+                update_post_meta($app_id, 'awsm_private_resume_size', $src_size);
+                update_post_meta($app_id, 'awsm_private_resume_sha256', $src_sha256);
+                update_post_meta($app_id, 'awsm_legacy_public_files', $files_to_delete);
+            } else {
+                // Resuming an interrupted migration: ensure tracked files stay persisted before Step (c)
+                update_post_meta($app_id, 'awsm_legacy_public_files', $files_to_delete);
             }
 
-            $group_key = $attach_id > 0 ? ('att:' . $attach_id) : ('file:' . $real_src);
-            if (!isset($groups[$group_key])) {
-                $groups[$group_key] = [
+            $group_key = $attach_id > 0
+                ? ('att:' . $attach_id)
+                : ('files:' . md5(implode('|', $files_to_delete) . '|' . $app_id));
+
+            if (!isset($ready_groups[$group_key])) {
+                $ready_groups[$group_key] = [
                     'attach_id' => $attach_id,
-                    'real_src'  => $real_src,
-                    'items'     => [],
+                    'files'     => [],
+                    'app_ids'   => [],
                 ];
             }
-            $groups[$group_key]['items'][] = [
-                'app_id'   => $app_id,
-                'saved'    => $saved,
-                'filename' => sanitize_file_name(basename($real_src)),
-            ];
+            $ready_groups[$group_key]['app_ids'][] = $app_id;
+            foreach ($files_to_delete as $f) {
+                if (!in_array($f, $ready_groups[$group_key]['files'], true)) {
+                    $ready_groups[$group_key]['files'][] = $f;
+                }
+            }
         }
 
-        // Pass 2: Delete original public attachments/files; only mark apps migrated
-        // when original deletion succeeds (rollback newly copied private files otherwise).
-        foreach ($groups as $group) {
+        // Steps (c) & (d): Delete originals ONLY when all apps in that shared group have valid
+        // private copies; verify files are physically gone before removing legacy meta.
+        foreach ($ready_groups as $group) {
             $attach_id = $group['attach_id'];
-            $real_src  = $group['real_src'];
+            $group_app_ids = $group['app_ids'];
 
             if ($attach_id > 0) {
-                $deleted = wp_delete_attachment($attach_id, true);
-                $delete_ok = !empty($deleted) && !is_wp_error($deleted);
-            } else {
-                $delete_ok = !file_exists($real_src) || @unlink($real_src);
+                $total_refs = $all_ref_counts[$attach_id] ?? count($group_app_ids);
+                if (count($group_app_ids) < $total_refs) {
+                    // Sibling apps sharing this attachment weren't all copied in this batch yet;
+                    // keep original intact so remaining siblings can copy on next batch.
+                    $skipped += count($group_app_ids);
+                    continue;
+                }
             }
 
-            if (!$delete_ok) {
-                foreach ($group['items'] as $item) {
-                    if (!empty($item['saved']['path']) && file_exists($item['saved']['path'])) {
-                        @unlink($item['saved']['path']);
+            // Re-verify every app in the group genuinely holds a valid private file on disk
+            $all_copies_valid = true;
+            foreach ($group_app_ids as $pid) {
+                $p_path = (string) get_post_meta($pid, 'awsm_private_resume_path', true);
+                $p_size = get_post_meta($pid, 'awsm_private_resume_size', true);
+                $p_hash = (string) get_post_meta($pid, 'awsm_private_resume_sha256', true);
+                if (!$this->verify_saved_private_copy($p_path, $p_size ?: null, $p_hash)) {
+                    $all_copies_valid = false;
+                    break;
+                }
+            }
+            if (!$all_copies_valid) {
+                $failed += count($group_app_ids);
+                continue;
+            }
+
+            // Step (c): Delete attachment post & unlink every tracked public file cleanly
+            if ($attach_id > 0 && get_post($attach_id)) {
+                wp_delete_attachment($attach_id, true);
+            }
+            $remaining_files = [];
+            foreach ($group['files'] as $f) {
+                if (empty($f)) {
+                    continue;
+                }
+                clearstatcache(true, $f);
+                if (file_exists($f)) {
+                    @unlink($f);
+                    clearstatcache(true, $f);
+                    if (file_exists($f)) {
+                        $remaining_files[] = $f;
                     }
+                }
+            }
+
+            // Step (d): Only clear old meta when ALL original public files are gone
+            if (!empty($remaining_files)) {
+                foreach ($group_app_ids as $pid) {
+                    update_post_meta($pid, 'awsm_legacy_public_files', $remaining_files);
                     $failed++;
+                    $still_public++;
                 }
                 continue;
             }
 
-            foreach ($group['items'] as $item) {
-                $app_id = $item['app_id'];
-                update_post_meta($app_id, 'awsm_private_resume_path', $item['saved']['path']);
-                update_post_meta($app_id, 'awsm_private_resume_filename', $item['filename']);
-                update_post_meta($app_id, 'awsm_private_resume_mime', $item['saved']['mime']);
-                update_post_meta($app_id, 'awsm_private_resume_storage', $item['saved']['storage']);
-
-                delete_post_meta($app_id, 'awsm_attachment_id');
-                delete_post_meta($app_id, 'awsm_attachment_url');
-                delete_post_meta($app_id, 'awsm_applicant_resume_url');
-                delete_post_meta($app_id, 'awsm_applicant_resume');
+            foreach ($group_app_ids as $pid) {
+                delete_post_meta($pid, 'awsm_attachment_id');
+                delete_post_meta($pid, 'awsm_attachment_url');
+                delete_post_meta($pid, 'awsm_applicant_resume_url');
+                delete_post_meta($pid, 'awsm_applicant_resume');
+                delete_post_meta($pid, 'awsm_legacy_public_files');
                 $migrated++;
             }
         }
 
         wp_safe_redirect(add_query_arg([
-            'page'     => 'growthic-private-resumes',
-            'migrated' => $migrated,
-            'skipped'  => $skipped,
-            'failed'   => $failed,
+            'page'         => 'growthic-private-resumes',
+            'migrated'     => $migrated,
+            'skipped'      => $skipped,
+            'failed'       => $failed,
+            'still_public' => $still_public,
         ], admin_url('admin.php')));
         exit;
     }

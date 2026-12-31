@@ -188,7 +188,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-4.5">
-        {/* Honeypot field (hidden from assistive tech & keyboard focus) */}
+        {/* Honeypot field (hidden from assistive tech, keyboard focus, and password managers) */}
         <div aria-hidden="true" className="sr-only">
           <label htmlFor="career_notes_hp">Additional Reference</label>
           <input
@@ -196,7 +196,10 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
             name="career_notes_hp"
             type="text"
             tabIndex={-1}
-            autoComplete="new-password"
+            autoComplete="off"
+            data-1p-ignore
+            data-lpignore="true"
+            data-bwignore
             value={honeypot}
             onChange={(e) => setHoneypot(e.target.value)}
           />

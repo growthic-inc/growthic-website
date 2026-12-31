@@ -53,8 +53,12 @@ class Growthic_Headless_Infra {
         return is_string($token) ? trim($token) : '';
     }
 
+    public static function is_valid_submission_secret($secret) {
+        return is_string($secret) && preg_match('/^[A-Za-z0-9_-]{32,128}$/', $secret) === 1;
+    }
+
     public static function require_signed_submissions() {
-        if (empty(self::get_submission_secret())) {
+        if (!self::is_valid_submission_secret(self::get_submission_secret())) {
             return false;
         }
         return (bool) get_option(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS, false);
@@ -414,7 +418,7 @@ class Growthic_Headless_Infra {
 
         register_setting('growthic_headless_group', self::OPTION_SUBMISSION_SECRET, [
             'type'              => 'string',
-            'sanitize_callback' => 'sanitize_text_field',
+            'sanitize_callback' => [$this, 'sanitize_submission_secret'],
             'default'           => '',
         ]);
 
@@ -431,20 +435,41 @@ class Growthic_Headless_Infra {
         ]);
     }
 
+    public function sanitize_submission_secret($value) {
+        $raw      = is_string($value) ? wp_unslash($value) : '';
+        $previous = self::get_submission_secret();
+
+        if ($raw === '' && $previous === '') {
+            return '';
+        }
+
+        if (!self::is_valid_submission_secret($raw)) {
+            add_settings_error(
+                self::OPTION_SUBMISSION_SECRET,
+                'invalid_submission_secret',
+                __('Form Submission Signing Secret must be 32 to 128 characters using only letters, numbers, underscores (_), and hyphens (-). Previous value was kept.', 'growthic'),
+                'error'
+            );
+            return $previous;
+        }
+
+        return $raw;
+    }
+
     public function sanitize_require_signed_submissions($value) {
         $enabled = rest_sanitize_boolean($value);
         if (!$enabled) {
             return false;
         }
-        $posted_secret = isset($_POST[self::OPTION_SUBMISSION_SECRET])
-            ? trim(sanitize_text_field(wp_unslash($_POST[self::OPTION_SUBMISSION_SECRET])))
+        $posted_secret = isset($_POST[self::OPTION_SUBMISSION_SECRET]) && is_string($_POST[self::OPTION_SUBMISSION_SECRET])
+            ? wp_unslash($_POST[self::OPTION_SUBMISSION_SECRET])
             : self::get_submission_secret();
 
-        if (empty($posted_secret)) {
+        if (!self::is_valid_submission_secret($posted_secret)) {
             add_settings_error(
                 self::OPTION_REQUIRE_SIGNED_SUBMISSIONS,
                 'missing_submission_secret',
-                __('Cannot enable "Require signed submissions" without a Form Submission Signing Secret.', 'growthic'),
+                __('Cannot enable "Require signed submissions" without a valid 32–128 character signing secret.', 'growthic'),
                 'error'
             );
             return false;
@@ -480,14 +505,50 @@ class Growthic_Headless_Infra {
                     <tr>
                         <th scope="row"><label for="<?php echo esc_attr(self::OPTION_SUBMISSION_SECRET); ?>"><?php _e('Form Submission Signing Secret', 'growthic'); ?></label></th>
                         <td>
-                            <input name="<?php echo esc_attr(self::OPTION_SUBMISSION_SECRET); ?>" type="password" autocomplete="new-password" id="<?php echo esc_attr(self::OPTION_SUBMISSION_SECRET); ?>" value="<?php echo esc_attr(self::get_submission_secret()); ?>" placeholder="<?php esc_attr_e('Separate secret matching WORDPRESS_SUBMISSION_SECRET', 'growthic'); ?>" class="regular-text code" />
-                            <p class="description"><?php _e('Authenticates form posts from Next.js via the <code>X-Growthic-Submission-Secret</code> header. Keep separate from the preview secret.', 'growthic'); ?></p>
+                            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                                <input name="<?php echo esc_attr(self::OPTION_SUBMISSION_SECRET); ?>" type="password" autocomplete="new-password" id="<?php echo esc_attr(self::OPTION_SUBMISSION_SECRET); ?>" value="<?php echo esc_attr(self::get_submission_secret()); ?>" placeholder="<?php esc_attr_e('32-128 chars [A-Za-z0-9_-] matching WORDPRESS_SUBMISSION_SECRET', 'growthic'); ?>" class="regular-text code" />
+                                <button type="button" id="growthic-generate-sub-secret" class="button"><?php _e('Generate', 'growthic'); ?></button>
+                                <button type="button" id="growthic-toggle-sub-secret" class="button"><?php _e('Show', 'growthic'); ?></button>
+                            </div>
+                            <p class="description"><?php _e('Must be 32 to 128 characters matching <code>[A-Za-z0-9_-]</code>. Sent via <code>X-Growthic-Submission-Secret</code>; separate from the preview secret.', 'growthic'); ?></p>
+                            <script>
+                            (function () {
+                                var input = document.getElementById('<?php echo esc_js(self::OPTION_SUBMISSION_SECRET); ?>');
+                                var genBtn = document.getElementById('growthic-generate-sub-secret');
+                                var toggleBtn = document.getElementById('growthic-toggle-sub-secret');
+                                var reqBox = document.getElementById('<?php echo esc_js(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS); ?>');
+                                if (genBtn && input) {
+                                    genBtn.addEventListener('click', function () {
+                                        var alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_-';
+                                        var bytes = new Uint8Array(48);
+                                        if (window.crypto && window.crypto.getRandomValues) {
+                                            window.crypto.getRandomValues(bytes);
+                                        }
+                                        var token = '';
+                                        for (var i = 0; i < bytes.length; i++) {
+                                            token += alphabet.charAt(bytes[i] % alphabet.length);
+                                        }
+                                        input.value = token;
+                                        input.type = 'text';
+                                        if (toggleBtn) toggleBtn.textContent = 'Hide';
+                                        if (reqBox) reqBox.disabled = false;
+                                    });
+                                }
+                                if (toggleBtn && input) {
+                                    toggleBtn.addEventListener('click', function () {
+                                        var isPwd = input.type === 'password';
+                                        input.type = isPwd ? 'text' : 'password';
+                                        toggleBtn.textContent = isPwd ? 'Hide' : 'Show';
+                                    });
+                                }
+                            })();
+                            </script>
                         </td>
                     </tr>
                     <tr>
                         <th scope="row"><?php _e('Require Signed Submissions', 'growthic'); ?></th>
                         <td>
-                            <?php $has_submission_secret = !empty(self::get_submission_secret()); ?>
+                            <?php $has_submission_secret = self::is_valid_submission_secret(self::get_submission_secret()); ?>
                             <label for="<?php echo esc_attr(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS); ?>">
                                 <input name="<?php echo esc_attr(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS); ?>" type="checkbox" id="<?php echo esc_attr(self::OPTION_REQUIRE_SIGNED_SUBMISSIONS); ?>" value="1" <?php checked(self::require_signed_submissions()); ?> <?php disabled(!$has_submission_secret); ?> />
                                 <?php _e('Reject unsigned direct POSTs to /contact and /apply', 'growthic'); ?>

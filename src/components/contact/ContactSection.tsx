@@ -360,7 +360,7 @@ export default function ContactSection() {
                       Share where your business stands and we&apos;ll take it from there.
                     </p>
 
-                    {/* Honeypot field (hidden from assistive tech & keyboard focus) */}
+                    {/* Honeypot field (hidden from assistive tech, keyboard focus, and password managers) */}
                     <div aria-hidden="true" className="sr-only">
                       <label htmlFor="contact_notes_hp">Notes</label>
                       <input
@@ -368,7 +368,10 @@ export default function ContactSection() {
                         name="contact_notes_hp"
                         type="text"
                         tabIndex={-1}
-                        autoComplete="new-password"
+                        autoComplete="off"
+                        data-1p-ignore
+                        data-lpignore="true"
+                        data-bwignore
                         value={honeypot}
                         onChange={(e) => setHoneypot(e.target.value)}
                       />

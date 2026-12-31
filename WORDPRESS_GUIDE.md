@@ -38,11 +38,27 @@ Set the variables:
 WORDPRESS_API_URL=https://cms.growthic.com
 NEXT_PUBLIC_WORDPRESS_URL=https://cms.growthic.com
 
-# Secret key for on-demand revalidation webhooks from WordPress
-WORDPRESS_PREVIEW_SECRET=your-secure-secret-token
+# Secret key for on-demand revalidation webhooks and draft previews
+WORDPRESS_PREVIEW_SECRET=replace-with-random-secret
+
+# Server-only secret signing form POSTs (/api/contact and /api/career/apply -> WordPress)
+# Generate a separate 32-128 char token matching [A-Za-z0-9_-]; keep out of client bundles.
+WORDPRESS_SUBMISSION_SECRET=replace-with-separate-32-plus-char-secret
 ```
 
 If hosting WordPress images on custom domains, add their hostnames to `images.remotePatterns` in `next.config.mjs`.
+
+### Rollout Checklist (Plugin 1.6.2+ & Signed Submissions)
+
+Follow these steps strictly in order when deploying signing and private CV storage:
+
+1. **Back up** your WordPress database, `wp-content/uploads`, and current site configuration.
+2. **Upload and activate** the updated plugin (`wordpress-setup/growthic-headless-core.zip`) in WordPress Admin. Keep **"Require signed submissions"** turned OFF during initial upload.
+3. **Set `WORDPRESS_SUBMISSION_SECRET`** in your hosting environment (e.g., Vercel Environment Variables, server-only) to a 32–128 character `[A-Za-z0-9_-]` secret and deploy the Next.js site.
+4. **Save the exact same secret in WordPress** under **Settings → Growthic Headless → Form Submission Signing Secret** (or generate one there and sync step 3 before proceeding).
+5. **Verify live submissions end-to-end**: send a test contact inquiry (`/contact`) and a test career application (`/career/...`), confirming both arrive in WordPress/email and private CVs download cleanly inside HireZoot.
+6. **Turn ON "Require signed submissions"** under **Settings → Growthic Headless** so direct unsigned POSTs to `/wp-json/growthic/v1/contact` and `/apply` are rejected.
+7. **Migrate legacy public CVs only last**: open **Career Gallery → Private CV Storage** in WordPress Admin, review the remaining count, move existing CVs in batches of up to 20, and purge the Hostinger CDN / LiteSpeed cache afterward.
 
 ---
 

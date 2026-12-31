@@ -21,15 +21,15 @@ try {
 }
 
 const isDev = process.env.NODE_ENV === "development";
-const cspReportOnlyDirectives = [
+const cspDirectives = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""} https://www.googletagmanager.com https://www.google-analytics.com`,
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self' data:",
-  "img-src 'self' data: blob: https: https://www.google-analytics.com https://www.googletagmanager.com",
+  "img-src 'self' data: blob: https: https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com",
   "media-src 'self' blob: https:",
   "frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://vimeo.com",
-  `connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://www.googletagmanager.com${wpOrigin ? ` ${wpOrigin}` : ""}`,
+  `connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://analytics.google.com https://www.googletagmanager.com https://*.googletagmanager.com${wpOrigin ? ` ${wpOrigin}` : ""}`,
   "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
@@ -65,7 +65,7 @@ const nextConfig = {
           },
           {
             key: "Content-Security-Policy",
-            value: cspReportOnlyDirectives,
+            value: cspDirectives,
           },
         ],
       },
