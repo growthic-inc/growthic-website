@@ -12,12 +12,18 @@ if (process.env.VERCEL_ENV === "production" && !rawWpUrl) {
 }
 
 let wpOrigin = "";
+let wpHostname = "";
+let wpProtocol = "https";
 try {
   if (rawWpUrl) {
-    wpOrigin = new URL(rawWpUrl).origin;
+    const parsedWp = new URL(rawWpUrl);
+    wpOrigin = parsedWp.origin;
+    wpHostname = parsedWp.hostname;
+    wpProtocol = parsedWp.protocol === "http:" ? "http" : "https";
   }
 } catch {
   wpOrigin = "";
+  wpHostname = "";
 }
 
 const isDev = process.env.NODE_ENV === "development";
@@ -72,7 +78,10 @@ const nextConfig = {
     ];
   },
   images: {
-    unoptimized: true,
+    formats: ["image/avif", "image/webp"],
+    minimumCacheTTL: 2678400,
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [48, 96, 256, 384],
     remotePatterns: [
       {
         protocol: "https",
@@ -84,12 +93,16 @@ const nextConfig = {
       },
       {
         protocol: "https",
-        hostname: "*.hostingersite.com",
-      },
-      {
-        protocol: "https",
         hostname: "thegrowthic.com",
       },
+      ...(wpHostname
+        ? [
+            {
+              protocol: wpProtocol,
+              hostname: wpHostname,
+            },
+          ]
+        : []),
     ],
   },
   async redirects() {
