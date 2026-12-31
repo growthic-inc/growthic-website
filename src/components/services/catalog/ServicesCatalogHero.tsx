@@ -5,6 +5,7 @@ import ServicesCatalogGrid from "./ServicesCatalogGrid";
 import { CatalogCategory } from "@/lib/services/servicesCatalogData";
 import HeroBackground from "@/components/ui/HeroBackground";
 import PageHero from "@/components/ui/PageHero";
+import Marquee from "@/components/ui/Marquee";
 
 export default function ServicesCatalogHero() {
   const [activeCategory, setActiveCategory] = useState<CatalogCategory>("All");
@@ -18,7 +19,7 @@ export default function ServicesCatalogHero() {
           <HeroBackground skyVariant="standard" />
           {/* Giant decorative typography: "SERVICES / SERVICES /" */}
           <div className="absolute top-[410px] sm:top-[585px] md:top-[max(585px,66%)] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">
-            <div className="animate-services-marquee">
+            <Marquee duration={32}>
               <span className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-brand/[0.07]">
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
@@ -28,7 +29,7 @@ export default function ServicesCatalogHero() {
               >
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
-            </div>
+            </Marquee>
           </div>
         </div>
       </div>

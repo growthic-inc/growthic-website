@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { contentEngineData } from "@/lib/services/contentEngineData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
+import Marquee from "@/components/ui/Marquee";
 
 export default function ContentEngineHero() {
   const {
@@ -46,15 +47,7 @@ export default function ContentEngineHero() {
         <div className="relative w-full mt-12 sm:mt-16 h-[480px] sm:h-[580px] lg:h-[620px] flex items-center justify-center overflow-hidden">
           {/* Background Marquee Ticker - Full width, no gradient mask, 100% opacity, sharp edges */}
           <div className="absolute inset-0 flex items-center pointer-events-none select-none">
-            <motion.div
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{
-                duration: 30,
-                ease: "linear",
-                repeat: Infinity,
-              }}
-              className="flex items-center gap-4 sm:gap-[18px] shrink-0"
-            >
+            <Marquee duration={30} className="items-center gap-4 sm:gap-[18px] shrink-0">
               {marqueeVideos.map((src, index) => {
                 const poster = src.replace(/\.mp4$/, "-poster.jpg");
                 return (
@@ -75,7 +68,7 @@ export default function ContentEngineHero() {
                   </div>
                 );
               })}
-            </motion.div>
+            </Marquee>
           </div>
 
           {/* Center Smartphone Mockup (300px x 600px with dynamic island) */}

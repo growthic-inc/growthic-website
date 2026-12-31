@@ -4,6 +4,7 @@ import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, useInView, animate } from "framer-motion";
 import { CLIENT_LOGOS, type ClientLogoShape } from "@/lib/clientLogos";
+import Marquee from "@/components/ui/Marquee";
 
 const LOGO_SIZE_CLASS: Record<ClientLogoShape, string> = {
   wide: "h-6 sm:h-7 md:h-8 w-auto max-w-[125px] sm:max-w-[155px]",
@@ -145,7 +146,7 @@ export default function GrowthShowcaseSection() {
           <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
           <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-          <div className="animate-client-logos py-2">
+          <Marquee duration={58} className="py-2">
             {[0, 1].map((trackIdx) => (
               <div
                 key={trackIdx}
@@ -166,7 +167,7 @@ export default function GrowthShowcaseSection() {
                 ))}
               </div>
             ))}
-          </div>
+          </Marquee>
         </div>
 
         {/* 2. Scroll-Scrub Reveal Heading with balanced semantic line wrapping */}

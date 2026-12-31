@@ -2,6 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Marquee from "@/components/ui/Marquee";
 
 interface BeliefItem {
   id: string;
@@ -217,13 +218,13 @@ export default function BeliefsTicker() {
             activeHoveredRow === 1 ? "z-50" : activeHoveredRow === 2 ? "z-10" : "z-30"
           }`}
         >
-          <div
-            className={`flex items-center gap-[20px] shrink-0 relative ${
+          <Marquee
+            direction="left"
+            duration={72}
+            paused={isPaused}
+            className={`items-center gap-[20px] shrink-0 relative ${
               activeHoveredRow === 1 ? "z-50" : "z-10"
-            } ${isPaused ? "[animation-play-state:paused]" : ""}`}
-            style={{
-              animation: "marqueeLeft 72s linear infinite",
-            }}
+            }`}
           >
             {row1Double.map((item, idx) => (
               <BeliefPill
@@ -236,7 +237,7 @@ export default function BeliefsTicker() {
                 }
               />
             ))}
-          </div>
+          </Marquee>
         </div>
 
         {/* Row 2 - Marquee Right */}
@@ -245,13 +246,13 @@ export default function BeliefsTicker() {
             activeHoveredRow === 2 ? "z-50" : "z-10"
           }`}
         >
-          <div
-            className={`flex items-center gap-[20px] shrink-0 relative ${
+          <Marquee
+            direction="right"
+            duration={76}
+            paused={isPaused}
+            className={`items-center gap-[20px] shrink-0 relative ${
               activeHoveredRow === 2 ? "z-50" : "z-10"
-            } ${isPaused ? "[animation-play-state:paused]" : ""}`}
-            style={{
-              animation: "marqueeRight 76s linear infinite",
-            }}
+            }`}
           >
             {row2Double.map((item, idx) => (
               <BeliefPill
@@ -264,7 +265,7 @@ export default function BeliefsTicker() {
                 }
               />
             ))}
-          </div>
+          </Marquee>
         </div>
       </div>
 
@@ -284,24 +285,6 @@ export default function BeliefsTicker() {
         </div>
       </div>
 
-      <style jsx global>{`
-        @keyframes marqueeLeft {
-          0% {
-            transform: translateX(0%);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-        @keyframes marqueeRight {
-          0% {
-            transform: translateX(-50%);
-          }
-          100% {
-            transform: translateX(0%);
-          }
-        }
-      `}</style>
     </section>
   );
 }

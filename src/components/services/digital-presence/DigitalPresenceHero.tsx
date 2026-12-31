@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { digitalPresenceData } from "@/lib/services/digitalPresenceData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
+import Marquee from "@/components/ui/Marquee";
 
 export default function DigitalPresenceHero() {
   const {
@@ -47,19 +48,9 @@ export default function DigitalPresenceHero() {
                 "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, rgba(0, 0, 0, 0) 100%)",
             }}
           >
-            <motion.div
-              animate={{
-                x: ["0%", "-50%"],
-              }}
-              transition={{
-                x: {
-                  repeat: Infinity,
-                  repeatType: "loop",
-                  duration: 28,
-                  ease: "linear",
-                },
-              }}
-              className="flex items-center gap-6 sm:gap-8 flex-nowrap shrink-0 will-change-transform"
+            <Marquee
+              duration={28}
+              className="items-center gap-6 sm:gap-8 flex-nowrap shrink-0"
             >
               {marqueeCards.map((card, idx) => (
                 <div
@@ -77,7 +68,7 @@ export default function DigitalPresenceHero() {
                   <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                 </div>
               ))}
-            </motion.div>
+            </Marquee>
           </div>
         </div>
 

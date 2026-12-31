@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import Marquee from "@/components/ui/Marquee";
 import Image from "next/image";
 import { Star, CheckCircle2, Loader2 } from "lucide-react";
 import HeroBackground from "@/components/ui/HeroBackground";
@@ -221,11 +222,10 @@ export default function ContactSection() {
                     "linear-gradient(270deg, rgba(0,0,0,0) 0%, rgb(0, 0, 0) 20.6%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 80%, rgba(0, 0, 0, 0) 100%)",
                 }}
               >
-                <div
-                  className="flex items-center shrink-0 w-max hover:[animation-play-state:paused]"
-                  style={{
-                    animation: "marqueeContactLogos 56s linear infinite",
-                  }}
+                <Marquee
+                  duration={56}
+                  pauseOnHover
+                  className="items-center shrink-0"
                 >
                   <div className="flex items-center gap-12 pr-12 shrink-0">
                     {CLIENT_LOGOS.map((logo, idx) => (
@@ -253,7 +253,7 @@ export default function ContactSection() {
                       />
                     ))}
                   </div>
-                </div>
+                </Marquee>
               </motion.div>
             </div>
 
@@ -522,16 +522,6 @@ export default function ContactSection() {
         </div>
       </div>
 
-      <style jsx global>{`
-        @keyframes marqueeContactLogos {
-          0% {
-            transform: translateX(0%);
-          }
-          100% {
-            transform: translateX(-50%);
-          }
-        }
-      `}</style>
-    </section>
+      </section>
   );
 }

@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { demandAccelerationData } from "@/lib/services/demandAccelerationData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
+import Marquee from "@/components/ui/Marquee";
 
 export default function DemandAccelerationHero() {
   const {
@@ -375,18 +376,7 @@ export default function DemandAccelerationHero() {
               "linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 18.0673% 55.2523%, rgb(0, 0, 0) 76.2264%, rgba(0, 0, 0, 0) 100%)",
           }}
         >
-          <motion.div
-            animate={{ x: ["0%", "-50%"] }}
-            transition={{
-              x: {
-                repeat: Infinity,
-                repeatType: "loop",
-                duration: 25,
-                ease: "linear",
-              },
-            }}
-            className="flex items-center gap-3 shrink-0 will-change-transform"
-          >
+          <Marquee duration={25} className="items-center gap-3 shrink-0">
             {marqueePills.map((pillText, idx) => (
               <div
                 key={idx}
@@ -430,7 +420,7 @@ export default function DemandAccelerationHero() {
                 </span>
               </div>
             ))}
-          </motion.div>
+          </Marquee>
         </div>
       </div>
 

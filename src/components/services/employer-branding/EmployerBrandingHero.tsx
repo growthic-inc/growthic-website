@@ -6,6 +6,7 @@ import { motion, useScroll, useTransform } from "framer-motion";
 import { employerBrandingData } from "@/lib/services/employerBrandingData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
+import Marquee from "@/components/ui/Marquee";
 
 export default function EmployerBrandingHero() {
   const {
@@ -247,18 +248,7 @@ export default function EmployerBrandingHero() {
                 "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)",
             }}
           >
-            <motion.div
-              className="flex items-center gap-3 w-max"
-              animate={{ x: ["0%", "-50%"] }}
-              transition={{
-                x: {
-                  repeat: Infinity,
-                  repeatType: "loop",
-                  duration: 50,
-                  ease: "linear",
-                },
-              }}
-            >
+            <Marquee duration={50} className="items-center gap-3">
               {marqueeItems.map((item, idx) => (
                 <div
                   key={idx}
@@ -282,7 +272,7 @@ export default function EmployerBrandingHero() {
                   <span>{item}</span>
                 </div>
               ))}
-            </motion.div>
+            </Marquee>
           </div>
         </div>
 

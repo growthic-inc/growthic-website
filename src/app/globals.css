@@ -240,97 +240,41 @@
   }
 }
 
-/* Testimonials Seamless Marquee */
-@keyframes testimonial-ticker {
+/* Shared Infinite Marquee (single keyframe rule, direction & speed set via CSS custom properties) */
+@keyframes growthic-marquee {
   0% {
-    transform: translate3d(0, 0, 0);
+    -webkit-transform: translate3d(var(--marquee-from, 0%), 0, 0);
+    transform: translate3d(var(--marquee-from, 0%), 0, 0);
   }
   100% {
-    transform: translate3d(-50%, 0, 0);
+    -webkit-transform: translate3d(var(--marquee-to, -50%), 0, 0);
+    transform: translate3d(var(--marquee-to, -50%), 0, 0);
   }
 }
 
-.animate-testimonial-ticker {
+.growthic-marquee-track {
   display: flex;
   width: max-content;
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
-  -webkit-animation: testimonial-ticker 135s linear infinite;
-  animation: testimonial-ticker 135s linear infinite;
+  -webkit-animation: growthic-marquee var(--marquee-duration, 40s) linear infinite;
+  animation: growthic-marquee var(--marquee-duration, 40s) linear infinite;
 }
 
-.animate-testimonial-ticker:hover,
-.animate-testimonial-ticker[data-paused="true"] {
+.growthic-marquee-track[data-pause-on-hover="true"]:hover,
+.growthic-marquee-track[data-paused="true"] {
+  -webkit-animation-play-state: paused;
   animation-play-state: paused;
 }
 
-/* Services Catalog Background Marquee (cross-browser & iOS Safari GPU safe) */
-@keyframes services-marquee {
-  0% {
-    -webkit-transform: translate3d(0, 0, 0);
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    -webkit-transform: translate3d(-50%, 0, 0);
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-services-marquee {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  -webkit-animation: services-marquee 32s linear infinite;
-  animation: services-marquee 32s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .animate-services-marquee {
+  .growthic-marquee-track {
     -webkit-animation: none;
     animation: none;
+    -webkit-transform: none;
+    transform: none;
   }
-}
-
-/* Service Impact Stats Bar Marquee */
-@keyframes service-stats-marquee {
-  0% {
-    -webkit-transform: translate3d(0%, 0, 0);
-    transform: translate3d(0%, 0, 0);
-  }
-  100% {
-    -webkit-transform: translate3d(-50%, 0, 0);
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.service-stats-track {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  -webkit-animation: service-stats-marquee 30s linear infinite;
-  animation: service-stats-marquee 30s linear infinite;
-}
-
-/* Client Logos True Seamless Infinite Loop */
-@keyframes client-logos-marquee {
-  0% {
-    transform: translate3d(0, 0, 0);
-  }
-  100% {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-.animate-client-logos {
-  display: flex;
-  width: max-content;
-  will-change: transform;
-  animation: client-logos-marquee 58s linear infinite;
 }
 
 .growthic-hero-sky {

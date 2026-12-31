@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useRef } from "react";
 import Image from "next/image";
+import Marquee from "@/components/ui/Marquee";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { TestimonialItem } from "@/lib/types";
 import { testimonialsData as curatedTestimonialsData } from "@/lib/mockData";
@@ -187,9 +188,11 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                 "linear-gradient(to right, transparent 0%, black 24px, black calc(100% - 24px), transparent 100%)",
             }}
           >
-            <div
-              data-paused={isPaused}
-              className="animate-testimonial-ticker flex items-stretch gap-4 sm:gap-5 will-change-transform w-max min-h-[400px] sm:h-[440px] md:h-[500px] pl-0 md:pl-20"
+            <Marquee
+              duration={135}
+              pauseOnHover
+              paused={isPaused}
+              className="items-stretch gap-4 sm:gap-5 min-h-[400px] sm:h-[440px] md:h-[500px] pl-0 md:pl-20"
             >
               {duplicatedList.map((item, index) => (
                 <div
@@ -249,7 +252,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                   </div>
                 </div>
               ))}
-            </div>
+            </Marquee>
           </div>
         </div>
       </div>

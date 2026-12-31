@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { StatItem } from "@/lib/types";
+import Marquee from "@/components/ui/Marquee";
 
 interface ServiceStatsBarProps {
   stats: StatItem[];
@@ -31,11 +32,10 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
             "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 8%, rgba(0, 0, 0, 1) 92%, rgba(0, 0, 0, 0) 100%)",
         }}
       >
-        <div
-          className="service-stats-track flex items-center gap-[72px] w-max shrink-0 pl-8 will-change-transform"
-          style={{
-            animationPlayState: isPaused ? "paused" : "running",
-          }}
+        <Marquee
+          duration={30}
+          paused={isPaused}
+          className="items-center gap-[72px] shrink-0 pl-8"
         >
           {tickerStats.map((stat, idx) => (
             <React.Fragment key={`${stat.label}-${idx}`}>
@@ -57,7 +57,7 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
               />
             </React.Fragment>
           ))}
-        </div>
+        </Marquee>
       </div>
     </section>
   );

@@ -3,6 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import PageHero from "@/components/ui/PageHero";
+import Marquee from "@/components/ui/Marquee";
 
 const galleryImages = [
   { src: "/images/about/gallery-1.png", alt: "Growthic team culture moment 1" },
@@ -31,7 +32,7 @@ export default function AboutHero() {
     >
       {/* Horizontal Photo Marquee / Strip: Anchored near bottom of Hero */}
       <div className="relative z-10 w-full overflow-hidden mt-14 sm:mt-16 lg:mt-20 pb-4 sm:pb-8">
-        <div className="flex gap-4 sm:gap-6 w-max animate-testimonial-ticker hover:[animation-play-state:paused] px-4">
+        <Marquee duration={135} pauseOnHover className="gap-4 sm:gap-6 px-4">
           {[...galleryImages, ...galleryImages].map((img, idx) => (
             <div
               key={idx}
@@ -48,7 +49,7 @@ export default function AboutHero() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-base" />
             </div>
           ))}
-        </div>
+        </Marquee>
       </div>
     </PageHero>
   );
