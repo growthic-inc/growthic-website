@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 
 // Fullscreen Quad Vertex Shader (WebGL2)
 const VS_WEBGL2 = `#version 300 es
@@ -173,7 +173,12 @@ export default function WaveShaderCanvas({
 }: WaveShaderCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [, setRenderMode] = useState<"webgl2" | "webgl1" | "canvas2d">("webgl2");
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const { isActive, reducedMotion } = useAnimationActive(canvasRef);
+  const elapsedRef = useRef(0);
+  const lastFrameRef = useRef(0);
+  const drawFrameRef = useRef<((elapsed: number) => void) | null>(null);
+  const isActiveRef = useRef(isActive);
+  isActiveRef.current = isActive;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -218,9 +223,6 @@ export default function WaveShaderCanvas({
       const ctx = canvas.getContext("2d");
       if (!ctx) return;
 
-      let rafId = 0;
-      const startTime = performance.now();
-
       const draw2D = (elapsed: number) => {
         const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
         const w = (canvas.width = Math.max(
@@ -248,20 +250,20 @@ export default function WaveShaderCanvas({
         ctx.fillRect(0, 0, w, h);
       };
 
-      if (prefersReducedMotion) {
-        draw2D(0);
-        const ro2d = new ResizeObserver(() => draw2D(0));
-        ro2d.observe(canvas);
-        return () => ro2d.disconnect();
-      }
+      drawFrameRef.current = draw2D;
+      draw2D(elapsedRef.current);
 
-      const render2D = (time: number) => {
-        draw2D((time - startTime) * 0.001);
-        rafId = requestAnimationFrame(render2D);
+      const ro2d = new ResizeObserver(() => {
+        if (!isActiveRef.current) {
+          draw2D(elapsedRef.current);
+        }
+      });
+      ro2d.observe(canvas);
+
+      return () => {
+        drawFrameRef.current = null;
+        ro2d.disconnect();
       };
-
-      rafId = requestAnimationFrame(render2D);
-      return () => cancelAnimationFrame(rafId);
     }
 
     setRenderMode(isWebGL2 ? "webgl2" : "webgl1");
@@ -299,9 +301,6 @@ export default function WaveShaderCanvas({
     const uTimeLoc = gl.getUniformLocation(program, "u_time");
     const uResLoc = gl.getUniformLocation(program, "u_resolution");
     const uSpeedLoc = gl.getUniformLocation(program, "u_speed");
-
-    let animId = 0;
-    const startTime = performance.now();
 
     const drawWebGLFrame = (elapsed: number) => {
       if (!gl) return;
@@ -348,26 +347,21 @@ export default function WaveShaderCanvas({
         canvas.height = height;
         gl.viewport(0, 0, width, height);
       }
-      if (prefersReducedMotion) {
-        drawWebGLFrame(0);
+      if (!isActiveRef.current) {
+        drawWebGLFrame(elapsedRef.current);
       }
     };
 
+    drawFrameRef.current = drawWebGLFrame;
     updateSize();
+    drawWebGLFrame(elapsedRef.current);
+
     const resizeObserver = new ResizeObserver(() => updateSize());
     resizeObserver.observe(canvas);
     window.addEventListener("resize", updateSize);
 
-    if (!prefersReducedMotion) {
-      const render = (time: number) => {
-        drawWebGLFrame((time - startTime) * 0.001);
-        animId = requestAnimationFrame(render);
-      };
-      animId = requestAnimationFrame(render);
-    }
-
     return () => {
-      if (animId) cancelAnimationFrame(animId);
+      drawFrameRef.current = null;
       resizeObserver.disconnect();
       window.removeEventListener("resize", updateSize);
       if (gl) {
@@ -378,7 +372,40 @@ export default function WaveShaderCanvas({
         if (program) gl.deleteProgram(program);
       }
     };
-  }, [speed, prefersReducedMotion]);
+  }, [speed]);
+
+  useEffect(() => {
+    if (reducedMotion) {
+      lastFrameRef.current = 0;
+      drawFrameRef.current?.(elapsedRef.current);
+      return;
+    }
+
+    if (!isActive) {
+      lastFrameRef.current = 0;
+      return;
+    }
+
+    let animId = 0;
+
+    const tick = (now: number) => {
+      if (lastFrameRef.current > 0) {
+        const dt = Math.min(0.05, Math.max(0, (now - lastFrameRef.current) * 0.001));
+        elapsedRef.current += dt;
+      }
+      lastFrameRef.current = now;
+
+      drawFrameRef.current?.(elapsedRef.current);
+      animId = requestAnimationFrame(tick);
+    };
+
+    animId = requestAnimationFrame(tick);
+
+    return () => {
+      cancelAnimationFrame(animId);
+      lastFrameRef.current = 0;
+    };
+  }, [isActive, reducedMotion]);
 
   return (
     <canvas

@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 
 export interface AmbientVideoProps
   extends React.VideoHTMLAttributes<HTMLVideoElement> {
@@ -11,8 +11,8 @@ export interface AmbientVideoProps
 
 /**
  * Shared decorative/ambient video wrapper.
- * Automatically disables autoPlay and pauses playback under `prefers-reduced-motion: reduce`,
- * leaving the poster/first frame cleanly visible.
+ * Automatically disables autoPlay and pauses playback when off-screen, in hidden tabs,
+ * or under `prefers-reduced-motion: reduce`, leaving the poster/first frame visible.
  */
 export default function AmbientVideo({
   autoPlay = true,
@@ -22,24 +22,24 @@ export default function AmbientVideo({
   ...rest
 }: AmbientVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const { isActive, reducedMotion } = useAnimationActive(videoRef);
 
   useEffect(() => {
     const el = videoRef.current;
     if (!el) return;
 
-    if (prefersReducedMotion) {
+    if (!isActive || !autoPlay) {
       el.pause();
-    } else if (autoPlay) {
+    } else {
       el.play().catch(() => {});
     }
-  }, [prefersReducedMotion, autoPlay]);
+  }, [isActive, autoPlay]);
 
   return (
     <video
       ref={videoRef}
-      autoPlay={autoPlay && !prefersReducedMotion}
-      loop={loop && !prefersReducedMotion}
+      autoPlay={autoPlay && !reducedMotion}
+      loop={loop && !reducedMotion}
       muted={muted}
       playsInline={playsInline}
       {...rest}

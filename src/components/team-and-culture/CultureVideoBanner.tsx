@@ -3,12 +3,14 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Volume2, VolumeX } from "lucide-react";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 
 const YOUTUBE_VIDEO_ID = "KJNwgUPM8to";
 
 export default function CultureVideoBanner() {
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { isActive, reducedMotion } = useAnimationActive(sectionRef);
+  const wasPausedRef = useRef(false);
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const [isMuted, setIsMuted] = useState(true);
 
@@ -91,17 +93,24 @@ export default function CultureVideoBanner() {
   };
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (!isActive) {
+      wasPausedRef.current = true;
       sendPlayerCommand("pauseVideo");
+    } else if (wasPausedRef.current) {
+      wasPausedRef.current = false;
+      sendPlayerCommand("playVideo");
     }
-  }, [prefersReducedMotion, sendPlayerCommand]);
+  }, [isActive, sendPlayerCommand]);
 
   const embedSrc = `https://www.youtube.com/embed/${YOUTUBE_VIDEO_ID}?autoplay=${
-    prefersReducedMotion ? 0 : 1
+    reducedMotion ? 0 : 1
   }&mute=1&loop=1&playlist=${YOUTUBE_VIDEO_ID}&controls=0&modestbranding=1&rel=0&playsinline=1&iv_load_policy=3&cc_load_policy=0&enablejsapi=1`;
 
   return (
-    <section className="relative w-full h-[56.25vw] min-h-[400px] sm:min-h-[580px] lg:h-[92vh] lg:min-h-[860px] max-h-[1020px] overflow-hidden bg-[#060913]">
+    <section
+      ref={sectionRef}
+      className="relative w-full h-[56.25vw] min-h-[400px] sm:min-h-[580px] lg:h-[92vh] lg:min-h-[860px] max-h-[1020px] overflow-hidden bg-[#060913]"
+    >
       {/* Fallback Poster while YouTube Player initializes */}
       <Image
         src="/images/about/press/team-celebration.jpg"

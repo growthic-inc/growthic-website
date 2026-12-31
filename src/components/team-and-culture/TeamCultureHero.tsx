@@ -4,7 +4,7 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import HeroBackground from "@/components/ui/HeroBackground";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 import type { GalleryImageItem } from "@/lib/wordpress";
 
 interface CollageCard {
@@ -208,7 +208,9 @@ export default function TeamCultureHero({
     });
   }, [galleryImages]);
   const sectionRef = useRef<HTMLElement>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const { isActive, reducedMotion } = useAnimationActive(sectionRef);
+  const elapsedRef = useRef(0);
+  const lastFrameRef = useRef(0);
   const cardWrapperRefs = useRef<(HTMLDivElement | null)[]>([]);
   const cursorRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
@@ -230,7 +232,8 @@ export default function TeamCultureHero({
   }, []);
 
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (reducedMotion) {
+      lastFrameRef.current = 0;
       cardWrapperRefs.current.forEach((el) => {
         if (!el) return;
         el.style.transform = "translate3d(-50%, -50%, 0)";
@@ -244,10 +247,21 @@ export default function TeamCultureHero({
       return;
     }
 
+    if (!isActive) {
+      lastFrameRef.current = 0;
+      return;
+    }
+
     let rafId = 0;
 
     const animate = (now: number) => {
-      const t = now / 1000;
+      if (lastFrameRef.current > 0) {
+        const dt = Math.min(0.05, Math.max(0, (now - lastFrameRef.current) / 1000));
+        elapsedRef.current += dt;
+      }
+      lastFrameRef.current = now;
+
+      const t = elapsedRef.current;
       const ptr = pointerRef.current;
 
       // Smooth pointer parallax tracking
@@ -301,8 +315,11 @@ export default function TeamCultureHero({
     };
 
     rafId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(rafId);
-  }, [prefersReducedMotion]);
+    return () => {
+      cancelAnimationFrame(rafId);
+      lastFrameRef.current = 0;
+    };
+  }, [isActive, reducedMotion]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
     const rect = sectionRef.current?.getBoundingClientRect();

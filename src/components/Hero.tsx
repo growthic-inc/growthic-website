@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useEffect, useCallback } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 import {
   motion,
   useScroll,
@@ -26,7 +26,11 @@ const orbitImages = [
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const { isActive, reducedMotion } = useAnimationActive(containerRef);
+  const isActiveRef = useRef(isActive);
+  isActiveRef.current = isActive;
+  const isDraggingRef = useRef(false);
+  const inertiaRafRef = useRef<number | null>(null);
 
   // Drag interaction states & MotionValues (zero React re-renders)
   const [isDragging, setIsDragging] = useState(false);
@@ -113,8 +117,10 @@ export default function Hero() {
   // Blueprint Grid & Coordinate Dots (~15% higher contrast at scroll 0, fades cleanly to 0)
   const gridOpacity = useTransform(scrollYProgress, [0, 0.65, 1], [0.52, 0, 0]);
 
-  // Global mousemove tracking updating MotionValues directly (no React setState re-renders)
+  // Global mousemove tracking updating MotionValues directly (inactive when off-screen, hidden, or reduced motion)
   useEffect(() => {
+    if (!isActive) return;
+
     const handleMouseMove = (e: MouseEvent) => {
       const normX = (e.clientX / window.innerWidth) * 2 - 1;
       const normY = -((e.clientY / window.innerHeight) * 2 - 1);
@@ -126,10 +132,49 @@ export default function Hero() {
 
     window.addEventListener("mousemove", handleMouseMove, { passive: true });
     return () => window.removeEventListener("mousemove", handleMouseMove);
-  }, [mouseX, mouseY, badgeX, badgeY]);
+  }, [isActive, mouseX, mouseY, badgeX, badgeY]);
+
+  const stopInertiaLoop = useCallback(() => {
+    if (inertiaRafRef.current !== null) {
+      cancelAnimationFrame(inertiaRafRef.current);
+      inertiaRafRef.current = null;
+    }
+  }, []);
+
+  const startInertiaLoop = useCallback(() => {
+    if (
+      inertiaRafRef.current !== null ||
+      !isActiveRef.current ||
+      isDraggingRef.current ||
+      Math.abs(dragRef.current.velocity) <= 0.02
+    ) {
+      return;
+    }
+
+    const step = () => {
+      if (!isActiveRef.current || isDraggingRef.current) {
+        inertiaRafRef.current = null;
+        return;
+      }
+
+      if (Math.abs(dragRef.current.velocity) <= 0.02) {
+        dragRef.current.velocity = 0;
+        inertiaRafRef.current = null;
+        return;
+      }
+
+      dragRotation.set(dragRotation.get() + dragRef.current.velocity);
+      dragRef.current.velocity *= 0.92;
+      inertiaRafRef.current = requestAnimationFrame(step);
+    };
+
+    inertiaRafRef.current = requestAnimationFrame(step);
+  }, [dragRotation]);
 
   // Pointer drag handling for 3D carousel (clicks without drag open Case Studies)
   const handlePointerDown = (e: React.PointerEvent) => {
+    stopInertiaLoop();
+    isDraggingRef.current = true;
     setIsDragging(true);
     dragRef.current.startX = e.clientX;
     dragRef.current.totalMove = 0;
@@ -147,30 +192,33 @@ export default function Hero() {
 
   const handlePointerUp = (shouldNavigate = false) => {
     const wasClick = isDragging && dragRef.current.totalMove < 6;
+    isDraggingRef.current = false;
     setIsDragging(false);
     if (shouldNavigate && wasClick) {
       router.push("/our-work");
+      return;
+    }
+    if (!reducedMotion && Math.abs(dragRef.current.velocity) > 0.02) {
+      startInertiaLoop();
     }
   };
 
-  // Inertia momentum decay loop after drag release
+  // Pause inertia loop immediately when off-screen, tab-hidden, or reduced-motion
   useEffect(() => {
-    if (prefersReducedMotion) {
+    if (reducedMotion) {
       dragRef.current.velocity = 0;
+      stopInertiaLoop();
       return;
     }
-
-    let animId: number;
-    const loop = () => {
-      if (!isDragging && Math.abs(dragRef.current.velocity) > 0.02) {
-        dragRotation.set(dragRotation.get() + dragRef.current.velocity);
-        dragRef.current.velocity *= 0.92;
-      }
-      animId = requestAnimationFrame(loop);
-    };
-    animId = requestAnimationFrame(loop);
-    return () => cancelAnimationFrame(animId);
-  }, [isDragging, dragRotation, prefersReducedMotion]);
+    if (!isActive) {
+      stopInertiaLoop();
+      return;
+    }
+    if (!isDraggingRef.current && Math.abs(dragRef.current.velocity) > 0.02) {
+      startInertiaLoop();
+    }
+    return () => stopInertiaLoop();
+  }, [isActive, reducedMotion, startInertiaLoop, stopInertiaLoop]);
 
   return (
     <div ref={containerRef} className="relative w-full h-[155vh] sm:h-[170vh] select-none">

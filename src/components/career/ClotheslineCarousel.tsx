@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 
 interface CardItem {
   id: string;
@@ -107,7 +107,7 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
   const containerRef = useRef<HTMLDivElement>(null);
   const cardElementsRef = useRef<(HTMLDivElement | null)[]>([]);
   const [dims, setDims] = useState({ w: 1200, h: 480 });
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const { isActive, reducedMotion } = useAnimationActive(containerRef);
 
   // Physics state
   const stateRef = useRef({
@@ -199,15 +199,27 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
       }
     };
 
-    if (prefersReducedMotion) {
+    if (reducedMotion) {
+      st.lastTime = 0;
       st.swing.fill(0);
       st.spin.fill(0);
       positionCards(false);
       return;
     }
 
+    if (!isActive) {
+      st.lastTime = 0;
+      positionCards(true);
+      return;
+    }
+
     const tick = (now: number) => {
-      if (!st.lastTime) st.lastTime = now;
+      if (!st.lastTime) {
+        st.lastTime = now;
+        positionCards(true);
+        animId = requestAnimationFrame(tick);
+        return;
+      }
       const dt = Math.min(0.05, Math.max(0.001, (now - st.lastTime) / 1000));
       st.lastTime = now;
 
@@ -241,8 +253,11 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
     };
 
     animId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(animId);
-  }, [dims.w, dims.h, totalSlots, step, cardWidth, drop, totalCards, ropeLine, prefersReducedMotion]);
+    return () => {
+      cancelAnimationFrame(animId);
+      st.lastTime = 0;
+    };
+  }, [dims.w, dims.h, totalSlots, step, cardWidth, drop, totalCards, ropeLine, isActive, reducedMotion]);
 
   // Pointer drag interactions with inertia
   const handlePointerDown = (e: React.PointerEvent) => {

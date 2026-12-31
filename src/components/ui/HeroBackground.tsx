@@ -2,7 +2,7 @@
 
 import React, { useEffect, useId, useRef } from "react";
 import { motion, MotionStyle } from "framer-motion";
-import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import { useAnimationActive } from "@/hooks/useAnimationActive";
 
 export type HeroSkyVariant = "standard" | "compact";
 
@@ -49,7 +49,9 @@ export default function HeroBackground({
   const patternId = `growthic-grid-${rawId.replace(/:/g, "")}`;
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
+  const { isActive } = useAnimationActive(containerRef);
+  const isActiveRef = useRef(isActive);
+  isActiveRef.current = isActive;
 
   useEffect(() => {
     if (!interactive) return;
@@ -150,6 +152,8 @@ export default function HeroBackground({
     };
 
     const handlePointerMove = (e: MouseEvent) => {
+      if (!isActiveRef.current) return;
+
       const rect = container.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -169,8 +173,10 @@ export default function HeroBackground({
 
       if (!animationFrameId) {
         animationFrameId = requestAnimationFrame(() => {
-          render();
           animationFrameId = null;
+          if (isActiveRef.current) {
+            render();
+          }
         });
       }
     };
@@ -185,7 +191,7 @@ export default function HeroBackground({
     const resizeObserver = new ResizeObserver(updateSize);
     resizeObserver.observe(container);
 
-    if (prefersReducedMotion) {
+    if (!isActive) {
       updateSize();
       return () => {
         resizeObserver.disconnect();
@@ -203,7 +209,7 @@ export default function HeroBackground({
       window.removeEventListener("mouseleave", handlePointerLeave);
       if (animationFrameId) cancelAnimationFrame(animationFrameId);
     };
-  }, [interactive, prefersReducedMotion]);
+  }, [interactive, isActive]);
 
   const boxHeightClass =
     skyVariant === "standard" && !fullHeightSky

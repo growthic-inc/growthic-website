@@ -240,15 +240,15 @@
   }
 }
 
-/* Shared Infinite Marquee (single keyframe rule, direction & speed set via CSS custom properties) */
+/* Shared Infinite Marquee (single keyframe rule, axis, direction & speed set via CSS custom properties) */
 @keyframes growthic-marquee {
   0% {
-    -webkit-transform: translate3d(var(--marquee-from, 0%), 0, 0);
-    transform: translate3d(var(--marquee-from, 0%), 0, 0);
+    -webkit-transform: translate3d(var(--marquee-from-x, 0%), var(--marquee-from-y, 0%), 0);
+    transform: translate3d(var(--marquee-from-x, 0%), var(--marquee-from-y, 0%), 0);
   }
   100% {
-    -webkit-transform: translate3d(var(--marquee-to, -50%), 0, 0);
-    transform: translate3d(var(--marquee-to, -50%), 0, 0);
+    -webkit-transform: translate3d(var(--marquee-to-x, -50%), var(--marquee-to-y, 0%), 0);
+    transform: translate3d(var(--marquee-to-x, -50%), var(--marquee-to-y, 0%), 0);
   }
 }
 
@@ -260,6 +260,11 @@
   -webkit-backface-visibility: hidden;
   -webkit-animation: growthic-marquee var(--marquee-duration, 40s) linear infinite;
   animation: growthic-marquee var(--marquee-duration, 40s) linear infinite;
+}
+
+.growthic-marquee-track[data-axis="vertical"] {
+  width: 100%;
+  flex-direction: column;
 }
 
 .growthic-marquee-track[data-pause-on-hover="true"]:hover,
