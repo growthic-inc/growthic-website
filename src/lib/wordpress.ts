@@ -54,17 +54,59 @@ function getPreviewSecret(): string {
 const DEFAULT_WP_TIMEOUT_MS = 8000;
 const RETRYABLE_STATUSES = new Set([429]);
 
+function sanitizeUrlForLog(rawUrl: string): string {
+  try {
+    const parsed = new URL(rawUrl);
+    parsed.search = "";
+    parsed.hash = "";
+    return parsed.toString();
+  } catch {
+    return rawUrl.split("?")[0];
+  }
+}
+
+function redactSecretText(text: string): string {
+  if (!text) return "";
+  let redacted = text.replace(/([?&]secret=)[^&\s"'`)]+/gi, "$1[REDACTED]");
+  const secret = getPreviewSecret();
+  if (secret) {
+    redacted = redacted.split(secret).join("[REDACTED]");
+    const encoded = encodeURIComponent(secret);
+    if (encoded && encoded !== secret) {
+      redacted = redacted.split(encoded).join("[REDACTED]");
+    }
+  }
+  return redacted;
+}
+
+function wrapSanitizedError(err: unknown, rawUrl: string): Error {
+  if (err instanceof WordPressHttpError) {
+    return err;
+  }
+  const safeUrl = sanitizeUrlForLog(rawUrl);
+  const rawName = err instanceof Error ? err.name : "Error";
+  const rawMsg = err instanceof Error ? err.message : String(err);
+  const safeMsg = redactSecretText(rawMsg);
+  const wrapped = new Error(`WordPress request error (${safeUrl}): ${safeMsg}`);
+  if (rawName === "TimeoutError" || rawName === "AbortError") {
+    wrapped.name = rawName;
+  }
+  return wrapped;
+}
+
 class WordPressHttpError extends Error {
   status: number;
   url: string;
   bodySnippet: string;
 
   constructor(status: number, url: string, bodySnippet = "") {
-    super(`WordPress API returned HTTP ${status} for ${url}`);
+    const safeUrl = sanitizeUrlForLog(url);
+    const safeSnippet = redactSecretText(bodySnippet);
+    super(`WordPress API returned HTTP ${status} for ${safeUrl}`);
     this.name = "WordPressHttpError";
     this.status = status;
-    this.url = url;
-    this.bodySnippet = bodySnippet;
+    this.url = safeUrl;
+    this.bodySnippet = safeSnippet;
   }
 }
 
@@ -122,16 +164,17 @@ async function wpFetchResponse(
       }
       return res;
     } catch (err) {
-      lastError = err;
-      if (attempt < maxAttempts && isRetryableError(err)) {
+      const sanitizedErr = wrapSanitizedError(err, url);
+      lastError = sanitizedErr;
+      if (attempt < maxAttempts && isRetryableError(sanitizedErr)) {
         await new Promise((resolve) => setTimeout(resolve, 300 * attempt));
         continue;
       }
-      throw err;
+      throw sanitizedErr;
     }
   }
 
-  throw lastError instanceof Error ? lastError : new Error(String(lastError));
+  throw lastError instanceof Error ? lastError : wrapSanitizedError(lastError, url);
 }
 
 async function wpFetchJson<T = any>(
@@ -139,7 +182,11 @@ async function wpFetchJson<T = any>(
   init: RequestInit & { next?: { revalidate?: number; tags?: string[] } }
 ): Promise<T> {
   const res = await wpFetchResponse(url, init);
-  return (await res.json()) as T;
+  try {
+    return (await res.json()) as T;
+  } catch (err) {
+    throw wrapSanitizedError(err, url);
+  }
 }
 
 function decodeHtmlEntities(input: string): string {
@@ -264,7 +311,10 @@ async function fetchWordPressDraftPreview(
       { cache: "no-store" }
     );
   } catch (err) {
-    console.warn(`WordPress draft preview fetch failed (${type}):`, err);
+    const safeMsg = redactSecretText(
+      err instanceof Error ? err.message : String(err)
+    );
+    console.warn(`WordPress draft preview fetch failed (${type}): ${safeMsg}`);
     return null;
   }
 }

@@ -70,7 +70,14 @@ interface TestimonialCardData {
   quote: string;
   name: string;
   role: string;
-  avatar: string;
+  avatar?: string;
+}
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "?";
+  if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+  return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
 export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
@@ -90,10 +97,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
       quote: it.quote,
       name: it.author,
       role: it.company ? `${it.role}, ${it.company}` : it.role,
-      avatar:
-        it.avatar ||
-        curatedTestimonialsData[idx % curatedTestimonialsData.length]?.avatar ||
-        "/images/testimonials/devang-jain.jpeg",
+      avatar: it.avatar?.trim() || undefined,
     }));
   }, [items]);
 
@@ -214,12 +218,21 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
 
                   {/* Bottom User Profile */}
                   <div className="flex items-center gap-3.5 pt-4">
-                    <img
-                      src={item.avatar}
-                      alt={item.name}
-                      className="w-[48px] h-[48px] rounded-full object-cover shrink-0 border border-black/5"
-                      loading="eager"
-                    />
+                    {item.avatar ? (
+                      <img
+                        src={item.avatar}
+                        alt={item.name}
+                        className="w-[48px] h-[48px] rounded-full object-cover shrink-0 border border-black/5"
+                        loading="eager"
+                      />
+                    ) : (
+                      <div
+                        aria-label={item.name}
+                        className="w-[48px] h-[48px] rounded-full shrink-0 border border-black/10 bg-[#EEF2FF] text-[#2E5EF0] flex items-center justify-center text-[15px] font-semibold tracking-tight select-none"
+                      >
+                        {getInitials(item.name)}
+                      </div>
+                    )}
                     <div>
                       <p className="text-[18px] font-bold text-black leading-tight">
                         {item.name}

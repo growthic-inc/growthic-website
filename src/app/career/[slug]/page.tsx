@@ -53,22 +53,28 @@ export default async function JobDetailPage({
   }
 
   const jobDescriptionText = job.description
-    ? job.description.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
-    : [job.title, job.category, job.experience].filter(Boolean).join(" — ");
+    ? job.description
+        .replace(/<[^>]+>/g, " ")
+        .replace(/&nbsp;/g, " ")
+        .replace(/\s+/g, " ")
+        .trim()
+    : "";
+  const hasRealDescription = jobDescriptionText.length > 0;
 
-  const jobPostingJsonLd = !job.isExpired
-    ? getJobPostingJsonLd({
-        id: resolvedParams.slug,
-        title: job.title,
-        description: jobDescriptionText,
-        category: job.category,
-        datePosted: job.datePosted,
-        validThrough: job.validThrough,
-        employmentType: job.employmentType,
-        location: job.location,
-        isRemote: job.isRemote,
-      })
-    : null;
+  const jobPostingJsonLd =
+    !job.isExpired && hasRealDescription
+      ? getJobPostingJsonLd({
+          id: resolvedParams.slug,
+          title: job.title,
+          description: jobDescriptionText,
+          category: job.category,
+          datePosted: job.datePosted,
+          validThrough: job.validThrough,
+          employmentType: job.employmentType,
+          location: job.location,
+          isRemote: job.isRemote,
+        })
+      : null;
 
   return (
     <div className="bg-[#fafafa] min-h-screen text-[#111111]">
@@ -161,33 +167,19 @@ export default async function JobDetailPage({
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               {/* Left Column: Job Description & Overview */}
               <div className="lg:col-span-7 bg-white border border-black/[0.06] rounded-2xl p-6 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
-                {job.description ? (
+                {hasRealDescription && job.description ? (
                   <ArticleBody html={sanitizeRichHtml(job.description)} variant="job" />
                 ) : (
-                  <div className="space-y-6 text-[#222222]">
-                    <div>
-                      <h3 className="text-xl font-semibold mb-2">About the Role</h3>
-                      <p className="text-neutral-600 leading-relaxed">
-                        We are looking for a creative, forward-thinking specialist to join our core growth team. In this position, you will work closely with founders, designers, and growth engineers to build category-defining assets for top tier brands.
-                      </p>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold mb-2">Key Responsibilities</h3>
-                      <ul className="list-disc pl-5 text-neutral-600 space-y-1.5 leading-relaxed">
-                        <li>Collaborate directly with cross-functional creative teams.</li>
-                        <li>Execute high-converting digital campaigns and performance systems.</li>
-                        <li>Iterate rapidly based on analytics, feedback, and performance metrics.</li>
-                      </ul>
-                    </div>
-                    <div>
-                      <h3 className="text-xl font-semibold mb-2">What We Offer</h3>
-                      <ul className="list-disc pl-5 text-neutral-600 space-y-1.5 leading-relaxed">
-                        <li>Competitive compensation &amp; performance bonuses.</li>
-                        <li>Flexible working setup &amp; creator-friendly environment.</li>
-                        <li>Direct ownership of ambitious, high-impact growth projects.</li>
-                      </ul>
-                    </div>
-                  </div>
+                  <p className="text-neutral-600 leading-relaxed">
+                    Full details will be shared on request. Reach out to{" "}
+                    <a
+                      href="mailto:hr@thegrowthic.com"
+                      className="text-[#2E5EF0] font-medium underline underline-offset-2"
+                    >
+                      hr@thegrowthic.com
+                    </a>
+                    .
+                  </p>
                 )}
               </div>
 
