@@ -182,7 +182,7 @@ export default function Hero() {
   };
 
   const handlePointerMove = (e: React.PointerEvent) => {
-    if (!isDragging) return;
+    if (!isDraggingRef.current) return;
     const deltaX = e.clientX - dragRef.current.startX;
     dragRef.current.startX = e.clientX;
     dragRef.current.totalMove += Math.abs(deltaX);
@@ -191,7 +191,7 @@ export default function Hero() {
   };
 
   const handlePointerUp = (shouldNavigate = false) => {
-    const wasClick = isDragging && dragRef.current.totalMove < 6;
+    const wasClick = isDraggingRef.current && dragRef.current.totalMove < 6;
     isDraggingRef.current = false;
     setIsDragging(false);
     if (shouldNavigate && wasClick) {
