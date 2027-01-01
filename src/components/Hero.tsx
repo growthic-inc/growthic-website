@@ -266,7 +266,7 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="text-[18px] sm:text-[22px] font-medium leading-[1.38] text-neutral-800 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl font-medium leading-snug text-ink/85 max-w-2xl mx-auto">
               You run the business. We turn it into a brand
               <br className="hidden sm:inline" /> with content, distribution,
               and systems that scale.
@@ -387,7 +387,7 @@ export default function Hero() {
             zIndex: 9999,
             opacity: isHovered && !isDragging ? 1 : 0,
           }}
-          className="hidden md:block bg-black text-white text-[12px] font-medium px-3.5 py-1.5 rounded-full shadow-lg pointer-events-none transition-opacity duration-200"
+          className="hidden md:block bg-black text-white text-xs font-medium px-3.5 py-1.5 rounded-pill shadow-tok-lg pointer-events-none transition-opacity duration-200"
         >
           View
         </motion.div>

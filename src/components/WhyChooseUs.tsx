@@ -7,7 +7,8 @@ import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useAnimationActive } from "@/hooks/useAnimationActive";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import Magnetic from "@/components/Magnetic";
-import GrowthicNodeIcon from "@/components/ui/GrowthicNodeIcon";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Button from "@/components/ui/Button";
 
 export default function WhyChooseUs() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -51,17 +52,13 @@ export default function WhyChooseUs() {
         {/* Header row: Badge + Title on Left, Learn More button on Right */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-8">
           <div className="space-y-4 max-w-[530px]">
-            {/* Category Badge with Network / 3-node icon */}
-            <div className="flex items-center gap-2 text-[#575757]">
-              <GrowthicNodeIcon className="w-5 h-5 fill-[#575757] shrink-0" />
-              <span className="text-[16px] font-medium text-[#575757] tracking-tight">Why choose us</span>
-            </div>
+            <Eyebrow icon="node">Why choose us</Eyebrow>
 
             {/* Headline */}
-            <h2 className="text-[38px] sm:text-[50px] font-medium tracking-tight text-[#171717] leading-[1.12] font-geist">
+            <h2 className="text-style-h2-lg">
               Content + Systems = <br />
               Predictable{" "}
-              <span className="font-inria italic font-bold text-[#2700ff]">
+              <span className="text-hero-accent">
                 Scale
               </span>
             </h2>
@@ -70,12 +67,9 @@ export default function WhyChooseUs() {
           {/* Learn More Button */}
           <div className="shrink-0 pb-1">
             <Magnetic strength={0.3}>
-              <Link
-                href="/about"
-                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1a46ef] text-white text-[16.5px] font-medium hover:bg-[#0038e0] transition-colors shadow-sm block"
-              >
+              <Button href="/about" size="lg">
                 Learn More
-              </Link>
+              </Button>
             </Magnetic>
           </div>
         </div>
@@ -85,10 +79,10 @@ export default function WhyChooseUs() {
           style={{ y: cardsY, opacity: cardsOpacity }}
           className="grid grid-cols-1 md:grid-cols-3 gap-5"
         >
-          {/* Card 1: Authority Engine */}
+          {/* Card 1: Authority Engine (documented dark artwork card) */}
           <motion.div
             style={{ x: card1X }}
-            className="relative min-h-[530px] rounded-[14px] overflow-hidden flex flex-col justify-end p-8 bg-[#0b0c26] text-white shadow-sm border border-neutral-800/60 group"
+            className="relative min-h-[530px] rounded-[14px] overflow-hidden flex flex-col justify-end p-8 bg-[#0b0c26] text-white shadow-tok-sm border border-neutral-800/60 group"
           >
             {/* Background silk gradient image with subtle breathing scale effect */}
             <motion.div
@@ -125,10 +119,10 @@ export default function WhyChooseUs() {
 
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
-              <h3 className="text-[26px] sm:text-[28px] font-normal font-sora text-white tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-normal font-sora text-white tracking-tight">
                 Authority Engine
               </h3>
-              <p className="text-[16px] leading-[1.55] text-white/90 font-normal">
+              <p className="text-base leading-relaxed text-white/90 font-normal">
                 Executive thought leadership and category-defining positioning that turn founder expertise into industry trust.
               </p>
             </div>
@@ -159,10 +153,10 @@ export default function WhyChooseUs() {
 
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
-              <h3 className="text-[26px] sm:text-[28px] font-normal font-sora text-white tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-normal font-sora text-white tracking-tight">
                 Distribution Flywheel
               </h3>
-              <p className="text-[16px] leading-[1.55] text-white/90 font-normal">
+              <p className="text-base leading-relaxed text-white/90 font-normal">
                 Repurposing frameworks turning single insights into dozens of high-performing video clips, visual decks, and newsletters.
               </p>
             </div>
@@ -171,7 +165,7 @@ export default function WhyChooseUs() {
           {/* Card 3: Measurable Pipeline */}
           <motion.div
             style={{ x: card3X }}
-            className="relative min-h-[530px] rounded-[14px] overflow-hidden flex flex-col justify-end p-8 bg-white text-[#171717] shadow-sm border border-[#e5e5e5]"
+            className="relative min-h-[530px] rounded-[14px] overflow-hidden flex flex-col justify-end p-8 bg-surface text-ink shadow-tok-sm border border-ink/10"
           >
             {/* Rotating 3D Chrome Curved Loop */}
             <div className="absolute -top-[140px] -right-[90px] w-[345px] h-[348px] pointer-events-none z-0">
@@ -196,10 +190,10 @@ export default function WhyChooseUs() {
 
             {/* Card Content */}
             <div className="relative z-10 space-y-3">
-              <h3 className="text-[26px] sm:text-[28px] font-normal font-sora text-[#171717] tracking-tight">
+              <h3 className="text-2xl sm:text-3xl font-normal font-sora text-ink tracking-tight">
                 Measurable Pipeline
               </h3>
-              <p className="text-[16px] leading-[1.55] text-[#575757] font-normal">
+              <p className="text-base leading-relaxed text-ink-muted font-normal">
                 Full-funnel demand capture connecting attention directly to inbound inquiries, qualified leads, and brand equity.
               </p>
             </div>

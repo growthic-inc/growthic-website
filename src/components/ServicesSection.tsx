@@ -6,7 +6,8 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { motion, useTransform, useSpring, useMotionValue } from "framer-motion";
 import { CATALOG_SERVICES, CatalogServiceItem } from "@/lib/services/servicesCatalogData";
-import GrowthicNodeIcon from "@/components/ui/GrowthicNodeIcon";
+import Eyebrow from "@/components/ui/Eyebrow";
+import Button from "@/components/ui/Button";
 
 const SOLUTION_ROUTE_MAP: Record<string, string> = {
   "01": "/services/authority-building",
@@ -64,40 +65,40 @@ function ServiceCard({ item, index }: { item: CatalogServiceItem; index: number 
     >
       <Link
         href={href}
-        className="relative w-full rounded-[20px] bg-white border border-[#e1e1e1] shadow-sm hover:shadow-xl hover:border-black/15 transition-all duration-300 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 overflow-hidden group"
+        className="relative w-full rounded-[20px] bg-surface border border-ink/10 shadow-tok-sm hover:shadow-tok-lg hover:border-ink/15 transition-all duration-base p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-8 md:gap-12 overflow-hidden group"
       >
         {/* Subtle corner light sheen */}
-        <div className="absolute -inset-px rounded-[20px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-blue-500/5 via-transparent to-blue-500/10" />
+        <div className="absolute -inset-px rounded-[20px] pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-tr from-brand/5 via-transparent to-brand/10" />
 
         {/* Left Column: Number Badge, Status, Title, Description */}
         <div className="flex-1 space-y-4 z-10 w-full md:w-auto">
           <div className="flex items-center gap-2.5">
-            <div className="inline-flex items-center px-3.5 py-1 rounded-full border border-[#e1e1e1] bg-white shadow-xs">
-              <span className="text-[14.5px] font-semibold text-[#2346ef]">
+            <div className="inline-flex items-center px-3.5 py-1 rounded-pill border border-ink/10 bg-surface shadow-2xs">
+              <span className="text-sm font-semibold text-brand">
                 {item.number}
               </span>
             </div>
-            <span className="text-[13.5px] font-medium text-[#6d6d74] tracking-tight">
+            <span className="text-sm font-medium text-ink-subtle tracking-tight">
               {item.status}
             </span>
           </div>
 
           {/* Title */}
           <div className="flex items-center gap-2.5">
-            <h3 className="text-[26px] sm:text-[31px] font-bold text-[#171717] group-hover:text-[#2E5EF0] transition-colors font-sans tracking-tight">
+            <h3 className="text-2xl sm:text-3xl font-bold text-ink group-hover:text-brand transition-colors font-sans tracking-tight">
               {item.title}
             </h3>
-            <ArrowUpRight className="w-5 h-5 text-[#171717]/40 group-hover:text-[#2E5EF0] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+            <ArrowUpRight className="w-5 h-5 text-ink/40 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
           </div>
 
           {/* Description */}
-          <p className="text-[16.5px] sm:text-[18px] leading-[1.6] text-[#343434]/85 font-normal max-w-[440px]">
+          <p className="text-base sm:text-lg leading-relaxed text-ink-secondary/85 font-normal max-w-[440px]">
             {item.description}
           </p>
 
           {/* Best For */}
-          <p className="text-[14.5px] font-medium text-[#6d6d74]">
-            Best for: <span className="text-[#171717]">{item.bestFor}</span>
+          <p className="text-sm font-medium text-ink-subtle">
+            Best for: <span className="text-ink">{item.bestFor}</span>
           </p>
         </div>
 
@@ -126,16 +127,12 @@ export default function ServicesSection() {
         {/* Header row: Badge + Title on Left, Learn More button on Right */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-8">
           <div className="space-y-4 max-w-[580px]">
-            {/* Category Badge with Network / 3-node icon */}
-            <div className="flex items-center gap-2 text-[#575757]">
-              <GrowthicNodeIcon className="w-5 h-5 fill-[#575757] shrink-0" />
-              <span className="text-[16px] font-medium text-[#575757] tracking-tight">Our Solutions</span>
-            </div>
+            <Eyebrow icon="node">Our Solutions</Eyebrow>
 
             {/* Headline */}
-            <h2 className="text-[38px] sm:text-[50px] font-medium tracking-tight text-[#1e1e1e] leading-[1.12] font-geist">
+            <h2 className="text-style-h2-lg">
               Everything You Need to Scale{" "}
-              <span className="font-inria italic font-bold text-[#2346ef]">
+              <span className="text-hero-accent">
                 Your Brand
               </span>
             </h2>
@@ -143,12 +140,9 @@ export default function ServicesSection() {
 
           {/* Explore Solutions Button */}
           <div className="shrink-0 pb-1">
-            <Link
-              href="/services"
-              className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-[#1a46ef] text-white text-[16.5px] font-medium hover:bg-[#0038e0] transition-colors shadow-sm"
-            >
+            <Button href="/services" size="lg">
               Learn More
-            </Link>
+            </Button>
           </div>
         </div>
 

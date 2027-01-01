@@ -37,20 +37,20 @@ function CaseStudyStackCard({
         <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/25 pointer-events-none" />
         <div className="absolute top-4 sm:top-6 left-4 sm:left-6 right-4 sm:right-6 z-20 flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="px-4 py-1.5 rounded-full bg-black/75 backdrop-blur-md text-white text-[13.5px] font-semibold shadow">
+            <span className="px-4 py-1.5 rounded-pill bg-black/75 backdrop-blur-md text-white text-sm font-semibold shadow">
               {card.title}
             </span>
             {card.metrics && (
               <span
                 style={{ color: bg }}
-                className="px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[13.5px] font-bold shadow"
+                className="px-3.5 py-1.5 rounded-pill bg-white/95 backdrop-blur-md text-sm font-bold shadow"
               >
                 {card.metrics}
               </span>
             )}
           </div>
           {card.category && (
-            <span className="hidden sm:inline-block text-[15px] font-medium text-white/90 drop-shadow">
+            <span className="hidden sm:inline-block text-base font-medium text-white/90 drop-shadow">
               {card.category}
             </span>
           )}
@@ -118,16 +118,13 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
         {/* Header Container */}
         <div className="text-center relative z-0 mb-[-18px] sm:mb-[-38px] lg:mb-[-48px] shrink-0 pointer-events-none select-none">
           {/* Subtitle "Our Recent Work" */}
-          <p className="text-[19px] sm:text-[24px] md:text-[27px] font-normal text-[#5c5c5c] tracking-[-0.14px] leading-tight mb-2 font-sans">
+          <p className="text-lg sm:text-2xl font-normal text-ink-muted tracking-[-0.14px] leading-tight mb-2 font-sans">
             Our Recent Work
           </p>
 
-          {/* Giant Frosted Watermark Headline "Case Study" aligned to About Awards gradient */}
+          {/* Giant Frosted Watermark Headline "Case Study" (documented gradient sky artwork) */}
           <h2
-            className="text-[58px] sm:text-[98px] md:text-[146px] lg:text-[180px] font-bold tracking-tight leading-[0.88] text-center bg-gradient-to-b from-[#bfe0fb] via-[#d6ebfd]/70 to-transparent bg-clip-text text-transparent opacity-90 select-none"
-            style={{
-              fontFamily: "var(--font-geist-sans), sans-serif",
-            }}
+            className="text-6xl sm:text-8xl lg:text-[180px] font-bold tracking-tight leading-[0.88] text-center bg-gradient-to-b from-[#bfe0fb] via-[#d6ebfd]/70 to-transparent bg-clip-text text-transparent opacity-90 select-none font-sans"
           >
             Case Study
           </h2>

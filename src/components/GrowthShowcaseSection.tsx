@@ -65,7 +65,7 @@ function WordScrub({
         filter: blur,
         display: "inline-block",
         marginRight: "0.26em",
-        color: isBlue ? "rgb(34, 0, 255)" : "rgb(24, 24, 24)",
+        color: isBlue ? "rgb(var(--color-brand))" : "rgb(var(--color-ink))",
       }}
       className="transition-colors duration-150"
     >
@@ -175,7 +175,7 @@ export default function GrowthShowcaseSection() {
         >
           <h2
             dir="auto"
-            className="text-[28px] sm:text-[38px] md:text-[44px] lg:text-[48px] font-medium leading-[1.26] tracking-[-0.02em] font-geist text-center text-balance select-none"
+            className="text-style-h2 lg:text-5xl leading-[1.26] font-geist text-center text-balance select-none"
           >
             {(() => {
               let currentWordCounter = 0;
@@ -208,7 +208,7 @@ export default function GrowthShowcaseSection() {
         >
           {showcaseMetrics.map((metric) => (
             <div key={metric.label} className="space-y-1.5">
-              <div className="text-[42px] sm:text-[56px] font-bold tracking-tight text-[#111111]">
+              <div className="text-style-stat font-bold text-ink">
                 <CountUpNumber
                   trigger={metricsInView}
                   target={metric.target}
@@ -217,7 +217,7 @@ export default function GrowthShowcaseSection() {
                   decimals={metric.decimals}
                 />
               </div>
-              <div className="text-[15px] sm:text-[17px] text-[#666666] font-normal">
+              <div className="text-base sm:text-lg text-ink-muted font-normal">
                 {metric.label}
               </div>
             </div>

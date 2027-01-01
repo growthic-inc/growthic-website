@@ -112,14 +112,14 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
           className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-8"
         >
           <div className="space-y-2">
-            <h2 className="text-[42px] sm:text-[54px] md:text-[68px] font-bold tracking-tight text-black font-sans leading-none">
+            <h2 className="text-style-h2-lg md:text-6xl font-bold tracking-tight text-black leading-none">
               Built on{" "}
-              <span className="font-inria italic font-normal text-[#2346ef]">
+              <span className="text-hero-accent font-normal">
                 Trust
               </span>
             </h2>
           </div>
-          <p className="text-[17px] sm:text-[18.5px] leading-[1.6] max-w-[460px] text-left md:text-right font-normal">
+          <p className="text-lg leading-relaxed max-w-[460px] text-left md:text-right font-normal">
             <ScrollGreyToBlackText
               text={TRUST_TAGLINE}
               progress={headerScrollProgress}
@@ -130,7 +130,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
         {/* Testimonials Body: Stacked cleanly on mobile, layered overlap on md+ */}
         <div className="relative w-full flex flex-col md:flex-row md:items-center gap-6 md:gap-0 md:h-[500px]">
           {/* LEFT / TOP: Royal Blue Brand Card (Elevated z-20, Aligned with Website Grid) */}
-          <div className="relative z-20 shrink-0 w-full md:w-[350px] lg:w-[360px] h-[340px] sm:h-[380px] md:h-[500px] rounded-[16px] bg-[#1a3892] p-7 sm:p-9 flex flex-col justify-between items-center text-center text-white shadow-xl select-none">
+          <div className="relative z-20 shrink-0 w-full md:w-[350px] lg:w-[360px] h-[340px] sm:h-[380px] md:h-[500px] rounded-tok-lg bg-brand-royal p-7 sm:p-9 flex flex-col justify-between items-center text-center text-white shadow-tok-lg select-none">
             {/* Logo */}
             <div className="w-full flex justify-center pt-1 sm:pt-2">
               <Image
@@ -144,7 +144,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
             </div>
 
             {/* Central Headline */}
-            <h4 className="text-[26px] sm:text-[31px] md:text-[35px] font-medium leading-[1.22] text-white tracking-tight max-w-[300px]">
+            <h4 className="text-2xl sm:text-3xl font-medium leading-tight text-white tracking-tight max-w-[300px]">
               Trusted by 200+ brands &amp; category founders
             </h4>
 
@@ -164,7 +164,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
               </div>
 
               {/* Review count / Client NPS */}
-              <p className="text-[18px] sm:text-[20px] font-semibold text-white/95 tracking-tight">
+              <p className="text-lg sm:text-xl font-semibold text-white/95 tracking-tight">
                 9.82 / 10 Client NPS
               </p>
             </div>
@@ -196,27 +196,24 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
               {testimonials.map((item, index) => (
                 <div
                   key={`${item.id}-${index}`}
-                  className="w-[310px] sm:w-[380px] md:w-[440px] min-h-[400px] h-auto sm:h-[440px] md:h-[500px] rounded-[16px] bg-[#f7f7f7] p-6 sm:p-8 md:p-9 flex flex-col justify-between shrink-0 border border-neutral-100 hover:bg-[#f2f2f2] transition-colors duration-300 select-none"
+                  className="w-[310px] sm:w-[380px] md:w-[440px] min-h-[400px] h-auto sm:h-[440px] md:h-[500px] rounded-tok-lg bg-surface-card p-6 sm:p-8 md:p-9 flex flex-col justify-between shrink-0 border border-ink/5 hover:bg-neutral-100 transition-colors duration-base select-none"
                 >
                   {/* Top Quote & Brand Blue Quote Mark */}
                   <div className="space-y-4 sm:space-y-6">
                     {/* Larger Brand-Blue Quotation Mark Icon */}
-                    <div className="w-8 h-6 sm:w-10 sm:h-7">
+                    <div className="w-8 h-6 sm:w-10 sm:h-7 text-brand">
                       <svg
                         viewBox="0 0 17 11"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        className="w-full h-full"
+                        className="w-full h-full fill-current"
                       >
-                        <path
-                          d="M0 11V5.72C0 1.90667 2.15333 0 6.46 0L7.31 1.7C4.70333 2.04 3.4 3.06 3.4 4.76H7.14V11H0ZM9.86 11V5.72C9.86 1.90667 12.0133 0 16.32 0L17.17 1.7C14.5633 2.04 13.26 3.06 13.26 4.76H17V11H9.86Z"
-                          fill="#2E5EF0"
-                        />
+                        <path d="M0 11V5.72C0 1.90667 2.15333 0 6.46 0L7.31 1.7C4.70333 2.04 3.4 3.06 3.4 4.76H7.14V11H0ZM9.86 11V5.72C9.86 1.90667 12.0133 0 16.32 0L17.17 1.7C14.5633 2.04 13.26 3.06 13.26 4.76H17V11H9.86Z" />
                       </svg>
                     </div>
 
                     {/* Testimonial Quote */}
-                    <p className="text-[18px] sm:text-[20px] md:text-[22px] font-normal leading-[1.44] text-black tracking-tight font-sans">
+                    <p className="text-lg sm:text-xl font-normal leading-relaxed text-black tracking-tight font-sans">
                       {item.quote}
                     </p>
                   </div>
@@ -235,16 +232,16 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                     ) : (
                       <div
                         aria-label={item.name}
-                        className="w-[48px] h-[48px] rounded-full shrink-0 border border-black/10 bg-[#EEF2FF] text-[#2E5EF0] flex items-center justify-center text-[15px] font-semibold tracking-tight select-none"
+                        className="w-[48px] h-[48px] rounded-full shrink-0 border border-ink/10 bg-brand-tint text-brand flex items-center justify-center text-sm font-semibold tracking-tight select-none"
                       >
                         {getInitials(item.name)}
                       </div>
                     )}
                     <div>
-                      <p className="text-[18px] font-bold text-black leading-tight">
+                      <p className="text-lg font-bold text-black leading-tight">
                         {item.name}
                       </p>
-                      <p className="text-[15.5px] text-black/55 tracking-tight mt-0.5 font-normal">
+                      <p className="text-base text-black/55 tracking-tight mt-0.5 font-normal">
                         {item.role}
                       </p>
                     </div>

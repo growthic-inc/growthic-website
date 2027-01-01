@@ -1,11 +1,11 @@
 "use client";
 
 import React, { useRef } from "react";
-import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useAnimationActive } from "@/hooks/useAnimationActive";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import Magnetic from "@/components/Magnetic";
+import Button from "@/components/ui/Button";
 
 const metricsData = [
   {
@@ -78,7 +78,7 @@ export default function RealPerformanceMetrics() {
       <div className="sticky top-0 h-screen w-full flex flex-col justify-center items-center overflow-hidden px-4 sm:px-6 lg:px-8 bg-white select-none">
         <div className="w-full max-w-6xl mx-auto flex flex-col items-center text-center">
           {/* Growth Signals Badge with Infinite 360° Clockwise Linear Rotation */}
-          <div className="inline-flex items-center gap-2 text-[#555566] text-[14px] font-normal mb-4 sm:mb-6 select-none">
+          <div className="inline-flex items-center gap-2 text-ink-subtle text-sm font-normal mb-4 sm:mb-6 select-none">
             <motion.div
               animate={!loopActive ? undefined : { rotate: 360 }}
               transition={
@@ -97,7 +97,7 @@ export default function RealPerformanceMetrics() {
                 strokeWidth="1.8"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                className="w-4 h-4 text-[#555566]"
+                className="w-4 h-4 text-ink-subtle"
               >
                 <circle cx="12" cy="5" r="2.5" />
                 <circle cx="5.9" cy="15.5" r="2.5" />
@@ -110,13 +110,10 @@ export default function RealPerformanceMetrics() {
             <span>Growth Signals</span>
           </div>
 
-          {/* Main Heading: 48px, Font Weight 400 */}
-          <h2
-            className="text-[26px] sm:text-[40px] md:text-[48px] font-normal text-[#111111] tracking-[-0.02em] leading-[1.15] max-w-4xl mx-auto mb-8 sm:mb-16 [text-wrap:balance]"
-            style={{ fontWeight: 400, textWrap: "balance" }}
-          >
+          {/* Main Heading */}
+          <h2 className="text-style-h2 md:text-5xl font-normal text-ink max-w-4xl mx-auto mb-8 sm:mb-16 text-balance">
             Real performance metrics powered by intelligent systems and{" "}
-            <span className="text-[#1a46ef]">scalable automation</span>
+            <span className="text-brand">scalable automation</span>
           </h2>
 
           {/* Metrics Progression Container */}
@@ -132,7 +129,7 @@ export default function RealPerformanceMetrics() {
                   scaleX: lineScaleX,
                   transformOrigin: "left",
                 }}
-                className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-[1.5px] bg-[#111111]"
+                className="absolute top-1/2 -translate-y-1/2 left-0 right-0 h-[1.5px] bg-ink"
               />
 
               {/* 3 Nodes centered above each metric column */}
@@ -182,13 +179,10 @@ export default function RealPerformanceMetrics() {
                 }}
                 className="flex flex-col items-center"
               >
-                <div
-                  className="text-[32px] sm:text-[44px] md:text-[48px] font-normal text-[#111111] tracking-tight leading-none"
-                  style={{ fontWeight: 400 }}
-                >
+                <div className="text-style-stat font-normal text-ink">
                   {metricsData[0].value}
                 </div>
-                <p className="text-[13px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
+                <p className="text-sm text-ink-subtle leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
                   {metricsData[0].label}
                 </p>
               </motion.div>
@@ -201,13 +195,10 @@ export default function RealPerformanceMetrics() {
                 }}
                 className="flex flex-col items-center"
               >
-                <div
-                  className="text-[32px] sm:text-[44px] md:text-[48px] font-normal text-[#111111] tracking-tight leading-none"
-                  style={{ fontWeight: 400 }}
-                >
+                <div className="text-style-stat font-normal text-ink">
                   {metricsData[1].value}
                 </div>
-                <p className="text-[13px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
+                <p className="text-sm text-ink-subtle leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
                   {metricsData[1].label}
                 </p>
               </motion.div>
@@ -220,13 +211,10 @@ export default function RealPerformanceMetrics() {
                 }}
                 className="flex flex-col items-center"
               >
-                <div
-                  className="text-[32px] sm:text-[44px] md:text-[48px] font-normal text-[#111111] tracking-tight leading-none"
-                  style={{ fontWeight: 400 }}
-                >
+                <div className="text-style-stat font-normal text-ink">
                   {metricsData[2].value}
                 </div>
-                <p className="text-[13px] sm:text-[14px] md:text-[15px] text-[#666677] leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
+                <p className="text-sm text-ink-subtle leading-relaxed mt-1.5 sm:mt-3 max-w-[260px] sm:max-w-[220px]">
                   {metricsData[2].label}
                 </p>
               </motion.div>
@@ -242,12 +230,9 @@ export default function RealPerformanceMetrics() {
             className="mt-8 sm:mt-14 flex justify-center"
           >
             <Magnetic strength={0.25}>
-              <Link
-                href="/contact"
-                className="px-8 py-3.5 rounded-full bg-[#1a46ef] hover:bg-blue-600 text-white font-medium text-[15px] transition-all shadow-[0_4px_16px_rgba(26,70,239,0.25)] hover:shadow-[0_6px_22px_rgba(26,70,239,0.35)] active:scale-95 inline-block"
-              >
+              <Button href="/contact" size="lg">
                 Let&apos;s connect
-              </Link>
+              </Button>
             </Magnetic>
           </motion.div>
         </div>
