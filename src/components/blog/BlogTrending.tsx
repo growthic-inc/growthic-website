@@ -20,7 +20,7 @@ export default function BlogTrending({ post }: BlogTrendingProps) {
       : "";
 
   return (
-    <section className="relative w-full py-12 md:py-16 bg-white overflow-x-clip">
+    <section className="relative w-full py-12 md:py-16 bg-surface overflow-x-clip">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
         <motion.div
@@ -32,7 +32,7 @@ export default function BlogTrending({ post }: BlogTrendingProps) {
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900">
             Most{" "}
-            <span className="italic font-serif text-[#1a46ef]">Trending</span>
+            <span className="italic font-serif text-brand">Trending</span>
           </h2>
           <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-xs leading-relaxed">
             Featured insights
@@ -65,7 +65,7 @@ export default function BlogTrending({ post }: BlogTrendingProps) {
 
             {/* Featured Content */}
             <div className="flex flex-col justify-center">
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-neutral-900 leading-snug tracking-tight group-hover:text-[#1a46ef] transition-colors duration-200">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-neutral-900 leading-snug tracking-tight group-hover:text-brand transition-colors duration-200">
                 {currentPost.title}
               </h3>
 
@@ -81,7 +81,7 @@ export default function BlogTrending({ post }: BlogTrendingProps) {
 
               {displayCategory && (
                 <div>
-                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-[#dcecfe] text-[#1e3a8a]">
+                  <span className="inline-flex items-center px-3.5 py-1 rounded-full text-xs font-medium bg-surface-sky text-brand-royal">
                     {displayCategory}
                   </span>
                 </div>

@@ -190,19 +190,19 @@ export default function ContactSection() {
                       transition={{ duration: 0.2 }}
                       src={avatar.src}
                       alt={avatar.alt}
-                      className="w-8 h-8 rounded-full border-2 border-[#F5F5F5] object-cover shadow-sm bg-neutral-100 transition-transform"
+                      className="w-8 h-8 rounded-full border-2 border-neutral-100 object-cover shadow-sm bg-neutral-100 transition-transform"
                     />
                   ))}
                 </div>
 
                 {/* Stars + Rating Text */}
                 <div className="flex flex-col gap-0.5">
-                  <div className="flex items-center gap-1 text-[#FACC15]">
+                  <div className="flex items-center gap-1 text-amber-400">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-3.5 h-3.5 fill-[#FACC15] stroke-[#FACC15]" />
+                      <Star key={i} className="w-3.5 h-3.5 fill-amber-400 stroke-amber-400" />
                     ))}
                   </div>
-                  <span className="text-sm font-medium tracking-[-0.04em] text-[#232323]">
+                  <span className="text-sm font-medium tracking-[-0.04em] text-ink">
                     200+ Happy clients
                   </span>
                 </div>
@@ -255,43 +255,43 @@ export default function ContactSection() {
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-5 pt-6 border-t-2 border-black/25 max-w-xl">
                 <div>
-                  <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
+                  <span className="text-sm font-semibold text-ink block mb-1">
                     General &amp; Inquiries
                   </span>
                   <a
                     href="mailto:contact@thegrowthic.com"
-                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-brand transition-colors"
+                    className="inline-flex items-center py-1 text-base text-ink-secondary hover:text-brand transition-colors"
                   >
                     contact@thegrowthic.com
                   </a>
                 </div>
                 <div>
-                  <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
+                  <span className="text-sm font-semibold text-ink block mb-1">
                     Business Development
                   </span>
                   <a
                     href="mailto:nick.s@thegrowthic.com"
-                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-brand transition-colors"
+                    className="inline-flex items-center py-1 text-base text-ink-secondary hover:text-brand transition-colors"
                   >
                     nick.s@thegrowthic.com
                   </a>
                 </div>
                 <div>
-                  <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
+                  <span className="text-sm font-semibold text-ink block mb-1">
                     Careers &amp; Talent
                   </span>
                   <a
                     href="mailto:hr@thegrowthic.com"
-                    className="inline-flex items-center py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] hover:text-brand transition-colors"
+                    className="inline-flex items-center py-1 text-base text-ink-secondary hover:text-brand transition-colors"
                   >
                     hr@thegrowthic.com
                   </a>
                 </div>
                 <div>
-                  <span className="text-[13.5px] sm:text-[14px] font-semibold text-[#171717] block mb-1">
+                  <span className="text-sm font-semibold text-ink block mb-1">
                     Head Office
                   </span>
-                  <span className="inline-block py-1 text-[15px] sm:text-[16px] text-[#3a3a3a] leading-relaxed">
+                  <span className="inline-block py-1 text-base text-ink-secondary leading-relaxed">
                     {siteConfig.address}
                   </span>
                 </div>
@@ -321,7 +321,7 @@ export default function ContactSection() {
                     <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-2">
                       <CheckCircle2 className="w-9 h-9" />
                     </div>
-                    <h3 className="text-2xl font-semibold text-[#232323] tracking-tight">
+                    <h3 className="text-2xl font-semibold text-ink tracking-tight">
                       Thank You!
                     </h3>
                     <p className="text-neutral-600 max-w-sm text-sm sm:text-base leading-relaxed">
@@ -333,7 +333,7 @@ export default function ContactSection() {
                         setSubmitted(false);
                         setFormData({ name: "", email: "", phone: "", company: "", message: "" });
                       }}
-                      className="mt-4 px-7 py-3 min-h-[46px] rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-[15px] font-medium transition-colors"
+                      className="mt-4 px-7 py-3 min-h-[46px] rounded-full bg-neutral-100 hover:bg-neutral-200 text-neutral-800 text-sm font-medium transition-colors"
                     >
                       Send another message
                     </button>
@@ -353,8 +353,8 @@ export default function ContactSection() {
                     </div>
 
                     {/* Form Intro Copy */}
-                    <p className="text-[18px] sm:text-[20px] text-[#1b1b1b]/60 font-medium tracking-[-0.04em] leading-[1.4]">
-                      <strong className="text-[#232323] font-semibold">No pressure, no pitches.</strong>{" "}
+                    <p className="text-lg sm:text-xl text-ink/60 font-medium tracking-[-0.04em] leading-[1.4]">
+                      <strong className="text-ink font-semibold">No pressure, no pitches.</strong>{" "}
                       Share where your business stands and we&apos;ll take it from there.
                     </p>
 
@@ -377,7 +377,7 @@ export default function ContactSection() {
 
                     {/* Name Field */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12px] font-medium text-[#232323] tracking-[-0.04em] leading-[1.4]">
+                      <label className="text-xs font-medium text-ink tracking-[-0.04em] leading-[1.4]">
                         Name
                       </label>
                       <input
@@ -387,13 +387,13 @@ export default function ContactSection() {
                         placeholder="Full name"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-[12px] bg-[#1b1b1b]/[0.04] text-[#232323] placeholder:text-[#1b1b1b]/40 text-[14px] font-medium tracking-[-0.04em] border border-transparent focus:border-[#232323] focus:bg-white focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)]"
+                        className="w-full px-4 py-3.5 rounded-[12px] bg-ink/[0.04] text-ink placeholder:text-ink/40 text-sm font-medium tracking-[-0.04em] border border-transparent focus:border-ink focus:bg-surface focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)]"
                       />
                     </div>
 
                     {/* Work Email Field */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12px] font-medium text-[#232323] tracking-[-0.04em] leading-[1.4]">
+                      <label className="text-xs font-medium text-ink tracking-[-0.04em] leading-[1.4]">
                         Work Email
                       </label>
                       <input
@@ -403,13 +403,13 @@ export default function ContactSection() {
                         placeholder="name@company.com"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-[12px] bg-[#1b1b1b]/[0.04] text-[#232323] placeholder:text-[#1b1b1b]/40 text-[14px] font-medium tracking-[-0.04em] border border-transparent focus:border-[#232323] focus:bg-white focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)]"
+                        className="w-full px-4 py-3.5 rounded-[12px] bg-ink/[0.04] text-ink placeholder:text-ink/40 text-sm font-medium tracking-[-0.04em] border border-transparent focus:border-ink focus:bg-surface focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)]"
                       />
                     </div>
 
                     {/* Phone Number Field */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12px] font-medium text-[#232323] tracking-[-0.04em] leading-[1.4]">
+                      <label className="text-xs font-medium text-ink tracking-[-0.04em] leading-[1.4]">
                         Phone number
                       </label>
                       <input
@@ -418,13 +418,13 @@ export default function ContactSection() {
                         placeholder="Enter Phone Number"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-[12px] bg-[#1b1b1b]/[0.04] text-[#232323] placeholder:text-[#1b1b1b]/40 text-[14px] font-medium tracking-[-0.04em] border border-transparent focus:border-[#232323] focus:bg-white focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)]"
+                        className="w-full px-4 py-3.5 rounded-[12px] bg-ink/[0.04] text-ink placeholder:text-ink/40 text-sm font-medium tracking-[-0.04em] border border-transparent focus:border-ink focus:bg-surface focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)]"
                       />
                     </div>
 
                     {/* Company Name Field */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12px] font-medium text-[#232323] tracking-[-0.04em] leading-[1.4]">
+                      <label className="text-xs font-medium text-ink tracking-[-0.04em] leading-[1.4]">
                         Company name
                       </label>
                       <input
@@ -433,13 +433,13 @@ export default function ContactSection() {
                         placeholder="Enter Company name"
                         value={formData.company}
                         onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-[12px] bg-[#1b1b1b]/[0.04] text-[#232323] placeholder:text-[#1b1b1b]/40 text-[14px] font-medium tracking-[-0.04em] border border-transparent focus:border-[#232323] focus:bg-white focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)]"
+                        className="w-full px-4 py-3.5 rounded-[12px] bg-ink/[0.04] text-ink placeholder:text-ink/40 text-sm font-medium tracking-[-0.04em] border border-transparent focus:border-ink focus:bg-surface focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)]"
                       />
                     </div>
 
                     {/* Message Field */}
                     <div className="flex flex-col gap-1.5">
-                      <label className="text-[12px] font-medium text-[#232323] tracking-[-0.04em] leading-[1.4]">
+                      <label className="text-xs font-medium text-ink tracking-[-0.04em] leading-[1.4]">
                         Message
                       </label>
                       <textarea
@@ -448,14 +448,14 @@ export default function ContactSection() {
                         placeholder="Let us know how we can help"
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                        className="w-full px-4 py-3.5 rounded-[12px] bg-[#1b1b1b]/[0.04] text-[#232323] placeholder:text-[#1b1b1b]/40 text-[14px] font-medium tracking-[-0.04em] border border-transparent focus:border-[#232323] focus:bg-white focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)] resize-none"
+                        className="w-full px-4 py-3.5 rounded-[12px] bg-ink/[0.04] text-ink placeholder:text-ink/40 text-sm font-medium tracking-[-0.04em] border border-transparent focus:border-ink focus:bg-surface focus:outline-none transition-all duration-300 ease-[cubic-bezier(0.44,0,0.56,1)] resize-none"
                       />
                     </div>
 
                     {submitError && (
                       <div
                         role="alert"
-                        className="rounded-[12px] border border-red-200 bg-red-50 px-4 py-3 text-[13.5px] text-red-700 leading-relaxed"
+                        className="rounded-[12px] border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-700 leading-relaxed"
                       >
                         <p>{submitError}</p>
                         <p className="mt-1 font-medium">
@@ -473,13 +473,13 @@ export default function ContactSection() {
 
                     {/* Agreement & Submit Row */}
                     <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
-                      <p className="text-[14px] font-medium text-[#1b1b1b]/60 tracking-[-0.04em] leading-[1.6] max-w-xs">
+                      <p className="text-sm font-medium text-ink/60 tracking-[-0.04em] leading-[1.6] max-w-xs">
                         By submitting you agree to our{" "}
-                        <Link href="/terms" className="inline-block py-1.5 underline hover:text-[#232323] transition-colors">
+                        <Link href="/terms" className="inline-block py-1.5 underline hover:text-ink transition-colors">
                           Terms of Service
                         </Link>{" "}
                         and{" "}
-                        <Link href="/privacy" className="inline-block py-1.5 underline hover:text-[#232323] transition-colors">
+                        <Link href="/privacy" className="inline-block py-1.5 underline hover:text-ink transition-colors">
                           Privacy Policy
                         </Link>
                       </p>
@@ -489,7 +489,7 @@ export default function ContactSection() {
                         disabled={loading}
                         onMouseEnter={() => setIsSubmitHovered(true)}
                         onMouseLeave={() => setIsSubmitHovered(false)}
-                        className="w-full sm:w-auto min-w-[148px] min-h-[48px] px-9 py-3.5 rounded-pill bg-brand hover:bg-brand-hover text-[#F5F5F5] font-medium text-[15.5px] sm:text-[16px] tracking-[-0.01em] transition-all duration-base shadow-tok-sm hover:shadow-brand active:scale-[0.98] shrink-0 flex items-center justify-center disabled:opacity-70 cursor-pointer"
+                        className="w-full sm:w-auto min-w-[148px] min-h-[48px] px-9 py-3.5 rounded-pill bg-brand hover:bg-brand-hover text-neutral-100 font-medium text-base tracking-[-0.01em] transition-all duration-base shadow-tok-sm hover:shadow-brand active:scale-[0.98] shrink-0 flex items-center justify-center disabled:opacity-70 cursor-pointer"
                       >
                         {loading ? (
                           <Loader2 className="w-5 h-5 animate-spin text-white" />
@@ -497,7 +497,7 @@ export default function ContactSection() {
                           <RollingText
                             text="Submit"
                             isHovered={isSubmitHovered}
-                            className="text-[#F5F5F5]"
+                            className="text-neutral-100"
                           />
                         )}
                       </button>

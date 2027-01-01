@@ -4,7 +4,7 @@ import React from "react";
  * Shared 3-node connected network emblem matching Growthic section eyebrows.
  */
 export default function GrowthicNodeIcon({
-  className = "w-5 h-5 fill-[#575757] shrink-0",
+  className = "w-5 h-5 fill-ink-muted shrink-0",
 }: {
   className?: string;
 }) {

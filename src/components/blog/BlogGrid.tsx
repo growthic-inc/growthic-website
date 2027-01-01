@@ -50,7 +50,7 @@ export default function BlogGrid({
   const hasMore = visibleCount < filteredPosts.length;
 
   return (
-    <section className="relative w-full py-12 md:py-20 bg-white overflow-x-clip">
+    <section className="relative w-full py-12 md:py-20 bg-surface overflow-x-clip">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
         <motion.div
@@ -62,7 +62,7 @@ export default function BlogGrid({
         >
           <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900">
             Recent{" "}
-            <span className="italic font-serif text-[#1a46ef]">Blogs</span>
+            <span className="italic font-serif text-brand">Blogs</span>
           </h2>
           <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-xs leading-relaxed">
             Thought leadership & tactical breakdowns
@@ -110,7 +110,7 @@ export default function BlogGrid({
                         </div>
 
                         {/* Card Title */}
-                        <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-neutral-900 leading-snug tracking-tight group-hover:text-[#1a46ef] transition-colors duration-200 mb-2">
+                        <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-neutral-900 leading-snug tracking-tight group-hover:text-brand transition-colors duration-200 mb-2">
                           {post.title}
                         </h3>
 
@@ -129,7 +129,7 @@ export default function BlogGrid({
 
                       <div className="pt-4 mt-4 border-t border-black/[0.04] flex items-center justify-between">
                         {displayCategory ? (
-                          <span className="text-xs font-medium text-[#1a46ef]">
+                          <span className="text-xs font-medium text-brand">
                             {displayCategory}
                           </span>
                         ) : (

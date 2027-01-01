@@ -110,7 +110,7 @@ function CountUpNumber({
   const formatted = decimals > 0 ? val.toFixed(decimals) : String(val);
 
   return (
-    <span className="tabular-nums font-bold tracking-tight text-[#111111]">
+    <span className="tabular-nums font-bold tracking-tight text-ink">
       {prefix}
       {formatted}
       {suffix}

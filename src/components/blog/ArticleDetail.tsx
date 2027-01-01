@@ -91,10 +91,10 @@ export default function ArticleDetail({
   ];
 
   return (
-    <article className="relative w-full bg-white">
+    <article className="relative w-full bg-surface">
       {/* ================= 1. HERO SECTION WITH SKY-BLUE GRADIENT & DOT MATRIX ================= */}
       <div
-        className="relative w-full pt-32 sm:pt-40 pb-16 sm:pb-24 overflow-hidden bg-white"
+        className="relative w-full pt-32 sm:pt-40 pb-16 sm:pb-24 overflow-hidden bg-surface"
       >
         {/* Shared Interactive Dot-Matrix Grid & Compact Cobalt Sky */}
         <HeroBackground interactive skyVariant="compact" />
@@ -105,9 +105,9 @@ export default function ArticleDetail({
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", duration: 0.7, delay: 0.1 }}
-            className="flex items-center gap-2 text-xs sm:text-sm font-medium text-[#1b1b1b]/60 mb-5"
+            className="flex items-center gap-2 text-xs sm:text-sm font-medium text-ink/60 mb-5"
           >
-            <Link href="/blogs" className="hover:text-[#232323] transition-colors">
+            <Link href="/blogs" className="hover:text-ink transition-colors">
               Blog
             </Link>
             {displayCategory && (
@@ -115,14 +115,14 @@ export default function ArticleDetail({
                 <span>/</span>
                 <Link
                   href="/blogs"
-                  className="hover:text-[#232323] transition-colors"
+                  className="hover:text-ink transition-colors"
                 >
                   {displayCategory}
                 </Link>
               </>
             )}
             <span>/</span>
-            <span className="text-[#232323] truncate max-w-[200px] sm:max-w-md">
+            <span className="text-ink truncate max-w-[200px] sm:max-w-md">
               {post.title}
             </span>
           </motion.nav>
@@ -142,7 +142,7 @@ export default function ArticleDetail({
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: "spring", duration: 0.7, delay: 0.3 }}
-            className="flex items-center gap-2 text-sm sm:text-base font-medium text-[#1b1b1b]/60 mt-4 tracking-tight"
+            className="flex items-center gap-2 text-sm sm:text-base font-medium text-ink/60 mt-4 tracking-tight"
           >
             <span>{post.date}</span>
             <span>·</span>
@@ -168,17 +168,17 @@ export default function ArticleDetail({
       </div>
 
       {/* ================= 2. ARTICLE READING BODY ================= */}
-      <section className="relative w-full bg-white">
+      <section className="relative w-full bg-surface">
         <div className="max-w-[760px] mx-auto px-6 pt-12 pb-20">
           {/* Main Prose Content (server-sanitized HTML via ArticleBody) */}
           <ArticleBody html={post.content} variant="article" />
 
           {/* Follow Me Card (Matching Reference Design) */}
           <div className="mt-14 p-6 sm:p-7 rounded-[20px] bg-neutral-50/70 border border-neutral-200/80 max-w-sm">
-            <h4 className="text-[18px] font-semibold text-[#232323] tracking-tight">
+            <h4 className="text-lg font-semibold text-ink tracking-tight">
               Follow Growthic for insights
             </h4>
-            <p className="text-sm text-[#1b1b1b]/60 mt-1.5 mb-5 leading-relaxed">
+            <p className="text-sm text-ink/60 mt-1.5 mb-5 leading-relaxed">
               Tactical playbooks and frameworks on brand architecture, distribution, and authority scaling.
             </p>
             <div className="flex items-center gap-2.5">
@@ -190,7 +190,7 @@ export default function ArticleDetail({
                   rel="noopener noreferrer"
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.95 }}
-                  className="w-8 h-8 rounded-full bg-white border border-neutral-200/80 flex items-center justify-center text-neutral-700 hover:text-black hover:border-black/30 transition-colors shadow-sm"
+                  className="w-8 h-8 rounded-full bg-surface border border-neutral-200/80 flex items-center justify-center text-neutral-700 hover:text-ink hover:border-black/30 transition-colors shadow-sm"
                   aria-label={profile.label}
                 >
                   <SocialIcon type={profile.type} />
@@ -203,16 +203,16 @@ export default function ArticleDetail({
 
       {/* ================= 3. MORE INSIGHTS SECTION ================= */}
       {moreInsights.length > 0 && (
-        <section className="relative w-full bg-white pb-24 sm:pb-32 border-t border-neutral-100 pt-16 sm:pt-20">
+        <section className="relative w-full bg-surface pb-24 sm:pb-32 border-t border-neutral-100 pt-16 sm:pt-20">
           <div className="max-w-[760px] mx-auto px-6">
             {/* Header Row */}
             <div className="flex items-center justify-between mb-8 sm:mb-10">
-              <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#232323]">
+              <h3 className="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-ink">
                 More insights
               </h3>
               <Link
                 href="/blogs"
-                className="inline-flex items-center gap-1 text-sm font-medium text-[#1b1b1b]/60 hover:text-[#232323] transition-colors group"
+                className="inline-flex items-center gap-1 text-sm font-medium text-ink/60 hover:text-ink transition-colors group"
               >
                 <span>View all</span>
                 <ArrowUpRight className="w-4 h-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
@@ -225,7 +225,7 @@ export default function ArticleDetail({
                 <Link
                   key={insight.id}
                   href={`/blogs/${insight.slug}`}
-                  className="group flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-[20px] border border-neutral-200/80 hover:border-neutral-300 bg-white hover:shadow-md transition-all duration-200"
+                  className="group flex items-center justify-between gap-4 p-3.5 sm:p-4 rounded-[20px] border border-neutral-200/80 hover:border-neutral-300 bg-surface hover:shadow-md transition-all duration-200"
                 >
                   {/* Left thumbnail & title info */}
                   <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
@@ -238,17 +238,17 @@ export default function ArticleDetail({
                       />
                     </div>
                     <div className="flex flex-col min-w-0">
-                      <h4 className="text-base sm:text-[17px] font-semibold text-[#232323] group-hover:text-[#0099FF] transition-colors leading-snug truncate">
+                      <h4 className="text-base sm:text-lg font-semibold text-ink group-hover:text-brand transition-colors leading-snug truncate">
                         {insight.title}
                       </h4>
-                      <span className="text-xs sm:text-sm text-[#1b1b1b]/50 mt-1 font-medium">
+                      <span className="text-xs sm:text-sm text-ink/50 mt-1 font-medium">
                         {insight.date}
                       </span>
                     </div>
                   </div>
 
                   {/* Right arrow */}
-                  <div className="shrink-0 text-neutral-400 group-hover:text-[#232323] pr-2 transition-colors">
+                  <div className="shrink-0 text-neutral-400 group-hover:text-ink pr-2 transition-colors">
                     <ArrowUpRight className="w-5 h-5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </div>
                 </Link>
