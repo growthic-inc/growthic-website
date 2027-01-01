@@ -54,14 +54,14 @@ export default function ServicesCatalogGrid({
               key={cat}
               type="button"
               onClick={() => onSelectCategory(cat)}
-              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 min-h-[42px] rounded-[9px] text-[13.5px] sm:text-[14px] font-medium transition-all duration-200 cursor-pointer ${
+              className={`inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 min-h-[42px] rounded-tok-sm text-sm font-medium transition-all duration-fast cursor-pointer ${
                 isActive
-                  ? "bg-[#151515] text-white shadow-sm"
-                  : "bg-[#ECEDEF] text-[#51545B] hover:bg-[#E2E3E6] hover:-translate-y-0.5"
+                  ? "bg-ink text-white shadow-tok-sm"
+                  : "bg-neutral-100 text-ink-muted hover:bg-neutral-200 hover:-translate-y-0.5"
               }`}
             >
               {isActive && (
-                <span className="w-1.5 h-1.5 rounded-full bg-[#39D66F] animate-pulse" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
               )}
               <span>{cat}</span>
             </button>
@@ -80,7 +80,7 @@ export default function ServicesCatalogGrid({
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -15, scale: 0.98 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="group relative w-full bg-white border border-[#E9EAED] rounded-[20px] shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:border-[#D5D9E2] hover:shadow-[0_14px_38px_rgba(0,40,120,0.07)] transition-all duration-300 p-3.5 sm:p-4 md:p-5"
+              className="group relative w-full bg-surface border border-ink/10 rounded-[20px] shadow-tok-sm hover:border-ink/20 hover:shadow-tok-md transition-all duration-base p-3.5 sm:p-4 md:p-5"
             >
               {/* TWO-COLUMN HORIZONTAL LAYOUT
                   Left: ~65% (col-span-7 or 8 on desktop)
@@ -91,25 +91,25 @@ export default function ServicesCatalogGrid({
                   <div>
                     {/* Top Meta Badges */}
                     <div className="flex items-center gap-2.5 flex-wrap mb-4 sm:mb-5">
-                      <span className="text-xs font-mono font-medium text-[#71747D] mr-1">
+                      <span className="text-xs font-mono font-medium text-ink-subtle mr-1">
                         {service.number}
                       </span>
-                      <span className="bg-[#EFEFF0] text-[#4E5056] px-3 py-1 rounded-[7px] text-xs font-semibold tracking-wide">
+                      <span className="bg-neutral-100 text-ink-muted px-3 py-1 rounded-[7px] text-xs font-semibold tracking-wide">
                         {service.category}
                       </span>
-                      <span className="inline-flex items-center gap-1.5 bg-[#E1F9E5] text-[#258342] px-3 py-1 rounded-[7px] text-xs font-semibold">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#36CB62]" />
+                      <span className="inline-flex items-center gap-1.5 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-[7px] text-xs font-semibold">
+                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                         {service.status}
                       </span>
                     </div>
 
                     {/* Service Heading */}
-                    <h3 className="text-2xl sm:text-3xl lg:text-[34px] font-semibold text-[#17191F] tracking-[-0.025em] leading-[1.12] mb-3.5">
+                    <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.025em] leading-[1.12] mb-3.5">
                       {service.title}
                     </h3>
 
                     {/* Description */}
-                    <p className="text-[15px] sm:text-base leading-[1.6] text-[#5B5E68] max-w-[560px] mb-6">
+                    <p className="text-base leading-relaxed text-ink-muted max-w-[560px] mb-6">
                       {service.description}
                     </p>
 
@@ -118,7 +118,7 @@ export default function ServicesCatalogGrid({
                       {service.tags.map((tag) => (
                         <span
                           key={tag}
-                          className="px-3 py-1.5 border border-[#E8E9EC] rounded-[7px] text-[#5B5E68] text-xs sm:text-[12.5px] font-medium leading-none whitespace-nowrap transition-colors duration-200 hover:border-[#0051FF] hover:text-[#0051FF] hover:bg-[#F5F7FF]"
+                          className="px-3 py-1.5 border border-ink/10 rounded-[7px] text-ink-muted text-xs font-medium leading-none whitespace-nowrap transition-colors duration-fast hover:border-brand hover:text-brand hover:bg-surface-tint"
                         >
                           {tag}
                         </span>
@@ -129,11 +129,11 @@ export default function ServicesCatalogGrid({
                   {/* Bottom Partition: Divider + BEST FOR + Action CTA */}
                   <div>
                     {/* Thin Horizontal Divider */}
-                    <div className="border-t border-[#EDEEF0] pt-4 mb-5">
-                      <span className="block text-[11px] uppercase font-bold text-[#8A8D98] tracking-[0.06em] mb-1.5">
+                    <div className="border-t border-ink/10 pt-4 mb-5">
+                      <span className="block text-xs uppercase font-bold text-ink-subtle tracking-[0.06em] mb-1.5">
                         BEST FOR
                       </span>
-                      <span className="text-sm sm:text-[15px] font-medium text-[#2C2E35] leading-relaxed block">
+                      <span className="text-sm sm:text-base font-medium text-ink-secondary leading-relaxed block">
                         {service.bestFor}
                       </span>
                     </div>
@@ -142,12 +142,12 @@ export default function ServicesCatalogGrid({
                     <div className="flex items-center gap-4 pt-1 flex-wrap">
                       <Link
                         href={service.link}
-                        className="inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[46px] bg-[#0051FF] hover:bg-[#003FD1] text-white rounded-[10px] text-[14.5px] sm:text-[15px] font-semibold tracking-[-0.01em] transition-all duration-200 hover:gap-3.5 hover:-translate-y-0.5 shadow-sm"
+                        className="inline-flex items-center justify-center gap-2.5 px-6 py-3 min-h-[46px] bg-brand hover:bg-brand-hover text-white rounded-tok-sm text-sm sm:text-base font-semibold tracking-[-0.01em] transition-all duration-fast hover:gap-3.5 hover:-translate-y-0.5 shadow-tok-sm"
                       >
                         <span>View service</span>
                         <ArrowDiagonalIcon className="w-4 h-4" />
                       </Link>
-                      <span className="text-[13.5px] text-[#71747D]">
+                      <span className="text-sm text-ink-subtle">
                         Let&apos;s build something great
                       </span>
                     </div>
@@ -158,7 +158,7 @@ export default function ServicesCatalogGrid({
                 <Link
                   href={service.link}
                   aria-label={`View ${service.title}`}
-                  className="lg:col-span-5 xl:col-span-4 relative block min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] rounded-[14px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0051FF] focus-visible:ring-offset-2"
+                  className="lg:col-span-5 xl:col-span-4 relative block min-h-[260px] sm:min-h-[300px] lg:min-h-[340px] rounded-[14px] overflow-hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                   style={{ backgroundColor: service.color }}
                 >
                   <Image
@@ -175,7 +175,7 @@ export default function ServicesCatalogGrid({
         </AnimatePresence>
 
         {filteredServices.length === 0 && (
-          <div className="text-center py-16 text-[#858891] text-sm bg-white/80 rounded-[20px] border border-[#E9EAED]">
+          <div className="text-center py-16 text-ink-subtle text-sm bg-white/80 rounded-[20px] border border-ink/10">
             No services found in this category.
           </div>
         )}

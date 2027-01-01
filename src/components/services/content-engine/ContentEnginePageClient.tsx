@@ -25,7 +25,7 @@ export default function ContentEnginePageClient({
   const { deliverables, unlock, stats, workflow } = contentEngineData;
 
   return (
-    <div className="bg-white min-h-screen text-[#111111] overflow-x-clip">
+    <div className="bg-surface min-h-screen text-ink overflow-x-clip">
       <ContentEngineHero />
 
       <ServiceDeliverables

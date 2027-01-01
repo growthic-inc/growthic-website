@@ -36,15 +36,15 @@ export default function ServiceFaqSection({
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5">
-            <h2 className="text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-tight text-[#050406] leading-[1.12] font-geist">
-              <span className="font-inria italic font-bold text-[#2200FF]">
+            <h2 className="text-style-h2 text-ink">
+              <span className="text-hero-accent">
                 {serviceName}
               </span>{" "}
               <br className="hidden sm:block" />
               Key Questions
             </h2>
             {aeoSummary && (
-              <p className="mt-5 text-base sm:text-[17px] text-[#49505D] leading-[1.6]">
+              <p className="mt-5 text-style-body-lg text-ink-muted">
                 {aeoSummary}
               </p>
             )}
@@ -62,12 +62,12 @@ export default function ServiceFaqSection({
                       aria-expanded={isOpen}
                       className="w-full flex items-start justify-between gap-4 text-left group cursor-pointer"
                     >
-                      <h3 className="text-lg sm:text-xl font-medium text-[#111111] group-hover:text-[#2200FF] transition-colors">
+                      <h3 className="text-lg sm:text-xl font-medium text-ink group-hover:text-brand transition-colors">
                         {faq.question}
                       </h3>
                       <ChevronDown
                         className={`w-5 h-5 text-neutral-500 shrink-0 mt-1 transition-transform duration-300 ${
-                          isOpen ? "rotate-180 text-[#2200FF]" : ""
+                          isOpen ? "rotate-180 text-brand" : ""
                         }`}
                       />
                     </button>
@@ -81,7 +81,7 @@ export default function ServiceFaqSection({
                           transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
                           className="overflow-hidden"
                         >
-                          <p className="pt-3 pr-8 text-base text-[#49505D] leading-[1.6]">
+                          <p className="pt-3 pr-8 text-base text-ink-muted leading-relaxed">
                             {faq.answer}
                           </p>
                         </motion.div>

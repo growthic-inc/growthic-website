@@ -17,7 +17,7 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
 
   return (
     <section
-      className="relative w-full h-[104px] bg-[#2E5EF0] border-y border-[#050406]/10 overflow-hidden select-none flex items-center"
+      className="relative w-full h-[104px] bg-brand border-y border-ink/10 overflow-hidden select-none flex items-center"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -42,10 +42,10 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
           {stats.map((stat, idx) => (
             <React.Fragment key={`${stat.label}-${idx}`}>
               <div className="flex items-center gap-6 shrink-0">
-                <span className="text-[48px] sm:text-[55px] font-medium leading-none text-white font-geist tracking-tight">
+                <span className="text-style-stat font-medium text-white">
                   {stat.value}
                 </span>
-                <span className="text-[15px] sm:text-[16px] text-white/95 font-semibold leading-[1.25em] font-geist max-w-[140px]">
+                <span className="text-base text-white/95 font-semibold leading-snug font-geist max-w-[140px]">
                   {stat.label}
                 </span>
               </div>

@@ -117,15 +117,15 @@ export default function AuthorityBuildingHero() {
                     <h4 className="text-sm sm:text-base font-semibold text-black tracking-tight leading-tight">
                       {appleCard.title}
                     </h4>
-                    <p className="text-xs sm:text-[13px] text-[#5E5F5C] mt-0.5">
+                    <p className="text-xs text-ink-muted mt-0.5">
                       {appleCard.subtitle}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm sm:text-base font-bold text-black block leading-tight">
+                    <span className="text-sm sm:text-base font-bold text-ink block leading-tight">
                       {appleCard.price}
                     </span>
-                    <span className="text-xs sm:text-[12px] text-[#5E5F5C] block mt-0.5">
+                    <span className="text-xs text-ink-muted block mt-0.5">
                       {appleCard.date}
                     </span>
                   </div>
@@ -188,15 +188,15 @@ export default function AuthorityBuildingHero() {
                     <h4 className="text-sm sm:text-base font-semibold text-black tracking-tight leading-tight">
                       {spotifyCard.title}
                     </h4>
-                    <p className="text-xs sm:text-[13px] text-[#5E5F5C] mt-0.5">
+                    <p className="text-xs text-ink-muted mt-0.5">
                       {spotifyCard.subtitle}
                     </p>
                   </div>
                   <div className="text-right">
-                    <span className="text-sm sm:text-base font-bold text-black block leading-tight">
+                    <span className="text-sm sm:text-base font-bold text-ink block leading-tight">
                       {spotifyCard.price}
                     </span>
-                    <span className="text-xs sm:text-[12px] text-[#5E5F5C] block mt-0.5">
+                    <span className="text-xs text-ink-muted block mt-0.5">
                       {spotifyCard.date}
                     </span>
                   </div>
@@ -216,16 +216,16 @@ export default function AuthorityBuildingHero() {
             className="w-full bg-white rounded-t-[24px] sm:rounded-t-[32px] rounded-b-[20px] sm:rounded-b-[24px] px-6 py-10 sm:px-10 sm:py-12 md:px-12 md:py-14 border-0 outline-none flex flex-col items-center text-center gap-7 sm:gap-9"
           >
             {/* Heading */}
-            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl text-balance">
+            <h2 className="font-geist text-2xl sm:text-3xl font-medium tracking-[-0.01em] text-ink leading-[1.28em] max-w-3xl text-balance">
               For leaders who&apos;ve built something great but{" "}
-              <span className="font-inria italic font-bold text-[#2200FF]">
+              <span className="font-inria italic font-bold text-brand-accent">
                 remain invisible
               </span>{" "}
               outside their own company.
             </h2>
 
             {/* Description */}
-            <p className="text-base sm:text-[19px] text-[#575757] max-w-[780px] leading-[1.55em] font-normal text-balance">
+            <p className="text-base sm:text-lg text-ink-muted max-w-[780px] leading-[1.55em] font-normal text-balance">
               We build you into the most recognized voice in your industry, through personal branding strategy, media placements, and long-form conversations that compound into trust. The goal isn&apos;t visibility for its own sake; it&apos;s visibility that makes people choose you before they even talk to your sales team.
             </p>
 
@@ -241,7 +241,7 @@ export default function AuthorityBuildingHero() {
                     borderColor: pill.borderColor,
                     color: pill.textColor,
                   }}
-                  className="inline-block px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-[14px] font-medium select-none shadow-2xs cursor-default"
+                  className="inline-block px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-sm font-medium select-none shadow-2xs cursor-default"
                 >
                   {pill.label}
                 </motion.span>

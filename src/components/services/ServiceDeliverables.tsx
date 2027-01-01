@@ -138,12 +138,12 @@ function DeliverableCardItem({
             color: isHovered ? "rgb(46, 94, 240)" : "rgb(0, 0, 0)",
           }}
           transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
-          className="text-xl sm:text-[24px] font-medium tracking-[-0.02em]"
+          className="text-xl sm:text-2xl font-medium tracking-[-0.02em]"
         >
           {card.title}
         </motion.h4>
 
-        <p className="text-base sm:text-[18px] font-medium text-black/80 leading-[1.5em]">
+        <p className="text-base sm:text-lg font-medium text-ink/80 leading-relaxed">
           {card.description}
         </p>
       </div>
@@ -179,27 +179,27 @@ export default function ServiceDeliverables({
                 ? { duration: 0 }
                 : { type: "spring", bounce: 0.2, duration: 0.4 }
             }
-            className="text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.1em] tracking-tight will-change-transform"
+            className="text-style-h2-lg font-bold will-change-transform"
           >
             {headingVariant === "authority" ? (
               <>
-                <span className="font-inria italic text-[#2200FF]">What We</span>
+                <span className="text-hero-accent">What We</span>
                 <br />
-                <span className="font-inria italic text-[#2200FF]">Build</span>{" "}
-                <span className="font-geist font-medium text-[#262121]">
+                <span className="text-hero-accent">Build</span>{" "}
+                <span className="font-geist font-medium text-ink">
                   {headingPart2}
                 </span>
               </>
             ) : (
               <>
-                <span className="font-inria italic text-[#2200FF]">
+                <span className="text-hero-accent">
                   {headingPart1}
                 </span>
                 <br />
-                <span className="font-inria italic text-[#2200FF]">
+                <span className="text-hero-accent">
                   {headingHighlight}
                 </span>{" "}
-                <span className="font-geist font-medium text-[#262121]">
+                <span className="font-geist font-medium text-ink">
                   {headingPart2}
                 </span>
               </>
@@ -216,7 +216,7 @@ export default function ServiceDeliverables({
                 ? { duration: 0 }
                 : { duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }
             }
-            className="text-base sm:text-[18px] text-neutral-600 max-w-lg lg:max-w-[45%] leading-[1.5em]"
+            className="text-style-body-lg max-w-lg lg:max-w-[45%]"
           >
             {subtitle}
           </motion.p>

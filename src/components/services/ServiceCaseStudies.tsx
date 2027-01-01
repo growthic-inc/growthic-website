@@ -63,8 +63,8 @@ export default function ServiceCaseStudies({
                 ? { duration: 0 }
                 : { type: "spring", bounce: 0.2, duration: 0.4 }
             }
-            className={`text-3xl sm:text-5xl lg:text-[52px] font-medium tracking-tight leading-tight font-geist will-change-transform ${
-              isDark ? "text-white" : "text-[#050406]"
+            className={`text-style-h2-lg will-change-transform ${
+              isDark ? "text-white" : "text-ink"
             }`}
           >
             {heading}
@@ -74,7 +74,7 @@ export default function ServiceCaseStudies({
             href={ctaHref}
             onMouseEnter={() => setIsBtnHovered(true)}
             onMouseLeave={() => setIsBtnHovered(false)}
-            className="group relative inline-flex items-center gap-3 pl-6 pr-1.5 py-1.5 min-h-[48px] rounded-full bg-[#2E5EF0] text-white text-[15px] sm:text-base font-medium shadow-[0_8px_20px_rgba(46,94,240,0.25)] hover:bg-[#2550d4] transition-colors duration-300 overflow-hidden"
+            className="group relative inline-flex items-center gap-3 pl-6 pr-1.5 py-1.5 min-h-[48px] rounded-pill bg-brand text-white text-base font-medium shadow-brand hover:bg-brand-hover transition-colors duration-base overflow-hidden"
           >
             <span className="relative block h-[1.4em] overflow-hidden">
               <motion.span
@@ -94,7 +94,7 @@ export default function ServiceCaseStudies({
               </motion.span>
             </span>
 
-            <span className="w-10 h-10 rounded-full bg-white text-[#0B0B0C] flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-full bg-white text-ink flex items-center justify-center shrink-0">
               <ArrowUpRight
                 className={`w-4 h-4 transition-transform duration-300 ${
                   isBtnHovered ? "translate-x-0.5 -translate-y-0.5" : ""
@@ -121,13 +121,13 @@ export default function ServiceCaseStudies({
             >
               <Link
                 href={item.href}
-                className={`block p-3.5 sm:p-4 rounded-[20px] transition-all duration-300 ${
+                className={`block p-3.5 sm:p-4 rounded-[20px] transition-all duration-base ${
                   isDark
                     ? "bg-white/[0.03] border border-white/10 hover:border-white/20"
-                    : "bg-[#F7FCFF] border border-[#E5F2FC] shadow-[0_4px_20px_rgba(46,94,240,0.03)] hover:shadow-[0_12px_32px_rgba(46,94,240,0.08)]"
+                    : "bg-surface-sky border border-brand/15 shadow-tok-sm hover:shadow-tok-md"
                 }`}
               >
-                <div className="relative aspect-[5/4] w-full rounded-[16px] overflow-hidden bg-neutral-100">
+                <div className="relative aspect-[5/4] w-full rounded-tok-lg overflow-hidden bg-neutral-100">
                   <Image
                     src={item.image}
                     alt={item.title}
@@ -135,23 +135,23 @@ export default function ServiceCaseStudies({
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-30 group-hover:opacity-10 transition-opacity duration-300" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent opacity-30 group-hover:opacity-10 transition-opacity duration-base" />
                 </div>
 
                 <div className="px-2 pt-6 pb-2 flex flex-col justify-between">
                   <div>
                     <h3
-                      className={`text-2xl sm:text-[28px] font-medium transition-colors duration-300 ${
+                      className={`text-2xl sm:text-3xl font-medium transition-colors duration-base ${
                         isDark
-                          ? "text-white group-hover:text-[#60A5FA]"
-                          : "text-[#0B0B0C] group-hover:text-[#2E5EF0]"
+                          ? "text-white group-hover:text-brand-soft"
+                          : "text-ink group-hover:text-brand"
                       }`}
                     >
                       {item.title}
                     </h3>
                     <p
                       className={`mt-2 text-sm sm:text-base leading-relaxed max-w-md line-clamp-2 ${
-                        isDark ? "text-zinc-400" : "text-[#6A6E6E]"
+                        isDark ? "text-zinc-400" : "text-ink-subtle"
                       }`}
                     >
                       {item.description}
@@ -160,20 +160,20 @@ export default function ServiceCaseStudies({
 
                   <div
                     className={`mt-8 pt-6 border-t flex items-baseline justify-between gap-4 ${
-                      isDark ? "border-white/10" : "border-[#E5F2FC]"
+                      isDark ? "border-white/10" : "border-brand/15"
                     }`}
                   >
                     <div>
                       <span
-                        className={`text-[38px] sm:text-[42px] font-medium leading-none font-geist tracking-tight block ${
-                          isDark ? "text-white" : "text-[#0B0B0C]"
+                        className={`text-style-stat font-medium block ${
+                          isDark ? "text-white" : "text-ink"
                         }`}
                       >
                         {item.metric}
                       </span>
                       <span
                         className={`text-sm font-normal block mt-1 ${
-                          isDark ? "text-zinc-400" : "text-[#6A6E6E]"
+                          isDark ? "text-zinc-400" : "text-ink-subtle"
                         }`}
                       >
                         {item.metricLabel}
@@ -181,10 +181,10 @@ export default function ServiceCaseStudies({
                     </div>
 
                     <div
-                      className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-300 ${
+                      className={`w-10 h-10 rounded-full border flex items-center justify-center transition-all duration-base ${
                         isDark
-                          ? "bg-white/10 border-white/15 text-white group-hover:bg-[#2E5EF0] group-hover:border-[#2E5EF0]"
-                          : "bg-white border-[#D0E6F8] text-[#2E5EF0] group-hover:bg-[#2E5EF0] group-hover:text-white"
+                          ? "bg-white/10 border-white/15 text-white group-hover:bg-brand group-hover:border-brand"
+                          : "bg-surface border-brand/20 text-brand group-hover:bg-brand group-hover:text-white"
                       }`}
                     >
                       <ArrowUpRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />

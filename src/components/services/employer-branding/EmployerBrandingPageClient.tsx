@@ -25,7 +25,7 @@ export default function EmployerBrandingPageClient({
   const { deliverables, unlock, stats, workflow } = employerBrandingData;
 
   return (
-    <div className="bg-white min-h-screen text-[#111111] overflow-x-clip">
+    <div className="bg-surface min-h-screen text-ink overflow-x-clip">
       <EmployerBrandingHero />
 
       <ServiceDeliverables

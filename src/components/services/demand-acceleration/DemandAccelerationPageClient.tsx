@@ -25,7 +25,7 @@ export default function DemandAccelerationPageClient({
   const { deliverables, unlock, stats, workflow } = demandAccelerationData;
 
   return (
-    <div className="bg-white min-h-screen text-[#111111] overflow-x-clip">
+    <div className="bg-surface min-h-screen text-ink overflow-x-clip">
       <DemandAccelerationHero />
 
       <ServiceDeliverables

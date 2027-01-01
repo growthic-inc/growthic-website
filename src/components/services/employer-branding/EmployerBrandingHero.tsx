@@ -197,7 +197,7 @@ export default function EmployerBrandingHero() {
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                   </svg>
                 </div>
-                <span className="text-sm font-semibold text-[#111111] tracking-tight font-geist">
+                <span className="text-sm font-semibold text-ink tracking-tight font-geist">
                   {floatingBadges[0]?.text}
                 </span>
               </motion.div>
@@ -223,7 +223,7 @@ export default function EmployerBrandingHero() {
                     <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
                   </svg>
                 </div>
-                <span className="text-sm font-semibold text-[#111111] tracking-tight font-geist">
+                <span className="text-sm font-semibold text-ink tracking-tight font-geist">
                   {floatingBadges[1]?.text}
                 </span>
               </motion.div>
@@ -251,7 +251,7 @@ export default function EmployerBrandingHero() {
               {heroTicker.map((item, idx) => (
                 <div
                   key={idx}
-                  className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-white border border-[#DBDBDB] shadow-2xs text-[#111111] font-medium text-xs sm:text-[14px] md:text-[15px] tracking-tight shrink-0 select-none font-geist"
+                  className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-surface border border-ink/15 shadow-2xs text-ink font-medium text-xs sm:text-sm tracking-tight shrink-0 select-none font-geist"
                 >
                   {/* Circular outlined check icon matching Framer SVG */}
                   <svg
@@ -285,16 +285,16 @@ export default function EmployerBrandingHero() {
             className="w-full bg-white rounded-[20px] sm:rounded-[24px] px-6 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16 shadow-[0_20px_60px_rgba(46,94,240,0.06)] border border-neutral-100 flex flex-col items-center text-center"
           >
             {/* Heading */}
-            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[#262626] leading-[1.28em] max-w-3xl text-balance">
+            <h2 className="font-geist text-2xl sm:text-3xl font-medium tracking-[-0.01em] text-ink leading-[1.28em] max-w-3xl text-balance">
               For companies competing for{" "}
-              <span className="font-inria italic font-bold text-[#2200FF]">
+              <span className="font-inria italic font-bold text-brand-accent">
                 strong talent
               </span>{" "}
               as much as customers.
             </h2>
 
             {/* Description */}
-            <p className="mt-4 sm:mt-5 text-base sm:text-[19px] text-[#262626]/80 max-w-[780px] leading-[1.55em] font-normal text-balance">
+            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-ink/80 max-w-[780px] leading-[1.55em] font-normal text-balance">
               {hookParagraph1} {hookParagraph2}
             </p>
 
@@ -310,7 +310,7 @@ export default function EmployerBrandingHero() {
                     borderColor: pill.borderColor,
                     color: pill.textColor,
                   }}
-                  className="inline-block px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-[14px] font-medium select-none shadow-2xs cursor-default"
+                  className="inline-block px-4 sm:px-5 py-2 rounded-full border text-xs sm:text-sm font-medium select-none shadow-2xs cursor-default"
                 >
                   {pill.label}
                 </motion.span>

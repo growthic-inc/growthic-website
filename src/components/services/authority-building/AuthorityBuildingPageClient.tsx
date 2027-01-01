@@ -25,7 +25,7 @@ export default function AuthorityBuildingPageClient({
   const { deliverables, unlock, stats, workflow } = authorityBuildingData;
 
   return (
-    <div className="bg-white min-h-screen text-[#111111] overflow-x-clip">
+    <div className="bg-surface min-h-screen text-ink overflow-x-clip">
       <AuthorityBuildingHero />
 
       <ServiceDeliverables

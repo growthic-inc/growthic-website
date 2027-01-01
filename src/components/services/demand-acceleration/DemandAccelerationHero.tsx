@@ -299,7 +299,7 @@ export default function DemandAccelerationHero() {
                     transform="translate(1.98 2.981)"
                   />
                 </svg>
-                <span className="font-geist text-[15px] font-medium text-[rgb(28,28,28)] tracking-[-0.01em]">
+                <span className="font-geist text-sm font-medium text-ink tracking-[-0.01em]">
                   20K+ Likes
                 </span>
               </div>
@@ -351,7 +351,7 @@ export default function DemandAccelerationHero() {
                     transform="translate(1.25 1.25)"
                   />
                 </svg>
-                <span className="font-geist text-[15px] font-medium text-[rgb(28,28,28)] tracking-[-0.01em]">
+                <span className="font-geist text-sm font-medium text-ink tracking-[-0.01em]">
                   2.2M Reach
                 </span>
               </div>
@@ -414,7 +414,7 @@ export default function DemandAccelerationHero() {
                   />
                 </svg>
 
-                <span className="font-geist text-[15px] sm:text-[16px] font-medium text-[rgb(28,28,28)] tracking-tight">
+                <span className="font-geist text-sm sm:text-base font-medium text-ink tracking-tight">
                   {pillText}
                 </span>
               </div>
@@ -431,26 +431,24 @@ export default function DemandAccelerationHero() {
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
           style={{
-            backgroundColor: "#FFFFFF",
-            borderRadius: "12px",
             padding: "40px 40px 40px 27px",
             boxShadow: "0 4px 30px rgba(0,0,0,0.04)",
           }}
-          className="w-full flex flex-col items-center text-center gap-11 border-0 outline-none"
+          className="w-full bg-surface rounded-tok-md flex flex-col items-center text-center gap-11 border-0 outline-none"
         >
           {/* Inner Text Block (.framer-zx3ry4: gap 30px) */}
           <div className="w-full flex flex-col items-center text-center gap-[30px]">
             {/* Heading (.framer-18r5cc7: Geist 500, 30px, line-height 128%) */}
-            <h2 className="font-geist text-2xl sm:text-[30px] font-medium tracking-[-0.01em] text-[rgb(38,38,38)] leading-[128%] max-w-3xl text-balance">
+            <h2 className="font-geist text-2xl sm:text-3xl font-medium tracking-[-0.01em] text-ink leading-[128%] max-w-3xl text-balance">
               For businesses that{" "}
-              <span className="font-inria italic font-bold text-[#2200FF]">
+              <span className="font-inria italic font-bold text-brand-accent">
                 need pipeline now,
               </span>{" "}
               not eventually.
             </h2>
 
             {/* Paragraph (.framer-5nkjmo p: 19px, line-height 150%) */}
-            <p className="font-geist text-base sm:text-[19px] text-[#6E6E6E] max-w-[780px] leading-[155%] font-normal text-balance">
+            <p className="font-geist text-base sm:text-lg text-ink-muted max-w-[780px] leading-[155%] font-normal text-balance">
               {hookParagraph}
             </p>
 
