@@ -117,7 +117,7 @@ function BrandLogo({
 
 export default function AboutPress() {
   return (
-    <section className="relative z-10 w-full pt-4 pb-16 sm:pt-5 sm:pb-20 md:pt-6 md:pb-24 bg-white overflow-hidden">
+    <section className="relative z-10 w-full pt-4 pb-16 sm:pt-5 sm:pb-20 md:pt-6 md:pb-24 bg-surface overflow-hidden">
       <div className="w-full px-5 sm:px-10">
         <div className="max-w-[1200px] mx-auto">
           {/* Asymmetrical Bento Grid - Aligned to Site Horizontal Margins */}
@@ -133,7 +133,7 @@ export default function AboutPress() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-40px" }}
               transition={{ duration: 0.5, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-              className={`${item.colSpan} flex flex-col justify-between bg-[#f6f8fb] border border-black/[0.04] rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-6 hover:border-black/[0.08] hover:shadow-lg transition-all duration-300 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2`}
+              className={`${item.colSpan} flex flex-col justify-between bg-surface-tint border border-black/[0.04] rounded-2xl md:rounded-3xl p-4 sm:p-5 md:p-6 hover:border-black/[0.08] hover:shadow-lg transition-all duration-300 group cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2`}
             >
               {/* Media Image */}
               <div
@@ -151,7 +151,7 @@ export default function AboutPress() {
 
               {/* Text & Publication info */}
               <div className="flex flex-col flex-1 justify-between gap-4">
-                <h4 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-neutral-900 leading-snug line-clamp-2 group-hover:text-blue-600 transition-colors duration-200">
+                <h4 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-ink leading-snug line-clamp-2 group-hover:text-brand transition-colors duration-200">
                   {item.headline}
                 </h4>
 
@@ -159,7 +159,7 @@ export default function AboutPress() {
                   <BrandLogo type={item.outletType} outlet={item.outlet} />
                   <span
                     aria-hidden="true"
-                    className="shrink-0 text-neutral-400 group-hover:text-blue-600 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 text-sm font-medium"
+                    className="shrink-0 text-neutral-400 group-hover:text-brand group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200 text-sm font-medium"
                   >
                     ↗
                   </span>

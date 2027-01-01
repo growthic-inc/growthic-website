@@ -15,10 +15,10 @@ export default function CaseStudyApproachGrid({ cs }: { cs: CaseStudyItem }) {
       : "grid-cols-1 md:grid-cols-2";
 
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="py-16 sm:py-24 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="max-w-2xl mb-12 sm:mb-16">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
             What We Did
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
@@ -34,10 +34,10 @@ export default function CaseStudyApproachGrid({ cs }: { cs: CaseStudyItem }) {
           {cs.approachPillars.map((pillar, idx) => (
             <div
               key={idx}
-              className="p-7 sm:p-9 rounded-2xl bg-[#fafafa] border border-neutral-200/70 hover:border-[#2E5EF0]/40 hover:bg-white hover:shadow-lg transition-all duration-300 group"
+              className="p-7 sm:p-9 rounded-2xl bg-surface-card border border-neutral-200/70 hover:border-brand/40 hover:bg-surface hover:shadow-lg transition-all duration-300 group"
             >
               <div className="flex items-center gap-4 mb-4">
-                <span className="w-10 h-10 rounded-xl bg-white border border-neutral-200 group-hover:border-[#2E5EF0] group-hover:bg-[#2E5EF0] group-hover:text-white flex items-center justify-center font-bold text-sm text-[#2E5EF0] transition-colors shadow-xs">
+                <span className="w-10 h-10 rounded-xl bg-surface border border-neutral-200 group-hover:border-brand group-hover:bg-brand group-hover:text-white flex items-center justify-center font-bold text-sm text-brand transition-colors shadow-xs">
                   {pillar.number || String(idx + 1).padStart(2, "0")}
                 </span>
                 <h3 className="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight">
@@ -53,7 +53,7 @@ export default function CaseStudyApproachGrid({ cs }: { cs: CaseStudyItem }) {
                 <ul className="mt-4 space-y-1.5 pt-3 border-t border-neutral-200/60">
                   {pillar.points.map((pt, pIdx) => (
                     <li key={pIdx} className="text-xs text-neutral-500 flex items-center gap-2">
-                      <span className="w-1.5 h-1.5 rounded-full bg-[#2E5EF0]" />
+                      <span className="w-1.5 h-1.5 rounded-full bg-brand" />
                       <span>{pt}</span>
                     </li>
                   ))}

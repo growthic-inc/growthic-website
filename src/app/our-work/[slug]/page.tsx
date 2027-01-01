@@ -93,7 +93,7 @@ export default async function OurWorkDetailPage({
     (cs.image && cs.image.startsWith("http") ? cs.image : undefined);
 
   return (
-    <article className="min-h-screen bg-white text-[#121218] overflow-x-clip">
+    <article className="min-h-screen bg-surface text-ink overflow-x-clip">
       <StructuredData
         data={getCaseStudyJsonLd({
           slug: cs.slug,
@@ -136,13 +136,13 @@ export default async function OurWorkDetailPage({
       {cs.testimonialQuote && !cs.socialComments && (
         <section className="py-12 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           <div className="p-8 sm:p-10 rounded-3xl bg-neutral-950 text-white relative overflow-hidden">
-            <Quote className="w-12 h-12 text-[#2E5EF0] opacity-30 absolute top-6 right-6" />
+            <Quote className="w-12 h-12 text-brand opacity-30 absolute top-6 right-6" />
             <p className="text-lg sm:text-xl font-medium leading-relaxed italic text-neutral-100 max-w-3xl">
               &ldquo;{cs.testimonialQuote}&rdquo;
             </p>
             {cs.testimonialAuthor && (
               <div className="mt-6 flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-[#2E5EF0] to-[#60a5fa] flex items-center justify-center text-white font-bold text-sm">
+                <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-brand to-brand-soft flex items-center justify-center text-white font-bold text-sm">
                   {cs.testimonialAuthor.charAt(0)}
                 </div>
                 <div>

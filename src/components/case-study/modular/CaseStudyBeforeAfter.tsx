@@ -11,10 +11,10 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
   if (!hasTable && !hasVisual) return null;
 
   return (
-    <section className="py-16 sm:py-20 bg-[#fafafa] border-t border-neutral-200/60">
+    <section className="py-16 sm:py-20 bg-surface-card border-t border-neutral-200/60">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-12">
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
             The Transformation Matrix
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
@@ -26,8 +26,8 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
         </div>
 
         {hasVisual && (
-          <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden bg-white border border-neutral-200/80 shadow-md">
-            <div className="p-3 sm:p-6 bg-[#f8fafc] flex items-center justify-center">
+          <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden bg-surface border border-neutral-200/80 shadow-md">
+            <div className="p-3 sm:p-6 bg-surface-tint flex items-center justify-center">
               <Image
                 src={cs.beforeAfterImage!}
                 alt={cs.beforeAfterCaption || `${cs.title} visual evidence`}
@@ -46,13 +46,13 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
         )}
 
         {hasTable && (
-        <div className="max-w-4xl mx-auto bg-white rounded-3xl border border-neutral-200/80 shadow-md overflow-hidden">
+        <div className="max-w-4xl mx-auto bg-surface rounded-3xl border border-neutral-200/80 shadow-md overflow-hidden">
           {/* Table Header */}
           <div className="grid grid-cols-12 px-6 sm:px-8 py-4 bg-neutral-900 text-white text-xs font-semibold uppercase tracking-wider">
             <div className="col-span-4 sm:col-span-4">Metric / Dimension</div>
             <div className="col-span-3 sm:col-span-3 text-neutral-400">Before</div>
             <div className="col-span-1 hidden sm:block text-center text-neutral-500">→</div>
-            <div className="col-span-5 sm:col-span-4 text-[#93c5fd]">After Growthic</div>
+            <div className="col-span-5 sm:col-span-4 text-brand-soft">After Growthic</div>
           </div>
 
           {/* Table Rows */}
@@ -69,10 +69,10 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
                   {item.before}
                 </div>
                 <div className="col-span-1 hidden sm:flex justify-center text-neutral-300">
-                  <ArrowRight className="w-4 h-4 text-[#2E5EF0]" />
+                  <ArrowRight className="w-4 h-4 text-brand" />
                 </div>
-                <div className="col-span-5 sm:col-span-4 font-semibold text-[#16a34a] text-xs sm:text-sm flex items-center gap-1.5">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#16a34a]" />
+                <div className="col-span-5 sm:col-span-4 font-semibold text-emerald-600 text-xs sm:text-sm flex items-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
                   <span>{item.after}</span>
                 </div>
               </div>

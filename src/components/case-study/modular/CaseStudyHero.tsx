@@ -61,15 +61,15 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
             <div className="pt-2">
               <div className="inline-flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-6 p-4 sm:p-5 rounded-2xl bg-white border border-black/8 shadow-md">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-[#2E5EF0]/10 flex items-center justify-center shrink-0">
-                    <TrendingUp className="w-6 h-6 text-[#2E5EF0]" />
+                  <div className="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center shrink-0">
+                    <TrendingUp className="w-6 h-6 text-brand" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#040404]">
+                      <span className="text-3xl sm:text-4xl font-extrabold tracking-tight text-ink">
                         {cs.metrics}
                       </span>
-                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#16a34a]/15 text-[#16a34a] text-xs font-bold">
+                      <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-emerald-600/15 text-emerald-600 text-xs font-bold">
                         ↑
                       </span>
                     </div>
@@ -85,7 +85,7 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
                   <span className="font-semibold text-neutral-800 block">
                     Presented by
                   </span>
-                  <span className="text-[#2E5EF0] font-semibold text-sm">
+                  <span className="text-brand font-semibold text-sm">
                     GROWTHIC
                   </span>
                 </div>
@@ -130,7 +130,7 @@ export default function CaseStudyHero({ cs }: { cs: CaseStudyItem }) {
                       </p>
                     </div>
                   </div>
-                  <div className="w-8 h-8 rounded-full bg-[#2E5EF0]/10 flex items-center justify-center text-[#2E5EF0]">
+                  <div className="w-8 h-8 rounded-full bg-brand/10 flex items-center justify-center text-brand">
                     <ArrowUpRight className="w-4 h-4" />
                   </div>
                 </div>

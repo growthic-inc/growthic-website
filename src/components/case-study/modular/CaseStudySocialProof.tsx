@@ -12,15 +12,15 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
   if (!hasPodcasts && !hasComments) return null;
 
   return (
-    <section className="py-16 sm:py-24 bg-[#fafbfe] border-t border-neutral-200/60">
+    <section className="py-16 sm:py-24 bg-surface-tint/60 border-t border-neutral-200/60">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-16 sm:space-y-24">
         {/* 1. Podcast Feature Section (if present) */}
         {hasPodcasts && (
           <div className="space-y-10">
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 mb-2">
-                <Mic className="w-4 h-4 text-[#2E5EF0]" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0]">
+                <Mic className="w-4 h-4 text-brand" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-brand">
                   Media Expansion
                 </span>
               </div>
@@ -39,7 +39,7 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                   key={idx}
                   className="rounded-2xl overflow-hidden bg-white border border-neutral-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-[#f4f6fa] flex items-center justify-center p-2">
+                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-tint flex items-center justify-center p-2">
                     <Image
                       src={pod.image}
                       alt={pod.title}
@@ -51,7 +51,7 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                   <div className="p-5 flex flex-col justify-between flex-1">
                     <div>
                       {pod.episode && (
-                        <span className="inline-block mb-2.5 px-2.5 py-0.5 bg-[#2E5EF0]/10 rounded-full text-[11px] font-semibold text-[#2E5EF0] tracking-wide">
+                        <span className="inline-block mb-2.5 px-2.5 py-0.5 bg-brand/10 rounded-full text-xs font-semibold text-brand tracking-wide">
                           {pod.episode}
                         </span>
                       )}
@@ -76,8 +76,8 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
           <div className="space-y-10">
             <div className="max-w-2xl">
               <div className="flex items-center gap-2 mb-2">
-                <MessageCircle className="w-4 h-4 text-[#2E5EF0]" />
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0]">
+                <MessageCircle className="w-4 h-4 text-brand" />
+                <span className="text-xs font-semibold uppercase tracking-wider text-brand">
                   Industry Resonance
                 </span>
               </div>
@@ -103,14 +103,14 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                   </p>
 
                   <div className="flex items-center gap-3 pt-4 border-t border-neutral-100 mt-auto">
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-[#2E5EF0] to-[#60a5fa] flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-xs">
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-tr from-brand to-brand-soft flex items-center justify-center text-white font-bold text-xs shrink-0 shadow-xs">
                       {item.author.charAt(0)}
                     </div>
                     <div className="truncate">
                       <p className="text-xs font-bold text-neutral-900 truncate">
                         {item.author}
                       </p>
-                      <p className="text-[11px] text-neutral-500 truncate">
+                      <p className="text-xs text-neutral-500 truncate">
                         {item.role}
                       </p>
                     </div>

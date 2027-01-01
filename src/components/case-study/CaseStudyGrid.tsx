@@ -16,7 +16,7 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
   const cardInner = (
     <>
       {/* 1. Image Wrap */}
-      <div className="w-full bg-white rounded-[16px] p-1 border border-neutral-200/70 shadow-[0_4px_16px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-300 group-hover:border-[#2E5EF0]/25 group-hover:shadow-[0_10px_28px_rgba(46,94,240,0.08)]">
+      <div className="w-full bg-surface rounded-[16px] p-1 border border-neutral-200/70 shadow-[0_4px_16px_rgba(0,0,0,0.04)] overflow-hidden transition-all duration-300 group-hover:border-brand/25 group-hover:shadow-[0_10px_28px_rgba(46,94,240,0.08)]">
         <div className="relative w-full aspect-[1.31646] rounded-[12px] overflow-hidden bg-neutral-100">
           <Image
             src={project.image}
@@ -34,12 +34,12 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
       </div>
 
       {/* 2. Content Bar with Subtle Color Shift & Soft Arrow Nudge */}
-      <div className="w-full bg-white rounded-[16px] px-5 py-3 mt-2.5 border border-neutral-200/70 shadow-[0_4px_16px_rgba(0,0,0,0.04)] flex items-center justify-between gap-3 transition-all duration-300 group-hover:border-[#2E5EF0]/25 group-hover:shadow-[0_10px_28px_rgba(46,94,240,0.08)]">
-        <span className="text-[18px] sm:text-[20px] font-medium leading-[1.3] text-[#121218] group-hover:text-[#2E5EF0] tracking-[-0.02em] transition-colors duration-300 ease-out">
+      <div className="w-full bg-surface rounded-[16px] px-5 py-3 mt-2.5 border border-neutral-200/70 shadow-[0_4px_16px_rgba(0,0,0,0.04)] flex items-center justify-between gap-3 transition-all duration-300 group-hover:border-brand/25 group-hover:shadow-[0_10px_28px_rgba(46,94,240,0.08)]">
+        <span className="text-lg sm:text-xl font-medium leading-[1.3] text-ink group-hover:text-brand tracking-[-0.02em] transition-colors duration-300 ease-out">
           {project.title}
         </span>
 
-        <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-[#121218]/60 group-hover:bg-[#EEF3FF] group-hover:text-[#2E5EF0] transition-all duration-300 ease-out">
+        <span className="w-8 h-8 rounded-full flex items-center justify-center shrink-0 text-ink/60 group-hover:bg-surface-tint group-hover:text-brand transition-all duration-300 ease-out">
           <svg
             viewBox="0 0 24 24"
             fill="none"
@@ -84,7 +84,7 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
 
 export default function CaseStudyGrid({ projects }: CaseStudyGridProps) {
   return (
-    <section className="relative w-full pt-8 sm:pt-12 pb-24 sm:pb-32 bg-white overflow-x-clip">
+    <section className="relative w-full pt-8 sm:pt-12 pb-24 sm:pb-32 bg-surface overflow-x-clip">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 flex flex-col items-center">
         {/* ================= 2-COLUMN PROJECTS GRID ================= */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 w-full">

@@ -13,11 +13,11 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
   if (!hasStats && !hasChart && !hasScreenshot) return null;
 
   return (
-    <section className="py-16 sm:py-24 bg-white">
+    <section className="py-16 sm:py-24 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-12 sm:space-y-16">
         {/* Header */}
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
             What We Achieved
           </p>
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-900">
@@ -51,7 +51,7 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
               {cs.resultsStats!.map((stat, idx) => (
                 <div
                   key={idx}
-                  className={`rounded-2xl bg-gradient-to-b from-[#fbfdff] to-[#f4f7fc] border border-neutral-200/80 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:border-[#2E5EF0]/40 hover:shadow-[0_8px_24px_rgba(46,94,240,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between ${
+                  className={`rounded-2xl bg-gradient-to-b from-surface to-surface-tint border border-neutral-200/80 shadow-[0_2px_8px_rgba(0,0,0,0.03)] hover:border-brand/40 hover:shadow-[0_8px_24px_rgba(46,94,240,0.08)] hover:-translate-y-0.5 transition-all duration-300 flex flex-col justify-between ${
                     isSpacious ? "p-6 sm:p-7 min-h-[170px]" : "p-5 sm:p-6 min-h-[150px]"
                   }`}
                 >
@@ -59,7 +59,7 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
                     <p
                       className={`font-extrabold tracking-tight text-neutral-900 leading-tight ${
                         isSpacious
-                          ? "text-3xl sm:text-4xl lg:text-[40px]"
+                          ? "text-3xl sm:text-4xl"
                           : "text-2xl sm:text-3xl"
                       }`}
                     >
@@ -77,8 +77,8 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
                     <p
                       className={`text-neutral-500 border-t border-neutral-200/60 leading-relaxed ${
                         isSpacious
-                          ? "text-xs sm:text-[13px] mt-4 pt-3"
-                          : "text-[11px] mt-3 pt-2"
+                          ? "text-xs sm:text-sm mt-4 pt-3"
+                          : "text-xs mt-3 pt-2"
                       }`}
                     >
                       {stat.subtext}
@@ -111,7 +111,7 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
                   Verified Analytics &amp; Platform Proof
                 </span>
               </div>
-              <span className="text-[11px] font-medium text-neutral-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">
+              <span className="text-xs font-medium text-neutral-400 bg-white/5 px-3 py-1 rounded-full border border-white/10">
                 Direct Dashboard Export
               </span>
             </div>

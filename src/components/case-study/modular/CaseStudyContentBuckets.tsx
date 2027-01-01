@@ -9,10 +9,10 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
   if (!cs.postScreenshots || cs.postScreenshots.length === 0) return null;
 
   return (
-    <section className="py-16 sm:py-20 bg-[#f8faff] border-y border-neutral-200/60">
+    <section className="py-16 sm:py-20 bg-surface-tint/70 border-y border-neutral-200/60">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="max-w-2xl mb-12 sm:mb-16">
-          <p className="text-xs font-semibold uppercase tracking-wider text-[#2E5EF0] mb-2">
+          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
             {cs.postProofEyebrow || "Execution in Action"}
           </p>
           <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
@@ -31,15 +31,15 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
               className="bg-white rounded-2xl overflow-hidden border border-neutral-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col group"
             >
               {/* Header Bar */}
-              <div className="px-6 py-4 bg-white border-b border-neutral-100 flex items-center justify-between">
+              <div className="px-6 py-4 bg-surface border-b border-neutral-100 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-[#2E5EF0]" />
+                  <span className="w-2 h-2 rounded-full bg-brand" />
                   <span className="text-xs font-semibold uppercase tracking-wider text-neutral-700">
                     {post.bucket || `Pillar ${idx + 1}`}
                   </span>
                 </div>
                 {post.metric && (
-                  <span className="px-3 py-1 rounded-full bg-[#2E5EF0]/10 text-[#2E5EF0] text-xs font-bold">
+                  <span className="px-3 py-1 rounded-full bg-brand/10 text-brand text-xs font-bold">
                     {post.metric}
                   </span>
                 )}
@@ -49,7 +49,7 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
               <div
                 className={`relative overflow-hidden ${
                   post.fit === "contain"
-                    ? "min-h-[240px] max-h-[420px] bg-[#f8fafc] flex items-center justify-center p-4"
+                    ? "min-h-[240px] max-h-[420px] bg-surface-tint flex items-center justify-center p-4"
                     : "aspect-[16/10] bg-neutral-100"
                 }`}
               >
@@ -75,7 +75,7 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
                 <div className="flex items-center gap-4 shrink-0">
                   {post.impressions && (
                     <span className="flex items-center gap-1 font-medium text-neutral-700">
-                      <Eye className="w-3.5 h-3.5 text-[#2E5EF0]" />
+                      <Eye className="w-3.5 h-3.5 text-brand" />
                       {post.impressions}
                     </span>
                   )}

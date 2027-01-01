@@ -17,7 +17,7 @@ export default function CaseStudyPageClient({
       : caseStudyProjects;
 
   return (
-    <div className="bg-white min-h-screen text-[#232323] overflow-x-clip">
+    <div className="bg-surface min-h-screen text-ink overflow-x-clip">
       {/* 1. Hero with Smooth Fading Sky Gradient & Blueprint Grid */}
       <CaseStudyHero />
 

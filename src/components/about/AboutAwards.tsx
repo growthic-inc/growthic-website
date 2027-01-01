@@ -95,7 +95,7 @@ export default function AboutAwards() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={() => setHoveredId(null)}
-      className="relative z-20 w-full pt-16 pb-14 sm:pt-20 sm:pb-16 md:pt-24 md:pb-20 overflow-x-clip bg-white cursor-default select-none"
+      className="relative z-20 w-full pt-16 pb-14 sm:pt-20 sm:pb-16 md:pt-24 md:pb-20 overflow-x-clip bg-surface cursor-default select-none"
     >
       {/* Floating Cursor-Following Image (Framer Hover Image Follow pattern) */}
       <motion.div
@@ -173,19 +173,19 @@ export default function AboutAwards() {
                   isHovered ? "bg-neutral-50/70" : "bg-transparent"
                 }`}
               >
-                {/* Award Title: Muted by default, blue and bold on hover */}
+                {/* Award Title: Muted by default, brand blue and bold on hover */}
                 <h3
                   className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tight leading-snug transition-colors duration-250 ${
-                    isHovered ? "text-[#2200FF] font-semibold" : "text-neutral-400 font-light"
+                    isHovered ? "text-brand font-semibold" : "text-neutral-400 font-light"
                   }`}
                 >
                   {award.title}
                 </h3>
 
-                {/* Award Year: Muted by default, blue and bold on hover */}
+                {/* Award Year: Muted by default, brand blue and bold on hover */}
                 <span
                   className={`text-base sm:text-lg md:text-xl tabular-nums shrink-0 transition-colors duration-250 ${
-                    isHovered ? "text-[#2200FF] font-semibold" : "text-neutral-400 font-normal"
+                    isHovered ? "text-brand font-semibold" : "text-neutral-400 font-normal"
                   }`}
                 >
                   {award.year}

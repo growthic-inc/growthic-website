@@ -24,7 +24,7 @@ const pastMilestones: Milestone[] = [
       "Started at the intersection of engineering and digital storytelling, building the systems mindset behind what we ship today.",
     image: "/images/about/timeline-1.png",
     alt: "Growthic early development foundation 2019-2020",
-    imgClass: "object-cover object-top bg-[#f2f6ff]",
+    imgClass: "object-cover object-top bg-surface-tint",
   },
   {
     year: "2021",
@@ -64,7 +64,7 @@ const pastMilestones: Milestone[] = [
       "Expanded into full-stack brand architecture and distribution systems helping high-growth teams earn category leadership.",
     image: "/images/team-and-culture/team-group.png",
     alt: "Growthic team milestone 2024",
-    imgClass: "object-cover object-top bg-[#f5f8ff]",
+    imgClass: "object-cover object-top bg-surface-tint",
   },
   {
     year: "2025",
@@ -84,7 +84,7 @@ const pastMilestones: Milestone[] = [
       "Combining human creative taste with disciplined distribution workflows to earn lasting brand trust.",
     image: "/images/about/press/awards-stage.jpg",
     alt: "Growthic 2026 leadership & recognition",
-    imgClass: "object-cover object-[50%_20%] bg-[#0e1a3a]",
+    imgClass: "object-cover object-[50%_20%] bg-brand-dark",
   },
 ];
 
@@ -131,7 +131,7 @@ export default function AboutTimeline() {
   const terminalDotBg = useTransform(
     scrollYProgress,
     [0, 0.97, 1],
-    ["#dbeafe", "#dbeafe", "#1a46ef"]
+    ["#dbeafe", "#dbeafe", "#2E5EF0"]
   );
 
   // Calculate exact continuous serpentine SVG path with dashed 2027-2033 horizon bridge
@@ -252,8 +252,8 @@ export default function AboutTimeline() {
           <span
             className={`font-bold tracking-tight leading-none tabular-nums ${
               isFinalVision
-                ? "text-[44px] lg:text-[54px] text-[#1a46ef]"
-                : "text-[38px] lg:text-[46px] text-[#1a46ef]"
+                ? "text-4xl lg:text-5xl text-brand"
+                : "text-4xl lg:text-5xl text-brand"
             }`}
           >
             {item.year}
@@ -261,17 +261,17 @@ export default function AboutTimeline() {
           <span
             className={`px-3 py-1 rounded-full text-xs font-medium transition-colors duration-300 ${
               isHovered
-                ? "bg-[#1a46ef] text-white"
-                : "bg-[#eef4ff] text-[#1a46ef]"
+                ? "bg-brand text-white"
+                : "bg-surface-tint text-brand"
             }`}
           >
             {item.tag}
           </span>
         </div>
-        <h3 className="text-[22px] lg:text-[26px] font-bold text-[#111111] tracking-tight">
+        <h3 className="text-xl lg:text-2xl font-bold text-ink tracking-tight">
           {item.title}
         </h3>
-        <p className="text-[15px] lg:text-[16px] text-[#555566] leading-relaxed max-w-md">
+        <p className="text-sm lg:text-base text-ink-muted leading-relaxed max-w-md">
           {item.description}
         </p>
       </motion.div>
@@ -314,7 +314,7 @@ export default function AboutTimeline() {
       >
         {/* Row 0 Start Node */}
         {idx === 0 && (
-          <div className="absolute -top-3.5 -left-[7px] w-[17px] h-[17px] rounded-full bg-[#1a46ef] ring-4 ring-blue-100 z-20" />
+          <div className="absolute -top-3.5 -left-[7px] w-[17px] h-[17px] rounded-full bg-brand ring-4 ring-blue-100 z-20" />
         )}
 
         {/* Per-Milestone Rail Node Dot */}
@@ -323,8 +323,8 @@ export default function AboutTimeline() {
             !isEven ? "-left-[5px]" : "-right-[5px]"
           } ${
             isHovered || isFinalVision
-              ? "bg-[#1a46ef] ring-4 ring-blue-200 scale-125"
-              : "bg-[#1a46ef]/85 ring-2 ring-blue-100"
+              ? "bg-brand ring-4 ring-blue-200 scale-125"
+              : "bg-brand/85 ring-2 ring-blue-100"
           }`}
         />
 
@@ -365,7 +365,7 @@ export default function AboutTimeline() {
   };
 
   return (
-    <section ref={sectionRef} className="relative py-16 sm:py-24 bg-white overflow-hidden">
+    <section ref={sectionRef} className="relative py-16 sm:py-24 bg-surface overflow-hidden">
       <div className="w-full px-5 sm:px-10">
         <div className="max-w-[1200px] mx-auto">
           {/* DESKTOP VIEW: Continuous Serpentine S-Curve Line */}
@@ -388,7 +388,7 @@ export default function AboutTimeline() {
                   <motion.path
                     d={solidBeforeGapD}
                     fill="none"
-                    stroke="#1a46ef"
+                    stroke="#2E5EF0"
                     strokeWidth="3"
                     strokeLinecap="round"
                     strokeLinejoin="round"
@@ -421,7 +421,7 @@ export default function AboutTimeline() {
                   <path
                     d={dashedBridgeD}
                     fill="none"
-                    stroke="#1a46ef"
+                    stroke="#2E5EF0"
                     strokeWidth="3"
                     strokeDasharray="7 9"
                     strokeLinecap="round"
@@ -443,7 +443,7 @@ export default function AboutTimeline() {
                   <motion.path
                     d={solidAfterGapD}
                     fill="none"
-                    stroke="#1a46ef"
+                    stroke="#2E5EF0"
                     strokeWidth="3"
                     strokeLinecap="round"
                     style={{ pathLength: afterProgress, opacity: afterOpacity }}
@@ -465,10 +465,10 @@ export default function AboutTimeline() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.5 }}
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-                className="relative z-20 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-[#f4f8ff] border border-[#1a46ef]/20 shadow-xs"
+                className="relative z-20 inline-flex items-center gap-3 px-5 py-2.5 rounded-full bg-surface-tint border border-brand/20 shadow-xs"
               >
-                <span className="w-2 h-2 rounded-full bg-[#1a46ef] animate-pulse" />
-                <span className="text-xs sm:text-[13px] font-semibold text-[#1a46ef] tracking-wide uppercase">
+                <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+                <span className="text-xs font-semibold text-brand tracking-wide uppercase">
                   Continuing The Journey · 2027 → 2033
                 </span>
               </motion.div>
@@ -480,9 +480,9 @@ export default function AboutTimeline() {
 
           {/* MOBILE VIEW: Vertical Timeline with Left Rail */}
           <div className="block md:hidden relative pl-6">
-            <div className="absolute left-2 top-3 bottom-6 w-[3px] bg-[#dbeafe] rounded-full" />
+            <div className="absolute left-2 top-3 bottom-6 w-[3px] bg-blue-100 rounded-full" />
             <motion.div
-              className="absolute left-2 top-3 w-[3px] bg-[#1a46ef] rounded-full origin-top"
+              className="absolute left-2 top-3 w-[3px] bg-brand rounded-full origin-top"
               style={{
                 bottom: 24,
                 scaleY: scrollYProgress,
@@ -500,19 +500,19 @@ export default function AboutTimeline() {
                   transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                   className="relative pl-6"
                 >
-                  <div className="absolute -left-[21px] top-1.5 w-[15px] h-[15px] rounded-full bg-[#1a46ef] ring-4 ring-blue-100 z-10" />
+                  <div className="absolute -left-[21px] top-1.5 w-[15px] h-[15px] rounded-full bg-brand ring-4 ring-blue-100 z-10" />
 
                   <div className="space-y-3">
                     <div className="flex items-center gap-2.5 flex-wrap">
-                      <span className="text-[30px] font-bold text-[#1a46ef] tracking-tight leading-none">
+                      <span className="text-3xl font-bold text-brand tracking-tight leading-none">
                         {item.year}
                       </span>
-                      <span className="px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[#1a46ef] text-[11px] font-medium">
+                      <span className="px-2.5 py-0.5 rounded-full bg-surface-tint text-brand text-xs font-medium">
                         {item.tag}
                       </span>
                     </div>
-                    <h3 className="text-[19px] font-bold text-[#111111]">{item.title}</h3>
-                    <p className="text-[14px] text-[#555566] leading-relaxed">
+                    <h3 className="text-lg font-bold text-ink">{item.title}</h3>
+                    <p className="text-sm text-ink-muted leading-relaxed">
                       {item.description}
                     </p>
 
@@ -533,9 +533,9 @@ export default function AboutTimeline() {
 
               {/* Mobile Journey Horizon Break */}
               <div className="relative pl-6 py-4">
-                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-[#f4f8ff] border border-[#1a46ef]/20">
-                  <span className="w-2 h-2 rounded-full bg-[#1a46ef] animate-pulse" />
-                  <span className="text-[11px] font-semibold text-[#1a46ef] tracking-wide uppercase">
+                <div className="inline-flex items-center gap-2 px-3.5 py-2 rounded-full bg-surface-tint border border-brand/20">
+                  <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+                  <span className="text-xs font-semibold text-brand tracking-wide uppercase">
                     Journey Continues · 2027 → 2033
                   </span>
                 </div>
@@ -549,21 +549,21 @@ export default function AboutTimeline() {
                 transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
                 className="relative pl-6"
               >
-                <div className="absolute -left-[21px] top-1.5 w-[15px] h-[15px] rounded-full bg-[#1a46ef] ring-4 ring-blue-100 z-10" />
+                <div className="absolute -left-[21px] top-1.5 w-[15px] h-[15px] rounded-full bg-brand ring-4 ring-blue-100 z-10" />
 
                 <div className="space-y-3">
                   <div className="flex items-center gap-2.5 flex-wrap">
-                    <span className="text-[32px] font-bold text-[#1a46ef] tracking-tight leading-none">
+                    <span className="text-3xl font-bold text-brand tracking-tight leading-none">
                       {visionMilestone.year}
                     </span>
-                    <span className="px-2.5 py-0.5 rounded-full bg-[#eef4ff] text-[#1a46ef] text-[11px] font-medium">
+                    <span className="px-2.5 py-0.5 rounded-full bg-surface-tint text-brand text-xs font-medium">
                       {visionMilestone.tag}
                     </span>
                   </div>
-                  <h3 className="text-[19px] font-bold text-[#111111]">
+                  <h3 className="text-lg font-bold text-ink">
                     {visionMilestone.title}
                   </h3>
-                  <p className="text-[14px] text-[#555566] leading-relaxed">
+                  <p className="text-sm text-ink-muted leading-relaxed">
                     {visionMilestone.description}
                   </p>
 

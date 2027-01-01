@@ -59,7 +59,7 @@ export default function TrajectoryChart({
           <p className="text-xs sm:text-sm text-neutral-500">{subtitle}</p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="w-3 h-3 rounded-full bg-[#2E5EF0] animate-pulse" />
+          <span className="w-3 h-3 rounded-full bg-brand animate-pulse" />
           <span className="text-xs font-semibold text-neutral-700 uppercase tracking-wider">
             Verified Trajectory Data
           </span>
@@ -194,7 +194,7 @@ export default function TrajectoryChart({
             }}
           >
             <span className="font-semibold">{points[hoveredIdx].month}:</span>
-            <span className="text-[#93c5fd] font-bold">
+            <span className="text-brand-soft font-bold">
               {points[hoveredIdx].value.toLocaleString()}
             </span>
           </div>
