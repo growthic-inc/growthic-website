@@ -1,8 +1,9 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import GrowthicNodeIcon from "@/components/ui/GrowthicNodeIcon";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { cn } from "@/lib/utils";
 
 interface EyebrowProps {
@@ -15,6 +16,7 @@ interface EyebrowProps {
 
 /**
  * Shared section and hero eyebrow label using semantic tokens and GrowthicNodeIcon.
+ * Keeps identical DOM structure across SSR and client hydration even under reduced motion.
  */
 export default function Eyebrow({
   children,
@@ -23,7 +25,7 @@ export default function Eyebrow({
   variant = "plain",
   className,
 }: EyebrowProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   if (variant === "pill") {
     return (
@@ -47,10 +49,14 @@ export default function Eyebrow({
       )}
     >
       {icon === "node" &&
-        (spinning && !prefersReducedMotion ? (
+        (spinning ? (
           <motion.div
-            animate={{ rotate: -360 }}
-            transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
+            animate={prefersReducedMotion ? { rotate: 0 } : { rotate: -360 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { repeat: Infinity, duration: 4, ease: "linear" }
+            }
             className="w-5 h-5 flex items-center justify-center shrink-0 origin-center"
           >
             <GrowthicNodeIcon className="w-5 h-5 fill-ink-muted shrink-0" />

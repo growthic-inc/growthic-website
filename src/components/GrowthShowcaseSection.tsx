@@ -143,28 +143,26 @@ export default function GrowthShowcaseSection() {
         <div className="max-w-[1200px] mx-auto">
         {/* 1. Client Logos True Seamless Infinite Marquee */}
         <div className="relative w-full overflow-hidden mb-16 sm:mb-24 select-none">
-          <div className="absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+          <div className="growthic-marquee-edge-fade absolute left-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+          <div className="growthic-marquee-edge-fade absolute right-0 top-0 bottom-0 w-16 sm:w-24 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
 
-          <Marquee duration={58} className="py-2">
-            {[0, 1].map((trackIdx) => (
-              <div
-                key={trackIdx}
-                aria-hidden={trackIdx === 1}
-                className="flex items-center shrink-0 gap-12 sm:gap-16 pr-12 sm:pr-16"
-              >
-                {CLIENT_LOGOS.map((logo, idx) => (
-                  <div key={`${trackIdx}-${logo.id}-${idx}`} className="shrink-0 flex items-center justify-center">
-                    <Image
-                      src={logo.src}
-                      alt={logo.alt}
-                      width={155}
-                      height={36}
-                      loading="eager"
-                      className={`${LOGO_SIZE_CLASS[logo.shape]} object-contain opacity-90 hover:opacity-100 transition-opacity duration-200`}
-                    />
-                  </div>
-                ))}
+          <Marquee
+            copies={2}
+            duration={58}
+            scrollLabel="Client logos"
+            segmentClassName="flex items-center shrink-0 gap-12 sm:gap-16 pr-12 sm:pr-16"
+            className="py-2"
+          >
+            {CLIENT_LOGOS.map((logo, idx) => (
+              <div key={`${logo.id}-${idx}`} className="shrink-0 flex items-center justify-center">
+                <Image
+                  src={logo.src}
+                  alt={logo.alt}
+                  width={155}
+                  height={36}
+                  loading="eager"
+                  className={`${LOGO_SIZE_CLASS[logo.shape]} object-contain opacity-90 hover:opacity-100 transition-opacity duration-200`}
+                />
               </div>
             ))}
           </Marquee>

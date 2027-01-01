@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -21,8 +21,21 @@ function getServerSnapshot(): boolean {
 }
 
 /**
- * Reactively tracks `(prefers-reduced-motion: reduce)` with zero hydration mismatch.
+ * Reactively tracks `(prefers-reduced-motion: reduce)`.
+ * Stays `false` through SSR and initial React hydration to avoid hydration mismatches (#418),
+ * then immediately reflects the live browser preference once mounted.
  */
 export function usePrefersReducedMotion(): boolean {
-  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+  const [mounted, setMounted] = useState(false);
+  const prefersReduced = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  return mounted && prefersReduced;
 }

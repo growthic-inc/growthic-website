@@ -103,10 +103,6 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
     }));
   }, [items]);
 
-  // Duplicate items into two identical sets for a mathematically seamless infinite loop
-  const singleSet = [...testimonials, ...testimonials];
-  const duplicatedList = [...singleSet, ...singleSet];
-
   return (
     <section id="testimonials" className="relative bg-white pt-24 pb-36 overflow-hidden">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
@@ -176,7 +172,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
 
           {/* RIGHT / BELOW ON MOBILE: Continuous Marquee Ticker */}
           <div
-            className="relative md:absolute left-0 md:left-[270px] lg:left-[280px] right-0 md:right-[-100px] md:top-0 md:bottom-0 z-10 overflow-hidden cursor-grab active:cursor-grabbing"
+            className="relative md:absolute left-0 md:left-[270px] lg:left-[280px] right-0 md:right-[-100px] md:top-0 md:bottom-0 z-10 overflow-hidden cursor-grab active:cursor-grabbing testimonials-marquee-outer"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
             onTouchStart={() => setIsPaused(true)}
@@ -189,12 +185,15 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
             }}
           >
             <Marquee
+              copies={4}
               duration={135}
               pauseOnHover
               paused={isPaused}
-              className="items-stretch gap-4 sm:gap-5 min-h-[400px] sm:h-[440px] md:h-[500px] pl-0 md:pl-20"
+              scrollLabel="Client testimonials"
+              segmentClassName="flex items-stretch gap-4 sm:gap-5 pr-4 sm:pr-5"
+              className="items-stretch min-h-[400px] sm:h-[440px] md:h-[500px] pl-0 md:pl-20"
             >
-              {duplicatedList.map((item, index) => (
+              {testimonials.map((item, index) => (
                 <div
                   key={`${item.id}-${index}`}
                   className="w-[310px] sm:w-[380px] md:w-[440px] min-h-[400px] h-auto sm:h-[440px] md:h-[500px] rounded-[16px] bg-[#f7f7f7] p-6 sm:p-8 md:p-9 flex flex-col justify-between shrink-0 border border-neutral-100 hover:bg-[#f2f2f2] transition-colors duration-300 select-none"

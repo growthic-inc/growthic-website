@@ -6,10 +6,10 @@ import {
   motion,
   AnimatePresence,
   useMotionValue,
-  useReducedMotion,
   useSpring,
 } from "framer-motion";
 import { DeliverableCard } from "@/lib/services/authorityBuildingData";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 interface ServiceDeliverablesProps {
   headingPart1?: string;
@@ -162,7 +162,7 @@ export default function ServiceDeliverables({
   subtitle,
   cards,
 }: ServiceDeliverablesProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
     <section className="relative w-full py-20 sm:py-28 lg:py-32 bg-white border-b border-neutral-100">
@@ -170,10 +170,15 @@ export default function ServiceDeliverables({
         {/* Title Block matching Framer H + B repeatable scroll reveal */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-12 mb-14 sm:mb-16">
           <motion.h2
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 150 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: Boolean(prefersReducedMotion), amount: 0 }}
-            transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
+            initial={{ opacity: 0, y: 150 }}
+            animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
+            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+            viewport={{ once: prefersReducedMotion, amount: 0 }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { type: "spring", bounce: 0.2, duration: 0.4 }
+            }
             className="text-3xl sm:text-5xl lg:text-[52px] font-bold leading-[1.1em] tracking-tight will-change-transform"
           >
             {headingVariant === "authority" ? (
@@ -202,10 +207,15 @@ export default function ServiceDeliverables({
           </motion.h2>
 
           <motion.p
-            initial={prefersReducedMotion ? false : { opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 40 }}
+            animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
+            whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            transition={
+              prefersReducedMotion
+                ? { duration: 0 }
+                : { duration: 0.8, delay: 0.15, ease: [0.16, 1, 0.3, 1] }
+            }
             className="text-base sm:text-[18px] text-neutral-600 max-w-lg lg:max-w-[45%] leading-[1.5em]"
           >
             {subtitle}

@@ -2,8 +2,9 @@
 
 import React, { useRef } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useAnimationActive } from "@/hooks/useAnimationActive";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import Magnetic from "@/components/Magnetic";
 
 const metricsData = [
@@ -29,7 +30,7 @@ const metricsData = [
 
 export default function RealPerformanceMetrics() {
   const runwayRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const { isActive } = useAnimationActive(runwayRef);
   const loopActive = !prefersReducedMotion && isActive;
 

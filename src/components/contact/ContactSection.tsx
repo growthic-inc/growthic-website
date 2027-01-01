@@ -214,7 +214,7 @@ export default function ContactSection() {
                 initial="hidden"
                 animate="visible"
                 custom={0.7}
-                className="relative w-full overflow-hidden opacity-70 select-none py-2"
+                className="relative w-full overflow-hidden opacity-70 select-none py-2 growthic-marquee-edge-mask"
                 style={{
                   maskImage:
                     "linear-gradient(270deg, rgba(0,0,0,0) 0%, rgb(0, 0, 0) 20.6%, rgb(0, 0, 0) 50%, rgb(0, 0, 0) 80%, rgba(0, 0, 0, 0) 100%)",
@@ -223,36 +223,24 @@ export default function ContactSection() {
                 }}
               >
                 <Marquee
+                  copies={2}
                   duration={56}
                   pauseOnHover
+                  scrollLabel="Client logos"
+                  segmentClassName="flex items-center gap-12 pr-12 shrink-0"
                   className="items-center shrink-0"
                 >
-                  <div className="flex items-center gap-12 pr-12 shrink-0">
-                    {CLIENT_LOGOS.map((logo, idx) => (
-                      <Image
-                        key={idx}
-                        src={logo.src}
-                        alt={logo.alt}
-                        width={120}
-                        height={24}
-                        loading="eager"
-                        className={`${CONTACT_LOGO_SIZE[logo.shape]} w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100`}
-                      />
-                    ))}
-                  </div>
-                  <div className="flex items-center gap-12 pr-12 shrink-0" aria-hidden="true">
-                    {CLIENT_LOGOS.map((logo, idx) => (
-                      <Image
-                        key={`clone-${idx}`}
-                        src={logo.src}
-                        alt={logo.alt}
-                        width={120}
-                        height={24}
-                        loading="eager"
-                        className={`${CONTACT_LOGO_SIZE[logo.shape]} w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100`}
-                      />
-                    ))}
-                  </div>
+                  {CLIENT_LOGOS.map((logo, idx) => (
+                    <Image
+                      key={idx}
+                      src={logo.src}
+                      alt={logo.alt}
+                      width={120}
+                      height={24}
+                      loading="eager"
+                      className={`${CONTACT_LOGO_SIZE[logo.shape]} w-auto object-contain shrink-0 grayscale hover:grayscale-0 transition-opacity opacity-80 hover:opacity-100`}
+                    />
+                  ))}
                 </Marquee>
               </motion.div>
             </div>

@@ -48,14 +48,6 @@ export default function DemandAccelerationHero() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Duplicate ticker pills for continuous infinite marquee loop
-  const marqueePills = [
-    ...heroTickerPills,
-    ...heroTickerPills,
-    ...heroTickerPills,
-    ...heroTickerPills,
-  ];
-
   return (
     <PageHero
       variant="service"
@@ -369,7 +361,7 @@ export default function DemandAccelerationHero() {
 
         {/* Ticker (.framer-1g83572: width 100% with gradient mask) */}
         <div
-          className="w-full max-w-[1050px] overflow-hidden py-1"
+          className="w-full max-w-[1050px] overflow-hidden py-1 growthic-marquee-edge-mask"
           style={{
             WebkitMaskImage:
               "linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 18.0673% 55.2523%, rgb(0, 0, 0) 76.2264%, rgba(0, 0, 0, 0) 100%)",
@@ -377,8 +369,14 @@ export default function DemandAccelerationHero() {
               "linear-gradient(270deg, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 18.0673% 55.2523%, rgb(0, 0, 0) 76.2264%, rgba(0, 0, 0, 0) 100%)",
           }}
         >
-          <Marquee duration={25} className="items-center gap-3 shrink-0">
-            {marqueePills.map((pillText, idx) => (
+          <Marquee
+            copies={4}
+            duration={120}
+            scrollLabel="Demand acceleration capabilities"
+            segmentClassName="flex items-center gap-3 pr-3 shrink-0"
+            className="items-center shrink-0"
+          >
+            {heroTickerPills.map((pillText, idx) => (
               <div
                 key={idx}
                 style={{

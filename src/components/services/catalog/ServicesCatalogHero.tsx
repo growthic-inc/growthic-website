@@ -19,14 +19,8 @@ export default function ServicesCatalogHero() {
           <HeroBackground skyVariant="standard" />
           {/* Giant decorative typography: "SERVICES / SERVICES /" */}
           <div className="absolute top-[410px] sm:top-[585px] md:top-[max(585px,66%)] left-0 w-full -translate-y-1/2 overflow-hidden whitespace-nowrap pointer-events-none">
-            <Marquee duration={32}>
+            <Marquee copies={2} duration={32} decorative>
               <span className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-brand/[0.07]">
-                SERVICES / SERVICES / SERVICES / SERVICES /
-              </span>
-              <span
-                aria-hidden="true"
-                className="shrink-0 pr-12 font-sans text-[clamp(80px,15vw,210px)] font-extrabold tracking-[-0.07em] leading-none text-brand/[0.07]"
-              >
                 SERVICES / SERVICES / SERVICES / SERVICES /
               </span>
             </Marquee>

@@ -2,9 +2,10 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { UnlockItem } from "@/lib/services/authorityBuildingData";
 import Marquee from "@/components/ui/Marquee";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
 interface ServiceUnlockProps {
   headingPart1: string;
@@ -32,9 +33,7 @@ export default function ServiceUnlock({
   items,
 }: ServiceUnlockProps) {
   const [isCtaHovered, setIsCtaHovered] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
-
-  const tickerItems = [...items, ...items, ...items, ...items];
+  const prefersReducedMotion = usePrefersReducedMotion();
 
   return (
     <section className="relative w-full py-20 sm:py-28 lg:py-36 bg-white overflow-x-clip">
@@ -43,10 +42,15 @@ export default function ServiceUnlock({
           {/* Left Column */}
           <div className="flex-1 min-w-0 flex flex-col justify-between items-start self-stretch pr-0 lg:pr-8 py-2">
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 150 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: Boolean(prefersReducedMotion), amount: 0 }}
-              transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
+              initial={{ opacity: 0, y: 150 }}
+              animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
+              whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
+              viewport={{ once: prefersReducedMotion, amount: 0 }}
+              transition={
+                prefersReducedMotion
+                  ? { duration: 0 }
+                  : { type: "spring", bounce: 0.2, duration: 0.4 }
+              }
             >
               <motion.h2
                 initial={{ opacity: 0.001, y: 30 }}
@@ -146,7 +150,7 @@ export default function ServiceUnlock({
               }}
             >
               <div
-                className="relative w-full h-full overflow-hidden"
+                className="relative w-full h-full overflow-hidden growthic-marquee-edge-mask"
                 style={{
                   WebkitMaskImage:
                     "linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 8%, rgba(0, 0, 0, 1) 92%, rgba(0, 0, 0, 0) 100%)",
@@ -156,11 +160,14 @@ export default function ServiceUnlock({
               >
                 <Marquee
                   axis="vertical"
+                  copies={4}
                   distance="25%"
                   duration={20}
-                  className="gap-4 sm:gap-5 pt-1"
+                  scrollLabel="What this service unlocks"
+                  segmentClassName="flex flex-col gap-4 sm:gap-5 pb-4 sm:pb-5 w-full shrink-0"
+                  className="pt-1"
                 >
-                  {tickerItems.map((item, idx) => (
+                  {items.map((item, idx) => (
                     <div
                       key={`${item.id}-${idx}`}
                       className="w-full min-h-[60px] py-3 px-4 sm:px-6 rounded-[12px] bg-[#FAFAFA] border-2 border-white shadow-[0_4px_16px_-2px_rgba(194,194,194,0.22)] flex items-center gap-3.5 sm:gap-4 shrink-0 transition-transform duration-200 hover:scale-[1.01]"

@@ -32,8 +32,15 @@ export default function AboutHero() {
     >
       {/* Horizontal Photo Marquee / Strip: Anchored near bottom of Hero */}
       <div className="relative z-10 w-full overflow-hidden mt-14 sm:mt-16 lg:mt-20 pb-4 sm:pb-8">
-        <Marquee duration={135} pauseOnHover className="gap-4 sm:gap-6 px-4">
-          {[...galleryImages, ...galleryImages].map((img, idx) => (
+        <Marquee
+          copies={2}
+          duration={135}
+          pauseOnHover
+          scrollLabel="Team culture photo gallery"
+          segmentClassName="flex gap-4 sm:gap-6 pr-4 sm:pr-6"
+          className="px-4"
+        >
+          {galleryImages.map((img, idx) => (
             <div
               key={idx}
               className="relative w-[180px] sm:w-[220px] md:w-[260px] aspect-[3/4] rounded-[22px] overflow-hidden bg-neutral-200 border border-black/5 shadow-tok-md group shrink-0 transition-transform duration-base hover:scale-[1.02]"

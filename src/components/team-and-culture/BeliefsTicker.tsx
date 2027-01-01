@@ -170,9 +170,6 @@ export default function BeliefsTicker() {
   const [activeHoveredRow, setActiveHoveredRow] = useState<number | null>(null);
   const [selectedBelief, setSelectedBelief] = useState<BeliefItem>(row2Beliefs[1]);
 
-  const row1Double = [...row1Beliefs, ...row1Beliefs, ...row1Beliefs, ...row1Beliefs];
-  const row2Double = [...row2Beliefs, ...row2Beliefs, ...row2Beliefs, ...row2Beliefs];
-
   return (
     <section
       className="relative w-full pt-12 sm:pt-16 pb-20 sm:pb-24 bg-white overflow-visible"
@@ -219,16 +216,19 @@ export default function BeliefsTicker() {
           }`}
         >
           <Marquee
+            copies={4}
             direction="left"
             duration={72}
             paused={isPaused}
-            className={`items-center gap-[20px] shrink-0 relative ${
+            scrollLabel="Core beliefs row 1"
+            segmentClassName="flex items-center gap-[20px] pr-[20px] shrink-0"
+            className={`items-center shrink-0 relative ${
               activeHoveredRow === 1 ? "z-50" : "z-10"
             }`}
           >
-            {row1Double.map((item, idx) => (
+            {row1Beliefs.map((item) => (
               <BeliefPill
-                key={`r1-${item.id}-${idx}`}
+                key={`r1-${item.id}`}
                 item={item}
                 isSelected={selectedBelief.id === item.id}
                 onSelect={(selected) => setSelectedBelief(selected)}
@@ -247,16 +247,19 @@ export default function BeliefsTicker() {
           }`}
         >
           <Marquee
+            copies={4}
             direction="right"
             duration={76}
             paused={isPaused}
-            className={`items-center gap-[20px] shrink-0 relative ${
+            scrollLabel="Core beliefs row 2"
+            segmentClassName="flex items-center gap-[20px] pr-[20px] shrink-0"
+            className={`items-center shrink-0 relative ${
               activeHoveredRow === 2 ? "z-50" : "z-10"
             }`}
           >
-            {row2Double.map((item, idx) => (
+            {row2Beliefs.map((item) => (
               <BeliefPill
-                key={`r2-${item.id}-${idx}`}
+                key={`r2-${item.id}`}
                 item={item}
                 isSelected={selectedBelief.id === item.id}
                 onSelect={(selected) => setSelectedBelief(selected)}

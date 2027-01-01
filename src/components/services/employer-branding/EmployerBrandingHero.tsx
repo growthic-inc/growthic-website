@@ -48,14 +48,6 @@ export default function EmployerBrandingHero() {
   const phoneParallaxY = useTransform(scrollYProgress, [0, 1], [16, -24]);
   const badgeParallaxY = useTransform(scrollYProgress, [0, 1], [10, -18]);
 
-  // Duplicate ticker items for seamless infinite marquee loop
-  const marqueeItems = [
-    ...heroTicker,
-    ...heroTicker,
-    ...heroTicker,
-    ...heroTicker,
-  ];
-
   return (
     <PageHero
       variant="service"
@@ -241,7 +233,7 @@ export default function EmployerBrandingHero() {
 
           {/* Marquee Ticker (framer-i05m4o) - White pills with circular outline check icons */}
           <div
-            className="w-full max-w-[1100px] mt-4 sm:mt-6 overflow-hidden relative select-none"
+            className="w-full max-w-[1100px] mt-4 sm:mt-6 overflow-hidden relative select-none growthic-marquee-edge-mask"
             style={{
               maskImage:
                 "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)",
@@ -249,8 +241,14 @@ export default function EmployerBrandingHero() {
                 "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)",
             }}
           >
-            <Marquee duration={50} className="items-center gap-3">
-              {marqueeItems.map((item, idx) => (
+            <Marquee
+              copies={4}
+              duration={50}
+              scrollLabel="Employer branding capabilities"
+              segmentClassName="flex items-center gap-3 pr-3 shrink-0"
+              className="items-center"
+            >
+              {heroTicker.map((item, idx) => (
                 <div
                   key={idx}
                   className="inline-flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full bg-white border border-[#DBDBDB] shadow-2xs text-[#111111] font-medium text-xs sm:text-[14px] md:text-[15px] tracking-tight shrink-0 select-none font-geist"

@@ -3,15 +3,16 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform, useSpring } from "framer-motion";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useAnimationActive } from "@/hooks/useAnimationActive";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import Magnetic from "@/components/Magnetic";
 import GrowthicNodeIcon from "@/components/ui/GrowthicNodeIcon";
 
 export default function WhyChooseUs() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const [isMdUp, setIsMdUp] = useState(false);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const { isActive } = useAnimationActive(sectionRef);
   const loopActive = !prefersReducedMotion && isActive;
 

@@ -19,9 +19,6 @@ export default function DigitalPresenceHero() {
     categoryPills,
   } = digitalPresenceData;
 
-  // Duplicate cards for seamless infinite marquee loop
-  const marqueeCards = [...galleryCards, ...galleryCards, ...galleryCards];
-
   return (
     <PageHero
       variant="service"
@@ -40,7 +37,7 @@ export default function DigitalPresenceHero() {
         <div className="relative w-full mt-10 sm:mt-14 lg:mt-16 pb-12 sm:pb-16 lg:pb-[74px] overflow-hidden">
           {/* Horizontal Edge Fade Mask */}
           <div
-            className="relative w-full flex items-center justify-start overflow-hidden py-2"
+            className="relative w-full flex items-center justify-start overflow-hidden py-2 growthic-marquee-edge-mask"
             style={{
               maskImage:
                 "linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 10%, rgba(0, 0, 0, 1) 90%, rgba(0, 0, 0, 0) 100%)",
@@ -49,10 +46,13 @@ export default function DigitalPresenceHero() {
             }}
           >
             <Marquee
-              duration={28}
-              className="items-center gap-6 sm:gap-8 flex-nowrap shrink-0"
+              copies={4}
+              duration={37}
+              scrollLabel="Website design gallery"
+              segmentClassName="flex items-center gap-6 sm:gap-8 pr-6 sm:pr-8 flex-nowrap shrink-0"
+              className="items-center flex-nowrap shrink-0"
             >
-              {marqueeCards.map((card, idx) => (
+              {galleryCards.map((card, idx) => (
                 <div
                   key={`${card.id}-${idx}`}
                   className="relative w-[300px] sm:w-[360px] md:w-[375px] h-[340px] sm:h-[400px] shrink-0 rounded-[10px] overflow-hidden bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] border border-black/[0.04] group transition-transform duration-300 hover:scale-[1.01]"

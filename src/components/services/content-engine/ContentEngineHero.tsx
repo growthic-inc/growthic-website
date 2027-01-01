@@ -22,14 +22,6 @@ export default function ContentEngineHero() {
     categoryPills,
   } = contentEngineData;
 
-  // Duplicate ticker videos for infinite seamless marquee
-  const marqueeVideos = [
-    ...tickerVideos,
-    ...tickerVideos,
-    ...tickerVideos,
-    ...tickerVideos,
-  ];
-
   return (
     <PageHero
       variant="service"
@@ -48,8 +40,14 @@ export default function ContentEngineHero() {
         <div className="relative w-full mt-12 sm:mt-16 h-[480px] sm:h-[580px] lg:h-[620px] flex items-center justify-center overflow-hidden">
           {/* Background Marquee Ticker - Full width, no gradient mask, 100% opacity, sharp edges */}
           <div className="absolute inset-0 flex items-center pointer-events-none select-none">
-            <Marquee duration={30} className="items-center gap-4 sm:gap-[18px] shrink-0">
-              {marqueeVideos.map((src, index) => {
+            <Marquee
+              copies={4}
+              duration={30}
+              decorative
+              segmentClassName="flex items-center gap-4 sm:gap-[18px] pr-4 sm:pr-[18px] shrink-0"
+              className="items-center shrink-0"
+            >
+              {tickerVideos.map((src, index) => {
                 const poster = src.replace(/\.mp4$/, "-poster.jpg");
                 return (
                   <div

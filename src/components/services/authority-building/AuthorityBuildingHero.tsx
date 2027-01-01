@@ -2,13 +2,14 @@
 
 import React from "react";
 import Image from "next/image";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import { authorityBuildingData } from "@/lib/services/authorityBuildingData";
 import PageHero from "@/components/ui/PageHero";
 import Eyebrow from "@/components/ui/Eyebrow";
 
 export default function AuthorityBuildingHero() {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = usePrefersReducedMotion();
   const {
     badge,
     title,
@@ -64,7 +65,7 @@ export default function AuthorityBuildingHero() {
             {/* Floating Apple Card (Left) */}
             {appleCard && (
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0.001, scale: 0.8 }}
+                initial={{ opacity: 0.001, scale: 0.8 }}
                 animate={
                   prefersReducedMotion
                     ? { opacity: 1, scale: 1, y: 0 }
@@ -135,7 +136,7 @@ export default function AuthorityBuildingHero() {
             {/* Floating Spotify Card (Right) */}
             {spotifyCard && (
               <motion.div
-                initial={prefersReducedMotion ? false : { opacity: 0.001, scale: 0.8 }}
+                initial={{ opacity: 0.001, scale: 0.8 }}
                 animate={
                   prefersReducedMotion
                     ? { opacity: 1, scale: 1, y: 0 }
