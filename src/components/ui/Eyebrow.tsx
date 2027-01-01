@@ -44,7 +44,7 @@ export default function Eyebrow({
   return (
     <div
       className={cn(
-        "inline-flex items-center gap-2.5 select-none font-sans text-base sm:text-[18px] font-medium text-ink-muted tracking-tight",
+        "inline-flex items-center gap-2.5 select-none font-sans text-base sm:text-lg font-medium text-ink-muted tracking-tight",
         className
       )}
     >

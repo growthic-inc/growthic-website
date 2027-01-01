@@ -10,7 +10,7 @@ export default function DraftPreviewBanner({ redirectPath }: { redirectPath: str
       <Link
         href={exitHref}
         prefetch={false}
-        className="rounded-full bg-white/15 px-2.5 py-1 text-[11px] font-semibold text-white hover:bg-white/25 transition-colors"
+        className="rounded-full bg-white/15 px-2.5 py-1 text-xs font-semibold text-white hover:bg-white/25 transition-colors"
       >
         Exit Preview
       </Link>

@@ -21,8 +21,8 @@ const VARIANT_STYLES: Record<NonNullable<ButtonProps["variant"]>, string> = {
 };
 
 const SIZE_STYLES: Record<NonNullable<ButtonProps["size"]>, string> = {
-  md: "px-6 py-3 min-h-[44px] text-[15px]",
-  lg: "px-7 py-3.5 min-h-[48px] text-[15px] sm:text-base",
+  md: "px-6 py-3 min-h-[44px] text-sm sm:text-base",
+  lg: "px-7 py-3.5 min-h-[48px] text-base",
 };
 
 /**
