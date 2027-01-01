@@ -125,7 +125,6 @@ const COLLAGE_CARDS: CollageCard[] = [
 interface RoleCursor {
   id: string;
   label: string;
-  color: string;
   leftPct: number;
   topPct: number;
   phase: number;
@@ -135,7 +134,6 @@ const ROLE_CURSORS: RoleCursor[] = [
   {
     id: "writers",
     label: "Writers",
-    color: "#2E5EF0",
     leftPct: 23,
     topPct: 62,
     phase: 0.4,
@@ -143,7 +141,6 @@ const ROLE_CURSORS: RoleCursor[] = [
   {
     id: "designers",
     label: "Designers",
-    color: "#2E5EF0",
     leftPct: 77,
     topPct: 61,
     phase: 2.9,
@@ -162,19 +159,18 @@ function CursorBadge({ cursor }: { cursor: RoleCursor }) {
         height="18"
         viewBox="0 0 16 18"
         fill="none"
-        className="-mt-3 -mr-0.5 shrink-0 drop-shadow-[0_2px_6px_rgba(17,24,39,0.2)]"
+        className="-mt-3 -mr-0.5 shrink-0 text-brand drop-shadow-[0_2px_6px_rgba(17,24,39,0.2)]"
       >
         <path
           d="M1.5 1.5L6.2 15.2L8.7 9.8L14.3 7.6L1.5 1.5Z"
-          fill={cursor.color}
-          stroke="#FFFFFF"
+          fill="currentColor"
+          stroke="white"
           strokeWidth="1.4"
           strokeLinejoin="round"
         />
       </svg>
       <span
-        className="px-2.5 py-1 rounded-pill text-[11px] font-medium tracking-wide text-white shadow-brand"
-        style={{ backgroundColor: cursor.color }}
+        className="px-2.5 py-1 rounded-pill text-xs font-medium tracking-wide text-white bg-brand shadow-brand"
       >
         {cursor.label}
       </span>
@@ -392,7 +388,7 @@ export default function TeamCultureHero({
               <div
                 className={`relative w-full h-full rounded-[12px] overflow-hidden bg-white border transition-all duration-300 ease-out ${
                   isHovered
-                    ? "-translate-y-1.5 scale-[1.06] border-[#2E5EF0]/25 shadow-[0_26px_54px_-12px_rgba(26,70,239,0.28),0_8px_20px_-6px_rgba(17,24,39,0.14)]"
+                    ? "-translate-y-1.5 scale-[1.06] border-brand/25 shadow-[0_26px_54px_-12px_rgba(26,70,239,0.28),0_8px_20px_-6px_rgba(17,24,39,0.14)]"
                     : "border-black/[0.06] shadow-[0_12px_28px_-10px_rgba(17,24,39,0.18)]"
                 }`}
               >

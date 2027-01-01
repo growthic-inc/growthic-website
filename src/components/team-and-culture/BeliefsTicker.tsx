@@ -128,11 +128,11 @@ function BeliefPill({
       <div
         className={`px-7 py-4 sm:px-[50px] sm:py-[30px] rounded-[200px] border transition-all duration-300 cursor-pointer flex items-center justify-center ${
           highlighted
-            ? "bg-[#f4f8ff] border-[#2E5EF0]/60 text-[#111111] shadow-[0_10px_28px_rgba(46,94,240,0.1)] scale-[1.01]"
-            : "bg-transparent border-[#87ADFF] text-[#87ADFF]"
+            ? "bg-surface-tint border-brand/60 text-ink shadow-[0_10px_28px_rgba(46,94,240,0.1)] scale-[1.01]"
+            : "bg-transparent border-brand-soft text-brand-soft"
         }`}
       >
-        <span className="text-2xl sm:text-5xl lg:text-[64px] font-extrabold tracking-[-0.02em] uppercase leading-[0.9em] whitespace-nowrap">
+        <span className="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] uppercase leading-[0.9em] whitespace-nowrap">
           {item.title}
         </span>
       </div>
@@ -146,16 +146,16 @@ function BeliefPill({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 6, scale: 0.97 }}
             transition={{ type: "spring", stiffness: 360, damping: 28 }}
-            className="hidden md:flex absolute z-50 w-[332px] min-h-[144px] p-5 sm:p-6 rounded-[16px] bg-white border border-[#2E5EF0]/20 text-[#111111] shadow-[0_24px_54px_rgba(26,70,239,0.16)] pointer-events-none flex-col justify-between gap-3.5 top-[calc(100%+10px)] whitespace-normal"
+            className="hidden md:flex absolute z-50 w-[332px] min-h-[144px] p-5 sm:p-6 rounded-[16px] bg-surface border border-brand/20 text-ink shadow-[0_24px_54px_rgba(26,70,239,0.16)] pointer-events-none flex-col justify-between gap-3.5 top-[calc(100%+10px)] whitespace-normal"
             style={{ left: `${popoverLeftPx}px` }}
           >
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#2E5EF0] shrink-0" />
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#1e3a8a]">
+              <span className="w-2 h-2 rounded-full bg-brand shrink-0" />
+              <span className="text-xs font-semibold uppercase tracking-wider text-brand-royal">
                 {item.title}
               </span>
             </div>
-            <p className="text-[14.5px] font-normal text-[#333642] leading-[1.55]">
+            <p className="text-sm font-normal text-ink-secondary leading-[1.55]">
               {item.description}
             </p>
           </motion.div>
@@ -172,7 +172,7 @@ export default function BeliefsTicker() {
 
   return (
     <section
-      className="relative w-full pt-12 sm:pt-16 pb-20 sm:pb-24 bg-white overflow-visible"
+      className="relative w-full pt-12 sm:pt-16 pb-20 sm:pb-24 bg-surface overflow-visible"
       style={{ overflowX: "clip", overflowY: "visible" }}
     >
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 mb-14 sm:mb-16 text-center">
@@ -182,10 +182,10 @@ export default function BeliefsTicker() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-4xl sm:text-5xl lg:text-[52px] font-semibold tracking-tight text-[#262121] leading-[1.1]"
+          className="text-style-h2-lg font-semibold text-ink"
         >
           What We{" "}
-          <span className="font-inria italic font-bold text-[#2E5EF0]">
+          <span className="font-inria italic font-bold text-brand">
             Believe
           </span>
         </motion.h2>
@@ -194,7 +194,7 @@ export default function BeliefsTicker() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-4 text-base sm:text-lg text-[#262121]/85 font-medium leading-[1.55] max-w-2xl mx-auto"
+          className="mt-4 text-base sm:text-lg text-ink/85 font-medium leading-[1.55] max-w-2xl mx-auto"
         >
           The shared standards behind every brainstorm, client sprint, and shipped campaign at Growthic.
         </motion.p>
@@ -274,15 +274,15 @@ export default function BeliefsTicker() {
 
       {/* Mobile Touch Detail Card */}
       <div className="md:hidden w-full max-w-md mx-auto px-5 mt-4">
-        <div className="rounded-[14px] bg-white border border-[#2E5EF0]/18 p-5 shadow-[0_10px_30px_rgba(26,70,239,0.08)] space-y-2.5">
+        <div className="rounded-[14px] bg-surface border border-brand/20 p-5 shadow-[0_10px_30px_rgba(26,70,239,0.08)] space-y-2.5">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-2 text-xs font-bold text-[#1e3a8a] tracking-wider uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#2E5EF0] shrink-0" />
+            <span className="inline-flex items-center gap-2 text-xs font-bold text-brand-royal tracking-wider uppercase">
+              <span className="w-1.5 h-1.5 rounded-full bg-brand shrink-0" />
               <span>{selectedBelief.title}</span>
             </span>
-            <span className="text-[11px] text-neutral-500">Tap any pill</span>
+            <span className="text-xs text-neutral-500">Tap any pill</span>
           </div>
-          <p className="text-sm font-normal text-[#333642] leading-relaxed">
+          <p className="text-sm font-normal text-ink-secondary leading-relaxed">
             {selectedBelief.description}
           </p>
         </div>

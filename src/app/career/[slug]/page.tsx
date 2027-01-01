@@ -77,7 +77,7 @@ export default async function JobDetailPage({
       : null;
 
   return (
-    <div className="bg-[#fafafa] min-h-screen text-[#111111]">
+    <div className="bg-surface-card min-h-screen text-ink">
       {jobPostingJsonLd && <StructuredData data={jobPostingJsonLd} />}
       {/* Top Banner / Sky Atmosphere */}
       <section className="relative w-full pt-28 sm:pt-36 pb-12 sm:pb-16 bg-surface border-b border-black/[0.06] overflow-hidden">
@@ -149,7 +149,7 @@ export default async function JobDetailPage({
       <section className="w-full py-12 sm:py-16">
         <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           {job.isExpired ? (
-            <div className="bg-white border border-black/[0.06] rounded-2xl p-8 sm:p-10 text-center max-w-2xl mx-auto shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+            <div className="bg-surface border border-black/[0.06] rounded-2xl p-8 sm:p-10 text-center max-w-2xl mx-auto shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
               <h2 className="text-2xl font-semibold text-neutral-900">
                 This position has closed
               </h2>
@@ -158,7 +158,7 @@ export default async function JobDetailPage({
               </p>
               <Link
                 href="/career#current-openings"
-                className="mt-6 inline-flex items-center justify-center px-6 py-3 rounded-full bg-[#2E5EF0] text-white text-sm font-medium hover:bg-[#1a46ef] transition-colors"
+                className="mt-6 inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand text-white text-sm font-medium hover:bg-brand-hover transition-colors"
               >
                 View Open Positions
               </Link>
@@ -166,7 +166,7 @@ export default async function JobDetailPage({
           ) : (
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
               {/* Left Column: Job Description & Overview */}
-              <div className="lg:col-span-7 bg-white border border-black/[0.06] rounded-2xl p-6 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
+              <div className="lg:col-span-7 bg-surface border border-black/[0.06] rounded-2xl p-6 sm:p-10 shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
                 {hasRealDescription && job.description ? (
                   <ArticleBody html={sanitizeRichHtml(job.description)} variant="job" />
                 ) : (
@@ -174,7 +174,7 @@ export default async function JobDetailPage({
                     Full details will be shared on request. Reach out to{" "}
                     <a
                       href="mailto:hr@thegrowthic.com"
-                      className="text-[#2E5EF0] font-medium underline underline-offset-2"
+                      className="text-brand font-medium underline underline-offset-2"
                     >
                       hr@thegrowthic.com
                     </a>

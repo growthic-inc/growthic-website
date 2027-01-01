@@ -109,7 +109,7 @@ export default function CultureVideoBanner() {
   return (
     <section
       ref={sectionRef}
-      className="relative w-full h-[56.25vw] min-h-[400px] sm:min-h-[580px] lg:h-[92vh] lg:min-h-[860px] max-h-[1020px] overflow-hidden bg-[#060913]"
+      className="relative w-full h-[56.25vw] min-h-[400px] sm:min-h-[580px] lg:h-[92vh] lg:min-h-[860px] max-h-[1020px] overflow-hidden bg-brand-dark"
     >
       {/* Fallback Poster while YouTube Player initializes */}
       <Image
@@ -149,7 +149,7 @@ export default function CultureVideoBanner() {
           </>
         ) : (
           <>
-            <Volume2 className="w-4 h-4 text-[#60a5fa] shrink-0" />
+            <Volume2 className="w-4 h-4 text-brand-soft shrink-0" />
             <span>Sound On</span>
           </>
         )}

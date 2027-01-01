@@ -74,7 +74,7 @@ export default function CareerOpenings({
   }, [allJobs, searchQuery]);
 
   return (
-    <section id="current-openings" className="w-full py-12 sm:py-16 bg-white">
+    <section id="current-openings" className="w-full py-12 sm:py-16 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Heading */}
         <motion.div
@@ -84,28 +84,28 @@ export default function CareerOpenings({
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="text-center mb-8 sm:mb-10"
         >
-          <h2 className="text-[36px] sm:text-[48px] lg:text-[52px] font-medium text-[#262121] tracking-tight leading-[1.15]">
+          <h2 className="text-style-h2-lg text-ink">
             Current{" "}
-            <span className="font-inria italic font-bold text-[#2E5EF0]">
+            <span className="font-inria italic font-bold text-brand">
               Openings
             </span>
           </h2>
-          <p className="mt-4 text-[16px] sm:text-[18px] text-[#555555] max-w-xl mx-auto leading-relaxed">
+          <p className="mt-4 text-style-body-lg text-ink-muted max-w-xl mx-auto">
             Browse open roles, preview what you&apos;ll own, and apply directly in under two minutes.
           </p>
         </motion.div>
 
         {/* Search Toolbar */}
-        <div className="rounded-2xl bg-[#f7f9fc] border border-[#1a46ef]/10 p-4 sm:p-5 mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="rounded-2xl bg-surface-tint border border-brand/10 p-4 sm:p-5 mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-center gap-4">
           {/* Search Bar */}
-          <div className="relative flex items-center w-full sm:w-auto sm:flex-1 shrink-0 h-[54px] rounded-xl bg-white border border-black/[0.08] focus-within:border-[#2E5EF0] focus-within:ring-2 focus-within:ring-[#2E5EF0]/15 transition-all">
+          <div className="relative flex items-center w-full sm:w-auto sm:flex-1 shrink-0 h-[54px] rounded-xl bg-surface border border-black/[0.08] focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15 transition-all">
             <Search className="absolute left-4 w-5 h-5 text-neutral-400 pointer-events-none" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search by role, department, or experience..."
-              className="w-full h-full bg-transparent pl-12 pr-36 text-[15px] sm:text-[16px] text-[#040404] placeholder:text-[#999999] focus:outline-none"
+              className="w-full h-full bg-transparent pl-12 pr-36 text-sm sm:text-base text-ink placeholder:text-ink-subtle focus:outline-none"
             />
             {searchQuery && (
               <button
@@ -120,13 +120,13 @@ export default function CareerOpenings({
             <button
               type="button"
               onClick={() => {}}
-              className="absolute right-1.5 top-1.5 bottom-1.5 px-6 rounded-[8px] bg-[#2E5EF0] hover:bg-[#204ad0] text-white text-[15px] font-medium transition-colors cursor-pointer"
+              className="absolute right-1.5 top-1.5 bottom-1.5 px-6 rounded-[8px] bg-brand hover:bg-brand-hover text-white text-sm font-medium transition-colors cursor-pointer"
             >
               Search
             </button>
           </div>
 
-          <span className="text-sm text-[#555566] font-medium shrink-0 tabular-nums px-1">
+          <span className="text-sm text-ink-muted font-medium shrink-0 tabular-nums px-1">
             Showing {filteredJobs.length} open{" "}
             {filteredJobs.length === 1 ? "role" : "roles"}
           </span>
@@ -148,21 +148,21 @@ export default function CareerOpenings({
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.98 }}
                     transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="group relative w-full bg-white border border-black/[0.08] hover:border-[#2E5EF0]/35 rounded-2xl p-6 sm:p-7 shadow-[0_2px_14px_rgba(0,0,0,0.02)] hover:shadow-[0_14px_36px_rgba(26,70,239,0.08)] transition-all duration-300"
+                    className="group relative w-full bg-surface border border-black/[0.08] hover:border-brand/35 rounded-2xl p-6 sm:p-7 shadow-[0_2px_14px_rgba(0,0,0,0.02)] hover:shadow-[0_14px_36px_rgba(26,70,239,0.08)] transition-all duration-300"
                   >
                     <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                       {/* Left Content */}
                       <div className="flex-1 min-w-0">
                         {/* Meta Pills Row */}
                         <div className="flex items-center gap-2.5 flex-wrap mb-3">
-                          <span className="text-xs font-mono font-medium text-[#71747D]">
+                          <span className="text-xs font-mono font-medium text-ink-subtle">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <span className="px-3 py-1 rounded-full bg-[#eef4ff] text-[#1a46ef] text-xs font-semibold">
+                          <span className="px-3 py-1 rounded-full bg-surface-tint text-brand text-xs font-semibold">
                             {job.category}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E1F9E5] text-[#258342] text-xs font-semibold">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#36CB62]" />
+                          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-semibold">
+                            <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
                             Open
                           </span>
                         </div>
@@ -170,7 +170,7 @@ export default function CareerOpenings({
                         {/* Title */}
                         <Link
                           href={`/career/${job.id}`}
-                          className="inline-block text-[22px] sm:text-[26px] lg:text-[28px] font-semibold text-[#040404] tracking-tight leading-snug group-hover:text-[#2E5EF0] transition-colors"
+                          className="inline-block text-xl sm:text-2xl lg:text-3xl font-semibold text-ink tracking-tight leading-snug group-hover:text-brand transition-colors"
                         >
                           {job.title}
                         </Link>
@@ -183,16 +183,16 @@ export default function CareerOpenings({
                               b.toLowerCase() !==
                               (job.location || "").toLowerCase()
                           ).length > 0) && (
-                          <div className="mt-3.5 flex flex-wrap items-center gap-4 sm:gap-6 text-[13.5px] sm:text-[14.5px] text-[#555566]">
+                          <div className="mt-3.5 flex flex-wrap items-center gap-4 sm:gap-6 text-sm text-ink-muted">
                             {job.experience && (
                               <span className="inline-flex items-center gap-1.5">
-                                <Briefcase className="w-4 h-4 text-[#2E5EF0]" />
+                                <Briefcase className="w-4 h-4 text-brand" />
                                 {job.experience}
                               </span>
                             )}
                             {job.location && (
                               <span className="inline-flex items-center gap-1.5">
-                                <MapPin className="w-4 h-4 text-[#2E5EF0]" />
+                                <MapPin className="w-4 h-4 text-brand" />
                                 {job.location}
                               </span>
                             )}
@@ -205,7 +205,7 @@ export default function CareerOpenings({
                               .map((badge, bIdx) => (
                                 <span
                                   key={bIdx}
-                                  className="inline-flex items-center px-3 py-1 rounded-[7px] bg-[#f5f7fa] border border-black/[0.06] text-[13px] text-[#2c2e35] font-medium"
+                                  className="inline-flex items-center px-3 py-1 rounded-[7px] bg-surface-tint border border-black/[0.06] text-xs text-ink-secondary font-medium"
                                 >
                                   {badge}
                                 </span>
@@ -224,19 +224,19 @@ export default function CareerOpenings({
                             )
                           }
                           aria-expanded={isExpanded}
-                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-[10px] border border-black/[0.1] bg-white hover:bg-[#f5f8ff] hover:border-[#2E5EF0]/35 text-[14px] font-medium text-[#222222] transition-colors cursor-pointer"
+                          className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[44px] rounded-[10px] border border-black/[0.1] bg-surface hover:bg-surface-tint hover:border-brand/35 text-sm font-medium text-ink transition-colors cursor-pointer"
                         >
                           <span>{isExpanded ? "Hide Details" : "Quick Preview"}</span>
                           <ChevronDown
                             className={`w-4 h-4 transition-transform duration-200 ${
-                              isExpanded ? "rotate-180 text-[#2E5EF0]" : ""
+                              isExpanded ? "rotate-180 text-brand" : ""
                             }`}
                           />
                         </button>
 
                         <Link
                           href={`/career/${job.id}`}
-                          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-[10px] bg-[#2E5EF0] hover:bg-[#1a46ef] text-white text-[14.5px] sm:text-[15px] font-medium shadow-sm transition-all duration-200 hover:gap-2.5"
+                          className="inline-flex items-center justify-center gap-2 px-6 py-2.5 min-h-[44px] rounded-[10px] bg-brand hover:bg-brand-hover text-white text-sm sm:text-base font-medium shadow-sm transition-all duration-200 hover:gap-2.5"
                         >
                           <span>View &amp; Apply</span>
                           <ArrowUpRight className="w-4 h-4" />
@@ -255,12 +255,12 @@ export default function CareerOpenings({
                           className="overflow-hidden"
                         >
                           <div className="mt-5 pt-5 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <p className="text-[14.5px] sm:text-[15px] text-[#49505D] leading-relaxed max-w-3xl">
+                            <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-3xl">
                               {summary}
                             </p>
                             <Link
                               href={`/career/${job.id}`}
-                              className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#2E5EF0] hover:text-[#1a46ef] shrink-0"
+                              className="inline-flex items-center gap-1.5 text-sm font-semibold text-brand hover:text-brand-hover shrink-0"
                             >
                               <span>Full Role &amp; Application Form</span>
                               <ArrowUpRight className="w-4 h-4" />
@@ -277,16 +277,16 @@ export default function CareerOpenings({
                 key="no-openings"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center py-16 px-6 bg-[#f7f9fc] rounded-2xl border border-[#1a46ef]/10"
+                className="text-center py-16 px-6 bg-surface-tint rounded-2xl border border-brand/10"
               >
-                <p className="text-[19px] font-semibold text-[#111111]">
+                <p className="text-lg font-semibold text-ink">
                   No open positions right now.
                 </p>
-                <p className="text-[15px] text-neutral-600 mt-2 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-md mx-auto leading-relaxed">
                   We aren&apos;t actively hiring for listed roles today, but we&apos;re always glad to meet strong writers, designers, and strategists. Send your portfolio to{" "}
                   <a
                     href="mailto:hr@thegrowthic.com"
-                    className="text-[#2E5EF0] font-medium underline underline-offset-2"
+                    className="text-brand font-medium underline underline-offset-2"
                   >
                     hr@thegrowthic.com
                   </a>
@@ -298,18 +298,18 @@ export default function CareerOpenings({
                 key="empty-jobs"
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-center py-16 px-4 bg-[#f7f9fc] rounded-2xl border border-[#1a46ef]/10"
+                className="text-center py-16 px-4 bg-surface-tint rounded-2xl border border-brand/10"
               >
-                <p className="text-[18px] font-semibold text-[#111111]">
+                <p className="text-lg font-semibold text-ink">
                   No positions found matching your criteria.
                 </p>
-                <p className="text-[15px] text-neutral-500 mt-2">
+                <p className="text-sm sm:text-base text-neutral-500 mt-2">
                   Try adjusting or clearing your search term.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSearchQuery("")}
-                  className="mt-5 px-6 py-3 min-h-[44px] rounded-full bg-[#2E5EF0] text-white text-[15px] font-medium hover:bg-[#204ad0] transition-colors cursor-pointer"
+                  className="mt-5 px-6 py-3 min-h-[44px] rounded-full bg-brand text-white text-sm font-medium hover:bg-brand-hover transition-colors cursor-pointer"
                 >
                   Clear Search
                 </button>

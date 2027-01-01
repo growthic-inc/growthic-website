@@ -157,12 +157,12 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
 
   if (submitted) {
     return (
-      <div className="bg-[#f0fdf4] border border-[#bbf7d0] rounded-2xl p-6 sm:p-8 text-center">
-        <CheckCircle2 className="w-12 h-12 text-[#16a34a] mx-auto mb-3" />
-        <h3 className="text-xl font-semibold text-[#14532d]">
+      <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 sm:p-8 text-center">
+        <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
+        <h3 className="text-xl font-semibold text-emerald-950">
           Application Received!
         </h3>
-        <p className="text-sm text-[#166534] mt-2 leading-relaxed">
+        <p className="text-sm text-emerald-800 mt-2 leading-relaxed">
           Thank you for applying for <strong>{job.title}</strong>. Your resume has been delivered to our recruiting team.
         </p>
         <button
@@ -171,7 +171,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
             setFormData({ name: "", email: "", phone: "", bio: "", privacy: false });
             setFileData(null);
           }}
-          className="mt-5 px-6 py-3 min-h-[44px] rounded-full bg-[#16a34a] text-white text-[14.5px] sm:text-[15px] font-medium hover:bg-[#15803d] transition-colors cursor-pointer"
+          className="mt-5 px-6 py-3 min-h-[44px] rounded-full bg-emerald-600 text-white text-sm sm:text-base font-medium hover:bg-emerald-700 transition-colors cursor-pointer"
         >
           Submit another response
         </button>
@@ -180,9 +180,9 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
   }
 
   return (
-    <div className="bg-white border border-black/[0.08] rounded-2xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
+    <div className="bg-surface border border-black/[0.08] rounded-2xl p-6 sm:p-7 shadow-[0_8px_30px_rgba(0,0,0,0.04)]">
       <div className="mb-5 pb-4 border-b border-black/[0.06]">
-        <h3 className="text-xl font-semibold text-[#040404] tracking-tight">
+        <h3 className="text-xl font-semibold text-ink tracking-tight">
           Apply for this position
         </h3>
       </div>
@@ -216,7 +216,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="Enter your full name"
-            className="w-full h-11 px-3.5 rounded-lg bg-[#f9fafb] border border-black/10 focus:border-[#2E5EF0] focus:bg-white text-sm text-[#040404] outline-none transition-colors"
+            className="w-full h-11 px-3.5 rounded-lg bg-surface-card border border-black/10 focus:border-brand focus:bg-surface text-sm text-ink outline-none transition-colors"
           />
         </div>
 
@@ -231,7 +231,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="yourname@example.com"
-            className="w-full h-11 px-3.5 rounded-lg bg-[#f9fafb] border border-black/10 focus:border-[#2E5EF0] focus:bg-white text-sm text-[#040404] outline-none transition-colors"
+            className="w-full h-11 px-3.5 rounded-lg bg-surface-card border border-black/10 focus:border-brand focus:bg-surface text-sm text-ink outline-none transition-colors"
           />
         </div>
 
@@ -246,7 +246,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+91 98765 43210"
-            className="w-full h-11 px-3.5 rounded-lg bg-[#f9fafb] border border-black/10 focus:border-[#2E5EF0] focus:bg-white text-sm text-[#040404] outline-none transition-colors"
+            className="w-full h-11 px-3.5 rounded-lg bg-surface-card border border-black/10 focus:border-brand focus:bg-surface text-sm text-ink outline-none transition-colors"
           />
         </div>
 
@@ -261,7 +261,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
             value={formData.bio}
             onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
             placeholder="Share a brief overview of your background, achievements, and why you're a great fit..."
-            className="w-full p-3 rounded-lg bg-[#f9fafb] border border-black/10 focus:border-[#2E5EF0] focus:bg-white text-sm text-[#040404] outline-none transition-colors resize-none"
+            className="w-full p-3 rounded-lg bg-surface-card border border-black/10 focus:border-brand focus:bg-surface text-sm text-ink outline-none transition-colors resize-none"
           />
         </div>
 
@@ -283,25 +283,25 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
           {!fileData ? (
             <div
               onClick={() => fileInputRef.current?.click()}
-              className="border-2 border-dashed border-neutral-300 hover:border-[#2E5EF0] bg-[#fafafa] hover:bg-[#f0f6ff] rounded-xl p-4 sm:p-5 text-center cursor-pointer transition-colors group"
+              className="border-2 border-dashed border-neutral-300 hover:border-brand bg-surface-card hover:bg-surface-tint rounded-xl p-4 sm:p-5 text-center cursor-pointer transition-colors group"
             >
-              <UploadCloud className="w-7 h-7 text-neutral-400 group-hover:text-[#2E5EF0] mx-auto mb-2 transition-colors" />
+              <UploadCloud className="w-7 h-7 text-neutral-400 group-hover:text-brand mx-auto mb-2 transition-colors" />
               <p className="text-xs font-medium text-neutral-800">
-                <span className="text-[#2E5EF0] underline">Click to choose file</span> or drag & drop
+                <span className="text-brand underline">Click to choose file</span> or drag & drop
               </p>
-              <p className="text-[11px] text-neutral-500 mt-1">
+              <p className="text-xs text-neutral-500 mt-1">
                 Allowed Type(s): .pdf, .doc, .docx (Max 3 MB)
               </p>
             </div>
           ) : (
-            <div className="flex items-center justify-between p-3 bg-[#f0f6ff] border border-[#bfdbfe] rounded-xl">
+            <div className="flex items-center justify-between p-3 bg-surface-tint border border-brand/25 rounded-xl">
               <div className="flex items-center gap-2.5 overflow-hidden">
-                <FileText className="w-5 h-5 text-[#2E5EF0] shrink-0" />
+                <FileText className="w-5 h-5 text-brand shrink-0" />
                 <div className="truncate">
                   <p className="text-xs font-medium text-neutral-900 truncate">
                     {fileData.name}
                   </p>
-                  <p className="text-[11px] text-neutral-500">
+                  <p className="text-xs text-neutral-500">
                     {fileData.sizeFormatted}
                   </p>
                 </div>
@@ -330,7 +330,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
               required
               checked={formData.privacy}
               onChange={(e) => setFormData({ ...formData, privacy: e.target.checked })}
-              className="mt-0.5 w-4 h-4 rounded border-neutral-300 text-[#2E5EF0] focus:ring-[#2E5EF0] cursor-pointer"
+              className="mt-0.5 w-4 h-4 rounded border-neutral-300 text-brand focus:ring-brand cursor-pointer"
             />
             <span>
               By using this form you agree with the storage and handling of your data by this website. <span className="text-red-500">*</span>
@@ -361,7 +361,7 @@ export default function JobApplicationForm({ job }: JobApplicationFormProps) {
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 w-full h-12 rounded-xl bg-[#2E5EF0] hover:bg-[#204ad0] text-white text-[15.5px] font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-70 cursor-pointer shadow-sm"
+          className="mt-2 w-full h-12 rounded-xl bg-brand hover:bg-brand-hover text-white text-base font-medium flex items-center justify-center gap-2 transition-colors disabled:opacity-70 cursor-pointer shadow-sm"
         >
           {loading ? (
             <>

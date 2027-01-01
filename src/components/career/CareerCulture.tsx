@@ -64,10 +64,10 @@ const cultureCards = [
 
 function CultureCard({ card }: { card: (typeof cultureCards)[number] }) {
   return (
-    <div className="bg-[#FCFDFC] border border-black/[0.09] hover:border-[#2E5EF0]/35 rounded-[16px] p-6 xl:p-7 min-h-[290px] xl:min-h-[310px] flex flex-col items-start justify-between gap-6 shadow-[0_6px_24px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_16px_38px_rgba(26,70,239,0.09)] overflow-hidden">
+    <div className="bg-surface-card border border-black/[0.09] hover:border-brand/35 rounded-[16px] p-6 xl:p-7 min-h-[290px] xl:min-h-[310px] flex flex-col items-start justify-between gap-6 shadow-[0_6px_24px_rgba(0,0,0,0.03)] transition-all duration-300 hover:shadow-[0_16px_38px_rgba(26,70,239,0.09)] overflow-hidden">
       <div className="w-full flex items-center justify-between">
         {/* 52px Dark Quote Icon Circle (Opening double-quote rotated 180 deg) */}
-        <div className="w-[52px] h-[52px] rounded-full bg-[#171717] flex items-center justify-center shrink-0">
+        <div className="w-[52px] h-[52px] rounded-full bg-ink flex items-center justify-center shrink-0">
           <svg
             viewBox="0 0 23 16"
             className="w-[21px] h-[15px] fill-white rotate-180"
@@ -77,17 +77,17 @@ function CultureCard({ card }: { card: (typeof cultureCards)[number] }) {
           </svg>
         </div>
 
-        <span className="text-xs font-mono font-semibold text-[#1a46ef]/55 tracking-wider">
+        <span className="text-xs font-mono font-semibold text-brand/55 tracking-wider">
           {card.number}
         </span>
       </div>
 
       <div className="space-y-3 text-left w-full min-w-0">
-        <h3 className="text-[19px] xl:text-[21px] font-bold text-[#2E5EF0] leading-tight tracking-tight">
+        <h3 className="text-lg xl:text-xl font-bold text-brand leading-tight tracking-tight">
           {card.title}
         </h3>
 
-        <p className="text-[16px] sm:text-[17px] text-[#333642] leading-[1.5]">
+        <p className="text-base sm:text-lg text-ink-muted leading-[1.5]">
           {card.description}
         </p>
       </div>
@@ -133,21 +133,21 @@ export default function CareerCulture() {
   });
 
   return (
-    <section id="culture" className="relative w-full bg-white">
+    <section id="culture" className="relative w-full bg-surface">
       {/* DESKTOP: Centered Pinned Runway so cards anchor in the center of large screens without empty bottom space */}
       <div ref={runwayRef} className="hidden lg:block relative h-[145vh]">
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center pt-20 pb-8">
           <div className="w-full max-w-[1280px] mx-auto px-10">
             {/* Section Header */}
             <div className="text-center max-w-[800px] mx-auto mb-12 xl:mb-16">
-              <h2 className="text-[48px] lg:text-[52px] font-medium text-[#262121] tracking-tight leading-[1.15]">
+              <h2 className="text-style-h2-lg text-ink">
                 Not Your Ordinary
                 <br />
-                <span className="font-inria italic font-bold text-[#2E5EF0]">
+                <span className="font-inria italic font-bold text-brand">
                   9-To-Whatever
                 </span>
               </h2>
-              <p className="mt-4 text-[18px] text-[#555555] leading-relaxed max-w-[700px] mx-auto font-normal">
+              <p className="mt-4 text-style-body-lg text-ink-muted max-w-[700px] mx-auto">
                 At Growthic, we&apos;re obsessed with two things: pushing creative
                 boundaries and growing alongside the people we build with.
               </p>
@@ -170,14 +170,14 @@ export default function CareerCulture() {
       {/* TABLET / MOBILE: Clean 1/2-Col Responsive Grid */}
       <div className="block lg:hidden py-12 sm:py-14 px-5 sm:px-10">
         <div className="text-center max-w-[800px] mx-auto mb-12">
-          <h2 className="text-[36px] sm:text-[44px] font-medium text-[#262121] tracking-tight leading-[1.15]">
+          <h2 className="text-style-h2-lg text-ink">
             Not Your Ordinary
             <br />
-            <span className="font-inria italic font-bold text-[#2E5EF0]">
+            <span className="font-inria italic font-bold text-brand">
               9-To-Whatever
             </span>
           </h2>
-          <p className="mt-4 text-[16px] sm:text-[18px] text-[#555555] leading-relaxed max-w-[700px] mx-auto font-normal">
+          <p className="mt-4 text-style-body-lg text-ink-muted max-w-[700px] mx-auto">
             At Growthic, we&apos;re obsessed with two things: pushing creative
             boundaries and growing alongside the people we build with.
           </p>

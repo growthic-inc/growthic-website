@@ -10,7 +10,7 @@ import RollingText from "@/components/ui/RollingText";
 export default function JoinCultureCta() {
   const [isHovered, setIsHovered] = useState(false);
   return (
-    <section className="relative w-full pt-6 sm:pt-8 pb-0 bg-white">
+    <section className="relative w-full pt-6 sm:pt-8 pb-0 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
@@ -19,13 +19,13 @@ export default function JoinCultureCta() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="text-4xl sm:text-5xl lg:text-[54px] font-semibold tracking-tight text-[#161616] leading-[1.12]"
+            className="text-style-h2-lg font-semibold text-ink"
           >
             Want To Be <br className="hidden sm:block" />
-            <span className="font-inria italic font-bold text-[#2E5EF0]">
+            <span className="font-inria italic font-bold text-brand">
               Part{" "}
             </span>
-            <span className="text-[#0f0c09]">Of It?</span>
+            <span>Of It?</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
@@ -66,7 +66,7 @@ export default function JoinCultureCta() {
               className="inline-flex items-center gap-2 sm:gap-2.5 px-4 py-2 sm:px-6 sm:py-3.5 rounded-full bg-white/95 hover:bg-white hover:opacity-90 text-neutral-900 font-medium text-xs sm:text-base shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-neutral-200/80 backdrop-blur-md transition-all duration-300 hover:shadow-2xl active:scale-95 group"
             >
               <RollingText text="Explore Open Roles" isHovered={isHovered} />
-              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#2E5EF0] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              <ArrowUpRight className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-brand transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </Link>
           </div>
         </motion.div>
