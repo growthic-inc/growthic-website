@@ -43,7 +43,7 @@ export default function TermsPage() {
             </p>
           </header>
 
-          <div className="space-y-8 text-neutral-700 leading-relaxed text-[15px] sm:text-base">
+          <div className="space-y-8 text-neutral-700 leading-relaxed text-base">
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-neutral-900">1. Our Services</h2>
               <p>
@@ -75,7 +75,7 @@ export default function TermsPage() {
                 without our express prior written permission. Requests may be sent to{" "}
                 <a
                   href="mailto:contact@thegrowthic.com"
-                  className="text-[#1a46ef] underline underline-offset-2"
+                  className="text-brand hover:text-brand-hover underline underline-offset-2"
                 >
                   contact@thegrowthic.com
                 </a>
@@ -153,7 +153,7 @@ export default function TermsPage() {
               <p>
                 We reserve the right to monitor the Services for violations, restrict access, or
                 remove burdensome content. By using the Services, you also agree to be bound by our{" "}
-                <Link href="/privacy" className="text-[#1a46ef] underline underline-offset-2">
+                <Link href="/privacy" className="text-brand hover:text-brand-hover underline underline-offset-2">
                   Privacy Policy
                 </Link>
                 . Our Services are hosted in India; by accessing the Services from outside India,
@@ -232,7 +232,7 @@ export default function TermsPage() {
                   <strong>Email:</strong>{" "}
                   <a
                     href="mailto:contact@thegrowthic.com"
-                    className="text-[#1a46ef] underline underline-offset-2"
+                    className="text-brand hover:text-brand-hover underline underline-offset-2"
                   >
                     contact@thegrowthic.com
                   </a>

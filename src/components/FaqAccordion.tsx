@@ -18,10 +18,10 @@ export default function FaqAccordion({ items }: { items?: FaqItem[] }) {
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Header */}
         <div className="flex flex-col items-center text-center mb-12 sm:mb-16 space-y-3">
-          <h2 className="text-3xl sm:text-5xl md:text-[48px] font-medium tracking-tight text-[#040409] font-sans leading-[1.16]">
+          <h2 className="text-style-h2 text-brand-dark">
             Frequently Asked Questions
           </h2>
-          <p className="text-[16px] sm:text-[18px] text-[#696a6e] max-w-[456px] mx-auto leading-normal font-sans">
+          <p className="text-style-body-lg text-ink-subtle max-w-[456px] mx-auto">
             A quick look at how Growthic works, what it connects with, and how it fits into your growth process.
           </p>
         </div>
@@ -33,7 +33,7 @@ export default function FaqAccordion({ items }: { items?: FaqItem[] }) {
             return (
               <div
                 key={index}
-                className="border-b border-[#d9d9d9] transition-colors duration-200"
+                className="border-b border-ink/15 transition-colors duration-200"
               >
                 <button
                   type="button"
@@ -41,7 +41,7 @@ export default function FaqAccordion({ items }: { items?: FaqItem[] }) {
                   className="w-full py-6 sm:py-7 flex items-center justify-between text-left gap-6 group cursor-pointer"
                   aria-expanded={isOpen}
                 >
-                  <span className="text-[18px] sm:text-[20px] font-medium text-[#040409] tracking-tight group-hover:text-blue-600 transition-colors">
+                  <span className="text-lg sm:text-xl font-medium text-brand-dark tracking-tight group-hover:text-brand transition-colors">
                     {faq.question}
                   </span>
                   <div className="shrink-0 flex items-center justify-center w-6 h-6">
@@ -49,7 +49,7 @@ export default function FaqAccordion({ items }: { items?: FaqItem[] }) {
                       animate={{ rotate: isOpen ? 180 : 0 }}
                       transition={{ duration: 0.25, ease: "easeInOut" }}
                       viewBox="0 0 24 24"
-                      className="w-4 h-4 text-[#040409]"
+                      className="w-4 h-4 text-brand-dark"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2.5"
@@ -71,7 +71,7 @@ export default function FaqAccordion({ items }: { items?: FaqItem[] }) {
                       transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <p className="text-[15px] sm:text-[16px] text-[#696a6e] leading-relaxed pb-7 font-sans">
+                      <p className="text-base text-ink-subtle leading-relaxed pb-7 font-sans">
                         {faq.answer}
                       </p>
                     </motion.div>

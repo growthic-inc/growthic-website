@@ -193,10 +193,10 @@ export default function Navbar() {
                     href={link.href}
                     aria-expanded={link.hasDropdown ? dropdownOpen : undefined}
                     onClick={() => setOpenDropdown(null)}
-                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-[16px] lg:text-[17.5px] font-normal tracking-[-0.01em] transition-all duration-200 ${
+                    className={`inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full text-base lg:text-lg font-normal tracking-[-0.01em] transition-all duration-200 ${
                       pillHighlighted
-                        ? "bg-[#171717] text-white shadow-sm"
-                        : "text-[#363636] hover:bg-[#171717] hover:text-white"
+                        ? "bg-ink text-white shadow-sm"
+                        : "text-ink-secondary hover:bg-ink hover:text-white"
                     }`}
                   >
                     <span>{link.label}</span>
@@ -226,22 +226,22 @@ export default function Navbar() {
                                 onClick={() => setOpenDropdown(null)}
                                 className={`group/item flex flex-col justify-between gap-1.5 rounded-2xl p-3.5 transition-all duration-200 border ${
                                   isSubActive
-                                    ? "bg-[#f5f8ff] border-[#2E5EF0]/20 hover:bg-[#171717] hover:border-[#171717]"
-                                    : "border-transparent hover:bg-[#171717] hover:border-[#171717]"
+                                    ? "bg-surface-tint border-brand/20 hover:bg-ink hover:border-ink"
+                                    : "border-transparent hover:bg-ink hover:border-ink"
                                 }`}
                               >
                                 <div className="flex items-center justify-between gap-2">
                                   <div className="flex items-center gap-2">
-                                    <span className="text-[12px] font-semibold tracking-wider text-[#2E5EF0] group-hover/item:text-[#60a5fa] transition-colors">
+                                    <span className="text-xs font-semibold tracking-wider text-brand group-hover/item:text-brand-soft transition-colors">
                                       {String(idx + 1).padStart(2, "0")}
                                     </span>
-                                    <span className="text-[15.5px] font-semibold text-[#171717] group-hover/item:text-white transition-colors">
+                                    <span className="text-base font-semibold text-ink group-hover/item:text-white transition-colors">
                                       {item.title}
                                     </span>
                                   </div>
-                                  <ArrowUpRight className="w-[16px] h-[16px] text-[#171717]/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
+                                  <ArrowUpRight className="w-4 h-4 text-ink/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
                                 </div>
-                                <p className="text-[13px] leading-[1.5] text-[#6d6d74] group-hover/item:text-white/75 font-normal transition-colors">
+                                <p className="text-sm leading-snug text-ink-subtle group-hover/item:text-white/75 font-normal transition-colors">
                                   {item.description}
                                 </p>
                               </Link>
@@ -273,9 +273,9 @@ export default function Navbar() {
                   opacity: ctaHovered ? 0.35 : 0,
                 }}
                 transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute rounded-full border-2 border-[#2E5EF0] pointer-events-none"
+                className="absolute rounded-full border-2 border-brand pointer-events-none"
               />
-              <span className="relative z-10 px-6 py-2.5 rounded-full bg-brand group-hover:bg-brand-hover text-white text-[15.5px] font-normal tracking-[-0.01em] transition-colors duration-200 shadow-[0_4px_14px_rgba(46,94,240,0.28)]">
+              <span className="relative z-10 px-6 py-2.5 rounded-full bg-brand group-hover:bg-brand-hover text-white text-base font-normal tracking-[-0.01em] transition-colors duration-200 shadow-brand">
                 Let&apos;s Talk
               </span>
             </Link>
@@ -285,7 +285,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-full text-[#171717] hover:bg-black/5 transition-colors cursor-pointer"
+            className="lg:hidden w-11 h-11 flex items-center justify-center rounded-full text-ink hover:bg-black/5 transition-colors cursor-pointer"
             aria-label="Toggle menu"
             aria-expanded={mobileMenuOpen}
           >
@@ -312,20 +312,20 @@ export default function Navbar() {
                       key={item.href}
                       href={item.href}
                       onClick={() => setOpenDropdown(null)}
-                      className="group/item flex flex-col justify-between gap-2.5 rounded-2xl p-4 hover:bg-[#171717] transition-all duration-200 border border-transparent hover:border-[#171717]"
+                      className="group/item flex flex-col justify-between gap-2.5 rounded-2xl p-4 hover:bg-ink transition-all duration-200 border border-transparent hover:border-ink"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="text-[12px] font-semibold tracking-wider text-[#2E5EF0] group-hover/item:text-[#60a5fa] transition-colors">
+                          <span className="text-xs font-semibold tracking-wider text-brand group-hover/item:text-brand-soft transition-colors">
                             {String(idx + 1).padStart(2, "0")}
                           </span>
-                          <span className="text-[16px] font-semibold text-[#171717] group-hover/item:text-white transition-colors">
+                          <span className="text-base font-semibold text-ink group-hover/item:text-white transition-colors">
                             {item.title}
                           </span>
                         </div>
-                        <ArrowUpRight className="w-[17px] h-[17px] text-[#171717]/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
+                        <ArrowUpRight className="w-4 h-4 text-ink/70 shrink-0 transition-all duration-200 group-hover/item:translate-x-0.5 group-hover/item:-translate-y-0.5 group-hover/item:text-white" />
                       </div>
-                      <p className="text-[14px] leading-[1.55] text-[#6d6d74] group-hover/item:text-white/75 font-normal transition-colors">
+                      <p className="text-sm leading-relaxed text-ink-subtle group-hover/item:text-white/75 font-normal transition-colors">
                         {item.description}
                       </p>
                     </Link>
@@ -335,15 +335,15 @@ export default function Navbar() {
                   <Link
                     href="/services"
                     onClick={() => setOpenDropdown(null)}
-                    className="group/all flex flex-col justify-between gap-2.5 rounded-2xl p-4 bg-[#f5f6f8] hover:bg-[#2E5EF0] transition-all duration-200 border border-black/[0.04] hover:border-[#2E5EF0]"
+                    className="group/all flex flex-col justify-between gap-2.5 rounded-2xl p-4 bg-surface-subtle hover:bg-brand transition-all duration-200 border border-ink/5 hover:border-brand"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[16px] font-semibold text-[#171717] group-hover/all:text-white transition-colors">
+                      <span className="text-base font-semibold text-ink group-hover/all:text-white transition-colors">
                         Explore All Solutions
                       </span>
-                      <ArrowUpRight className="w-[17px] h-[17px] text-[#171717] group-hover/all:text-white transition-transform duration-200 group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5" />
+                      <ArrowUpRight className="w-4 h-4 text-ink group-hover/all:text-white transition-transform duration-200 group-hover/all:translate-x-0.5 group-hover/all:-translate-y-0.5" />
                     </div>
-                    <p className="text-[12.5px] leading-[1.55] text-[#6d6d74] group-hover/all:text-white/85 transition-colors">
+                    <p className="text-xs leading-relaxed text-ink-subtle group-hover/all:text-white/85 transition-colors">
                       View our complete brand architecture, content, and demand systems catalog.
                     </p>
                   </Link>
@@ -369,10 +369,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileSolutionsOpen((prev) => !prev)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-base font-medium transition-colors ${
                   isLinkActive("Solutions", "/services")
-                    ? "bg-[#171717] text-white"
-                    : "text-[#171717] hover:bg-black/[0.04]"
+                    ? "bg-ink text-white"
+                    : "text-ink hover:bg-black/[0.04]"
                 }`}
                 aria-expanded={mobileSolutionsOpen}
               >
@@ -393,34 +393,34 @@ export default function Navbar() {
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
                   >
-                    <div className="mt-2 rounded-2xl p-2.5 space-y-1 bg-[#f7f8fa] border border-black/[0.06]">
+                    <div className="mt-2 rounded-2xl p-2.5 space-y-1 bg-surface-subtle border border-ink/10">
                       {solutionItems.map((item, idx) => (
                         <Link
                           key={item.href}
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="group/mitem flex items-start justify-between gap-2 p-2.5 rounded-xl hover:bg-[#171717] transition-colors"
+                          className="group/mitem flex items-start justify-between gap-2 p-2.5 rounded-xl hover:bg-ink transition-colors"
                         >
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[11px] font-semibold text-[#2E5EF0] group-hover/mitem:text-[#60a5fa]">
+                              <span className="text-xs font-semibold text-brand group-hover/mitem:text-brand-soft">
                                 {String(idx + 1).padStart(2, "0")}
                               </span>
-                              <span className="text-[14px] font-semibold text-[#171717] group-hover/mitem:text-white">
+                              <span className="text-sm font-semibold text-ink group-hover/mitem:text-white">
                                 {item.title}
                               </span>
                             </div>
-                            <div className="text-[12px] text-[#6d6d74] group-hover/mitem:text-white/75 leading-snug mt-0.5">
+                            <div className="text-xs text-ink-subtle group-hover/mitem:text-white/75 leading-snug mt-0.5">
                               {item.description}
                             </div>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#171717] group-hover/mitem:text-white shrink-0 mt-0.5" />
+                          <ArrowUpRight className="w-4 h-4 text-ink group-hover/mitem:text-white shrink-0 mt-0.5" />
                         </Link>
                       ))}
                       <Link
                         href="/services"
                         onClick={() => setMobileMenuOpen(false)}
-                        className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-black/[0.06] hover:bg-[#2E5EF0] hover:text-white text-[13px] font-semibold text-[#171717] transition-colors"
+                        className="flex items-center justify-between p-2.5 rounded-xl bg-white border border-ink/10 hover:bg-brand hover:text-white text-sm font-semibold text-ink transition-colors"
                       >
                         <span>View All Solutions</span>
                         <ArrowUpRight className="w-4 h-4" />
@@ -436,10 +436,10 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setMobileCareerOpen((prev) => !prev)}
-                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
+                className={`w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-base font-medium transition-colors ${
                   isLinkActive("Career", "/career")
-                    ? "bg-[#171717] text-white"
-                    : "text-[#171717] hover:bg-black/[0.04]"
+                    ? "bg-ink text-white"
+                    : "text-ink hover:bg-black/[0.04]"
                 }`}
                 aria-expanded={mobileCareerOpen}
               >
@@ -460,28 +460,28 @@ export default function Navbar() {
                     transition={{ duration: 0.2 }}
                     className="overflow-hidden"
                   >
-                    <div className="mt-2 rounded-2xl p-2.5 space-y-1 bg-[#f7f8fa] border border-black/[0.06]">
+                    <div className="mt-2 rounded-2xl p-2.5 space-y-1 bg-surface-subtle border border-ink/10">
                       {careerItems.map((item, idx) => (
                         <Link
                           key={item.href}
                           href={item.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="group/mitem flex items-start justify-between gap-2 p-2.5 rounded-xl hover:bg-[#171717] transition-colors"
+                          className="group/mitem flex items-start justify-between gap-2 p-2.5 rounded-xl hover:bg-ink transition-colors"
                         >
                           <div>
                             <div className="flex items-center gap-1.5">
-                              <span className="text-[11px] font-semibold text-[#2E5EF0] group-hover/mitem:text-[#60a5fa]">
+                              <span className="text-xs font-semibold text-brand group-hover/mitem:text-brand-soft">
                                 {String(idx + 1).padStart(2, "0")}
                               </span>
-                              <span className="text-[14px] font-semibold text-[#171717] group-hover/mitem:text-white">
+                              <span className="text-sm font-semibold text-ink group-hover/mitem:text-white">
                                 {item.title}
                               </span>
                             </div>
-                            <div className="text-[12px] text-[#6d6d74] group-hover/mitem:text-white/75 leading-snug mt-0.5">
+                            <div className="text-xs text-ink-subtle group-hover/mitem:text-white/75 leading-snug mt-0.5">
                               {item.description}
                             </div>
                           </div>
-                          <ArrowUpRight className="w-4 h-4 text-[#171717] group-hover/mitem:text-white shrink-0 mt-0.5" />
+                          <ArrowUpRight className="w-4 h-4 text-ink group-hover/mitem:text-white shrink-0 mt-0.5" />
                         </Link>
                       ))}
                     </div>
@@ -500,10 +500,10 @@ export default function Navbar() {
                     key={link.label}
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`block px-3.5 py-2.5 rounded-xl text-[16px] font-medium transition-colors ${
+                    className={`block px-3.5 py-2.5 rounded-xl text-base font-medium transition-colors ${
                       active
-                        ? "bg-[#171717] text-white"
-                        : "text-[#171717] hover:bg-black/[0.04]"
+                        ? "bg-ink text-white"
+                        : "text-ink hover:bg-black/[0.04]"
                     }`}
                   >
                     {link.label}
@@ -515,7 +515,7 @@ export default function Navbar() {
               <Link
                 href="/contact"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 rounded-full bg-brand hover:bg-brand-hover text-white text-[14.5px] font-medium flex items-center justify-center shadow-lg transition-colors"
+                className="w-full py-3 rounded-full bg-brand hover:bg-brand-hover text-white text-sm font-medium flex items-center justify-center shadow-lg transition-colors"
               >
                 Let&apos;s Talk
               </Link>

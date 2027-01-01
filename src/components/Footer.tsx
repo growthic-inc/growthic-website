@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/mockData";
 
 export default function Footer() {
   return (
-    <footer className="bg-white pt-6 pb-12 text-[#575757]">
+    <footer className="bg-surface pt-6 pb-12 text-ink-muted">
       <div className="w-full px-5 sm:px-10">
         <div className="max-w-[1200px] mx-auto">
         {/* Main Content Row: Brand Lockup on Left, 3 Navigation Columns on Right */}
@@ -27,12 +27,12 @@ export default function Footer() {
             </Link>
 
             {/* Description */}
-            <p className="text-[15.5px] text-[#505156] leading-[1.65]">
-              <strong className="text-black font-bold">Growthic</strong> works with founders, executives, and growing teams to build clear positioning, consistent content, and steady inbound demand.
+            <p className="text-base text-ink-muted leading-relaxed">
+              <strong className="text-ink font-bold">Growthic</strong> works with founders, executives, and growing teams to build clear positioning, consistent content, and steady inbound demand.
             </p>
 
             {/* Office Address */}
-            <p className="text-[14px] text-[#505156] leading-[1.55]">
+            <p className="text-sm text-ink-muted leading-relaxed">
               {siteConfig.address}
             </p>
 
@@ -44,7 +44,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="w-11 h-11 rounded-full border border-[#f0f0f0] bg-white flex items-center justify-center text-[#040409] hover:border-black/30 hover:scale-105 active:scale-95 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                className="w-11 h-11 rounded-full border border-ink/10 bg-surface flex items-center justify-center text-brand-dark hover:border-ink/30 hover:scale-105 active:scale-95 transition-all shadow-tok-sm"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
                   <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
@@ -57,7 +57,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="X (Twitter)"
-                className="w-11 h-11 rounded-full border border-[#f0f0f0] bg-white flex items-center justify-center text-[#040409] hover:border-black/30 hover:scale-105 active:scale-95 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                className="w-11 h-11 rounded-full border border-ink/10 bg-surface flex items-center justify-center text-brand-dark hover:border-ink/30 hover:scale-105 active:scale-95 transition-all shadow-tok-sm"
               >
                 <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current">
                   <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
@@ -70,7 +70,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="w-11 h-11 rounded-full border border-[#f0f0f0] bg-white flex items-center justify-center text-[#040409] hover:border-black/30 hover:scale-105 active:scale-95 transition-all shadow-[0_1px_2px_rgba(0,0,0,0.03)]"
+                className="w-11 h-11 rounded-full border border-ink/10 bg-surface flex items-center justify-center text-brand-dark hover:border-ink/30 hover:scale-105 active:scale-95 transition-all shadow-tok-sm"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -88,32 +88,32 @@ export default function Footer() {
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-10 sm:gap-16 lg:gap-20">
             {/* Solutions */}
             <div>
-              <p className="text-[15.5px] font-semibold text-neutral-900 mb-4 tracking-tight">
+              <p className="text-base font-semibold text-ink mb-4 tracking-tight">
                 Solutions
               </p>
-              <ul className="space-y-1 text-[15.5px]">
+              <ul className="space-y-1 text-base">
                 <li>
-                  <Link href="/services/authority-building" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/services/authority-building" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Authority Building
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services/digital-presence" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/services/digital-presence" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Digital Presence
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services/content-engine" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/services/content-engine" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Content Engine
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services/demand-acceleration" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/services/demand-acceleration" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Demand Acceleration
                   </Link>
                 </li>
                 <li>
-                  <Link href="/services/employer-branding" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/services/employer-branding" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Employer Branding
                   </Link>
                 </li>
@@ -122,23 +122,23 @@ export default function Footer() {
 
             {/* Resources */}
             <div>
-              <p className="text-[15.5px] font-semibold text-neutral-900 mb-4 tracking-tight">
+              <p className="text-base font-semibold text-ink mb-4 tracking-tight">
                 Resources
               </p>
-              <ul className="space-y-1 text-[15.5px]">
+              <ul className="space-y-1 text-base">
                 <li>
-                  <Link href="/our-work" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/our-work" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Our Work
                   </Link>
                 </li>
                 <li>
-                  <Link href="/blogs" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/blogs" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Insights &amp; Articles
                   </Link>
                 </li>
                 {/* Hidden while FAQs are disabled
                 <li>
-                  <Link href="/services#faq-section" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/services#faq-section" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Frequently Asked Questions
                   </Link>
                 </li>
@@ -148,27 +148,27 @@ export default function Footer() {
 
             {/* Company */}
             <div>
-              <p className="text-[15.5px] font-semibold text-neutral-900 mb-4 tracking-tight">
+              <p className="text-base font-semibold text-ink mb-4 tracking-tight">
                 Company
               </p>
-              <ul className="space-y-1 text-[15.5px]">
+              <ul className="space-y-1 text-base">
                 <li>
-                  <Link href="/about" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/about" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     About Growthic
                   </Link>
                 </li>
                 <li>
-                  <Link href="/career" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/career" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Careers &amp; Openings
                   </Link>
                 </li>
                 <li>
-                  <Link href="/team-and-culture" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/team-and-culture" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Team &amp; Culture
                   </Link>
                 </li>
                 <li>
-                  <Link href="/contact" className="text-[#040409] font-normal hover:text-[#0051ff] transition-colors py-1.5 block">
+                  <Link href="/contact" className="text-brand-dark font-normal hover:text-brand transition-colors py-1.5 block">
                     Scoping &amp; Contact
                   </Link>
                 </li>
@@ -178,22 +178,22 @@ export default function Footer() {
         </div>
 
         {/* Full-width Divider Line */}
-        <div className="w-full border-t border-[#ededed] mt-16 pt-6" />
+        <div className="w-full border-t border-ink/10 mt-16 pt-6" />
 
         {/* Bottom Bar: Copyright on Left, Legal Links and Made in Framer on Right */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[14.5px] sm:text-[15.5px] text-[#040409]">
-          <p className="font-normal text-[#040409]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-sm sm:text-base text-brand-dark">
+          <p className="font-normal text-brand-dark">
             All rights reserved &copy; 2027 Growthic.
           </p>
 
           <div className="flex flex-wrap items-center gap-6 sm:gap-8">
-            <Link href="/terms" className="text-[#040409] hover:text-[#0051ff] transition-colors font-normal py-2 inline-block">
+            <Link href="/terms" className="text-brand-dark hover:text-brand transition-colors font-normal py-2 inline-block">
               Terms of Use
             </Link>
-            <Link href="/privacy" className="text-[#040409] hover:text-[#0051ff] transition-colors font-normal py-2 inline-block">
+            <Link href="/privacy" className="text-brand-dark hover:text-brand transition-colors font-normal py-2 inline-block">
               Privacy Policy
             </Link>
-            <Link href="/refund-policy" className="text-[#040409] hover:text-[#0051ff] transition-colors font-normal py-2 inline-block">
+            <Link href="/refund-policy" className="text-brand-dark hover:text-brand transition-colors font-normal py-2 inline-block">
               Refund Policy
             </Link>
           </div>

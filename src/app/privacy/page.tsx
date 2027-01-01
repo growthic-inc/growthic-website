@@ -42,7 +42,7 @@ export default function PrivacyPage() {
           </header>
 
           {/* Summary of Key Points */}
-          <section className="rounded-2xl bg-[#F8FAFF] border border-[#E3ECFF] p-6 sm:p-7 space-y-3">
+          <section className="rounded-2xl bg-surface-tint border border-brand/15 p-6 sm:p-7 space-y-3">
             <h2 className="text-lg font-bold text-neutral-900">Summary of Key Points</h2>
             <ul className="list-disc pl-5 space-y-2 text-sm text-neutral-700 leading-relaxed">
               <li>
@@ -70,7 +70,7 @@ export default function PrivacyPage() {
                 contacting{" "}
                 <a
                   href="mailto:contact@thegrowthic.com"
-                  className="text-[#1a46ef] underline underline-offset-2"
+                  className="text-brand hover:text-brand-hover underline underline-offset-2"
                 >
                   contact@thegrowthic.com
                 </a>
@@ -79,7 +79,7 @@ export default function PrivacyPage() {
             </ul>
           </section>
 
-          <div className="space-y-8 text-neutral-700 leading-relaxed text-[15px] sm:text-base">
+          <div className="space-y-8 text-neutral-700 leading-relaxed text-base">
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-neutral-900">
                 1. What Information Do We Collect?
@@ -262,7 +262,7 @@ export default function PrivacyPage() {
                   <strong>Email:</strong>{" "}
                   <a
                     href="mailto:contact@thegrowthic.com"
-                    className="text-[#1a46ef] underline underline-offset-2"
+                    className="text-brand hover:text-brand-hover underline underline-offset-2"
                   >
                     contact@thegrowthic.com
                   </a>

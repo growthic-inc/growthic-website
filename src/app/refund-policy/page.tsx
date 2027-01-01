@@ -39,7 +39,7 @@ export default function RefundPolicyPage() {
             </p>
           </header>
 
-          <div className="space-y-8 text-neutral-700 leading-relaxed text-[15px] sm:text-base">
+          <div className="space-y-8 text-neutral-700 leading-relaxed text-base">
             <section className="space-y-3">
               <h2 className="text-xl font-bold text-neutral-900">
                 1. Retainer &amp; Service Milestones
@@ -73,7 +73,7 @@ export default function RefundPolicyPage() {
                 please notify us within 7 business days at{" "}
                 <a
                   href="mailto:contact@thegrowthic.com"
-                  className="text-[#1a46ef] underline underline-offset-2"
+                  className="text-brand hover:text-brand-hover underline underline-offset-2"
                 >
                   contact@thegrowthic.com
                 </a>{" "}
@@ -103,7 +103,7 @@ export default function RefundPolicyPage() {
                   <strong>Email:</strong>{" "}
                   <a
                     href="mailto:contact@thegrowthic.com"
-                    className="text-[#1a46ef] underline underline-offset-2"
+                    className="text-brand hover:text-brand-hover underline underline-offset-2"
                   >
                     contact@thegrowthic.com
                   </a>
