@@ -1,6 +1,6 @@
 # Headless WordPress Integration Guide — Growthic
 
-This guide outlines how to connect a WordPress CMS backend to this Next.js App Router frontend for developers working on the repository or using **Antigravity**.
+This guide outlines how the Headless WordPress backend connects to this Next.js 16 App Router frontend, including CPT schemas, form signing, private CV storage, caching, and operational rules.
 
 ---
 
@@ -10,16 +10,18 @@ This guide outlines how to connect a WordPress CMS backend to this Next.js App R
 ┌─────────────────────────────────┐          ┌──────────────────────────────────┐
 │      WordPress CMS (Backend)    │          │     Next.js 16 (Frontend)        │
 │                                 │          │                                  │
-│  • Core Posts (Blog)            │  REST /  │  • src/lib/wordpress.ts          │
-│  • Custom Post Types (CPTs)     │ GraphQL  │  • Fallback to src/lib/mockData  │
-│  • ACF Pro (Custom Fields)      ├─────────►│  • App Router (ISR with tags)   │
-│  • Webhook Revalidation         │          │  • React 19 + Framer Motion      │
-└─────────────────────────────────┘          └──────────────────────────────────┘
+│  • Core Posts (Blog)            │  REST    │  • src/lib/wordpress.ts          │
+│  • Custom Post Types (CPTs)     ├─────────►│  • D3 Reliability Policy         │
+│  • ACF / Growthic Core Plugin   │          │  • App Router (ISR + tags)       │
+│  • Webhook Revalidation         │◄─────────┤  • Signed Form Proxy Routes      │
+└─────────────────────────────────┘  POST    └──────────────────────────────────┘
 ```
 
-The frontend is designed to be **fault-tolerant**:
-- When `WORDPRESS_API_URL` is set, functions in `src/lib/wordpress.ts` query the WordPress API.
-- If WordPress is offline, unreachable, or returns an error, the frontend automatically falls back to `src/lib/mockData.ts` to prevent broken builds or 500 errors.
+### CMS Reliability Policy (D3)
+- **Local unconfigured fallback**: When `WORDPRESS_API_URL` is unset outside production (`VERCEL_ENV !== "production"`), fetchers in `src/lib/wordpress.ts` use `src/lib/mockData.ts`.
+- **Production fail-closed check**: When `VERCEL_ENV === "production"`, missing `WORDPRESS_API_URL` fails the build rather than publishing mock data.
+- **Empty stays empty**: If a configured WordPress site returns `200 []` for blog posts or jobs, the frontend renders an explicit empty state.
+- **Outage & retry handling**: Required WordPress reads apply request timeouts (`WP_FETCH_TIMEOUT_MS`, default `8000ms`), concurrency caps during production builds, and brief retries on network/timeout/`429`/`5xx` before throwing — preserving the last good ISR cache on transient outages. Only optional gallery endpoints (`career-gallery`, `team-culture-gallery`) tolerate HTTP `404` (`rest_no_route`) by falling back to built-in photos.
 
 ---
 
@@ -35,8 +37,8 @@ Set the variables:
 
 ```env
 # Your WordPress instance URL (no trailing slash)
-WORDPRESS_API_URL=https://cms.growthic.com
-NEXT_PUBLIC_WORDPRESS_URL=https://cms.growthic.com
+WORDPRESS_API_URL=https://cms.thegrowthic.com
+NEXT_PUBLIC_WORDPRESS_URL=https://cms.thegrowthic.com
 
 # Secret key for on-demand revalidation webhooks and draft previews
 WORDPRESS_PREVIEW_SECRET=replace-with-random-secret
@@ -46,7 +48,7 @@ WORDPRESS_PREVIEW_SECRET=replace-with-random-secret
 WORDPRESS_SUBMISSION_SECRET=replace-with-separate-32-plus-char-secret
 ```
 
-If hosting WordPress images on custom domains, add their hostnames to `images.remotePatterns` in `next.config.mjs`.
+Remote CMS image hostnames are derived from environment configuration in `next.config.mjs`.
 
 ### Rollout Checklist (Plugin 1.6.2+ & Signed Submissions)
 
@@ -62,185 +64,45 @@ Follow these steps strictly in order when deploying signing and private CV stora
 
 ---
 
-## 3. WordPress Content Schema & CPTs
-
-To power the website content from WordPress, register the following Custom Post Types and ACF fields:
+## 3. WordPress Content Schema & Endpoints
 
 ### A. Blog Posts (Core `post`)
-- **Endpoint**: `/wp-json/wp/v2/posts?_embed`
-- **Fields used**:
-  - `title.rendered` ➔ `title`
-  - `slug` ➔ `slug`
-  - `excerpt.rendered` ➔ `excerpt`
-  - `content.rendered` ➔ `content`
-  - `_embedded['wp:featuredmedia'][0].source_url` ➔ `coverImage`
-  - `_embedded['author'][0].name` ➔ `author`
-  - `date` ➔ `date`
-  - ACF / Taxonomy: `read_time` (e.g. "5 min read"), `category`
+- **Endpoint**: `/wp-json/wp/v2/posts?_embed&per_page=50&page=...`
+- **Sanitization**: Rich HTML content is sanitized strictly on the server via `sanitizeRichHtml()` (`src/lib/sanitizeHtml.ts`), allowing standard formatting and HTTPS YouTube/Vimeo embeds while stripping unsafe tags/attributes. `"Uncategorized"` terms are omitted from public badges and category filters.
+
+### B. Services Configuration & SEO (`growthic/v1/service-case-studies`)
+- **Target URL**: `/services/[slug]` (powered by `src/lib/services/registry.ts` + `src/components/services/ServicePageTemplate.tsx`)
+- **Canonical Slugs**: `authority-building`, `content-engine`, `demand-acceleration`, `digital-presence`, `employer-branding` (`digital-presence-2` permanently redirects to `digital-presence`; unknown slugs return HTTP 404).
+- **Endpoint Usage**: Provides `seoTitle`, `seoDescription`, `seoImage`, `aeoSummary`, and optional `faqs` for `buildServiceRouteMetadata()` and `resolveServiceRouteData()`.
+
+### C. Case Studies (`case-studies`)
+- **REST Route**: `/wp-json/wp/v2/case-studies?_embed&per_page=100`
+- **Curated Bridge**: Until Phase 5B completes WordPress migration, `getCaseStudies()` merges WordPress records onto `realCaseStudiesData` (`src/lib/caseStudiesRealData.ts`), skipping legacy placeholder test IDs (`51`, `61`, `65`) and respecting WordPress `our_work_image`, `homepage_image`, `show_on_homepage`, `homepage_order`, and `seo_noindex` placement controls.
+
+### D. Testimonials (`testimonials`)
+- **REST Route**: `/wp-json/wp/v2/testimonials?_embed&per_page=50`
+- **Curated Bridge**: Merged with the 7 curated `testimonialsData` items (deduplicated by author name). Entries without an avatar render an initials badge rather than substituting another client's photo.
+
+### E. Job Openings & Applications (`awsm_job_openings` & `growthic/v1/apply`)
+- **Job List Route**: `/wp-json/wp/v2/awsm_job_openings?_embed&per_page=50`
+- **Behavior**: Filters out expired listings using `expiry` (`validThrough`), omits `JobPosting` JSON-LD when description or location/remote metadata is missing, and proxies validated CVs (<= 3 MB `.pdf`/`.doc`/`.docx`) through `/api/career/apply`.
+
+### F. Optional Hero Galleries & Contact
+- `GET /wp-json/growthic/v1/career-gallery` ➔ Career Clothesline Hero (`404` logs a warning and uses built-in photos)
+- `GET /wp-json/growthic/v1/team-culture-gallery` ➔ Team & Culture Hero Collage (`404` logs a warning and uses built-in photos)
+- `POST /wp-json/growthic/v1/contact` ◄── Proxied through `/api/contact` with allowlisted fields, honeypot/timing checks, timeouts, and HMAC/header secret signing.
 
 ---
 
-### B. Services (`cpt_service` or Custom Post Type `services`)
-- **Target URL**: `/services` and `/services/[slug]`
-- **REST Route**: `/wp-json/wp/v2/services`
-- **TypeScript Interface** (`src/lib/types.ts`):
-  ```typescript
-  export interface ServiceItem {
-    id: string;
-    number: string;        // e.g. "01", "02"
-    title: string;         // e.g. "Brand Strategy"
-    slug: string;          // e.g. "brand-strategy"
-    tagline: string;       // e.g. "Positioning that commands market presence"
-    description: string;   // Full overview
-    iconName: string;      // Lucide icon name, e.g. "Compass", "Palette", "TrendingUp"
-    features?: string[];   // Bullet points / deliverables list
-  }
-  ```
-- **Recommended ACF Field Group** (`services_meta`):
-  - `service_number` (Text): e.g. `01`
-  - `tagline` (Text)
-  - `icon_name` (Text): Lucide icon identifier
-  - `features` (Repeater or Textarea with 1 item per line)
+## 4. Draft Preview & On-Demand Revalidation
+
+- **Draft Preview**: `GET /api/draft?secret=...&type=post|case-studies&slug=...` validates `WORDPRESS_PREVIEW_SECRET` and fetches `/wp-json/growthic/v1/preview` (`src/lib/wordpress.ts` redacts `secret` from all error logs/objects).
+- **Webhook Revalidation**: `POST /api/revalidate` authenticates via `WORDPRESS_PREVIEW_SECRET` (header or query secret) and invalidates affected ISR tags/paths (`post`, `case-studies`, `testimonials`, `faqs`, `jobs`, `services`, `career-gallery`, `team-culture-gallery`).
 
 ---
 
-### C. Case Studies (`cpt_case_study` or `case-studies`)
-- **Target Component**: `src/components/CaseStudies.tsx`
-- **REST Route**: `/wp-json/wp/v2/case-studies?_embed`
-- **TypeScript Interface** (`src/lib/types.ts`):
-  ```typescript
-  export interface CaseStudyItem {
-    id: string;
-    title: string;       // e.g. "Archin Studio"
-    subtitle: string;    // e.g. "Repositioning a Tier-1 Architecture Firm"
-    category: string;    // e.g. "Brand & Performance"
-    image: string;       // Featured image URL
-    metrics: string;     // e.g. "+310% Inbound Leads"
-    link?: string;       // Optional project link
-  }
-  ```
-- **Recommended ACF Field Group** (`case_study_meta`):
-  - `subtitle` (Text)
-  - `category` (Text or Custom Taxonomy)
-  - `metrics` (Text, e.g. `+240% MRR Growth`)
-  - `link` (URL)
+## 5. Development Rules
 
----
-
-### D. Testimonials (`cpt_testimonial` or `testimonials`)
-- **Target Component**: `src/components/Testimonials.tsx`
-- **REST Route**: `/wp-json/wp/v2/testimonials?_embed`
-- **TypeScript Interface** (`src/lib/types.ts`):
-  ```typescript
-  export interface TestimonialItem {
-    id: string;
-    quote: string;
-    author: string;
-    role: string;
-    company?: string;
-    avatar?: string;
-  }
-  ```
-- **Recommended ACF Field Group** (`testimonial_meta`):
-  - `quote` (Textarea)
-  - `author_role` (Text, e.g. "Founder & CEO")
-  - `company` (Text, e.g. "Aurev")
-  - `avatar` (Image)
-
----
-
-### E. FAQs (`cpt_faq` or `faqs`)
-- **Target Component**: `src/components/FaqAccordion.tsx`
-- **REST Route**: `/wp-json/wp/v2/faqs`
-- **TypeScript Interface** (`src/lib/types.ts`):
-  ```typescript
-  export interface FaqItem {
-    question: string;
-    answer: string;
-  }
-  ```
-- **Fields**:
-  - `title.rendered` ➔ `question`
-  - `content.rendered` ➔ `answer` (or ACF `answer` field)
-
----
-
-## 4. Connecting `src/lib/wordpress.ts`
-
-The fetcher functions are located in `src/lib/wordpress.ts`:
-
-- `getBlogPosts()` — Fully implemented with REST `_embed` and fallback.
-- `getBlogPostBySlug(slug)` — Implemented.
-- `getServices()` — Ready for endpoint hookup (`${WP_API_URL}/wp-json/wp/v2/services?_embed`).
-- `getCaseStudies()` — Ready for endpoint hookup (`${WP_API_URL}/wp-json/wp/v2/case-studies?_embed`).
-- `getTestimonials()` — Ready for endpoint hookup (`${WP_API_URL}/wp-json/wp/v2/testimonials?_embed`).
-- `getFaqs()` — Ready for endpoint hookup (`${WP_API_URL}/wp-json/wp/v2/faqs`).
-
-### Pattern to Implement Custom Post Type Fetchers:
-```typescript
-export async function getCaseStudies(): Promise<CaseStudyItem[]> {
-  if (!WP_API_URL) return caseStudiesData;
-
-  try {
-    const res = await fetch(`${WP_API_URL}/wp-json/wp/v2/case-studies?_embed`, {
-      next: { revalidate: 60, tags: ["case-studies"] },
-    });
-    if (!res.ok) throw new Error("Failed to fetch case studies");
-    const data = await res.json();
-    return data.map((item: any) => ({
-      id: String(item.id),
-      title: item.title?.rendered || "",
-      subtitle: item.acf?.subtitle || "",
-      category: item.acf?.category || "Growth",
-      image: item._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "/placeholder.jpg",
-      metrics: item.acf?.metrics || "",
-      link: item.acf?.link || "",
-    }));
-  } catch (err) {
-    console.warn("WordPress fetch failed, using fallback:", err);
-    return caseStudiesData;
-  }
-}
-```
-
----
-
-## 5. Instant Cache Invalidation (On-Demand ISR)
-
-To purge and revalidate Next.js cache immediately when WordPress editors publish or update posts, create a route handler at `src/app/api/revalidate/route.ts`:
-
-```typescript
-import { NextRequest, NextResponse } from "next/server";
-import { revalidateTag, revalidatePath } from "next/cache";
-
-export async function POST(req: NextRequest) {
-  const secret = req.nextUrl.searchParams.get("secret");
-  if (secret !== process.env.WORDPRESS_PREVIEW_SECRET) {
-    return NextResponse.json({ message: "Invalid secret" }, { status: 401 });
-  }
-
-  const tag = req.nextUrl.searchParams.get("tag");
-  const path = req.nextUrl.searchParams.get("path");
-
-  if (tag) revalidateTag(tag);
-  if (path) revalidatePath(path);
-
-  return NextResponse.json({ revalidated: true, now: Date.now() });
-}
-```
-
-In WordPress, you can trigger this webhook via the free **WP Webhooks** plugin on `post_updated` / `post_created`.
-
----
-
-## 6. Development Rules for Antigravity Agents
-
-When working on this codebase in Antigravity:
-1. **Always run Next.js with `--webpack`**:
-   - `npm run dev` (runs `next dev --webpack`)
-   - `npm run build` (runs `next build --webpack`)
-2. **Preserve Scrollytelling & 3D Ring**:
-   - Do not alter `src/components/Hero.tsx` sticky Runway structure (`h-[240vh]` runway with `sticky top-0 h-screen`).
-   - Do not remove the `useTransform` / `display: "none"` scroll boundary at `0.18`.
-3. **Always preserve fallback data**:
-   - Any new WordPress API fetch function in `src/lib/wordpress.ts` must catch errors and return the corresponding data array from `src/lib/mockData.ts`.
+1. **Always run Next.js with `--webpack`**: `npm run dev` and `npm run build` already include `--webpack`.
+2. **Preserve Hero Scroll Choreography**: Keep `src/components/Hero.tsx` as a single `h-[155vh] sm:h-[170vh]` sticky runway with `headlineVisibility` at `0.18`.
+3. **Never Bypass D3 or Token Rules**: Keep mock fallbacks gated to unconfigured non-production environments, keep HTML sanitization server-only, run tests against local HTTP stubs rather than live WordPress, and run `npx next typegen && npx tsc --noEmit && npm run lint && npm test && npm run build` before finishing changes.

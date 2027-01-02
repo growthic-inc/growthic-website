@@ -28,8 +28,14 @@ Welcome to the **Growthic Web Live** repository. This is a Next.js (App Router) 
    - File: `src/components/Hero.tsx`
    - The hero uses a **single continuous viewport** inside a `h-[155vh] sm:h-[170vh]` runway (`sticky top-0 h-screen`).
    - DO NOT split the Hero into two separate HTML sections (it causes a horizontal color seam).
-   - Headline scrolls up and cleanly switches to `display: "none"` at scroll progress `0.18`.
+   - Headline scrolls up and switches `visibility: hidden` (`headlineVisibility`) at scroll progress `0.18`.
    - The 3D portfolio ring starts lower at scroll 0, centers up, and smoothly revolves 360 degrees as the user scrolls into the client metrics section (`GrowthShowcaseSection.tsx`).
+
+4. **Shared Primitives & Design Tokens (D1 / D2)**:
+   - Use semantic CSS tokens in `src/app/globals.css` & `tailwind.config.ts` (`brand` `#2E5EF0` for UI controls/links/icons, `hero-accent` `#2200FF` for italic serif accents and service titles, `brand-navy` `#091535`).
+   - Inner page H1s and `SectionHeading` titles use Geist 500; only the Home hero H1 uses bold (700).
+   - Shared components: `PageHero`, `SectionHeading`, `Button`, `Eyebrow`, `Marquee`, and `ServicePageTemplate` (with service metadata/content sourced from `src/lib/services/registry.ts`).
+   - ESLint (`npm run lint`) enforces `growthic/no-raw-hex` and `growthic/no-arbitrary-px-text` across `src/components/` and `src/app/`. Keep any exceptions line-scoped (`eslint-disable-next-line`) for documented artwork/masks/shaders only.
 
 ---
 
@@ -48,7 +54,15 @@ Welcome to the **Growthic Web Live** repository. This is a Next.js (App Router) 
 
 ### Content Mapping:
 - **Blog Posts**: `/wp-json/wp/v2/posts?_embed` ➔ `src/app/blogs/page.tsx` & `src/app/blogs/[slug]/page.tsx`
-- **Services**: `/wp-json/wp/v2/services` ➔ `src/app/services/page.tsx` & `src/components/ServicesSection.tsx`
-- **Case Studies**: `/wp-json/wp/v2/case-studies` ➔ `src/components/CaseStudies.tsx`
-- **Testimonials**: `/wp-json/wp/v2/testimonials` ➔ `src/components/Testimonials.tsx`
-- **FAQs**: `/wp-json/wp/v2/faqs` ➔ `src/components/FaqAccordion.tsx`
+- **Services Overview & Deep-Dives**: `src/lib/services/registry.ts` + `src/components/services/ServicePageTemplate.tsx` ➔ `src/app/services/page.tsx` & `src/app/services/[slug]/page.tsx` (enriched with `/wp-json/growthic/v1/service-case-studies` SEO/AEO/FAQ config)
+- **Case Studies**: `/wp-json/wp/v2/case-studies?_embed` merged with curated `src/lib/caseStudiesRealData.ts` (ignoring legacy test IDs `51`, `61`, `65`) ➔ `src/components/CaseStudies.tsx`, `src/app/our-work/page.tsx`, & `src/app/our-work/[slug]/page.tsx`
+- **Testimonials**: `/wp-json/wp/v2/testimonials?_embed` merged with curated `testimonialsData` (deduplicated by author) ➔ `src/components/Testimonials.tsx`
+- **Job Openings & Applications**: `/wp-json/wp/v2/awsm_job_openings?_embed` & `/wp-json/growthic/v1/apply` ➔ `src/app/career/page.tsx` & `src/app/career/[slug]/page.tsx`
+- **Career / Culture Galleries (Optional)**: `/wp-json/growthic/v1/career-gallery` & `/wp-json/growthic/v1/team-culture-gallery` ➔ Hero carousels/collages (404 falls back to built-in photos)
+- **Contact Inquiries**: `/wp-json/growthic/v1/contact` via `src/app/api/contact/route.ts`
+
+### Verification Commands:
+- Typecheck: `npx next typegen && npx tsc --noEmit`
+- Lint: `npm run lint`
+- Tests (stubbed, zero live WP dependency): `npm test`
+- Production build: `npm run build`
