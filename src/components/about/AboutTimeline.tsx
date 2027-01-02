@@ -271,7 +271,7 @@ export default function AboutTimeline() {
         <h3 className="text-xl lg:text-2xl font-bold text-ink tracking-tight">
           {item.title}
         </h3>
-        <p className="text-sm lg:text-base text-ink-muted leading-relaxed max-w-md">
+        <p className="text-sm lg:text-base text-ink-muted leading-relaxed lg:leading-relaxed max-w-md">
           {item.description}
         </p>
       </motion.div>

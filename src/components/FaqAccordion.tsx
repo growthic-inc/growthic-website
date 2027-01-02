@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaqItem } from "@/lib/types";
 import { faqsData } from "@/lib/mockData";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function FaqAccordion({ items }: { items?: FaqItem[] }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -17,14 +18,14 @@ export default function FaqAccordion({ items }: { items?: FaqItem[] }) {
     <section id="faq-section" className="relative bg-white pt-24 sm:pt-[140px] md:pt-[155px] pb-20 sm:pb-[120px] md:pb-[144px] overflow-hidden">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Header */}
-        <div className="flex flex-col items-center text-center mb-12 sm:mb-16 space-y-3">
-          <h2 className="text-style-h2 text-brand-dark">
-            Frequently Asked Questions
-          </h2>
-          <p className="text-style-body-lg text-ink-subtle max-w-[456px] mx-auto">
-            A quick look at how Growthic works, what it connects with, and how it fits into your growth process.
-          </p>
-        </div>
+        <SectionHeading
+          variant="compact"
+          align="center"
+          title="Frequently Asked Questions"
+          subtitle="A quick look at how Growthic works, what it connects with, and how it fits into your growth process."
+          subtitleClassName="max-w-[456px] text-ink-subtle"
+          className="mb-12 sm:mb-16"
+        />
 
         {/* Clean Accordion List */}
         <div className="max-w-[868px] mx-auto w-full">

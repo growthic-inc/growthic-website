@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import RollingText from "@/components/ui/RollingText";
+import SectionHeading, { SectionAccent } from "@/components/ui/SectionHeading";
 
 export default function JoinCultureCta() {
   const [isHovered, setIsHovered] = useState(false);
@@ -13,32 +14,30 @@ export default function JoinCultureCta() {
     <section className="relative w-full pt-6 sm:pt-8 pb-0 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="text-style-h2-lg font-semibold text-ink"
-          >
-            Want To Be <br className="hidden sm:block" />
-            <span className="font-inria italic font-bold text-brand">
-              Part{" "}
-            </span>
-            <span>Of It?</span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-5 text-base sm:text-lg text-neutral-600 font-normal leading-relaxed"
-          >
-            We are always looking for sharp writers, designers, editors,{" "}
-            <br />
-            and strategists who care deeply about craft and ownership.
-          </motion.p>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="max-w-2xl mx-auto mb-8 sm:mb-10"
+        >
+          <SectionHeading
+            align="center"
+            title={
+              <>
+                Want To Be <br className="hidden sm:block" />
+                <SectionAccent>Part</SectionAccent> Of It?
+              </>
+            }
+            subtitle={
+              <>
+                We are always looking for sharp writers, designers, editors,{" "}
+                <br />
+                and strategists who care deeply about craft and ownership.
+              </>
+            }
+          />
+        </motion.div>
 
         {/* Team Group Hero Banner Container - Clean transparent image touching the CTA */}
         <motion.div

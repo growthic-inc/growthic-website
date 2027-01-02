@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Brain, Heart, TrendingUp, Clock } from "lucide-react";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 interface ValueItem {
   icon: React.ReactNode;
@@ -42,29 +43,20 @@ export default function ValuesGrid() {
     <section className="relative w-full pt-16 sm:pt-24 pb-24 sm:pb-32 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.45 }}
-            className="text-style-h2-lg font-semibold text-ink"
-          >
-            What We{" "}
-            <span className="font-inria italic font-bold text-brand">
-              Stand For
-            </span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.45, delay: 0.06 }}
-            className="mt-4 text-style-body-lg text-neutral-600"
-          >
-            These aren&apos;t just words on a wall. They guide how we build systems, ship client work, and collaborate every day.
-          </motion.p>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.45 }}
+          className="max-w-2xl mx-auto mb-14 sm:mb-16"
+        >
+          <SectionHeading
+            align="center"
+            title="What We "
+            accent="Stand For"
+            subtitle="These aren't just words on a wall. They guide how we build systems, ship client work, and collaborate every day."
+          />
+        </motion.div>
 
         {/* 4 Cards Grid with consistent horizontal baselines */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
@@ -92,7 +84,7 @@ export default function ValuesGrid() {
                 <h3 className="text-xl sm:text-2xl font-semibold text-ink mb-2.5 tracking-tight">
                   {item.title}
                 </h3>
-                <p className="text-sm sm:text-base leading-relaxed text-ink-muted font-normal">
+                <p className="text-sm sm:text-base leading-relaxed sm:leading-relaxed text-ink-muted font-normal">
                   {item.description}
                 </p>
               </div>

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { CaseStudyItem } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function CaseStudyFlywheel({ cs }: { cs: CaseStudyItem }) {
   if (!cs.transformationSteps || cs.transformationSteps.length === 0) return null;
@@ -9,17 +10,14 @@ export default function CaseStudyFlywheel({ cs }: { cs: CaseStudyItem }) {
   return (
     <section className="py-16 sm:py-24 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-20">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-            The Transformation
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
-            The Authority Flywheel
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-500 mt-2">
-            How consistent digital presence compounds into speaking invites, deal flow, and talent gravity.
-          </p>
-        </div>
+        <SectionHeading
+          variant="compact"
+          align="center"
+          eyebrow="The Transformation"
+          title="The Authority Flywheel"
+          subtitle="How consistent digital presence compounds into speaking invites, deal flow, and talent gravity."
+          className="max-w-2xl mx-auto mb-14 sm:mb-20"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
           {cs.transformationSteps.map((step, idx) => (

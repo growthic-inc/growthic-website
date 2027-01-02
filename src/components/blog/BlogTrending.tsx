@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BlogPost } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 interface BlogTrendingProps {
   post?: BlogPost;
@@ -30,11 +31,8 @@ export default function BlogTrending({ post }: BlogTrendingProps) {
           transition={{ type: "spring", bounce: 0, duration: 0.9, delay: 0.1 }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 md:mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900">
-            Most{" "}
-            <span className="italic font-serif text-brand">Trending</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-xs leading-relaxed">
+          <SectionHeading title="Most " accent="Trending" />
+          <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-xs leading-relaxed sm:leading-relaxed">
             Featured insights
             <br className="hidden sm:inline" /> directly from our content studio
           </p>
@@ -65,7 +63,7 @@ export default function BlogTrending({ post }: BlogTrendingProps) {
 
             {/* Featured Content */}
             <div className="flex flex-col justify-center">
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-neutral-900 leading-snug tracking-tight group-hover:text-brand transition-colors duration-200">
+              <h3 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-neutral-900 leading-snug sm:leading-snug md:leading-snug tracking-tight group-hover:text-brand transition-colors duration-200">
                 {currentPost.title}
               </h3>
 
@@ -75,7 +73,7 @@ export default function BlogTrending({ post }: BlogTrendingProps) {
                 <span>By {currentPost.author}</span>
               </div>
 
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed mb-6">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed sm:leading-relaxed mb-6">
                 {currentPost.excerpt}
               </p>
 

@@ -35,7 +35,7 @@ function ProjectCard({ project }: { project: CaseStudyProject }) {
 
       {/* 2. Content Bar with Subtle Color Shift & Soft Arrow Nudge */}
       <div className="w-full bg-surface rounded-[16px] px-5 py-3 mt-2.5 border border-neutral-200/70 shadow-[0_4px_16px_rgba(0,0,0,0.04)] flex items-center justify-between gap-3 transition-all duration-300 group-hover:border-brand/25 group-hover:shadow-[0_10px_28px_rgba(46,94,240,0.08)]">
-        <span className="text-lg sm:text-xl font-medium leading-[1.3] text-ink group-hover:text-brand tracking-[-0.02em] transition-colors duration-300 ease-out">
+        <span className="text-lg sm:text-xl font-medium leading-[1.3] sm:leading-[1.3] text-ink group-hover:text-brand tracking-[-0.02em] transition-colors duration-300 ease-out">
           {project.title}
         </span>
 

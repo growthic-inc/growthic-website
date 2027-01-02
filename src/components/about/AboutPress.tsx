@@ -151,7 +151,7 @@ export default function AboutPress() {
 
               {/* Text & Publication info */}
               <div className="flex flex-col flex-1 justify-between gap-4">
-                <h4 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-ink leading-snug line-clamp-2 group-hover:text-brand transition-colors duration-200">
+                <h4 className="text-sm sm:text-base md:text-lg lg:text-xl font-semibold text-ink leading-snug sm:leading-snug md:leading-snug lg:leading-snug line-clamp-2 group-hover:text-brand transition-colors duration-200">
                   {item.headline}
                 </h4>
 

@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { JobPosting } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const CATEGORY_SUMMARIES: Record<string, string> = {
   Designer:
@@ -82,17 +83,15 @@ export default function CareerOpenings({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="text-center mb-8 sm:mb-10"
+          className="mb-8 sm:mb-10"
         >
-          <h2 className="text-style-h2-lg text-ink">
-            Current{" "}
-            <span className="font-inria italic font-bold text-brand">
-              Openings
-            </span>
-          </h2>
-          <p className="mt-4 text-style-body-lg text-ink-muted max-w-xl mx-auto">
-            Browse open roles, preview what you&apos;ll own, and apply directly in under two minutes.
-          </p>
+          <SectionHeading
+            align="center"
+            title="Current "
+            accent="Openings"
+            subtitle="Browse open roles, preview what you'll own, and apply directly in under two minutes."
+            subtitleClassName="max-w-xl"
+          />
         </motion.div>
 
         {/* Search Toolbar */}
@@ -170,7 +169,7 @@ export default function CareerOpenings({
                         {/* Title */}
                         <Link
                           href={`/career/${job.id}`}
-                          className="inline-block text-xl sm:text-2xl lg:text-3xl font-semibold text-ink tracking-tight leading-snug group-hover:text-brand transition-colors"
+                          className="inline-block text-xl sm:text-2xl lg:text-3xl font-semibold text-ink tracking-tight leading-snug sm:leading-snug lg:leading-snug group-hover:text-brand transition-colors"
                         >
                           {job.title}
                         </Link>
@@ -255,7 +254,7 @@ export default function CareerOpenings({
                           className="overflow-hidden"
                         >
                           <div className="mt-5 pt-5 border-t border-black/[0.06] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                            <p className="text-sm sm:text-base text-ink-muted leading-relaxed max-w-3xl">
+                            <p className="text-sm sm:text-base text-ink-muted leading-relaxed sm:leading-relaxed max-w-3xl">
                               {summary}
                             </p>
                             <Link
@@ -282,7 +281,7 @@ export default function CareerOpenings({
                 <p className="text-lg font-semibold text-ink">
                   No open positions right now.
                 </p>
-                <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-md mx-auto leading-relaxed">
+                <p className="text-sm sm:text-base text-neutral-600 mt-2 max-w-md mx-auto leading-relaxed sm:leading-relaxed">
                   We aren&apos;t actively hiring for listed roles today, but we&apos;re always glad to meet strong writers, designers, and strategists. Send your portfolio to{" "}
                   <a
                     href="mailto:hr@thegrowthic.com"

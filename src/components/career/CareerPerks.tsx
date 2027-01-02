@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function CareerPerks() {
   const perks = [
@@ -234,18 +235,14 @@ export default function CareerPerks() {
     <section className="w-full py-12 sm:py-16 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
-        <div className="text-center max-w-[800px] mx-auto">
-          <h2 className="text-style-h2-lg text-ink">
-            The Little{" "}
-            <span className="font-inria italic font-bold text-brand">
-              Big Things
-            </span>
-          </h2>
-          <p className="mt-4 text-style-body-lg text-ink-muted max-w-[760px] mx-auto">
-            We&apos;re not a place where you just clock in and clock out. We offer real trust,
-            clear ownership, and genuine support to grow your craft.
-          </p>
-        </div>
+        <SectionHeading
+          align="center"
+          title="The Little "
+          accent="Big Things"
+          subtitle="We're not a place where you just clock in and clock out. We offer real trust, clear ownership, and genuine support to grow your craft."
+          subtitleClassName="max-w-[760px]"
+          className="max-w-[800px] mx-auto"
+        />
 
         {/* 2x2 Perks Grid */}
         <div className="mt-10 sm:mt-12 max-w-[840px] mx-auto grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-x-12 sm:gap-y-10">
@@ -260,7 +257,7 @@ export default function CareerPerks() {
               <h3 className="text-xl sm:text-2xl font-medium text-ink tracking-tight mb-3">
                 {perk.title}
               </h3>
-              <p className="text-sm sm:text-base text-ink-muted leading-[1.6] max-w-[340px]">
+              <p className="text-sm sm:text-base text-ink-muted leading-[1.6] sm:leading-[1.6] max-w-[340px]">
                 {perk.description}
               </p>
             </div>

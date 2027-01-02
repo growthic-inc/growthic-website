@@ -104,7 +104,7 @@ export default function ServicesCatalogGrid({
                     </div>
 
                     {/* Service Heading */}
-                    <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.025em] leading-[1.12] mb-3.5">
+                    <h3 className="text-2xl sm:text-3xl font-semibold text-ink tracking-[-0.025em] leading-[1.12] sm:leading-[1.12] mb-3.5">
                       {service.title}
                     </h3>
 
@@ -133,7 +133,7 @@ export default function ServicesCatalogGrid({
                       <span className="block text-xs uppercase font-bold text-ink-subtle tracking-[0.06em] mb-1.5">
                         BEST FOR
                       </span>
-                      <span className="text-sm sm:text-base font-medium text-ink-secondary leading-relaxed block">
+                      <span className="text-sm sm:text-base font-medium text-ink-secondary leading-relaxed sm:leading-relaxed block">
                         {service.bestFor}
                       </span>
                     </div>

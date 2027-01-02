@@ -3,6 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { WorkflowStep } from "@/lib/services/authorityBuildingData";
+import SectionHeading, { SectionAccent } from "@/components/ui/SectionHeading";
 
 interface ServiceWorkflowProps {
   headingHighlight: string;
@@ -59,7 +60,7 @@ function WorkflowStepColumn({
       >
         <div className="flex flex-col justify-between lg:min-h-[232px]">
           <div>
-            <h4 className="text-lg sm:text-xl lg:text-2xl font-medium uppercase tracking-[-0.03em] leading-snug text-black">
+            <h4 className="text-lg sm:text-xl lg:text-2xl font-medium uppercase tracking-[-0.03em] leading-snug sm:leading-snug lg:leading-snug text-black">
               {step.title}
             </h4>
 
@@ -69,7 +70,7 @@ function WorkflowStepColumn({
           </div>
 
           <div className="mt-6 lg:mt-auto lg:pt-10 space-y-2.5 sm:space-y-3">
-            <span className="block text-xs sm:text-sm font-medium text-black uppercase tracking-[-0.03em] leading-none">
+            <span className="block text-xs sm:text-sm font-medium text-black uppercase tracking-[-0.03em] leading-none sm:leading-none">
               {step.percentage}%
             </span>
             <div className="w-full h-2 rounded-lg bg-neutral-100 overflow-hidden">
@@ -114,15 +115,15 @@ export default function ServiceWorkflow({
           transition={{ duration: 0.8, delay: 0.2, ease: [0.44, 0, 0.56, 1] }}
           className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-12 mb-12 sm:mb-16"
         >
-          <h2 className="text-style-h2-lg font-bold">
-            <span className="text-hero-accent">
-              {headingHighlight}
-            </span>
-            <br />
-            <span className="font-geist font-medium text-ink">
-              {headingPart2}
-            </span>
-          </h2>
+          <SectionHeading
+            title={
+              <>
+                <SectionAccent>{headingHighlight}</SectionAccent>
+                <br />
+                {headingPart2}
+              </>
+            }
+          />
 
           <p className="text-style-body-lg max-w-lg lg:max-w-[45%]">
             {subtitle}

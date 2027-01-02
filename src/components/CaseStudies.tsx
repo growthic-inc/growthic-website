@@ -118,13 +118,13 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
         {/* Header Container */}
         <div className="text-center relative z-0 mb-[-18px] sm:mb-[-38px] lg:mb-[-48px] shrink-0 pointer-events-none select-none">
           {/* Subtitle "Our Recent Work" */}
-          <p className="text-lg sm:text-2xl font-normal text-ink-muted tracking-[-0.14px] leading-tight mb-2 font-sans">
+          <p className="text-lg sm:text-2xl font-normal text-ink-muted tracking-[-0.14px] leading-tight sm:leading-tight mb-2 font-sans">
             Our Recent Work
           </p>
 
           {/* Giant Frosted Watermark Headline "Case Study" (documented gradient sky artwork) */}
           <h2
-            className="text-6xl sm:text-8xl lg:text-[180px] font-bold tracking-tight leading-[0.88] text-center bg-gradient-to-b from-[#bfe0fb] via-[#d6ebfd]/70 to-transparent bg-clip-text text-transparent opacity-90 select-none font-sans"
+            className="text-6xl sm:text-8xl lg:text-[180px] font-bold tracking-tight leading-[0.88] sm:leading-[0.88] text-center bg-gradient-to-b from-[#bfe0fb] via-[#d6ebfd]/70 to-transparent bg-clip-text text-transparent opacity-90 select-none font-sans"
           >
             Case Study
           </h2>

@@ -175,7 +175,7 @@ export default function GrowthShowcaseSection() {
         >
           <h2
             dir="auto"
-            className="text-style-h2 lg:text-5xl leading-[1.26] font-geist text-center text-balance select-none"
+            className="text-style-statement text-center text-balance select-none"
           >
             {(() => {
               let currentWordCounter = 0;
@@ -207,7 +207,7 @@ export default function GrowthShowcaseSection() {
           className="grid grid-cols-1 sm:grid-cols-3 gap-8 sm:gap-10 max-w-4xl mx-auto text-center"
         >
           {showcaseMetrics.map((metric) => (
-            <div key={metric.label} className="space-y-1.5">
+            <div key={metric.label} className="space-y-4 sm:space-y-5">
               <div className="text-style-stat font-bold text-ink">
                 <CountUpNumber
                   trigger={metricsInView}

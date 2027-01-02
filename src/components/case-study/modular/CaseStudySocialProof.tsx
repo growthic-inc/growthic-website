@@ -98,7 +98,7 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                 >
                   <Quote className="w-6 h-6 text-neutral-200 absolute top-4 right-4 pointer-events-none" />
 
-                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed italic relative z-10 mb-6 pr-7">
+                  <p className="text-xs sm:text-sm text-neutral-700 leading-relaxed sm:leading-relaxed italic relative z-10 mb-6 pr-7">
                     &ldquo;{item.comment}&rdquo;
                   </p>
 

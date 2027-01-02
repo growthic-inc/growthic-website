@@ -12,6 +12,7 @@ import ArticleBody from "@/components/ui/ArticleBody";
 import { sanitizeRichHtml } from "@/lib/sanitizeHtml";
 import HeroBackground from "@/components/ui/HeroBackground";
 import Eyebrow from "@/components/ui/Eyebrow";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export async function generateStaticParams() {
   const jobs = await getJobOpenings();
@@ -150,12 +151,12 @@ export default async function JobDetailPage({
         <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           {job.isExpired ? (
             <div className="bg-surface border border-black/[0.06] rounded-2xl p-8 sm:p-10 text-center max-w-2xl mx-auto shadow-[0_2px_12px_rgba(0,0,0,0.02)]">
-              <h2 className="text-2xl font-semibold text-neutral-900">
-                This position has closed
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-neutral-600 leading-relaxed">
-                We are no longer accepting applications for {job.title}. Browse our current openings to find active roles on the team.
-              </p>
+              <SectionHeading
+                variant="compact"
+                align="center"
+                title="This position has closed"
+                subtitle={`We are no longer accepting applications for ${job.title}. Browse our current openings to find active roles on the team.`}
+              />
               <Link
                 href="/career#current-openings"
                 className="mt-6 inline-flex items-center justify-center px-6 py-3 rounded-full bg-brand text-white text-sm font-medium hover:bg-brand-hover transition-colors"

@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring, MotionValue } from "framer-motion";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const cultureCards = [
   {
@@ -83,11 +84,11 @@ function CultureCard({ card }: { card: (typeof cultureCards)[number] }) {
       </div>
 
       <div className="space-y-3 text-left w-full min-w-0">
-        <h3 className="text-lg xl:text-xl font-bold text-brand leading-tight tracking-tight">
+        <h3 className="text-lg xl:text-xl font-bold text-brand leading-tight xl:leading-tight tracking-tight">
           {card.title}
         </h3>
 
-        <p className="text-base sm:text-lg text-ink-muted leading-[1.5]">
+        <p className="text-base sm:text-lg text-ink-muted leading-[1.5] sm:leading-[1.5]">
           {card.description}
         </p>
       </div>
@@ -139,19 +140,19 @@ export default function CareerCulture() {
         <div className="sticky top-0 h-screen w-full flex flex-col justify-center pt-20 pb-8">
           <div className="w-full max-w-[1280px] mx-auto px-10">
             {/* Section Header */}
-            <div className="text-center max-w-[800px] mx-auto mb-12 xl:mb-16">
-              <h2 className="text-style-h2-lg text-ink">
-                Not Your Ordinary
-                <br />
-                <span className="font-inria italic font-bold text-brand">
-                  9-To-Whatever
-                </span>
-              </h2>
-              <p className="mt-4 text-style-body-lg text-ink-muted max-w-[700px] mx-auto">
-                At Growthic, we&apos;re obsessed with two things: pushing creative
-                boundaries and growing alongside the people we build with.
-              </p>
-            </div>
+            <SectionHeading
+              align="center"
+              title={
+                <>
+                  Not Your Ordinary
+                  <br />
+                </>
+              }
+              accent="9-To-Whatever"
+              subtitle="At Growthic, we're obsessed with two things: pushing creative boundaries and growing alongside the people we build with."
+              subtitleClassName="max-w-[700px]"
+              className="max-w-[800px] mx-auto mb-12 xl:mb-16"
+            />
 
             {/* Smooth Staggered 4-Column Row Centered Vertically */}
             <div className="grid grid-cols-4 gap-6 xl:gap-[30px] w-full">
@@ -169,19 +170,19 @@ export default function CareerCulture() {
 
       {/* TABLET / MOBILE: Clean 1/2-Col Responsive Grid */}
       <div className="block lg:hidden py-12 sm:py-14 px-5 sm:px-10">
-        <div className="text-center max-w-[800px] mx-auto mb-12">
-          <h2 className="text-style-h2-lg text-ink">
-            Not Your Ordinary
-            <br />
-            <span className="font-inria italic font-bold text-brand">
-              9-To-Whatever
-            </span>
-          </h2>
-          <p className="mt-4 text-style-body-lg text-ink-muted max-w-[700px] mx-auto">
-            At Growthic, we&apos;re obsessed with two things: pushing creative
-            boundaries and growing alongside the people we build with.
-          </p>
-        </div>
+        <SectionHeading
+          align="center"
+          title={
+            <>
+              Not Your Ordinary
+              <br />
+            </>
+          }
+          accent="9-To-Whatever"
+          subtitle="At Growthic, we're obsessed with two things: pushing creative boundaries and growing alongside the people we build with."
+          subtitleClassName="max-w-[700px]"
+          className="max-w-[800px] mx-auto mb-12"
+        />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-xl mx-auto">
           {cultureCards.map((card, idx) => (

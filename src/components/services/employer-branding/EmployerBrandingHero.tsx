@@ -285,7 +285,7 @@ export default function EmployerBrandingHero() {
             className="w-full bg-white rounded-[20px] sm:rounded-[24px] px-6 py-10 sm:px-12 sm:py-14 md:px-16 md:py-16 shadow-[0_20px_60px_rgba(46,94,240,0.06)] border border-neutral-100 flex flex-col items-center text-center"
           >
             {/* Heading */}
-            <h2 className="font-geist text-2xl sm:text-3xl font-medium tracking-[-0.01em] text-ink leading-[1.28em] max-w-3xl text-balance">
+            <h2 className="font-geist text-2xl sm:text-3xl font-medium tracking-[-0.01em] text-ink leading-[1.28em] sm:leading-[1.28em] max-w-3xl text-balance">
               For companies competing for{" "}
               <span className="font-inria italic font-bold text-brand-accent">
                 strong talent
@@ -294,7 +294,7 @@ export default function EmployerBrandingHero() {
             </h2>
 
             {/* Description */}
-            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-ink/80 max-w-[780px] leading-[1.55em] font-normal text-balance">
+            <p className="mt-4 sm:mt-5 text-base sm:text-lg text-ink/80 max-w-[780px] leading-[1.55em] sm:leading-[1.55em] font-normal text-balance">
               {hookParagraph1} {hookParagraph2}
             </p>
 

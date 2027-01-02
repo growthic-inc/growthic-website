@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
   const hasTable = cs.beforeAfter && cs.beforeAfter.length > 0;
@@ -13,17 +14,14 @@ export default function CaseStudyBeforeAfter({ cs }: { cs: CaseStudyItem }) {
   return (
     <section className="py-16 sm:py-20 bg-surface-card border-t border-neutral-200/60">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-12">
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-            The Transformation Matrix
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
-            Before vs. After Growthic
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-500 mt-2">
-            Measurable operational shifts and visible platform positioning side by side.
-          </p>
-        </div>
+        <SectionHeading
+          variant="compact"
+          align="center"
+          eyebrow="The Transformation Matrix"
+          title="Before vs. After Growthic"
+          subtitle="Measurable operational shifts and visible platform positioning side by side."
+          className="max-w-2xl mx-auto"
+        />
 
         {hasVisual && (
           <div className="max-w-4xl mx-auto rounded-3xl overflow-hidden bg-surface border border-neutral-200/80 shadow-md">

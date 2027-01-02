@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { UnlockItem } from "@/lib/services/authorityBuildingData";
 import Marquee from "@/components/ui/Marquee";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import SectionHeading, { SectionAccent } from "@/components/ui/SectionHeading";
 
 interface ServiceUnlockProps {
   headingPart1: string;
@@ -52,7 +53,7 @@ export default function ServiceUnlock({
                   : { type: "spring", bounce: 0.2, duration: 0.4 }
               }
             >
-              <motion.h2
+              <motion.div
                 initial={{ opacity: 0.001, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0 }}
@@ -62,42 +63,37 @@ export default function ServiceUnlock({
                   delay: 0.05,
                   duration: 0.6,
                 }}
-                className="text-style-h2-lg text-ink"
               >
-                {highlightInline ? (
-                  <span className="font-geist font-medium">
-                    {headingPart1}{" "}
-                    <span className="text-hero-accent">
-                      {headingHighlight}
-                    </span>
-                    {headingPart2 && (
+                <SectionHeading
+                  title={
+                    highlightInline ? (
                       <>
-                        <br />
-                        {headingPart2}
+                        {headingPart1}{" "}
+                        <SectionAccent>{headingHighlight}</SectionAccent>
+                        {headingPart2 && (
+                          <>
+                            <br />
+                            {headingPart2}
+                          </>
+                        )}
                       </>
-                    )}
-                  </span>
-                ) : headingPart2 ? (
-                  <>
-                    <span className="font-geist font-medium">
-                      {headingPart1}
-                      <br />
-                      {headingPart2}{" "}
-                    </span>
-                    <span className="text-hero-accent">
-                      {headingHighlight}
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <span className="font-geist font-medium">{headingPart1}</span>
-                    <br />
-                    <span className="text-hero-accent">
-                      {headingHighlight}
-                    </span>
-                  </>
-                )}
-              </motion.h2>
+                    ) : headingPart2 ? (
+                      <>
+                        {headingPart1}
+                        <br />
+                        {headingPart2}{" "}
+                        <SectionAccent>{headingHighlight}</SectionAccent>
+                      </>
+                    ) : (
+                      <>
+                        {headingPart1}
+                        <br />
+                        <SectionAccent>{headingHighlight}</SectionAccent>
+                      </>
+                    )
+                  }
+                />
+              </motion.div>
 
               <p className="mt-6 text-style-body-lg text-ink-subtle max-w-[440px]">
                 {subtitle}
@@ -161,8 +157,8 @@ export default function ServiceUnlock({
                   distance="25%"
                   duration={20}
                   scrollLabel="What this service unlocks"
+                  viewportClassName="pt-1"
                   segmentClassName="flex flex-col gap-4 sm:gap-5 pb-4 sm:pb-5 w-full shrink-0"
-                  className="pt-1"
                 >
                   {items.map((item, idx) => (
                     <div
@@ -175,7 +171,7 @@ export default function ServiceUnlock({
                         </svg>
                       </div>
 
-                      <h3 className="font-geist text-base sm:text-lg font-medium text-ink tracking-tight leading-snug">
+                      <h3 className="font-geist text-base sm:text-lg font-medium text-ink tracking-tight leading-snug sm:leading-snug">
                         {item.title}
                       </h3>
                     </div>

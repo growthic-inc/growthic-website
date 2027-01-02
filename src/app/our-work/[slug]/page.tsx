@@ -137,7 +137,7 @@ export default async function OurWorkDetailPage({
         <section className="py-12 w-full max-w-[1280px] mx-auto px-5 sm:px-10">
           <div className="p-8 sm:p-10 rounded-3xl bg-neutral-950 text-white relative overflow-hidden">
             <Quote className="w-12 h-12 text-brand opacity-30 absolute top-6 right-6" />
-            <p className="text-lg sm:text-xl font-medium leading-relaxed italic text-neutral-100 max-w-3xl">
+            <p className="text-lg sm:text-xl font-medium leading-relaxed sm:leading-relaxed italic text-neutral-100 max-w-3xl">
               &ldquo;{cs.testimonialQuote}&rdquo;
             </p>
             {cs.testimonialAuthor && (

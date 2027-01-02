@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import { MessageSquare, Repeat2, Eye } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
   if (!cs.postScreenshots || cs.postScreenshots.length === 0) return null;
@@ -11,18 +12,16 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
   return (
     <section className="py-16 sm:py-20 bg-surface-tint/70 border-y border-neutral-200/60">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
-        <div className="max-w-2xl mb-12 sm:mb-16">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-            {cs.postProofEyebrow || "Execution in Action"}
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
-            {cs.postProofTitle || "Defined Content Buckets & Post Performance"}
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-500 mt-2">
-            {cs.postProofSubtitle ||
-              "High-converting content pillars engineered to balance industry depth, personal storytelling, and viral reach."}
-          </p>
-        </div>
+        <SectionHeading
+          variant="compact"
+          eyebrow={cs.postProofEyebrow || "Execution in Action"}
+          title={cs.postProofTitle || "Defined Content Buckets & Post Performance"}
+          subtitle={
+            cs.postProofSubtitle ||
+            "High-converting content pillars engineered to balance industry depth, personal storytelling, and viral reach."
+          }
+          className="max-w-2xl mb-12 sm:mb-16"
+        />
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
           {cs.postScreenshots.map((post, idx) => (

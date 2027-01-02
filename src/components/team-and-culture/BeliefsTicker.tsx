@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Marquee from "@/components/ui/Marquee";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 interface BeliefItem {
   id: string;
@@ -132,7 +133,7 @@ function BeliefPill({
             : "bg-transparent border-brand-soft text-brand-soft"
         }`}
       >
-        <span className="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] uppercase leading-[0.9em] whitespace-nowrap">
+        <span className="text-2xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.02em] uppercase leading-[0.9em] sm:leading-[0.9em] lg:leading-[0.9em] whitespace-nowrap">
           {item.title}
         </span>
       </div>
@@ -175,30 +176,21 @@ export default function BeliefsTicker() {
       className="relative w-full pt-12 sm:pt-16 pb-20 sm:pb-24 bg-surface overflow-visible"
       style={{ overflowX: "clip", overflowY: "visible" }}
     >
-      <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 mb-14 sm:mb-16 text-center">
-        {/* Section Header */}
-        <motion.h2
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-style-h2-lg font-semibold text-ink"
-        >
-          What We{" "}
-          <span className="font-inria italic font-bold text-brand">
-            Believe
-          </span>
-        </motion.h2>
-        <motion.p
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="mt-4 text-base sm:text-lg text-ink/85 font-medium leading-[1.55] max-w-2xl mx-auto"
-        >
-          The shared standards behind every brainstorm, client sprint, and shipped campaign at Growthic.
-        </motion.p>
-      </div>
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 mb-14 sm:mb-16"
+      >
+        <SectionHeading
+          align="center"
+          title="What We "
+          accent="Believe"
+          subtitle="The shared standards behind every brainstorm, client sprint, and shipped campaign at Growthic."
+          subtitleClassName="max-w-2xl"
+        />
+      </motion.div>
 
       {/* Marquee Container matching Framer 30px vertical row spacing & pause-on-hover */}
       <div

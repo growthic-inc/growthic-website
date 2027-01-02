@@ -4,6 +4,7 @@ import React from "react";
 import Image from "next/image";
 import TrajectoryChart from "./TrajectoryChart";
 import { CaseStudyItem } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
   const hasStats = cs.resultsStats && cs.resultsStats.length > 0;
@@ -16,17 +17,13 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
     <section className="py-16 sm:py-24 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-12 sm:space-y-16">
         {/* Header */}
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-            What We Achieved
-          </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-neutral-900">
-            Measurable Scale &amp; Performance
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-500 mt-2">
-            From stagnant or inconsistent reach into a predictable, compounding distribution asset.
-          </p>
-        </div>
+        <SectionHeading
+          variant="compact"
+          eyebrow="What We Achieved"
+          title="Measurable Scale & Performance"
+          subtitle="From stagnant or inconsistent reach into a predictable, compounding distribution asset."
+          className="max-w-2xl"
+        />
 
         {/* 1. Primary Results Stats Bento Grid - Auto-adjusts based on count */}
         {hasStats && (() => {

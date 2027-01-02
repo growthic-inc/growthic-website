@@ -238,7 +238,7 @@ export default function ArticleDetail({
                       />
                     </div>
                     <div className="flex flex-col min-w-0">
-                      <h4 className="text-base sm:text-lg font-semibold text-ink group-hover:text-brand transition-colors leading-snug truncate">
+                      <h4 className="text-base sm:text-lg font-semibold text-ink group-hover:text-brand transition-colors leading-snug sm:leading-snug truncate">
                         {insight.title}
                       </h4>
                       <span className="text-xs sm:text-sm text-ink/50 mt-1 font-medium">

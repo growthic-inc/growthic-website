@@ -8,6 +8,7 @@ import { motion, useTransform, useSpring, useMotionValue } from "framer-motion";
 import { CATALOG_SERVICES, CatalogServiceItem } from "@/lib/services/servicesCatalogData";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Button from "@/components/ui/Button";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const SOLUTION_ROUTE_MAP: Record<string, string> = {
   "01": "/services/authority-building",
@@ -92,7 +93,7 @@ function ServiceCard({ item, index }: { item: CatalogServiceItem; index: number 
           </div>
 
           {/* Description */}
-          <p className="text-base sm:text-lg leading-relaxed text-ink-secondary/85 font-normal max-w-[440px]">
+          <p className="text-base sm:text-lg leading-relaxed sm:leading-relaxed text-ink-secondary/85 font-normal max-w-[440px]">
             {item.description}
           </p>
 
@@ -126,17 +127,12 @@ export default function ServicesSection() {
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Header row: Badge + Title on Left, Learn More button on Right */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-8">
-          <div className="space-y-4 max-w-[580px]">
-            <Eyebrow icon="node">Our Solutions</Eyebrow>
-
-            {/* Headline */}
-            <h2 className="text-style-h2-lg">
-              Everything You Need to Scale{" "}
-              <span className="text-hero-accent">
-                Your Brand
-              </span>
-            </h2>
-          </div>
+          <SectionHeading
+            eyebrow={<Eyebrow icon="node">Our Solutions</Eyebrow>}
+            title="Everything You Need to Scale "
+            accent="Your Brand"
+            className="max-w-[580px]"
+          />
 
           {/* Explore Solutions Button */}
           <div className="shrink-0 pb-1">

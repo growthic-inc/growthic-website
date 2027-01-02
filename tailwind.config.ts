@@ -29,6 +29,7 @@ export default {
           dark: "#040409",
           card: "#0d0e15",
           navy: "#0b0c2b",
+          legacy: "#091535",
           royal: "#1a3892",
           blue: token("brand"),
           lime: "#bae64b",

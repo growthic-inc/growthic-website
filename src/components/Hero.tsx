@@ -266,7 +266,7 @@ export default function Hero() {
               </span>
             </h1>
 
-            <p className="text-lg sm:text-xl font-medium leading-snug text-ink/85 max-w-2xl mx-auto">
+            <p className="text-lg sm:text-xl font-medium leading-snug sm:leading-snug text-ink/85 max-w-2xl mx-auto">
               You run the business. We turn it into a brand
               <br className="hidden sm:inline" /> with content, distribution,
               and systems that scale.

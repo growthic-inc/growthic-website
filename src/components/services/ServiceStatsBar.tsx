@@ -35,9 +35,9 @@ export default function ServiceStatsBar({ stats }: ServiceStatsBarProps) {
           duration={30}
           paused={isPaused}
           scrollLabel="Service impact metrics"
-          viewportClassName="h-full flex items-center"
+          viewportClassName="h-full flex items-center pl-8"
           segmentClassName="flex items-center gap-[72px] pr-[72px] shrink-0"
-          className="items-center shrink-0 pl-8"
+          className="items-center shrink-0"
         >
           {stats.map((stat, idx) => (
             <React.Fragment key={`${stat.label}-${idx}`}>

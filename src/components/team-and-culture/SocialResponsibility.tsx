@@ -4,35 +4,27 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { HeartHandshake, Utensils } from "lucide-react";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function SocialResponsibility() {
   return (
     <section className="relative w-full py-20 sm:py-28 lg:py-32 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-14 sm:mb-16">
-          <motion.h2
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.5 }}
-            className="text-style-h2-lg font-semibold text-ink"
-          >
-            Our Social{" "}
-            <span className="font-inria italic font-bold text-brand">
-              Responsibility
-            </span>
-          </motion.h2>
-          <motion.p
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.5, delay: 0.08 }}
-            className="mt-4 text-style-body-lg text-ink-muted"
-          >
-            The brands we build fund the meals we serve. Alongside our client work, we spend time on local food drives and community support every month.
-          </motion.p>
-        </div>
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.5 }}
+          className="max-w-2xl mx-auto mb-14 sm:mb-16"
+        >
+          <SectionHeading
+            align="center"
+            title="Our Social "
+            accent="Responsibility"
+            subtitle="The brands we build fund the meals we serve. Alongside our client work, we spend time on local food drives and community support every month."
+          />
+        </motion.div>
 
         {/* Clean Light Editorial Bento Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
@@ -53,7 +45,7 @@ export default function SocialResponsibility() {
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-transparent" />
             <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 flex flex-col gap-2.5 text-white">
-              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug max-w-lg">
+              <h3 className="text-2xl sm:text-3xl font-semibold tracking-tight leading-snug sm:leading-snug max-w-lg">
                 The brands we build fund the meals we serve.
               </h3>
             </div>
@@ -73,7 +65,7 @@ export default function SocialResponsibility() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-brand">
                     Per Client Engagement
                   </span>
-                  <div className="mt-1.5 text-4xl sm:text-5xl font-bold tracking-tight text-brand leading-none">
+                  <div className="mt-1.5 text-4xl sm:text-5xl font-bold tracking-tight text-brand leading-none sm:leading-none">
                     63 Meals
                   </div>
                 </div>
@@ -98,7 +90,7 @@ export default function SocialResponsibility() {
                   <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">
                     Ongoing Grassroots Drives
                   </span>
-                  <div className="mt-1.5 text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-none">
+                  <div className="mt-1.5 text-4xl sm:text-5xl font-bold tracking-tight text-ink leading-none sm:leading-none">
                     500+ People
                   </div>
                 </div>

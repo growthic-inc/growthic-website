@@ -2,6 +2,7 @@
 
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { useAnimationActive } from "@/hooks/useAnimationActive";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import Magnetic from "@/components/Magnetic";
@@ -111,10 +112,12 @@ export default function RealPerformanceMetrics() {
           </div>
 
           {/* Main Heading */}
-          <h2 className="text-style-h2 md:text-5xl font-normal text-ink max-w-4xl mx-auto mb-8 sm:mb-16 text-balance">
-            Real performance metrics powered by intelligent systems and{" "}
-            <span className="text-brand">scalable automation</span>
-          </h2>
+          <SectionHeading
+            align="center"
+            title="Real performance metrics powered by intelligent systems and "
+            accent="scalable automation"
+            className="max-w-4xl mx-auto mb-8 sm:mb-16"
+          />
 
           {/* Metrics Progression Container */}
           <div className="w-full max-w-5xl mx-auto px-2 sm:px-6">

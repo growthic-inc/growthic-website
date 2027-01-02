@@ -2,6 +2,7 @@
 
 import React from "react";
 import { CaseStudyItem } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function CaseStudyApproachGrid({ cs }: { cs: CaseStudyItem }) {
   if (!cs.approachPillars || cs.approachPillars.length === 0) return null;
@@ -17,18 +18,16 @@ export default function CaseStudyApproachGrid({ cs }: { cs: CaseStudyItem }) {
   return (
     <section className="py-16 sm:py-24 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
-        <div className="max-w-2xl mb-12 sm:mb-16">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-            What We Did
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
-            {cs.approachTitle || "Growthic's Strategic Approach"}
-          </h2>
-          <p className="text-sm sm:text-base text-neutral-500 mt-2">
-            {cs.approachDescription ||
-              "We built structured IPs, crafted consistent storytelling, and amplified leadership voices to create a systematic content engine."}
-          </p>
-        </div>
+        <SectionHeading
+          variant="compact"
+          eyebrow="What We Did"
+          title={cs.approachTitle || "Growthic's Strategic Approach"}
+          subtitle={
+            cs.approachDescription ||
+            "We built structured IPs, crafted consistent storytelling, and amplified leadership voices to create a systematic content engine."
+          }
+          className="max-w-2xl mb-12 sm:mb-16"
+        />
 
         <div className={`grid ${gridCols} gap-6 lg:gap-8`}>
           {cs.approachPillars.map((pillar, idx) => (

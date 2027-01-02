@@ -9,6 +9,7 @@ import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 import Magnetic from "@/components/Magnetic";
 import Eyebrow from "@/components/ui/Eyebrow";
 import Button from "@/components/ui/Button";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function WhyChooseUs() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -51,18 +52,17 @@ export default function WhyChooseUs() {
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Header row: Badge + Title on Left, Learn More button on Right */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-8">
-          <div className="space-y-4 max-w-[530px]">
-            <Eyebrow icon="node">Why choose us</Eyebrow>
-
-            {/* Headline */}
-            <h2 className="text-style-h2-lg">
-              Content + Systems = <br />
-              Predictable{" "}
-              <span className="text-hero-accent">
-                Scale
-              </span>
-            </h2>
-          </div>
+          <SectionHeading
+            eyebrow={<Eyebrow icon="node">Why choose us</Eyebrow>}
+            title={
+              <>
+                Content + Systems = <br />
+                Predictable{" "}
+              </>
+            }
+            accent="Scale"
+            className="max-w-[530px]"
+          />
 
           {/* Learn More Button */}
           <div className="shrink-0 pb-1">

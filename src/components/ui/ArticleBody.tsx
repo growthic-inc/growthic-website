@@ -9,8 +9,8 @@ interface ArticleBodyProps {
 
 const VARIANT_CLASSES: Record<NonNullable<ArticleBodyProps["variant"]>, string> = {
   article: [
-    "text-base sm:text-lg text-ink/82 leading-[1.75] tracking-[-0.01em]",
-    "[&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:font-semibold [&_h2]:text-ink [&_h2]:tracking-[-0.03em] [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:leading-tight",
+    "text-base sm:text-lg text-ink/82 leading-[1.75] sm:leading-[1.75] tracking-[-0.01em]",
+    "[&_h2]:text-2xl [&_h2]:sm:text-3xl [&_h2]:font-semibold [&_h2]:text-ink [&_h2]:tracking-[-0.03em] [&_h2]:mt-10 [&_h2]:mb-4 [&_h2]:leading-tight [&_h2]:sm:leading-tight",
     "[&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-ink [&_h3]:tracking-[-0.02em] [&_h3]:mt-8 [&_h3]:mb-3 [&_h3]:leading-snug",
     "[&_p]:mb-6 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:mb-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:mb-6 [&_li]:mb-2",
     "[&_blockquote]:my-8 [&_blockquote]:rounded-2xl [&_blockquote]:bg-neutral-50/80 [&_blockquote]:border [&_blockquote]:border-neutral-200/80 [&_blockquote]:p-6 [&_blockquote]:sm:p-8 [&_blockquote]:italic [&_blockquote]:text-ink",
@@ -19,7 +19,7 @@ const VARIANT_CLASSES: Record<NonNullable<ArticleBodyProps["variant"]>, string> 
     "[&_img]:rounded-2xl [&_img]:my-8 [&_img]:max-w-full [&_img]:h-auto",
   ].join(" "),
   "case-study": [
-    "text-base sm:text-lg text-neutral-700 leading-[1.75]",
+    "text-base sm:text-lg text-neutral-700 leading-[1.75] sm:leading-[1.75]",
     "[&_h2]:text-2xl [&_h2]:font-bold [&_h2]:tracking-tight [&_h2]:text-ink [&_h2]:mt-8 [&_h2]:mb-3",
     "[&_h3]:text-xl [&_h3]:font-semibold [&_h3]:tracking-tight [&_h3]:text-ink [&_h3]:mt-6 [&_h3]:mb-2.5",
     "[&_p]:mb-5 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:mb-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_ol]:mb-5 [&_li]:mb-1.5",

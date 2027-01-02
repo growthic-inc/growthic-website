@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef } from "react";
 import Image from "next/image";
 import Marquee from "@/components/ui/Marquee";
+import SectionHeading from "@/components/ui/SectionHeading";
 import { motion, useScroll, useTransform, MotionValue } from "framer-motion";
 import { TestimonialItem } from "@/lib/types";
 import { testimonialsData as curatedTestimonialsData } from "@/lib/mockData";
@@ -111,14 +112,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
           ref={headerRef}
           className="flex flex-col md:flex-row md:items-end justify-between mb-16 sm:mb-20 gap-8"
         >
-          <div className="space-y-2">
-            <h2 className="text-style-h2-lg md:text-6xl font-bold tracking-tight text-black leading-none">
-              Built on{" "}
-              <span className="text-hero-accent font-normal">
-                Trust
-              </span>
-            </h2>
-          </div>
+          <SectionHeading title="Built on " accent="Trust" />
           <p className="text-lg leading-relaxed max-w-[460px] text-left md:text-right font-normal">
             <ScrollGreyToBlackText
               text={TRUST_TAGLINE}
@@ -144,7 +138,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
             </div>
 
             {/* Central Headline */}
-            <h4 className="text-2xl sm:text-3xl font-medium leading-tight text-white tracking-tight max-w-[300px]">
+            <h4 className="text-2xl sm:text-3xl font-medium leading-tight sm:leading-tight text-white tracking-tight max-w-[300px]">
               Trusted by 200+ brands &amp; category founders
             </h4>
 
@@ -190,8 +184,9 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
               pauseOnHover
               paused={isPaused}
               scrollLabel="Client testimonials"
+              viewportClassName="pl-0 md:pl-20"
               segmentClassName="flex items-stretch gap-4 sm:gap-5 pr-4 sm:pr-5"
-              className="items-stretch min-h-[400px] sm:h-[440px] md:h-[500px] pl-0 md:pl-20"
+              className="items-stretch min-h-[400px] sm:h-[440px] md:h-[500px]"
             >
               {testimonials.map((item, index) => (
                 <div
@@ -213,7 +208,7 @@ export default function Testimonials({ items }: { items?: TestimonialItem[] }) {
                     </div>
 
                     {/* Testimonial Quote */}
-                    <p className="text-lg sm:text-xl font-normal leading-relaxed text-black tracking-tight font-sans">
+                    <p className="text-lg sm:text-xl font-normal leading-relaxed sm:leading-relaxed text-black tracking-tight font-sans">
                       {item.quote}
                     </p>
                   </div>

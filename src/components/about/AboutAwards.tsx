@@ -175,7 +175,7 @@ export default function AboutAwards() {
               >
                 {/* Award Title: Muted by default, brand blue and bold on hover */}
                 <h3
-                  className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tight leading-snug transition-colors duration-250 ${
+                  className={`text-xl sm:text-2xl md:text-3xl lg:text-4xl tracking-tight leading-snug sm:leading-snug md:leading-snug lg:leading-snug transition-colors duration-250 ${
                     isHovered ? "text-brand font-semibold" : "text-neutral-400 font-light"
                   }`}
                 >

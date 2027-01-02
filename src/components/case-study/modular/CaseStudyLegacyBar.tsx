@@ -10,7 +10,7 @@ export default function CaseStudyLegacyBar({ cs }: { cs: CaseStudyItem }) {
   return (
     <section className="py-12 bg-surface">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
-        <div className="rounded-3xl bg-brand-dark text-white p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-2xl">
+        <div className="rounded-3xl bg-brand-legacy text-white p-8 sm:p-12 lg:p-14 relative overflow-hidden shadow-2xl">
           {/* Subtle Ambient Glow */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-brand/20 rounded-full blur-3xl pointer-events-none" />
 
@@ -29,7 +29,7 @@ export default function CaseStudyLegacyBar({ cs }: { cs: CaseStudyItem }) {
               {cs.quote && (
                 <div className="relative pl-6 border-l-2 border-brand">
                   <Quote className="w-6 h-6 text-brand opacity-40 absolute -top-1 left-1" />
-                  <p className="text-lg sm:text-xl font-medium leading-relaxed italic text-neutral-100">
+                  <p className="text-lg sm:text-xl font-medium leading-relaxed sm:leading-relaxed italic text-neutral-100">
                     &ldquo;{cs.quote}&rdquo;
                   </p>
                 </div>

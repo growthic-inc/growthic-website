@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
 import { BlogPost } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 const POSTS_PER_PAGE = 6;
 
@@ -60,11 +61,8 @@ export default function BlogGrid({
           transition={{ type: "spring", bounce: 0, duration: 0.9, delay: 0.1 }}
           className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8 md:mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-neutral-900">
-            Recent{" "}
-            <span className="italic font-serif text-brand">Blogs</span>
-          </h2>
-          <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-xs leading-relaxed">
+          <SectionHeading title="Recent " accent="Blogs" />
+          <p className="text-xs sm:text-sm text-neutral-400 sm:text-right max-w-xs leading-relaxed sm:leading-relaxed">
             Thought leadership & tactical breakdowns
             <br className="hidden sm:inline" /> from our growth engineers
           </p>
@@ -110,7 +108,7 @@ export default function BlogGrid({
                         </div>
 
                         {/* Card Title */}
-                        <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-neutral-900 leading-snug tracking-tight group-hover:text-brand transition-colors duration-200 mb-2">
+                        <h3 className="text-lg sm:text-xl md:text-2xl font-semibold text-neutral-900 leading-snug sm:leading-snug md:leading-snug tracking-tight group-hover:text-brand transition-colors duration-200 mb-2">
                           {post.title}
                         </h3>
 
@@ -122,7 +120,7 @@ export default function BlogGrid({
                         </div>
 
                         {/* Excerpt */}
-                        <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed line-clamp-3">
+                        <p className="text-xs sm:text-sm text-neutral-600 leading-relaxed sm:leading-relaxed line-clamp-3">
                           {post.excerpt}
                         </p>
                       </div>

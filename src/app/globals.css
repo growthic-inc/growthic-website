@@ -183,6 +183,33 @@
     }
   }
 
+  .text-style-statement {
+    font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 28px;
+    line-height: 1.26;
+    letter-spacing: -0.02em;
+    font-weight: 500;
+    color: rgb(var(--color-ink));
+  }
+
+  @media (min-width: 640px) {
+    .text-style-statement {
+      font-size: 38px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .text-style-statement {
+      font-size: 44px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .text-style-statement {
+      font-size: 48px;
+    }
+  }
+
   .text-style-stat {
     font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: 44px;

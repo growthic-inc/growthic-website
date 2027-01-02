@@ -6,6 +6,7 @@ import BlogTrending from "@/components/blog/BlogTrending";
 import BlogGrid from "@/components/blog/BlogGrid";
 import CtaBanner from "@/components/CtaBanner";
 import { BlogPost } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 interface BlogPageClientProps {
   posts?: BlogPost[];
@@ -62,12 +63,12 @@ export default function BlogPageClient({ posts = [] }: BlogPageClientProps) {
         <section className="w-full py-20 md:py-28 bg-white">
           <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 text-center">
             <div className="max-w-lg mx-auto rounded-3xl border border-black/[0.06] bg-neutral-50/60 px-6 py-12">
-              <h2 className="text-2xl font-medium text-neutral-900">
-                No articles published yet
-              </h2>
-              <p className="mt-2.5 text-sm text-neutral-500 leading-relaxed">
-                New playbooks and insights will appear here as soon as they are published.
-              </p>
+              <SectionHeading
+                variant="compact"
+                align="center"
+                title="No articles published yet"
+                subtitle="New playbooks and insights will appear here as soon as they are published."
+              />
             </div>
           </div>
         </section>

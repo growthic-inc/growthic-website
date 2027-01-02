@@ -37,8 +37,8 @@ export default function AboutHero() {
           duration={135}
           pauseOnHover
           scrollLabel="Team culture photo gallery"
+          viewportClassName="px-4"
           segmentClassName="flex gap-4 sm:gap-6 pr-4 sm:pr-6"
-          className="px-4"
         >
           {galleryImages.map((img, idx) => (
             <div

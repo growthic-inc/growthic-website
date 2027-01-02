@@ -324,7 +324,7 @@ export default function ContactSection() {
                     <h3 className="text-2xl font-semibold text-ink tracking-tight">
                       Thank You!
                     </h3>
-                    <p className="text-neutral-600 max-w-sm text-sm sm:text-base leading-relaxed">
+                    <p className="text-neutral-600 max-w-sm text-sm sm:text-base leading-relaxed sm:leading-relaxed">
                       We&apos;ve received your requirements and our team will get in touch with you in 48 hours or less.
                     </p>
                     <button
@@ -353,7 +353,7 @@ export default function ContactSection() {
                     </div>
 
                     {/* Form Intro Copy */}
-                    <p className="text-lg sm:text-xl text-ink/60 font-medium tracking-[-0.04em] leading-[1.4]">
+                    <p className="text-lg sm:text-xl text-ink/60 font-medium tracking-[-0.04em] leading-[1.4] sm:leading-[1.4]">
                       <strong className="text-ink font-semibold">No pressure, no pitches.</strong>{" "}
                       Share where your business stands and we&apos;ll take it from there.
                     </p>
@@ -455,7 +455,7 @@ export default function ContactSection() {
                     {submitError && (
                       <div
                         role="alert"
-                        className="rounded-[12px] border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-700 leading-relaxed"
+                        className="rounded-[12px] border border-red-200 bg-red-50 px-4 py-3 text-xs sm:text-sm text-red-700 leading-relaxed sm:leading-relaxed"
                       >
                         <p>{submitError}</p>
                         <p className="mt-1 font-medium">

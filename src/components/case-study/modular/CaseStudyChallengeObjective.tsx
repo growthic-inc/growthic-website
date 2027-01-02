@@ -3,6 +3,7 @@
 import React from "react";
 import { CheckCircle2, AlertCircle, Target } from "lucide-react";
 import { CaseStudyItem } from "@/lib/types";
+import SectionHeading from "@/components/ui/SectionHeading";
 
 export default function CaseStudyChallengeObjective({
   cs,
@@ -14,14 +15,13 @@ export default function CaseStudyChallengeObjective({
   return (
     <section className="py-14 sm:py-20 bg-surface-tint/60">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
-        <div className="text-center max-w-2xl mx-auto mb-12 sm:mb-16">
-          <p className="text-xs font-semibold uppercase tracking-wider text-brand mb-2">
-            The Diagnosis &amp; Strategic Goal
-          </p>
-          <h2 className="text-3xl sm:text-4xl font-bold tracking-tight text-neutral-900">
-            Friction vs. Transformation Target
-          </h2>
-        </div>
+        <SectionHeading
+          variant="compact"
+          align="center"
+          eyebrow="The Diagnosis & Strategic Goal"
+          title="Friction vs. Transformation Target"
+          className="max-w-2xl mx-auto mb-12 sm:mb-16"
+        />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10">
           {/* 1. The Challenge */}
@@ -41,7 +41,7 @@ export default function CaseStudyChallengeObjective({
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed pt-2">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed sm:leading-relaxed pt-2">
                 {cs.challenge}
               </p>
             </div>
@@ -80,7 +80,7 @@ export default function CaseStudyChallengeObjective({
                 </div>
               </div>
 
-              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed pt-2">
+              <p className="text-sm sm:text-base text-neutral-600 leading-relaxed sm:leading-relaxed pt-2">
                 {cs.objectiveText ||
                   "To build a compounding LinkedIn content engine that aligns offline industry authority with active online reach, talent attraction, and executive reputation."}
               </p>

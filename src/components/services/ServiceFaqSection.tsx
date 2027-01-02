@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { FaqItem } from "@/lib/types";
 import { SHOW_FAQS } from "@/lib/features";
+import SectionHeading, { SectionAccent } from "@/components/ui/SectionHeading";
 
 interface ServiceFaqSectionProps {
   serviceName: string;
@@ -36,18 +37,18 @@ export default function ServiceFaqSection({
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
           <div className="lg:col-span-5">
-            <h2 className="text-style-h2 text-ink">
-              <span className="text-hero-accent">
-                {serviceName}
-              </span>{" "}
-              <br className="hidden sm:block" />
-              Key Questions
-            </h2>
-            {aeoSummary && (
-              <p className="mt-5 text-style-body-lg text-ink-muted">
-                {aeoSummary}
-              </p>
-            )}
+            <SectionHeading
+              variant="compact"
+              title={
+                <>
+                  <SectionAccent>{serviceName}</SectionAccent>{" "}
+                  <br className="hidden sm:block" />
+                  Key Questions
+                </>
+              }
+              subtitle={aeoSummary}
+              subtitleClassName="mt-5"
+            />
           </div>
 
           {faqs && faqs.length > 0 && (

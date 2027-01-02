@@ -10,6 +10,7 @@ import {
 } from "framer-motion";
 import { DeliverableCard } from "@/lib/services/authorityBuildingData";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
+import SectionHeading, { SectionAccent } from "@/components/ui/SectionHeading";
 
 interface ServiceDeliverablesProps {
   headingPart1?: string;
@@ -143,7 +144,7 @@ function DeliverableCardItem({
           {card.title}
         </motion.h4>
 
-        <p className="text-base sm:text-lg font-medium text-ink/80 leading-relaxed">
+        <p className="text-base sm:text-lg font-medium text-ink/80 leading-relaxed sm:leading-relaxed">
           {card.description}
         </p>
       </div>
@@ -169,7 +170,7 @@ export default function ServiceDeliverables({
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10">
         {/* Title Block matching Framer H + B repeatable scroll reveal */}
         <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 lg:gap-12 mb-14 sm:mb-16">
-          <motion.h2
+          <motion.div
             initial={{ opacity: 0, y: 150 }}
             animate={prefersReducedMotion ? { opacity: 1, y: 0 } : undefined}
             whileInView={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
@@ -179,32 +180,27 @@ export default function ServiceDeliverables({
                 ? { duration: 0 }
                 : { type: "spring", bounce: 0.2, duration: 0.4 }
             }
-            className="text-style-h2-lg font-bold will-change-transform"
+            className="will-change-transform"
           >
-            {headingVariant === "authority" ? (
-              <>
-                <span className="text-hero-accent">What We</span>
-                <br />
-                <span className="text-hero-accent">Build</span>{" "}
-                <span className="font-geist font-medium text-ink">
-                  {headingPart2}
-                </span>
-              </>
-            ) : (
-              <>
-                <span className="text-hero-accent">
-                  {headingPart1}
-                </span>
-                <br />
-                <span className="text-hero-accent">
-                  {headingHighlight}
-                </span>{" "}
-                <span className="font-geist font-medium text-ink">
-                  {headingPart2}
-                </span>
-              </>
-            )}
-          </motion.h2>
+            <SectionHeading
+              title={
+                headingVariant === "authority" ? (
+                  <>
+                    <SectionAccent>What We</SectionAccent>
+                    <br />
+                    <SectionAccent>Build</SectionAccent> {headingPart2}
+                  </>
+                ) : (
+                  <>
+                    <SectionAccent>{headingPart1}</SectionAccent>
+                    <br />
+                    <SectionAccent>{headingHighlight}</SectionAccent>{" "}
+                    {headingPart2}
+                  </>
+                )
+              }
+            />
+          </motion.div>
 
           <motion.p
             initial={{ opacity: 0, y: 40 }}
