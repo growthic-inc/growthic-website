@@ -352,6 +352,26 @@ class Growthic_Headless_Infra {
                     $post = $matched[0];
                 }
             }
+            if (!$post && $post_type === 'case-studies') {
+                $candidates = get_posts([
+                    'post_type'   => 'case-studies',
+                    'post_status' => ['publish', 'draft', 'pending', 'future', 'private'],
+                    'numberposts' => 100,
+                ]);
+                foreach ($candidates as $cand) {
+                    $raw_data = get_post_meta($cand->ID, '_growthic_cs_data', true);
+                    $decoded = is_string($raw_data) ? json_decode($raw_data, true) : [];
+                    $aliases = is_array($decoded) && !empty($decoded['aliases']) && is_array($decoded['aliases'])
+                        ? $decoded['aliases']
+                        : [];
+                    foreach ($aliases as $alias) {
+                        if (strtolower(trim((string) $alias)) === strtolower($slug)) {
+                            $post = $cand;
+                            break 2;
+                        }
+                    }
+                }
+            }
         }
 
         if (!$post) {

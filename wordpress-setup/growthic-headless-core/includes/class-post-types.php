@@ -86,7 +86,7 @@ class Growthic_Post_Types {
             'show_in_rest'       => true,
             'rest_base'          => 'testimonials',
             'menu_icon'          => 'dashicons-testimonial',
-            'supports'           => ['title', 'custom-fields'],
+            'supports'           => ['title', 'thumbnail', 'custom-fields'],
         ]);
 
         // D. FAQs CPT
