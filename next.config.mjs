@@ -82,6 +82,9 @@ const nextConfig = {
     minimumCacheTTL: 2678400,
     deviceSizes: [640, 828, 1200, 1920],
     imageSizes: [48, 96, 256, 384],
+    ...((wpHostname === "127.0.0.1" || wpHostname === "localhost")
+      ? { dangerouslyAllowLocalIP: true }
+      : {}),
     remotePatterns: [
       {
         protocol: "https",

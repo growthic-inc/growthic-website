@@ -1,0 +1,1804 @@
+{
+  "case_studies": [
+    {
+      "source_key": "case-study:ankur-aggarwal",
+      "slug": "ankur-aggarwal",
+      "title": "Ankur Aggarwal : Crystal Crop Protection",
+      "aliases": [
+        "ankur",
+        "crystal-md"
+      ],
+      "categories": [
+        "Personal Branding",
+        "Content Strategy",
+        "Employer Branding"
+      ],
+      "category": "Personal Branding",
+      "service_lines": [
+        {
+          "slug": "authority-building",
+          "name": "Authority Building"
+        },
+        {
+          "slug": "employer-branding",
+          "name": "Employer Branding"
+        }
+      ],
+      "show_on_homepage": true,
+      "homepage_order": 1,
+      "homepage_image": "",
+      "our_work_image": "",
+      "data": {
+        "headline": "From limited LinkedIn presence to 30x follower growth",
+        "subtitle": "Growthic helped the Managing Director of Crystal Crop Protection turn decades of offline leadership into a consistent LinkedIn voice for India's agribusiness ecosystem.",
+        "category": "Personal Branding",
+        "categories": [
+          "Personal Branding",
+          "Content Strategy",
+          "Employer Branding"
+        ],
+        "aliases": [
+          "ankur",
+          "crystal-md"
+        ],
+        "year": "2026",
+        "hero_metric": "30x",
+        "hero_metric_label": "Follower growth on LinkedIn (1,880 to 55,968)",
+        "client_name": "Ankur Aggarwal",
+        "client_role": "Executive Chairman & Managing Director",
+        "client_company": "Crystal Crop Protection",
+        "hero_image": "/images/case-studies/ankur-aggarwal/hero.png",
+        "client_avatar": "/images/case-studies/ankur-aggarwal/hero.png",
+        "company_logo": "",
+        "quote": "Before 2023, his offline credibility in Indian agribusiness was well established, while his personal LinkedIn presence remained largely inactive.",
+        "legacy_stats": [
+          {
+            "value": "30+ Years",
+            "label": "Company heritage"
+          },
+          {
+            "value": "₹3,000+ Cr",
+            "label": "Portfolio scale"
+          },
+          {
+            "value": "70+",
+            "label": "Brands across segments"
+          }
+        ],
+        "challenge_title": "Credibility without regular digital visibility",
+        "challenge": "Ankur led a long-established agribusiness with over three decades of heritage, yet his personal LinkedIn profile sat at 1,880 followers. Posting was irregular with no defined narrative, leaving prospective talent, partners, and investors with little visibility into how senior leadership thought and operated.",
+        "challenge_stats": [
+          {
+            "value": "1,880",
+            "label": "Starting followers"
+          },
+          {
+            "value": "Irregular",
+            "label": "Posting cadence"
+          },
+          {
+            "value": "Limited",
+            "label": "Leadership visibility"
+          }
+        ],
+        "objective_title": "Build a credible leadership voice in Indian agribusiness",
+        "objective": "Position Ankur Aggarwal as an approachable thought leader for India's agricultural and business ecosystem while reinforcing trust with talent, partners, and investors.",
+        "solution": "Position Ankur Aggarwal as an approachable thought leader for India's agricultural and business ecosystem while reinforcing trust with talent, partners, and investors.",
+        "objective_bullets": [
+          "Give Crystal Crop Protection a recognizable human leadership voice online.",
+          "Attract skilled professionals and campus talent toward the company.",
+          "Strengthen trust with partners, peers, and industry stakeholders."
+        ],
+        "approach_title": "How Growthic built the system",
+        "approach_description": "",
+        "approach_pillars": [
+          {
+            "number": "01",
+            "title": "Profile optimisation",
+            "description": "Rewrote the headline, About section, and Experience around a clear leadership narrative, paired with an aligned banner and portrait."
+          },
+          {
+            "number": "02",
+            "title": "Consistent content cadence",
+            "description": "Set a repeatable rhythm of around eight posts per month so his perspective stayed familiar in the feed rather than appearing sporadically."
+          },
+          {
+            "number": "03",
+            "title": "Four content pillars",
+            "description": "Organized topics across Industry Insights, Entrepreneurship, Personal Reflections, and Topical Content to balance expertise with human stories."
+          },
+          {
+            "number": "04",
+            "title": "Recurring Thought Diary format",
+            "description": "Introduced Thought Diary, short reflection-led posts pairing lived experiences with practical business lessons that drove strong peer discussion."
+          }
+        ],
+        "post_proof_eyebrow": "Content Pillar Examples",
+        "post_proof_title": "Four pillars backed by platform post performance",
+        "post_proof_subtitle": "Actual LinkedIn post metrics across Entrepreneurship, Topical Content, Personal Reflections, and Industry Insights.",
+        "post_screenshots": [
+          {
+            "title": "Reviewing managers in the presence of their teams",
+            "bucket": "Entrepreneurship",
+            "image": "/images/case-studies/ankur-aggarwal/post-1-entrepreneurship.png",
+            "metric": "66,403 Impressions",
+            "impressions": "66,403",
+            "comments": "96",
+            "reposts": "4",
+            "fit": "contain"
+          },
+          {
+            "title": "Reflections on the women who raised him",
+            "bucket": "Topical Content",
+            "image": "/images/case-studies/ankur-aggarwal/post-2-topical.png",
+            "metric": "40,268 Impressions",
+            "impressions": "40,268",
+            "comments": "58",
+            "fit": "contain"
+          },
+          {
+            "title": "A meaningful story from his father",
+            "bucket": "Personal Reflections",
+            "image": "/images/case-studies/ankur-aggarwal/post-3-father.png",
+            "metric": "31,632 Impressions",
+            "impressions": "31,632",
+            "comments": "120",
+            "fit": "contain"
+          },
+          {
+            "title": "Investment opportunity and changing farmer mindsets",
+            "bucket": "Industry Insights",
+            "image": "/images/case-studies/ankur-aggarwal/post-4-industry.png",
+            "metric": "40,521 Impressions",
+            "impressions": "40,521",
+            "comments": "45",
+            "fit": "contain"
+          }
+        ],
+        "results_stats": [
+          {
+            "value": "~30x",
+            "label": "Follower Growth",
+            "subtext": "Grew from 1,880 to 55,968 followers"
+          },
+          {
+            "value": "2.31M",
+            "label": "Total Impressions",
+            "subtext": "2,317,482 impressions (2,254,862 in Apr 2025 to Apr 2026 cumulative chart)"
+          },
+          {
+            "value": "265,684",
+            "label": "Members Reached",
+            "subtext": "Around 2.6 lakh reached on LinkedIn"
+          },
+          {
+            "value": "61,100",
+            "label": "Social Engagements",
+            "subtext": "57,952 reactions, 2,878 comments, 163 saves, 90 sends, 17 reposts"
+          },
+          {
+            "value": "+739%",
+            "label": "Engagement Increase",
+            "subtext": "Reported lift over baseline period"
+          },
+          {
+            "value": "Top 1%",
+            "label": "Industry SSI (Deck Label)",
+            "subtext": "Platform Social Selling Index benchmark"
+          }
+        ],
+        "analytics_screenshot": "/images/case-studies/ankur-aggarwal/analytics.png",
+        "chart_title": "",
+        "chart_subtitle": "",
+        "chart_points": [],
+        "before_after": [
+          {
+            "metric": "LinkedIn followers",
+            "before": "1,880",
+            "after": "55,968 (~30x)"
+          },
+          {
+            "metric": "Posting cadence",
+            "before": "Irregular updates",
+            "after": "~8 structured posts/month"
+          },
+          {
+            "metric": "Narrative structure",
+            "before": "Ad-hoc announcements",
+            "after": "4 pillars + Thought Diary"
+          },
+          {
+            "metric": "Inbound opportunities",
+            "before": "Rare organic outreach",
+            "after": "Podcast & summit invites"
+          }
+        ],
+        "before_after_image": "/images/case-studies/ankur-aggarwal/profile.png",
+        "before_after_caption": "Optimised LinkedIn executive profile reflecting Crystal Crop Protection leadership positioning and 55K+ follower reach.",
+        "transformation_steps": [
+          {
+            "step": "01",
+            "title": "Inbound industry visibility",
+            "description": "Partners, peers, and agribusiness professionals began discovering and following his work organically."
+          },
+          {
+            "step": "02",
+            "title": "Speaking & podcast invitations",
+            "description": "Podcast hosts and summit organisers reached out directly after seeing his regular commentary on LinkedIn."
+          },
+          {
+            "step": "03",
+            "title": "Reinforced employer appeal",
+            "description": "An approachable executive presence supported Crystal Crop Protection's attractiveness to prospective talent."
+          },
+          {
+            "step": "04",
+            "title": "Complementary corporate lift",
+            "description": "Executive visibility grew alongside Crystal's own corporate presence without conflating their metrics."
+          }
+        ],
+        "speaking_title": "",
+        "speaking_description": "",
+        "speaking_photos": [],
+        "podcast_title": "Summits, Panels & Leadership Visibility",
+        "podcast_description": "Selected LinkedIn posts showcasing industry summits, policy panels, and leadership conversations.",
+        "podcast_covers": [
+          {
+            "episode": "451 Reactions • 17 Comments",
+            "title": "Agri Business Summit 2025",
+            "guest": "Industry panel on evolving agribusiness technology and leadership.",
+            "image": "/images/case-studies/ankur-aggarwal/summit-1.png"
+          },
+          {
+            "episode": "667 Reactions • 21 Comments",
+            "title": "Viksit Bharat 2047 Leadership Forum",
+            "guest": "Discussing India's agricultural roadmap and farmer-first innovation.",
+            "image": "/images/case-studies/ankur-aggarwal/summit-2.png"
+          },
+          {
+            "episode": "515 Reactions • 12 Comments",
+            "title": "Podcast Conversation on Agribusiness",
+            "guest": "Long-form discussion on yield, sustainability, and rural impact.",
+            "image": "/images/case-studies/ankur-aggarwal/summit-3.png"
+          }
+        ],
+        "social_comments_title": "Peer & Leadership Responses on LinkedIn",
+        "social_comments_description": "Real reactions from agribusiness leaders, supply chain executives, and industry peers.",
+        "social_comments": [
+          {
+            "author": "R.K. Goyal",
+            "role": "Managing Director, APAC Region",
+            "comment": "That's great dear Ankur jee. Next year hopefully we will also be part of this team of Young Tigers."
+          },
+          {
+            "author": "Manish Prajapati",
+            "role": "Supply Chain Leader | Procurement",
+            "comment": "Truly commendable initiative! Focusing on high-impact use cases, aligning the team, and driving real business outcomes helps turn AI into a practical lever."
+          },
+          {
+            "author": "Vishal Miraje",
+            "role": "Marketing Agronomist Development Planning",
+            "comment": "Top management spending time with field teams always strengthens the bonding. That's what you consistently do."
+          },
+          {
+            "author": "Rishi Vasanthakumar",
+            "role": "Director, Syfero Synergetics",
+            "comment": "The best teams aren't built only on skill or performance, they're built on trust. Standing by your team during rough days builds loyalty."
+          },
+          {
+            "author": "Amit Singh",
+            "role": "Agri Business Professional, ISB",
+            "comment": "The low attrition rate is a powerful sign that your coaching model is succeeding. Sincere congratulations to the Crystal leadership team."
+          },
+          {
+            "author": "Hitesh Raval",
+            "role": "Head of HR & IR | Cultural Transformation",
+            "comment": "Moving from managing to coaching sets a strong benchmark for culture and leadership. Kudos for building leaders, not just employees."
+          }
+        ],
+        "testimonial_quote": "",
+        "testimonial_author": "",
+        "seo_title": "",
+        "seo_description": "",
+        "seo_image": "",
+        "seo_noindex": false,
+        "card_bg_color": "#0c287a"
+      }
+    },
+    {
+      "source_key": "case-study:crystal-crop-protection",
+      "slug": "crystal-crop-protection",
+      "title": "Crystal Crop Protection : Corporate LinkedIn",
+      "aliases": [
+        "crystal",
+        "crystal-crop"
+      ],
+      "categories": [
+        "Employer Branding",
+        "Content Strategy"
+      ],
+      "category": "Employer Branding",
+      "service_lines": [
+        {
+          "slug": "employer-branding",
+          "name": "Employer Branding"
+        },
+        {
+          "slug": "content-engine",
+          "name": "Content Engine"
+        }
+      ],
+      "show_on_homepage": true,
+      "homepage_order": 2,
+      "homepage_image": "",
+      "our_work_image": "",
+      "data": {
+        "headline": "How Crystal grew from 45K to 150K+ LinkedIn followers",
+        "subtitle": "Growthic turned Crystal Crop Protection's LinkedIn page from an irregular corporate noticeboard into a structured channel for brand visibility, employee advocacy, and talent attraction.",
+        "category": "Employer Branding",
+        "categories": [
+          "Employer Branding",
+          "Content Strategy"
+        ],
+        "aliases": [
+          "crystal",
+          "crystal-crop"
+        ],
+        "year": "2025",
+        "hero_metric": "150K+",
+        "hero_metric_label": "Corporate followers (up from 45K+, +233.3% growth)",
+        "client_name": "Crystal Crop Protection",
+        "client_role": "Corporate LinkedIn Page (2025 Snapshot)",
+        "client_company": "Crystal Crop Protection",
+        "hero_image": "/images/case-studies/crystal-crop-protection/hero.jpg",
+        "client_avatar": "/images/case-studies/crystal-crop-protection/logo.png",
+        "company_logo": "",
+        "quote": "Turning a corporate LinkedIn page into a living employer brand where people, R&D milestones, and leadership stories show up consistently.",
+        "legacy_stats": [
+          {
+            "value": "152,976",
+            "label": "Followers at Sep 2025 snapshot"
+          },
+          {
+            "value": "5,104",
+            "label": "Organic new followers (32 days)"
+          },
+          {
+            "value": "₹25,000/mo",
+            "label": "Est. job-listing savings"
+          }
+        ],
+        "challenge_title": "Strong offline stature without a cohesive employer voice",
+        "challenge": "Before 2023, Crystal Crop Protection's offline reputation in Indian agriculture did not carry through to its LinkedIn page. Posting stood at 2 to 3 updates a month, careers messaging felt generic, and prospective candidates had little window into workplace culture or R&D work.",
+        "challenge_stats": [
+          {
+            "value": "2-3/mo",
+            "label": "Starting post cadence"
+          },
+          {
+            "value": "0.8%",
+            "label": "Starting engagement rate"
+          },
+          {
+            "value": "~3K",
+            "label": "Average reach per post"
+          }
+        ],
+        "objective_title": "Align LinkedIn with a people-first industrial brand",
+        "objective": "Build a multi-purpose corporate page that strengthens visibility with prospective employees, partners, and stakeholders rather than publishing only static announcements.",
+        "solution": "Build a multi-purpose corporate page that strengthens visibility with prospective employees, partners, and stakeholders rather than publishing only static announcements.",
+        "objective_bullets": [
+          "Showcase workplace culture, people stories, and leadership perspective.",
+          "Increase organic talent attraction and reduce paid job-board reliance.",
+          "Encourage employees and leadership to engage and advocate for the brand."
+        ],
+        "approach_title": "How Growthic restructured the corporate page",
+        "approach_description": "",
+        "approach_pillars": [
+          {
+            "number": "01",
+            "title": "Page optimisation",
+            "description": "Updated corporate positioning, About copy, and visual showcases so every visitor encountered a cohesive employer identity."
+          },
+          {
+            "number": "02",
+            "title": "Consistent weekly cadence",
+            "description": "Moved to 10 to 20 posts per month aligned with agricultural seasons, business milestones, and hiring priorities."
+          },
+          {
+            "number": "03",
+            "title": "Four editorial buckets",
+            "description": "Balanced storytelling across HR & Culture, R&D & Leadership, CSR, and Business Milestones."
+          },
+          {
+            "number": "04",
+            "title": "Original content IPs",
+            "description": "Created recurring formats including Faces of Crystal, Life at Crystal, and Leadership Notes to put employees front and centre."
+          }
+        ],
+        "post_proof_eyebrow": "Editorial Buckets & Original IPs",
+        "post_proof_title": "People-first formats and corporate milestones",
+        "post_proof_subtitle": "Highlights spanning acquisition news, Faces of Crystal, Life at Crystal, onboarding, and R&D leadership.",
+        "post_screenshots": [
+          {
+            "title": "I&B Seeds Acquisition Milestone",
+            "bucket": "Milestones",
+            "image": "/images/case-studies/crystal-crop-protection/post-1-acquisition.png",
+            "metric": "1,933 Reactions",
+            "comments": "121",
+            "reposts": "16"
+          },
+          {
+            "title": "Welcome Aboard Leadership Onboarding",
+            "bucket": "HR & Culture",
+            "image": "/images/case-studies/crystal-crop-protection/post-2-welcome.png",
+            "metric": "1,210 Reactions",
+            "comments": "183"
+          },
+          {
+            "title": "R&D Foundation & 40-Year Journey",
+            "bucket": "R&D & Leadership",
+            "image": "/images/case-studies/crystal-crop-protection/post-3-leadership.png",
+            "metric": "902 Reactions",
+            "comments": "30"
+          },
+          {
+            "title": "Faces of Crystal & Life at Crystal",
+            "bucket": "Original IP",
+            "image": "/images/case-studies/crystal-crop-protection/post-4-faces.png",
+            "metric": "676 Reactions",
+            "comments": "36",
+            "reposts": "2"
+          }
+        ],
+        "results_stats": [
+          {
+            "value": "+233.3%",
+            "label": "Follower Growth",
+            "subtext": "Grew from 45K+ to 150K+ followers (152,976 at snapshot)"
+          },
+          {
+            "value": "3x",
+            "label": "Job Applications",
+            "subtext": "20 to 25 applications daily via LinkedIn reported after shift"
+          },
+          {
+            "value": "2.4%",
+            "label": "Engagement Rate",
+            "subtext": "Up from 0.8% baseline (3x engagement on people-first posts)"
+          },
+          {
+            "value": "+180%",
+            "label": "Average Impressions",
+            "subtext": "Average reach per post grew from ~3K to ~14K"
+          },
+          {
+            "value": "222,556",
+            "label": "Impressions (Aug 15 - Sep 15, 2025)",
+            "subtext": "+60.9% in the dated 30-day platform snapshot; 4,814 reactions, 264 comments"
+          },
+          {
+            "value": "11,955",
+            "label": "Page Views (Same Snapshot)",
+            "subtext": "4,580 unique visitors and 5,104 organic new followers in 32 days"
+          }
+        ],
+        "analytics_screenshot": "/images/case-studies/crystal-crop-protection/analytics.png",
+        "chart_title": "",
+        "chart_subtitle": "",
+        "chart_points": [],
+        "before_after": [
+          {
+            "metric": "Followers",
+            "before": "45K+",
+            "after": "150K+ (+233.3%)"
+          },
+          {
+            "metric": "Posting frequency",
+            "before": "2-3 posts/month",
+            "after": "10-20 posts/month"
+          },
+          {
+            "metric": "Average reach per post",
+            "before": "~3K",
+            "after": "~14K"
+          },
+          {
+            "metric": "Engagement rate",
+            "before": "0.8%",
+            "after": "2.4%"
+          },
+          {
+            "metric": "Content tone",
+            "before": "Informational noticeboard",
+            "after": "Story-driven and human"
+          }
+        ],
+        "before_after_image": "/images/case-studies/crystal-crop-protection/linkedin-page.png",
+        "before_after_caption": "Refreshed Crystal Crop Protection corporate LinkedIn page showing positioning, About overview, and 152K+ followers.",
+        "transformation_steps": [
+          {
+            "step": "01",
+            "title": "Organic recruitment pipeline",
+            "description": "LinkedIn began generating 20 to 25 daily job applications, reducing reliance on paid job listings."
+          },
+          {
+            "step": "02",
+            "title": "Employee participation",
+            "description": "Internal teams regularly commented, shared, and appeared in Faces of Crystal and Life at Crystal."
+          },
+          {
+            "step": "03",
+            "title": "Balanced brand narrative",
+            "description": "Combined R&D depth, CSR initiatives, and workplace stories on a single cohesive channel."
+          },
+          {
+            "step": "04",
+            "title": "Category visibility",
+            "description": "Positioned Crystal among the top-followed agrochemical companies on LinkedIn in India at the time of the deck."
+          }
+        ],
+        "speaking_title": "",
+        "speaking_description": "",
+        "speaking_photos": [],
+        "podcast_title": "",
+        "podcast_description": "",
+        "podcast_covers": [],
+        "social_comments_title": "Community & Industry Response",
+        "social_comments_description": "Comments from agriculture leaders, HR executives, and peers responding to Crystal's corporate updates.",
+        "social_comments": [
+          {
+            "author": "Abhishek Nemade",
+            "role": "M.Sc. Agriculture Genetics & Plant Breeding",
+            "comment": "Congratulations to the Crystal Crop team on this remarkable milestone! Truly inspiring to see your commitment towards farmer progress."
+          },
+          {
+            "author": "Sharad Sikarwar",
+            "role": "Business Growth Strategist | Marketing & Alliances",
+            "comment": "Inspiring to see such impactful leadership in action. Congratulations to the team on setting a benchmark for all of us in the industry."
+          },
+          {
+            "author": "Babu T",
+            "role": "Strategic HR Leader | Talent Strategy & Diversity",
+            "comment": "It's inspiring to see how your leadership team embraces open debate for the betterment of the farming community."
+          },
+          {
+            "author": "Chandan Singh Rathore",
+            "role": "CEO, OnionSpice Private Limited",
+            "comment": "This new facility is more than infrastructure. It is a clear statement on quality and farmer-first thinking."
+          }
+        ],
+        "testimonial_quote": "",
+        "testimonial_author": "",
+        "seo_title": "",
+        "seo_description": "",
+        "seo_image": "",
+        "seo_noindex": false,
+        "card_bg_color": "#244712"
+      }
+    },
+    {
+      "source_key": "case-study:arjun-vaidya",
+      "slug": "arjun-vaidya",
+      "title": "Arjun Vaidya : V3 Ventures",
+      "aliases": [
+        "arjun",
+        "v3-ventures"
+      ],
+      "categories": [
+        "Personal Branding",
+        "Content Strategy"
+      ],
+      "category": "Content Strategy",
+      "service_lines": [
+        {
+          "slug": "content-engine",
+          "name": "Content Engine"
+        },
+        {
+          "slug": "authority-building",
+          "name": "Authority Building"
+        }
+      ],
+      "show_on_homepage": true,
+      "homepage_order": 3,
+      "homepage_image": "",
+      "our_work_image": "",
+      "data": {
+        "headline": "From a stagnant audience to 2.48M decision makers reached",
+        "subtitle": "Growthic built a repeatable content system over eight months that brought Arjun's founder stories, D2C lessons, and investing perspective to a wider LinkedIn audience.",
+        "category": "Content Strategy",
+        "categories": [
+          "Personal Branding",
+          "Content Strategy"
+        ],
+        "aliases": [
+          "arjun",
+          "v3-ventures"
+        ],
+        "year": "2026",
+        "hero_metric": "2.48M",
+        "hero_metric_label": "Decision makers reached (deck terminology) | 49K engaged",
+        "client_name": "Arjun Vaidya",
+        "client_role": "Co-Founder, V3 Ventures | Founder, Dr. Vaidya's (Acquired)",
+        "client_company": "V3 Ventures",
+        "hero_image": "/images/case-studies/arjun-vaidya/hero.png",
+        "client_avatar": "/images/case-studies/arjun-vaidya/hero.png",
+        "company_logo": "",
+        "quote": "He already had a strong founder track record. What was missing was a structured system to surface and publish those stories consistently.",
+        "legacy_stats": [
+          {
+            "value": "2M+",
+            "label": "Customers scaled at Dr. Vaidya's"
+          },
+          {
+            "value": "80+",
+            "label": "Products launched (pre-exit)"
+          },
+          {
+            "value": "Forbes 30U30",
+            "label": "Asia Healthcare & Science (2019)"
+          }
+        ],
+        "challenge_title": "Stagnant growth despite strong offline credibility",
+        "challenge": "Arjun had already scaled and exited Dr. Vaidya's before co-founding V3 Ventures, and multiple agencies had previously managed his LinkedIn. Without defined content pillars or an editorial interview loop, audience growth plateaued and posting stayed inconsistent.",
+        "challenge_stats": [
+          {
+            "value": "Multiple",
+            "label": "Prior agencies tried"
+          },
+          {
+            "value": "None",
+            "label": "Defined content pillars"
+          },
+          {
+            "value": "~360-400",
+            "label": "Early avg reactions/post"
+          }
+        ],
+        "objective_title": "Build an editorial engine for D2C and early-stage investing",
+        "objective": "Give Arjun's founder experience and post-exit transition into venture investing a consistent, recognizable presence on LinkedIn.",
+        "solution": "Give Arjun's founder experience and post-exit transition into venture investing a consistent, recognizable presence on LinkedIn.",
+        "objective_bullets": [
+          "Surface authentic founder anecdotes and D2C operating lessons systematically.",
+          "Build steady monthly momentum with founders, investors, and ecosystem peers.",
+          "Support listener discovery for his podcast D2ABC and live speaking invitations."
+        ],
+        "approach_title": "How Growthic built the 8-month content engine",
+        "approach_description": "",
+        "approach_pillars": [
+          {
+            "number": "01",
+            "title": "Bi-weekly story mining",
+            "description": "Ran structured bi-weekly interviews with Arjun to draw out specific founder decisions, personal milestones, and tactical lessons."
+          },
+          {
+            "number": "02",
+            "title": "Consistent publishing cadence",
+            "description": "Established a predictable posting rhythm to build familiarity and cumulative reach across the startup feed."
+          },
+          {
+            "number": "03",
+            "title": "Four defined content pillars",
+            "description": "Focused publishing across Founder Journey, D2C & Brand Building, Personal Reflections, and Topical Content."
+          },
+          {
+            "number": "04",
+            "title": "Responsive topical commentary",
+            "description": "Tracked timely D2C and startup moments; 40% of Arjun's top-performing posts came from fast topical perspectives."
+          }
+        ],
+        "post_proof_eyebrow": "Example Content & Reach",
+        "post_proof_title": "Selected LinkedIn posts from the campaign",
+        "post_proof_subtitle": "Example posts spanning personal milestones, co-founder lessons, and founder ecosystem events.",
+        "post_screenshots": [
+          {
+            "title": "Personal milestone: purchasing and inaugurating a home",
+            "bucket": "Personal Reflections",
+            "image": "/images/case-studies/arjun-vaidya/post-1-home.png",
+            "metric": "4,193 Reactions",
+            "comments": "431",
+            "reposts": "7"
+          },
+          {
+            "title": "Picking a co-founder with complementary skills",
+            "bucket": "Founder Journey",
+            "image": "/images/case-studies/arjun-vaidya/post-2-cofounder.png",
+            "metric": "748 Reactions",
+            "comments": "48"
+          },
+          {
+            "title": "A founder bringing her baby to a Pune startup meetup",
+            "bucket": "D2C Ecosystem",
+            "image": "/images/case-studies/arjun-vaidya/post-3-meetup.png",
+            "metric": "796 Reactions",
+            "comments": "61",
+            "reposts": "6"
+          },
+          {
+            "title": "D2C Insider CXO Meets with 270+ founders in Mumbai",
+            "bucket": "Community & Panels",
+            "image": "/images/case-studies/arjun-vaidya/post-4-cxomeets.png",
+            "metric": "699 Reactions",
+            "comments": "78",
+            "reposts": "7"
+          }
+        ],
+        "results_stats": [
+          {
+            "value": "2.48M",
+            "label": "Decision Makers Reached",
+            "subtext": "Reported in campaign deck"
+          },
+          {
+            "value": "49K",
+            "label": "People Engaged",
+            "subtext": "Active reactions, comments, and shares"
+          },
+          {
+            "value": "8 Months",
+            "label": "Content Engine Build",
+            "subtext": "Month 1 (~400) to Month 8 (~1,300 avg reactions)"
+          },
+          {
+            "value": "5,621",
+            "label": "Highest Reactions (1 Post)",
+            "subtext": "Peak single-post reaction volume; 435 highest comments"
+          },
+          {
+            "value": "~1,300",
+            "label": "Avg Reactions / Post (Mo 8)",
+            "subtext": "3.25x baseline based on rounded monthly averages"
+          },
+          {
+            "value": "40%",
+            "label": "Topical Top-Post Share",
+            "subtext": "Share of top posts driven by timely industry commentary"
+          }
+        ],
+        "analytics_screenshot": "",
+        "chart_title": "Eight-Month Trajectory: Average Reactions per Post",
+        "chart_subtitle": "Approximate monthly average reactions reported from Month 1 (~400) to Month 8 (~1,300)",
+        "chart_points": [
+          {
+            "month": "Month 1",
+            "value": 400,
+            "label": "~400"
+          },
+          {
+            "month": "Month 2",
+            "value": 360,
+            "label": "~360"
+          },
+          {
+            "month": "Month 3",
+            "value": 400,
+            "label": "~400"
+          },
+          {
+            "month": "Month 4",
+            "value": 880,
+            "label": "~880"
+          },
+          {
+            "month": "Month 5",
+            "value": 760,
+            "label": "~760"
+          },
+          {
+            "month": "Month 6",
+            "value": 1250,
+            "label": "~1,250"
+          },
+          {
+            "month": "Month 7",
+            "value": 1150,
+            "label": "~1,150"
+          },
+          {
+            "month": "Month 8",
+            "value": 1300,
+            "label": "~1,300"
+          }
+        ],
+        "before_after": [],
+        "before_after_image": "/images/case-studies/arjun-vaidya/profile-banner.png",
+        "before_after_caption": "Optimised LinkedIn profile header and positioning linking Dr. Vaidya's exit with V3 Ventures investing focus.",
+        "transformation_steps": [
+          {
+            "step": "01",
+            "title": "Stronger founder discoverability",
+            "description": "Easier discovery among D2C founders, operators, and early-stage investors."
+          },
+          {
+            "step": "02",
+            "title": "Clear post-exit identity",
+            "description": "Supported his transition from operator to early-stage investor at V3 Ventures."
+          },
+          {
+            "step": "03",
+            "title": "Podcast audience growth",
+            "description": "Supported listener interest for D2ABC and inbound podcast guest invitations."
+          },
+          {
+            "step": "04",
+            "title": "Panels and keynote invites",
+            "description": "Consistent LinkedIn visibility translated into direct invitations for startup events and panels."
+          }
+        ],
+        "speaking_title": "",
+        "speaking_description": "",
+        "speaking_photos": [],
+        "podcast_title": "D2ABC Podcast & Speaking Moments",
+        "podcast_description": "Episodes and panel appearances highlighted alongside the LinkedIn growth campaign.",
+        "podcast_covers": [
+          {
+            "episode": "Episode 32 • 346 Reactions",
+            "title": "Bharat Sethi, Founder Rage Coffee",
+            "guest": "Channel strategy for D2C brands across online, offline, and omnichannel.",
+            "image": "/images/case-studies/arjun-vaidya/podcast-ep32.png"
+          },
+          {
+            "episode": "Episode 31 • 275 Reactions",
+            "title": "Aakash Anand, Founder Bella Vita",
+            "guest": "Building and scaling a profitable House of Brands.",
+            "image": "/images/case-studies/arjun-vaidya/podcast-ep31.png"
+          },
+          {
+            "episode": "Episode 29 • 217 Reactions",
+            "title": "Tarun Joshi, Founder Join Ventures",
+            "guest": "Quick commerce vs. House of Brands in Indian retail.",
+            "image": "/images/case-studies/arjun-vaidya/podcast-ep29.png"
+          }
+        ],
+        "social_comments_title": "",
+        "social_comments_description": "",
+        "social_comments": [],
+        "testimonial_quote": "",
+        "testimonial_author": "",
+        "seo_title": "",
+        "seo_description": "",
+        "seo_image": "",
+        "seo_noindex": false,
+        "card_bg_color": "#1a46ef"
+      }
+    },
+    {
+      "source_key": "case-study:sasha-tan",
+      "slug": "sasha-tan",
+      "title": "Sasha Tan : Brand Strategy Consultancy",
+      "aliases": [
+        "sasha"
+      ],
+      "categories": [
+        "Personal Branding",
+        "Inbound & Acquisition"
+      ],
+      "category": "Inbound & Acquisition",
+      "service_lines": [
+        {
+          "slug": "demand-acceleration",
+          "name": "Demand Acceleration"
+        },
+        {
+          "slug": "authority-building",
+          "name": "Authority Building"
+        }
+      ],
+      "show_on_homepage": false,
+      "homepage_order": 10,
+      "homepage_image": "",
+      "our_work_image": "",
+      "data": {
+        "headline": "370 inbound lead responses through LinkedIn personal branding",
+        "subtitle": "Growthic aligned Sasha's positioning and content with the founders she wanted to reach, turning LinkedIn from an awareness channel into an inbound consulting pipeline.",
+        "category": "Inbound & Acquisition",
+        "categories": [
+          "Personal Branding",
+          "Inbound & Acquisition"
+        ],
+        "aliases": [
+          "sasha"
+        ],
+        "year": "2026",
+        "hero_metric": "370",
+        "hero_metric_label": "Inbound lead responses (350+ deck headline; ~3.4x followers)",
+        "client_name": "Sasha Tan",
+        "client_role": "Brand Strategy Consultant & Startup Advisor",
+        "client_company": "Sasha's Brand Strategy Consultancy",
+        "hero_image": "/images/case-studies/sasha-tan/hero.jpg",
+        "client_avatar": "/images/case-studies/sasha-tan/hero.jpg",
+        "company_logo": "",
+        "quote": "Readers engaged with her content, but posts had no clear conversion path. Reframing positioning and hooks turned attention into direct inquiries.",
+        "legacy_stats": [
+          {
+            "value": "$530M+",
+            "label": "Brand value history (pre-Growthic)"
+          },
+          {
+            "value": "70+",
+            "label": "Brands coached & consulted"
+          },
+          {
+            "value": "Forbes 30U30",
+            "label": "Asia honoree (2017)"
+          }
+        ],
+        "challenge_title": "Attention without a clear inbound conversion path",
+        "challenge": "Sasha brought deep credentials in brand positioning and already had an active LinkedIn following of 7,785. However, multiple previous agencies had failed to turn reader engagement into consulting inquiries because content lacked structured pillars and clear next-step calls to action.",
+        "challenge_stats": [
+          {
+            "value": "7,785",
+            "label": "Starting followers"
+          },
+          {
+            "value": "Low",
+            "label": "Post-to-inquiry conversion"
+          },
+          {
+            "value": "Multiple",
+            "label": "Prior agencies tried"
+          }
+        ],
+        "objective_title": "Turn LinkedIn attention into qualified consulting inquiries",
+        "objective": "Position Sasha as a clear authority for founders wanting category-first positioning, while building a natural CTA mechanism inside her content.",
+        "solution": "Position Sasha as a clear authority for founders wanting category-first positioning, while building a natural CTA mechanism inside her content.",
+        "objective_bullets": [
+          "Realign profile positioning to speak directly to ideal founder clients.",
+          "Engineer sharper hooks and multi-draft editorial quality on every post.",
+          "Use keyword-driven CTAs so interested founders initiate DM or comment inquiries."
+        ],
+        "approach_title": "How Growthic built an inbound consulting system",
+        "approach_description": "",
+        "approach_pillars": [
+          {
+            "number": "01",
+            "title": "Profile overhaul",
+            "description": "Rewrote her LinkedIn headline, About, and Featured sections specifically around founders seeking high-conversion positioning."
+          },
+          {
+            "number": "02",
+            "title": "Hook & copy engineering",
+            "description": "Iterated hooks, opening lines, and audience-first framing across multiple drafts before publishing."
+          },
+          {
+            "number": "03",
+            "title": "CTA-led content system",
+            "description": "Designed posts with keyword-based CTAs prompting comment or DM replies, generating 370 tracked inbound lead responses."
+          },
+          {
+            "number": "04",
+            "title": "Four content pillars",
+            "description": "Published across Brand Breakdowns, Conversion Psychology, Breakthrough Mindset, and Founder Journey."
+          }
+        ],
+        "post_proof_eyebrow": "Profile & Positioning Evidence",
+        "post_proof_title": "Desktop and mobile LinkedIn positioning",
+        "post_proof_subtitle": "Optimised profile banner, clear headline offer, Featured proof, and Services positioning.",
+        "post_screenshots": [
+          {
+            "title": "Desktop Profile Banner & Value Proposition",
+            "bucket": "Profile Positioning",
+            "image": "/images/case-studies/sasha-tan/profile-banner.png",
+            "metric": "27,561 Followers Shown",
+            "fit": "contain"
+          },
+          {
+            "title": "Mobile Profile, About & Featured Services",
+            "bucket": "Conversion Path",
+            "image": "/images/case-studies/sasha-tan/profile-mobile.png",
+            "metric": "370 Lead Responses",
+            "fit": "contain"
+          }
+        ],
+        "results_stats": [
+          {
+            "value": "370",
+            "label": "Inbound Lead Responses",
+            "subtext": "DM and comment inquiries generated via CTA-led posts (350+ cover metric)"
+          },
+          {
+            "value": "~3.4x",
+            "label": "Follower Growth",
+            "subtext": "Scaled from 7,785 to 26,827 followers"
+          },
+          {
+            "value": "224,025",
+            "label": "Peak Weekly Impressions",
+            "subtext": "Highest single-week LinkedIn impression volume reported"
+          },
+          {
+            "value": "#1 Malaysia",
+            "label": "Favikon Category Rank (Oct 2026)",
+            "subtext": "Branding & Brand Marketing; #42 worldwide top 200; Influence score 92.0"
+          }
+        ],
+        "analytics_screenshot": "/images/case-studies/sasha-tan/analytics-favikon.png",
+        "chart_title": "",
+        "chart_subtitle": "",
+        "chart_points": [],
+        "before_after": [
+          {
+            "metric": "Followers",
+            "before": "7,785",
+            "after": "26,827 (~3.4x)"
+          },
+          {
+            "metric": "Inbound pipeline",
+            "before": "Inconsistent inquiries",
+            "after": "370 inbound lead responses"
+          },
+          {
+            "metric": "Content structure",
+            "before": "No defined buckets",
+            "after": "4 conversion-aligned pillars"
+          },
+          {
+            "metric": "Category rank (Favikon, Oct 2026)",
+            "before": "Unranked baseline",
+            "after": "#1 Malaysia / #42 Worldwide"
+          }
+        ],
+        "before_after_image": "/images/case-studies/sasha-tan/profile-banner.png",
+        "before_after_caption": "Refreshed LinkedIn header and Featured section communicating clear positioning for founder clients.",
+        "transformation_steps": [
+          {
+            "step": "01",
+            "title": "Direct consulting touchpoint",
+            "description": "LinkedIn shifted from a passive awareness feed into an active source of inbound founder conversations."
+          },
+          {
+            "step": "02",
+            "title": "Category recognition",
+            "description": "Ranked #1 in Branding & Brand Marketing in Malaysia and #42 worldwide (Favikon, October 2026)."
+          },
+          {
+            "step": "03",
+            "title": "Clear profile conversion path",
+            "description": "Updated headline and Services sections gave visiting founders immediate context to reach out."
+          },
+          {
+            "step": "04",
+            "title": "Compounding content loops",
+            "description": "Consistent audience growth reinforced inquiry quality across brand strategy topics."
+          }
+        ],
+        "speaking_title": "",
+        "speaking_description": "",
+        "speaking_photos": [],
+        "podcast_title": "",
+        "podcast_description": "",
+        "podcast_covers": [],
+        "social_comments_title": "",
+        "social_comments_description": "",
+        "social_comments": [],
+        "testimonial_quote": "",
+        "testimonial_author": "",
+        "seo_title": "",
+        "seo_description": "",
+        "seo_image": "",
+        "seo_noindex": false,
+        "card_bg_color": "#311b92"
+      }
+    },
+    {
+      "source_key": "case-study:yubha",
+      "slug": "yubha",
+      "title": "YUBHA : Sovit Manjani",
+      "aliases": [
+        "sovit-manjani",
+        "yubha-sovit-manjani"
+      ],
+      "categories": [
+        "Inbound & Acquisition",
+        "Personal Branding"
+      ],
+      "category": "Inbound & Acquisition",
+      "service_lines": [
+        {
+          "slug": "demand-acceleration",
+          "name": "Demand Acceleration"
+        },
+        {
+          "slug": "authority-building",
+          "name": "Authority Building"
+        }
+      ],
+      "show_on_homepage": false,
+      "homepage_order": 10,
+      "homepage_image": "",
+      "our_work_image": "",
+      "data": {
+        "headline": "How LinkedIn became YUBHA's primary inbound customer acquisition channel",
+        "subtitle": "For a niche financial certification brand, Growthic combined CEO-led thought leadership and company-page credibility to generate 200+ qualified inbound inquiries organically.",
+        "category": "Inbound & Acquisition",
+        "categories": [
+          "Inbound & Acquisition",
+          "Personal Branding"
+        ],
+        "aliases": [
+          "sovit-manjani",
+          "yubha-sovit-manjani"
+        ],
+        "year": "2026",
+        "hero_metric": "200+",
+        "hero_metric_label": "Qualified inbound inquiries (100% from LinkedIn in sample)",
+        "client_name": "Sovit Manjani",
+        "client_role": "CEO, YUBHA (Chartered Market Technician Training)",
+        "client_company": "YUBHA",
+        "hero_image": "/images/case-studies/yubha/hero.png",
+        "client_avatar": "/images/case-studies/yubha/speaking.png",
+        "company_logo": "",
+        "quote": "Prospective CMT candidates discovered Sovit through his personal guidance posts, checked YUBHA's page for batch details, and messaged directly.",
+        "legacy_stats": [
+          {
+            "value": "2020",
+            "label": "Founded"
+          },
+          {
+            "value": "600+",
+            "label": "Candidates coached (prior career)"
+          },
+          {
+            "value": "60+",
+            "label": "Live batches led"
+          }
+        ],
+        "challenge_title": "High-trust niche market with inconsistent acquisition",
+        "challenge": "YUBHA prepares traders and analysts for the Chartered Market Technician (CMT) certification. Despite Sovit's decade of teaching experience, qualified inbound inquiries depended heavily on referrals and ad-hoc outreach because broad social content did not address certification doubts.",
+        "challenge_stats": [
+          {
+            "value": "Niche",
+            "label": "CMT aspirant audience"
+          },
+          {
+            "value": "Referral-led",
+            "label": "Prior pipeline mix"
+          },
+          {
+            "value": "Fragmented",
+            "label": "Digital footprint"
+          }
+        ],
+        "objective_title": "Build an organic two-part LinkedIn acquisition funnel",
+        "objective": "Identify where prospective CMT candidates research career steps, build trust through education before asking for enrollment, and turn LinkedIn into a repeatable acquisition ecosystem.",
+        "solution": "Identify where prospective CMT candidates research career steps, build trust through education before asking for enrollment, and turn LinkedIn into a repeatable acquisition ecosystem.",
+        "objective_bullets": [
+          "Position Sovit as a trusted CMT mentor through personal-profile content.",
+          "Establish YUBHA's company page as institutional proof for program evaluation.",
+          "Connect discovery on Sovit's feed directly to qualified certification inquiries."
+        ],
+        "approach_title": "The dual-channel LinkedIn conversion model",
+        "approach_description": "",
+        "approach_pillars": [
+          {
+            "number": "01",
+            "title": "CEO credibility & guidance",
+            "description": "Used Sovit's personal profile (22,027 followers) to answer real trader and analyst questions, building direct trust."
+          },
+          {
+            "number": "02",
+            "title": "Intent-aligned content",
+            "description": "Focused topics on CMT career opportunities, exam prep realities, and certification comparisons candidates actively weigh."
+          },
+          {
+            "number": "03",
+            "title": "Institutional company page",
+            "description": "Built YUBHA's company page (8,000+ followers) around program structure, learner outcomes, and academic credibility."
+          },
+          {
+            "number": "04",
+            "title": "Connected inquiry ecosystem",
+            "description": "Prospects engaged with Sovit's posts, evaluated YUBHA's page, and reached out via LinkedIn DMs for guidance."
+          }
+        ],
+        "post_proof_eyebrow": "Redacted Inbound Inquiry Evidence",
+        "post_proof_title": "Qualified certification inquiries received on LinkedIn",
+        "post_proof_subtitle": "Sample LinkedIn messages from working finance professionals and CFA/CMT candidates (sender names and avatars redacted for privacy).",
+        "post_screenshots": [
+          {
+            "title": "Inquiry regarding post-CMT career paths",
+            "bucket": "Inbound DM Sample 01",
+            "image": "/images/case-studies/yubha/dm-1-cmt-career.png",
+            "metric": "Career Guidance",
+            "fit": "contain"
+          },
+          {
+            "title": "CFA Level III candidate seeking CMT L1 prep guidance",
+            "bucket": "Inbound DM Sample 02",
+            "image": "/images/case-studies/yubha/dm-2-cmt-l1.png",
+            "metric": "High-Intent Lead",
+            "fit": "contain"
+          },
+          {
+            "title": "CFA holder evaluating CMT relevance for investing",
+            "bucket": "Inbound DM Sample 03",
+            "image": "/images/case-studies/yubha/dm-3-cfa-cmt.png",
+            "metric": "Program Evaluation",
+            "fit": "contain"
+          },
+          {
+            "title": "Finance manager weighing CMT vs. CFA specialization",
+            "bucket": "Inbound DM Sample 04",
+            "image": "/images/case-studies/yubha/dm-4-guidance.png",
+            "metric": "Direct Consultation",
+            "fit": "contain"
+          }
+        ],
+        "results_stats": [
+          {
+            "value": "200+",
+            "label": "Qualified Inbound Queries",
+            "subtext": "Prospective CMT candidates requesting certification guidance"
+          },
+          {
+            "value": "100%",
+            "label": "LinkedIn Source (Sample)",
+            "subtext": "All recorded inbound inquiries in the case-study sample originated on LinkedIn"
+          },
+          {
+            "value": "30,000+",
+            "label": "Combined Followers",
+            "subtext": "22,027 on Sovit Manjani's profile + 8,000+ on YUBHA company page"
+          }
+        ],
+        "analytics_screenshot": "",
+        "chart_title": "",
+        "chart_subtitle": "",
+        "chart_points": [],
+        "before_after": [],
+        "before_after_image": "/images/case-studies/yubha/banner.png",
+        "before_after_caption": "CEO-led thought leadership paired with YUBHA's corporate LinkedIn presence to nurture prospects before enrollment.",
+        "transformation_steps": [
+          {
+            "step": "01",
+            "title": "Primary organic channel",
+            "description": "LinkedIn became YUBHA's primary inbound inquiry channel, reducing dependence on cold outbound."
+          },
+          {
+            "step": "02",
+            "title": "Educated buyer conversations",
+            "description": "Prospects arrived already familiar with Sovit's perspective and YUBHA's training model."
+          },
+          {
+            "step": "03",
+            "title": "Institutional backup",
+            "description": "The company page reinforced program depth whenever leads evaluated YUBHA after reading CEO posts."
+          },
+          {
+            "step": "04",
+            "title": "Repeatable funnel",
+            "description": "Structured content cadence replaced irregular posting with steady prospect discovery."
+          }
+        ],
+        "speaking_title": "",
+        "speaking_description": "",
+        "speaking_photos": [],
+        "podcast_title": "",
+        "podcast_description": "",
+        "podcast_covers": [],
+        "social_comments_title": "",
+        "social_comments_description": "",
+        "social_comments": [],
+        "testimonial_quote": "After a meeting with Growthic, they grasped our trading nuances and targeted the right audience. In just a month, our LinkedIn visibility rose by 90%, and business page engagements increased by over 50%.",
+        "testimonial_author": "Sovit Manjani, CEO at YUBHA",
+        "seo_title": "",
+        "seo_description": "",
+        "seo_image": "",
+        "seo_noindex": false,
+        "card_bg_color": "#0f3d4c"
+      }
+    },
+    {
+      "source_key": "case-study:dhoomimal-art-gallery",
+      "slug": "dhoomimal-art-gallery",
+      "title": "Dhoomimal Art Gallery : Instagram",
+      "aliases": [
+        "dmg",
+        "dhoomimal"
+      ],
+      "categories": [
+        "Content Strategy",
+        "Social & ORM"
+      ],
+      "category": "Content Strategy",
+      "service_lines": [
+        {
+          "slug": "content-engine",
+          "name": "Content Engine"
+        },
+        {
+          "slug": "digital-presence",
+          "name": "Digital Presence"
+        }
+      ],
+      "show_on_homepage": false,
+      "homepage_order": 10,
+      "homepage_image": "",
+      "our_work_image": "",
+      "data": {
+        "headline": "How a 90-year-old art gallery grew engagement 18x on Instagram",
+        "subtitle": "Growthic reimagined Dhoomimal Art Gallery's Instagram as a digital exhibition experience, bringing gallery history, artists, and curated shows to contemporary audiences.",
+        "category": "Content Strategy",
+        "categories": [
+          "Content Strategy",
+          "Social & ORM"
+        ],
+        "aliases": [
+          "dmg",
+          "dhoomimal"
+        ],
+        "year": "2026",
+        "hero_metric": "18x",
+        "hero_metric_label": "Engagement growth (81 to 1,520 comparison; 979,000+ impressions)",
+        "client_name": "Dhoomimal Art Gallery",
+        "client_role": "Instagram Strategy (@dhoomimalgallery)",
+        "client_company": "Dhoomimal Art Gallery",
+        "hero_image": "/images/case-studies/dhoomimal-art-gallery/hero.png",
+        "client_avatar": "/images/case-studies/dhoomimal-art-gallery/gallery-wall.png",
+        "company_logo": "",
+        "quote": "Exhibitions used to disappear once the physical show ended. Instagram became an ongoing gallery room that carries each show's story further.",
+        "legacy_stats": [
+          {
+            "value": "1936",
+            "label": "Year established"
+          },
+          {
+            "value": "90 Years",
+            "label": "Curatorial heritage"
+          },
+          {
+            "value": "10+",
+            "label": "Art history publications"
+          }
+        ],
+        "challenge_title": "A limited, unstructured Instagram presence for a historic institution",
+        "challenge": "Established in 1936 and associated with modern masters including F. N. Souza, M. F. Husain, and Jamini Roy, Dhoomimal Art Gallery had strong physical stature. On Instagram, however, the feed appeared fragmented with inconsistent layouts and little narrative tying exhibitions together for younger collectors.",
+        "challenge_stats": [
+          {
+            "value": "81",
+            "label": "Baseline engagement metric"
+          },
+          {
+            "value": "Fragmented",
+            "label": "Prior feed layout"
+          },
+          {
+            "value": "Offline-heavy",
+            "label": "Discovery channel"
+          }
+        ],
+        "objective_title": "Extend exhibitions digitally while honoring 90 years of heritage",
+        "objective": "Build a cohesive visual identity and storytelling cadence on @dhoomimalgallery so collectors and younger art audiences discover exhibitions online.",
+        "solution": "Build a cohesive visual identity and storytelling cadence on @dhoomimalgallery so collectors and younger art audiences discover exhibitions online.",
+        "objective_bullets": [
+          "Turn each exhibition into an ongoing story spanning artist context and curatorial depth.",
+          "Unify grid aesthetics, carousel layouts, and typography across the Instagram feed.",
+          "Use reels and motion storytelling to reach non-followers without diluting institutional tone."
+        ],
+        "approach_title": "How Growthic rebuilt the digital gallery experience",
+        "approach_description": "",
+        "approach_pillars": [
+          {
+            "number": "01",
+            "title": "Exhibition & heritage storytelling",
+            "description": "Crafted narratives around curatorial notes, artist lineage, and show context so audiences could explore exhibitions online."
+          },
+          {
+            "number": "02",
+            "title": "Journey-based content buckets",
+            "description": "Structured posts around Awareness (discovery), Consideration (curatorial depth), and Intent (gallery visit prompts)."
+          },
+          {
+            "number": "03",
+            "title": "Visual identity revamp",
+            "description": "Standardized exhibition templates, carousel pacing, and typography so the grid read like a unified art institution."
+          },
+          {
+            "number": "04",
+            "title": "Modern reels & motion formats",
+            "description": "Introduced reels and behind-the-scenes clips reaching 46.9K views on a standout reel while maintaining editorial restraint."
+          }
+        ],
+        "post_proof_eyebrow": "Instagram Content Insights",
+        "post_proof_title": "Reel views and organic exhibition reach",
+        "post_proof_subtitle": "Top performing Instagram content sorted by views (46.9K top reel) and accounts reached (5.9K top post).",
+        "post_screenshots": [
+          {
+            "title": "Top Reels & Posts by Views (46.9K Peak Reel)",
+            "bucket": "Instagram Views",
+            "image": "/images/case-studies/dhoomimal-art-gallery/post-1-reels.jpg",
+            "metric": "46.9K Top Reel",
+            "impressions": "46.9K",
+            "fit": "contain"
+          },
+          {
+            "title": "Top Exhibition Posts by Accounts Reached (5.9K Peak)",
+            "bucket": "Organic Reach",
+            "image": "/images/case-studies/dhoomimal-art-gallery/post-2-reach.jpg",
+            "metric": "5.9K Reach",
+            "impressions": "5.9K",
+            "fit": "contain"
+          }
+        ],
+        "results_stats": [
+          {
+            "value": "18x",
+            "label": "Engagement Growth",
+            "subtext": "81 to 1,520 comparison in deck (approx. 18.77x)"
+          },
+          {
+            "value": "19,687",
+            "label": "Total Engagements",
+            "subtext": "Cumulative Instagram interactions reported"
+          },
+          {
+            "value": "979,000+",
+            "label": "Total Impressions",
+            "subtext": "Cumulative Instagram impressions reported"
+          },
+          {
+            "value": "164,506",
+            "label": "90-Day Views (25 Feb - 24 May)",
+            "subtext": "Subset snapshot: 35.1% from non-followers; 6,272 interactions"
+          },
+          {
+            "value": "12,605",
+            "label": "Followers at Snapshot",
+            "subtext": "+4.0% (+482 net) in 90-day snapshot; 50% women / 50% men"
+          },
+          {
+            "value": "46.9K",
+            "label": "Top Reel Views",
+            "subtext": "749 likes, 6 comments, 27 shares on top reel"
+          }
+        ],
+        "analytics_screenshot": "/images/case-studies/dhoomimal-art-gallery/analytics.png",
+        "chart_title": "",
+        "chart_subtitle": "",
+        "chart_points": [],
+        "before_after": [
+          {
+            "metric": "Engagement benchmark",
+            "before": "81",
+            "after": "1,520 (18x)"
+          },
+          {
+            "metric": "Feed visual identity",
+            "before": "Mixed, unformatted posts",
+            "after": "Standardized gallery templates"
+          },
+          {
+            "metric": "Non-follower view share",
+            "before": "Minimal organic discovery",
+            "after": "35.1% in 90-day snapshot"
+          },
+          {
+            "metric": "Short-form video",
+            "before": "Limited reel cadence",
+            "after": "46.9K views on top reel"
+          }
+        ],
+        "before_after_image": "/images/case-studies/dhoomimal-art-gallery/ig-transformation.png",
+        "before_after_caption": "Left: unstructured pre-campaign Instagram grid. Center & Right: revamped @dhoomimalgallery profile (12.6K followers) and curated exhibition grid.",
+        "transformation_steps": [
+          {
+            "step": "01",
+            "title": "Consistent gallery identity",
+            "description": "Digital feed finally matched the visual discipline of DMG's physical Connaught Place galleries."
+          },
+          {
+            "step": "02",
+            "title": "Permanent exhibition archive",
+            "description": "Each show gained structured storytelling that remained discoverable after closing night."
+          },
+          {
+            "step": "03",
+            "title": "New audience discovery",
+            "description": "35.1% of views and 36.7% of interactions in the 90-day snapshot came from non-followers."
+          },
+          {
+            "step": "04",
+            "title": "Balanced collector demographics",
+            "description": "Reached an even 50% women / 50% men audience split across art buyers and cultural audiences."
+          }
+        ],
+        "speaking_title": "",
+        "speaking_description": "",
+        "speaking_photos": [],
+        "podcast_title": "",
+        "podcast_description": "",
+        "podcast_covers": [],
+        "social_comments_title": "",
+        "social_comments_description": "",
+        "social_comments": [],
+        "testimonial_quote": "",
+        "testimonial_author": "",
+        "seo_title": "",
+        "seo_description": "",
+        "seo_image": "",
+        "seo_noindex": false,
+        "card_bg_color": "#4a1c17"
+      }
+    },
+    {
+      "source_key": "case-study:kiwi",
+      "slug": "kiwi",
+      "title": "Kiwi : Reddit, Quora & YouTube ORM",
+      "aliases": [
+        "65",
+        "kiwi-orm",
+        "gokiwi"
+      ],
+      "categories": [
+        "Social & ORM",
+        "Content Strategy"
+      ],
+      "category": "Social & ORM",
+      "service_lines": [
+        {
+          "slug": "digital-presence",
+          "name": "Digital Presence"
+        },
+        {
+          "slug": "demand-acceleration",
+          "name": "Demand Acceleration"
+        }
+      ],
+      "show_on_homepage": false,
+      "homepage_order": 10,
+      "homepage_image": "",
+      "our_work_image": "",
+      "data": {
+        "headline": "128,300 organic Reddit views: building Kiwi's visibility where credit card decisions happen",
+        "subtitle": "Growthic helped Kiwi establish factual visibility across high-intent credit card threads on Reddit, Quora, and YouTube where Indian consumers compare options.",
+        "category": "Social & ORM",
+        "categories": [
+          "Social & ORM",
+          "Content Strategy"
+        ],
+        "aliases": [
+          "65",
+          "kiwi-orm",
+          "gokiwi"
+        ],
+        "year": "2026",
+        "hero_metric": "128,300",
+        "hero_metric_label": "Organic Reddit views | 800+ Quora answer upvotes",
+        "client_name": "Kiwi",
+        "client_role": "UPI-Native Credit Card & Payments",
+        "client_company": "Kiwi",
+        "hero_image": "/images/case-studies/kiwi/hero.png",
+        "client_avatar": "/images/case-studies/kiwi/card-visual.png",
+        "company_logo": "",
+        "quote": "When consumers research credit cards in India, they check Reddit and Quora first. Showing up there with clear, factual answers changed how Kiwi appeared in those discussions.",
+        "legacy_stats": [
+          {
+            "value": "₹100 Cr+",
+            "label": "Monthly spends (deck background)"
+          },
+          {
+            "value": "586+",
+            "label": "Cities active (deck background)"
+          },
+          {
+            "value": "581,911+",
+            "label": "Merchant txns (deck background)"
+          }
+        ],
+        "challenge_title": "High search-intent discussions happening without a structured Kiwi presence",
+        "challenge": "While Kiwi was growing rapidly in UPI-enabled credit payments, competing cards dominated credit card research threads on Reddit and Quora. Questions about rewards, cashback mechanics, and everyday UPI payments went unanswered systematically, leaving early community sentiment mixed.",
+        "challenge_stats": [
+          {
+            "value": "Unstructured",
+            "label": "Reddit & Quora footprint"
+          },
+          {
+            "value": "Split",
+            "label": "Early community sentiment"
+          },
+          {
+            "value": "Crowded",
+            "label": "Fintech card comparisons"
+          }
+        ],
+        "objective_title": "Meet prospective cardholders inside high-intent communities",
+        "objective": "Make Kiwi more discoverable and accurately understood on Reddit, Quora, and YouTube by answering real user questions clearly and constructively.",
+        "solution": "Make Kiwi more discoverable and accurately understood on Reddit, Quora, and YouTube by answering real user questions clearly and constructively.",
+        "objective_bullets": [
+          "Clarify campaign-period product differentiators around UPI QR payments and cashback structure.",
+          "Participate constructively inside active Indian personal-finance communities.",
+          "Address product doubts directly on relevant YouTube card review videos and Quora threads."
+        ],
+        "approach_title": "Three-platform community & ORM execution",
+        "approach_description": "",
+        "approach_pillars": [
+          {
+            "number": "01",
+            "title": "Reddit community threads",
+            "description": "Participated in and initiated transparent discussions across r/CreditCardsIndia, r/IndiaFinance, and r/IndianCreditCards."
+          },
+          {
+            "number": "02",
+            "title": "Quora SEO-led Q&A",
+            "description": "Targeted high-intent credit card comparison queries with structured, factual answers earning 800+ Quora upvotes."
+          },
+          {
+            "number": "03",
+            "title": "YouTube comment engagement",
+            "description": "Monitored credit card review videos for viewer questions about Kiwi and provided direct, helpful product clarifications."
+          },
+          {
+            "number": "04",
+            "title": "Focused differentiator narratives",
+            "description": "Kept messaging anchored around everyday UPI payment utility and campaign cashback positioning."
+          }
+        ],
+        "post_proof_eyebrow": "Reddit Post Insights",
+        "post_proof_title": "Thread-level reach and community reception on Reddit",
+        "post_proof_subtitle": "Two showcase threads from r/CreditCardsIndia with views, upvotes, comments, and India audience share.",
+        "post_screenshots": [
+          {
+            "title": "Thread evaluating Kiwi cashback on r/CreditCardsIndia",
+            "bucket": "Reddit Thread 01",
+            "image": "/images/case-studies/kiwi/post-1-cashback.png",
+            "metric": "38K Views • 93.2% Upvotes",
+            "impressions": "38K views",
+            "comments": "45 comments",
+            "reposts": "64 upvotes",
+            "fit": "contain"
+          },
+          {
+            "title": "Thread discussing Kiwi Neon on r/CreditCardsIndia",
+            "bucket": "Reddit Thread 02",
+            "image": "/images/case-studies/kiwi/post-2-neon.png",
+            "metric": "27K Views • 87% Upvotes",
+            "impressions": "27K views",
+            "comments": "85 comments",
+            "reposts": "34 upvotes",
+            "fit": "contain"
+          }
+        ],
+        "results_stats": [
+          {
+            "value": "128,300",
+            "label": "Organic Reddit Views",
+            "subtext": "Total Reddit thread views reported across campaign"
+          },
+          {
+            "value": "800+",
+            "label": "Quora Answer Upvotes",
+            "subtext": "Cumulative upvotes across high-intent Quora responses"
+          },
+          {
+            "value": "93.2%",
+            "label": "Upvote Ratio (Thread 1)",
+            "subtext": "38K views, 64 upvotes, 45 comments, 96.7% views from India"
+          },
+          {
+            "value": "87%",
+            "label": "Upvote Ratio (Thread 2)",
+            "subtext": "27K views, 34 upvotes, 85 comments, 97.2% views from India"
+          }
+        ],
+        "analytics_screenshot": "/images/case-studies/kiwi/analytics.png",
+        "chart_title": "",
+        "chart_subtitle": "",
+        "chart_points": [],
+        "before_after": [],
+        "before_after_image": "/images/case-studies/kiwi/card-visual.png",
+        "before_after_caption": "Campaign product visual highlighting UPI QR credit card convenience during the ORM engagement.",
+        "transformation_steps": [
+          {
+            "step": "01",
+            "title": "Visibility in research spaces",
+            "description": "Established structured, searchable presence where Indian users actively compare UPI credit cards."
+          },
+          {
+            "step": "02",
+            "title": "High India audience relevance",
+            "description": "Over 96% of thread views in the featured Reddit insights came directly from India."
+          },
+          {
+            "step": "03",
+            "title": "Strong thread reception",
+            "description": "Showcase threads achieved 87% and 93.2% positive upvote ratios alongside active user Q&A."
+          },
+          {
+            "step": "04",
+            "title": "Clearer product understanding",
+            "description": "Addressed questions on rewards, eligibility, and everyday scan-and-pay usage across Reddit, Quora, and YouTube."
+          }
+        ],
+        "speaking_title": "",
+        "speaking_description": "",
+        "speaking_photos": [],
+        "podcast_title": "",
+        "podcast_description": "",
+        "podcast_covers": [],
+        "social_comments_title": "",
+        "social_comments_description": "",
+        "social_comments": [],
+        "testimonial_quote": "",
+        "testimonial_author": "",
+        "seo_title": "",
+        "seo_description": "",
+        "seo_image": "",
+        "seo_noindex": false,
+        "card_bg_color": "#14532d"
+      }
+    }
+  ],
+  "testimonials": [
+    {
+      "source_key": "testimonial:devang-jain",
+      "slug": "devang-jain",
+      "title": "Devang Jain - Favcy VB",
+      "quote": "“I’m impressed by Growthic’s unique content creation approach. Their well-researched content resonates perfectly with my target audience, a distinction I haven’t seen in other organizations. The Growthic team has met our initial objectives with excellence, providing a fantastic overall experience.”",
+      "author_name": "Devang Jain",
+      "author_role": "Founding Team",
+      "company": "Favcy VB",
+      "avatar": "/images/testimonials/devang-jain.jpeg"
+    },
+    {
+      "source_key": "testimonial:sovit-manjani",
+      "slug": "sovit-manjani",
+      "title": "Sovit Manjani - YUBHA",
+      "quote": "“After a meeting with Growthic, they grasped our trading nuances and targeted the right audience. Growthic excelled in strategy and content creation. In just a month, our LinkedIn visibility rose by 90%, and business page engagements increased by over 50%.”",
+      "author_name": "Sovit Manjani",
+      "author_role": "CEO",
+      "company": "YUBHA",
+      "avatar": "/images/testimonials/sovit-manjani.jpeg"
+    },
+    {
+      "source_key": "testimonial:appurv-gupta",
+      "slug": "appurv-gupta",
+      "title": "Appurv Gupta",
+      "quote": "“I’ve worked with Growthic, though I’m quite active on all other platforms but LinkedIn is a thing with which I’m not very well comfortable with. It was a great experience and the growth hackers at Growthic know LinkedIn in and out, and helped me a lot in my LinkedIn journey.”",
+      "author_name": "Appurv Gupta",
+      "author_role": "Standup Comedian & Influencer",
+      "company": "",
+      "avatar": "/images/testimonials/appurv-gupta.jpeg"
+    },
+    {
+      "source_key": "testimonial:robert-brown",
+      "slug": "robert-brown",
+      "title": "Robert Brown - BlueBox Finance UK",
+      "quote": "“I was very fortunate to come across Growthic’s team when looking to improve my LinkedIn content and engagement. Not only did they craft content right for my business, their strategies for increasing engagement with my connections were phenomenal.”",
+      "author_name": "Robert Brown",
+      "author_role": "BDM",
+      "company": "BlueBox Finance UK",
+      "avatar": "/images/testimonials/robert-brown.jpeg"
+    },
+    {
+      "source_key": "testimonial:anupam-roongta",
+      "slug": "anupam-roongta",
+      "title": "Anupam Roongta",
+      "quote": "“We have been using content services from Growthic for over two years now and we are very happy with the service. Growthic is creative, hardworking, and dependable, and their effort to go that extra mile shows in the results.”",
+      "author_name": "Anupam Roongta",
+      "author_role": "Ex PhonePe, Investor Education & Trainer",
+      "company": "",
+      "avatar": "/images/testimonials/anupam-roongta.png"
+    },
+    {
+      "source_key": "testimonial:anu-lall",
+      "slug": "anu-lall",
+      "title": "Anu Lall - YogaSmith",
+      "quote": "“Team Growthic can effectively convey the strongest of sentiment with the mildest of words and the greatest punch. Their enthusiasm is infectious and it’s fun working with them. I would recommend hiring them without a doubt.”",
+      "author_name": "Anu Lall",
+      "author_role": "Founder",
+      "company": "YogaSmith",
+      "avatar": "/images/testimonials/anu-lall.jpg"
+    },
+    {
+      "source_key": "testimonial:gauhar-junnarkar",
+      "slug": "gauhar-junnarkar",
+      "title": "Gauhar Junnarkar - Microsoft",
+      "quote": "“Growthic’s team is an exceptional marketer. They deliver immense value in their coaching sessions. Their advice is relevant, straightforward and shows immediate results. I highly recommend Growthic if you are looking to up your presence on LinkedIn.”",
+      "author_name": "Gauhar Junnarkar",
+      "author_role": "Principal Program Manager",
+      "company": "Microsoft",
+      "avatar": "/images/testimonials/gauhar-junnarkar.webp"
+    }
+  ]
+}

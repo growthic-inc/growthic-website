@@ -20,6 +20,7 @@ require_once GROWTHIC_CORE_DIR . 'includes/class-headless-infra.php';
 require_once GROWTHIC_CORE_DIR . 'includes/class-post-types.php';
 require_once GROWTHIC_CORE_DIR . 'includes/class-case-studies.php';
 require_once GROWTHIC_CORE_DIR . 'includes/class-testimonials.php';
+require_once GROWTHIC_CORE_DIR . 'includes/class-content-importer.php';
 require_once GROWTHIC_CORE_DIR . 'includes/class-service-showcase.php';
 require_once GROWTHIC_CORE_DIR . 'includes/class-careers.php';
 require_once GROWTHIC_CORE_DIR . 'includes/class-leads-crm.php';
@@ -32,6 +33,7 @@ if (!class_exists('Growthic_Headless_Core')) {
             new Growthic_Post_Types();
             new Growthic_Case_Studies();
             new Growthic_Testimonials();
+            new Growthic_Content_Importer();
             new Growthic_Service_Showcase();
             new Growthic_Careers();
             new Growthic_Leads_CRM();
