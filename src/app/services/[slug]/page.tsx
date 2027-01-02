@@ -5,7 +5,7 @@ import ServicePageTemplate from "@/components/services/ServicePageTemplate";
 import StructuredData from "@/components/seo/StructuredData";
 import {
   CORE_SERVICE_SLUGS,
-  SERVICE_SLUG_REDIRECTS,
+  getServiceRedirectTarget,
   getServiceRegistryEntry,
 } from "@/lib/services/registry";
 import {
@@ -23,7 +23,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const canonicalSlug = SERVICE_SLUG_REDIRECTS[slug] ?? slug;
+  const canonicalSlug = getServiceRedirectTarget(slug) ?? slug;
   const config = getServiceRegistryEntry(canonicalSlug);
 
   if (config) {
@@ -40,7 +40,7 @@ export default async function ServiceDetailPage({
 }) {
   const { slug } = await params;
 
-  const redirectSlug = SERVICE_SLUG_REDIRECTS[slug];
+  const redirectSlug = getServiceRedirectTarget(slug);
   if (redirectSlug) {
     permanentRedirect(`/services/${redirectSlug}`);
   }

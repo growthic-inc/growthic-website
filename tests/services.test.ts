@@ -101,18 +101,27 @@ describe("services routing, metadata, JSON-LD, redirects, and 404s", () => {
     expect(redirectCalls).toEqual(["/services/digital-presence"]);
   });
 
-  it("returns 404 notFound and safe fallback title for unknown service slugs", async () => {
-    const meta = await generateSlugMetadata({
-      params: Promise.resolve({ slug: "non-existent-service" }),
-    });
-    expect(meta.title).toBe("Service Not Found");
+  it("returns 404 notFound and safe fallback title for unknown and inherited-prototype service slugs", async () => {
+    for (const badSlug of [
+      "non-existent-service",
+      "constructor",
+      "toString",
+      "__proto__",
+    ]) {
+      notFoundCalls = 0;
+      const meta = await generateSlugMetadata({
+        params: Promise.resolve({ slug: badSlug }),
+      });
+      expect(meta.title).toBe("Service Not Found");
 
-    await expect(
-      ServiceDetailPage({
-        params: Promise.resolve({ slug: "non-existent-service" }),
-      })
-    ).rejects.toThrow("NEXT_NOT_FOUND");
-    expect(notFoundCalls).toBe(1);
+      await expect(
+        ServiceDetailPage({
+          params: Promise.resolve({ slug: badSlug }),
+        })
+      ).rejects.toThrow("NEXT_NOT_FOUND");
+      expect(notFoundCalls).toBe(1);
+      expect(redirectCalls).toEqual([]);
+    }
   });
 
   it("builds valid Service + BreadcrumbList + HowTo JSON-LD graph", () => {

@@ -61,6 +61,15 @@ export const SERVICE_SLUG_REDIRECTS: Record<string, CoreServiceSlug> = {
   "digital-presence-2": "digital-presence",
 };
 
+export function getServiceRedirectTarget(
+  slug: string
+): CoreServiceSlug | undefined {
+  if (Object.prototype.hasOwnProperty.call(SERVICE_SLUG_REDIRECTS, slug)) {
+    return SERVICE_SLUG_REDIRECTS[slug];
+  }
+  return undefined;
+}
+
 export const SERVICE_REGISTRY: Record<CoreServiceSlug, ServiceRegistryEntry> = {
   "authority-building": {
     slug: "authority-building",
