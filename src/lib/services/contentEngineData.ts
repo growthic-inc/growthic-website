@@ -23,15 +23,6 @@ export interface WorkflowStep {
   description: string;
 }
 
-export interface FeaturedCaseStudy {
-  title: string;
-  description: string;
-  metric: string;
-  metricLabel: string;
-  image: string;
-  href: string;
-}
-
 export interface ContentEngineData {
   slug: string;
   badge: string;
@@ -70,12 +61,6 @@ export interface ContentEngineData {
     headingPart2: string;
     subtitle: string;
     steps: WorkflowStep[];
-  };
-  caseStudies: {
-    heading: string;
-    ctaText: string;
-    ctaHref: string;
-    items: FeaturedCaseStudy[];
   };
 }
 
@@ -230,31 +215,6 @@ export const contentEngineData: ContentEngineData = {
         title: "Optimization & Delivery",
         description:
           "We deliver platform-ready formats and extras like thumbnails, teasers, and hooks designed to boost engagement.",
-      },
-    ],
-  },
-  caseStudies: {
-    heading: "View Our Work",
-    ctaText: "See all work",
-    ctaHref: "/our-work",
-    items: [
-      {
-        title: "Dhoomimal Art Gallery (DMG)",
-        description:
-          "Rebuilt @dhoomimalgallery as a structured digital exhibition channel on Instagram.",
-        metric: "18x",
-        metricLabel: "Engagement Growth (979,000+ Impressions)",
-        image: "/images/case-studies/dhoomimal-art-gallery/hero.png",
-        href: "/our-work/dhoomimal-art-gallery",
-      },
-      {
-        title: "Arjun Vaidya (V3 Ventures)",
-        description:
-          "Scaled average reactions per LinkedIn post from ~400 to ~1,300 over eight months.",
-        metric: "~1,300",
-        metricLabel: "Avg Reactions per Post by Month 8",
-        image: "/images/case-studies/arjun-vaidya/hero.png",
-        href: "/our-work/arjun-vaidya",
       },
     ],
   },

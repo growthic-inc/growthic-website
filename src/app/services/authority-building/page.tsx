@@ -16,7 +16,6 @@ const ROUTE_DEFAULTS = {
     "We build you into the most recognized voice in your industry, through personal branding strategy, media placements, and long-form conversations that compound into trust.",
   deliverables: authorityBuildingData.deliverables.cards,
   steps: authorityBuildingData.workflow.steps,
-  fallbackCaseStudies: authorityBuildingData.caseStudies.items,
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,17 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function AuthorityBuildingPage() {
-  const { caseStudies, aeoSummary, faqs, jsonLd } =
+  const { aeoSummary, faqs, jsonLd } =
     await resolveServiceRouteData(ROUTE_DEFAULTS);
 
   return (
     <>
       <StructuredData data={jsonLd} />
-      <AuthorityBuildingPageClient
-        caseStudies={caseStudies}
-        aeoSummary={aeoSummary}
-        faqs={faqs}
-      />
+      <AuthorityBuildingPageClient aeoSummary={aeoSummary} faqs={faqs} />
     </>
   );
 }

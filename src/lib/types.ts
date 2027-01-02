@@ -27,15 +27,6 @@ export interface ServiceShowcaseItem {
   faqs?: FaqItem[];
 }
 
-export interface ServiceCaseStudyCard {
-  title: string;
-  description: string;
-  metric: string;
-  metricLabel: string;
-  image: string;
-  href: string;
-}
-
 export interface ServiceItem {
   id: string;
   number: string;

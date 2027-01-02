@@ -25,7 +25,6 @@ const CORE_ROUTE_MAP = {
     defaultDescription: authorityBuildingData.subtitle,
     deliverables: authorityBuildingData.deliverables.cards,
     steps: authorityBuildingData.workflow.steps,
-    fallbackCaseStudies: authorityBuildingData.caseStudies.items,
   },
   "content-engine": {
     slug: "content-engine",
@@ -34,7 +33,6 @@ const CORE_ROUTE_MAP = {
     defaultDescription: contentEngineData.subtitle,
     deliverables: contentEngineData.deliverables.cards,
     steps: contentEngineData.workflow.steps,
-    fallbackCaseStudies: contentEngineData.caseStudies.items,
   },
   "demand-acceleration": {
     slug: "demand-acceleration",
@@ -43,7 +41,6 @@ const CORE_ROUTE_MAP = {
     defaultDescription: demandAccelerationData.subtitle,
     deliverables: demandAccelerationData.deliverables.cards,
     steps: demandAccelerationData.workflow.steps,
-    fallbackCaseStudies: demandAccelerationData.caseStudies.items,
   },
   "digital-presence": {
     slug: "digital-presence",
@@ -52,7 +49,6 @@ const CORE_ROUTE_MAP = {
     defaultDescription: digitalPresenceData.subtitle,
     deliverables: digitalPresenceData.deliverables.cards,
     steps: digitalPresenceData.workflow.steps,
-    fallbackCaseStudies: digitalPresenceData.caseStudies.items,
   },
   "employer-branding": {
     slug: "employer-branding",
@@ -61,7 +57,6 @@ const CORE_ROUTE_MAP = {
     defaultDescription: employerBrandingData.subtitle,
     deliverables: employerBrandingData.deliverables.cards,
     steps: employerBrandingData.workflow.steps,
-    fallbackCaseStudies: employerBrandingData.caseStudies.items,
   },
 } as const;
 
@@ -102,10 +97,10 @@ export default async function ServiceDetailPage({
   }
 
   const config = CORE_ROUTE_MAP[slug as keyof typeof CORE_ROUTE_MAP];
-  const { caseStudies, aeoSummary, faqs, jsonLd } =
+  const { aeoSummary, faqs, jsonLd } =
     await resolveServiceRouteData(config);
 
-  const clientProps = { caseStudies, aeoSummary, faqs };
+  const clientProps = { aeoSummary, faqs };
   return (
     <>
       <StructuredData data={jsonLd} />

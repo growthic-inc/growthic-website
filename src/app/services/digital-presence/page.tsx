@@ -16,7 +16,6 @@ const ROUTE_DEFAULTS = {
     "We build a digital home that converts a stranger's first impression into trust within seconds, fast, credible, and built to rank. This is the foundation every other solution sends its traffic back to.",
   deliverables: digitalPresenceData.deliverables.cards,
   steps: digitalPresenceData.workflow.steps,
-  fallbackCaseStudies: digitalPresenceData.caseStudies.items,
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,17 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DigitalPresencePage() {
-  const { caseStudies, aeoSummary, faqs, jsonLd } =
+  const { aeoSummary, faqs, jsonLd } =
     await resolveServiceRouteData(ROUTE_DEFAULTS);
 
   return (
     <>
       <StructuredData data={jsonLd} />
-      <DigitalPresencePageClient
-        caseStudies={caseStudies}
-        aeoSummary={aeoSummary}
-        faqs={faqs}
-      />
+      <DigitalPresencePageClient aeoSummary={aeoSummary} faqs={faqs} />
     </>
   );
 }

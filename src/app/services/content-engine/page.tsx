@@ -16,7 +16,6 @@ const ROUTE_DEFAULTS = {
     "We turn scattered, one-off content into a system, a mix of organic social, produced video, and authentic in-house UGC that keeps working long after it's published.",
   deliverables: contentEngineData.deliverables.cards,
   steps: contentEngineData.workflow.steps,
-  fallbackCaseStudies: contentEngineData.caseStudies.items,
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,17 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ContentEngineServicePage() {
-  const { caseStudies, aeoSummary, faqs, jsonLd } =
+  const { aeoSummary, faqs, jsonLd } =
     await resolveServiceRouteData(ROUTE_DEFAULTS);
 
   return (
     <>
       <StructuredData data={jsonLd} />
-      <ContentEnginePageClient
-        caseStudies={caseStudies}
-        aeoSummary={aeoSummary}
-        faqs={faqs}
-      />
+      <ContentEnginePageClient aeoSummary={aeoSummary} faqs={faqs} />
     </>
   );
 }

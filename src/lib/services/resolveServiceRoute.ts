@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { buildPageMetadata, getServiceJsonLd } from "@/lib/seo";
-import { getCaseStudiesForService, getServiceSeoConfig } from "@/lib/wordpress";
-import { FaqItem, ServiceCaseStudyCard } from "@/lib/types";
+import { getServiceSeoConfig } from "@/lib/wordpress";
+import { FaqItem } from "@/lib/types";
 
 interface ServiceRouteDefaults {
   slug: string;
@@ -10,7 +10,6 @@ interface ServiceRouteDefaults {
   defaultDescription: string;
   deliverables: { title: string; description: string }[];
   steps: { number: string; title: string; description: string }[];
-  fallbackCaseStudies: ServiceCaseStudyCard[];
 }
 
 export async function buildServiceRouteMetadata(
@@ -32,13 +31,7 @@ export async function buildServiceRouteMetadata(
 }
 
 export async function resolveServiceRouteData(defaults: ServiceRouteDefaults) {
-  const [caseStudies, wpSeo] = await Promise.all([
-    getCaseStudiesForService(defaults.slug, {
-      limit: 2,
-      fallbackItems: defaults.fallbackCaseStudies,
-    }),
-    getServiceSeoConfig(defaults.slug),
-  ]);
+  const wpSeo = await getServiceSeoConfig(defaults.slug);
 
   const faqs: FaqItem[] = wpSeo?.faqs ?? [];
   const aeoSummary = wpSeo?.aeoSummary;
@@ -53,7 +46,6 @@ export async function resolveServiceRouteData(defaults: ServiceRouteDefaults) {
   });
 
   return {
-    caseStudies,
     faqs,
     aeoSummary,
     jsonLd,

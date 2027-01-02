@@ -4,7 +4,6 @@ import { Geist, Inria_Serif, Sora } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import SmoothScroll from "@/components/SmoothScroll";
 import MotionProvider from "@/components/MotionProvider";
 import { siteConfig } from "@/lib/mockData";
 import { FRONTEND_URL, getOrganizationJsonLd } from "@/lib/seo";
@@ -132,11 +131,9 @@ export default function RootLayout({
       </head>
       <body suppressHydrationWarning className="min-h-screen bg-surface text-ink font-sans flex flex-col antialiased">
         <MotionProvider>
-          <SmoothScroll>
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <Footer />
-          </SmoothScroll>
+          <Navbar />
+          <main className="flex-1">{children}</main>
+          <Footer />
         </MotionProvider>
       </body>
     </html>

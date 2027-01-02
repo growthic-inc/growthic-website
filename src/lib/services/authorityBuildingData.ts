@@ -24,15 +24,6 @@ export interface WorkflowStep {
   image?: string;
 }
 
-export interface FeaturedCaseStudy {
-  title: string;
-  description: string;
-  metric: string;
-  metricLabel: string;
-  image: string;
-  href: string;
-}
-
 export interface FloatingCard {
   id: string;
   title: string;
@@ -85,12 +76,6 @@ export interface AuthorityBuildingData {
     headingPart2: string;
     subtitle: string;
     steps: WorkflowStep[];
-  };
-  caseStudies: {
-    heading: string;
-    ctaText: string;
-    ctaHref: string;
-    items: FeaturedCaseStudy[];
   };
 }
 
@@ -260,31 +245,6 @@ export const authorityBuildingData: AuthorityBuildingData = {
         title: "Ongoing Optimization",
         description:
           "We track performance, refine messaging, and double down on what builds authority and engagement.",
-      },
-    ],
-  },
-  caseStudies: {
-    heading: "View Our Work",
-    ctaText: "See all work",
-    ctaHref: "/our-work",
-    items: [
-      {
-        title: "Ankur Aggarwal (Crystal Crop Protection)",
-        description:
-          "Turned three decades of offline agribusiness credibility into a structured LinkedIn leadership voice.",
-        metric: "30x",
-        metricLabel: "LinkedIn Follower Growth (1,880 to 55,968)",
-        image: "/images/case-studies/ankur-aggarwal/hero.png",
-        href: "/our-work/ankur-aggarwal",
-      },
-      {
-        title: "Arjun Vaidya (V3 Ventures)",
-        description:
-          "Built a bi-weekly story-mining and LinkedIn content system over eight months.",
-        metric: "2.48M",
-        metricLabel: "Decision Makers Reached",
-        image: "/images/case-studies/arjun-vaidya/hero.png",
-        href: "/our-work/arjun-vaidya",
       },
     ],
   },

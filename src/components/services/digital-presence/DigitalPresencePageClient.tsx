@@ -10,10 +10,9 @@ import ServiceFaqSection from "../ServiceFaqSection";
 import { SHOW_FAQS } from "@/lib/features";
 import CtaBanner from "@/components/CtaBanner";
 import { digitalPresenceData } from "@/lib/services/digitalPresenceData";
-import { FaqItem, ServiceCaseStudyCard } from "@/lib/types";
+import { FaqItem } from "@/lib/types";
 
 interface DigitalPresencePageClientProps {
-  caseStudies?: ServiceCaseStudyCard[];
   aeoSummary?: string;
   faqs?: FaqItem[];
 }

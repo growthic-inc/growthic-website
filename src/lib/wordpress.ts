@@ -3,7 +3,6 @@ import {
   ServiceItem,
   ServiceLineRef,
   ServiceShowcaseItem,
-  ServiceCaseStudyCard,
   CaseStudyItem,
   TestimonialItem,
   FaqItem,
@@ -885,103 +884,6 @@ export async function getServiceSeoConfig(
   return (
     config.find((item) => item.slug.toLowerCase() === normalizedSlug) || null
   );
-}
-
-function toServiceCaseStudyCard(cs: CaseStudyItem): ServiceCaseStudyCard {
-  const title = cs.clientCompany || cs.clientName || cs.title || "Case Study";
-  const description =
-    cs.subtitle && cs.subtitle !== cs.category
-      ? cs.subtitle
-      : cs.headline || cs.subtitle || "Measured client growth outcome.";
-
-  return {
-    title,
-    description,
-    metric: cs.metrics || "+150%",
-    metricLabel: cs.heroMetricLabel || "Primary Business Impact",
-    image: cs.ourWorkImage || cs.image,
-    href: `/our-work/${cs.slug || cs.id}`,
-  };
-}
-
-function matchesLegacyCategory(cs: CaseStudyItem, normalizedSlug: string): boolean {
-  const haystack = `${cs.category || ""}`.toLowerCase();
-  if (!haystack) return false;
-  const words = normalizedSlug.split("-").filter((w) => w.length > 2);
-  return words.length > 0 && words.every((w) => haystack.includes(w));
-}
-
-export async function getCaseStudiesForService(
-  serviceSlug: string,
-  options?: {
-    limit?: number;
-    fallbackItems?: ServiceCaseStudyCard[];
-  }
-): Promise<ServiceCaseStudyCard[]> {
-  const limit = options?.limit ?? 2;
-  const fallbackItems = options?.fallbackItems ?? [];
-  const normalizedSlug = serviceSlug.replace(/-2$/, "").toLowerCase();
-
-  const [allStudies, showcaseConfig] = await Promise.all([
-    getCaseStudies(),
-    getServiceShowcaseConfig(),
-  ]);
-
-  // Safeguard: never expose unlisted (seo_noindex) studies on public service pages
-  const publicStudies = allStudies.filter((cs) => !cs.noindex);
-  if (publicStudies.length === 0) {
-    return fallbackItems.slice(0, limit);
-  }
-
-  const byId = new Map<string, CaseStudyItem>(
-    publicStudies.map((cs) => [String(cs.id), cs])
-  );
-  const selected: CaseStudyItem[] = [];
-  const seenIds = new Set<string>();
-
-  const pushUnique = (cs?: CaseStudyItem) => {
-    if (!cs || seenIds.has(String(cs.id)) || selected.length >= limit) return;
-    seenIds.add(String(cs.id));
-    selected.push(cs);
-  };
-
-  // 1. Curated Pinned Case Studies for this Service Line (in exact WP drag-drop order)
-  const serviceConfig = showcaseConfig.find(
-    (s) => s.slug.toLowerCase() === normalizedSlug
-  );
-  if (serviceConfig?.pinnedIds?.length) {
-    for (const pinnedId of serviceConfig.pinnedIds) {
-      pushUnique(byId.get(String(pinnedId)));
-    }
-  }
-
-  // 2. Auto-fill from Case Studies tagged with this Service Line taxonomy
-  for (const cs of publicStudies) {
-    if (selected.length >= limit) break;
-    const hasServiceLine = cs.serviceLines?.some(
-      (line) => line.slug.toLowerCase() === normalizedSlug
-    );
-    if (hasServiceLine) {
-      pushUnique(cs);
-    }
-  }
-
-  // 3. Transition compatibility bridge: match legacy free-text category if nothing pinned/tagged yet
-  if (selected.length === 0) {
-    for (const cs of publicStudies) {
-      if (selected.length >= limit) break;
-      if (matchesLegacyCategory(cs, normalizedSlug)) {
-        pushUnique(cs);
-      }
-    }
-  }
-
-  // 4. Fallback only when WordPress has no matching studies for this service yet
-  if (selected.length === 0) {
-    return fallbackItems.slice(0, limit);
-  }
-
-  return selected.map(toServiceCaseStudyCard);
 }
 
 export async function getCaseStudyBySlug(

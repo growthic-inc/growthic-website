@@ -24,15 +24,6 @@ export interface WorkflowStep {
   image?: string;
 }
 
-export interface FeaturedCaseStudy {
-  title: string;
-  description: string;
-  metric: string;
-  metricLabel: string;
-  image: string;
-  href: string;
-}
-
 export interface ShowcaseCard {
   id: string;
   title: string;
@@ -75,12 +66,6 @@ export interface DigitalPresenceData {
     headingPart2: string;
     subtitle: string;
     steps: WorkflowStep[];
-  };
-  caseStudies: {
-    heading: string;
-    ctaText: string;
-    ctaHref: string;
-    items: FeaturedCaseStudy[];
   };
   cta: {
     badge: string;
@@ -269,31 +254,6 @@ export const digitalPresenceData: DigitalPresenceData = {
         title: "Launch & Optimise",
         description:
           "We ship fast. Then we refine with SEO audits, speed tests, and real-user feedback post-launch.",
-      },
-    ],
-  },
-  caseStudies: {
-    heading: "View Our Work",
-    ctaText: "See all work",
-    ctaHref: "/our-work",
-    items: [
-      {
-        title: "Kiwi",
-        description:
-          "Built factual visibility across high-intent credit card threads on Reddit, Quora, and YouTube.",
-        metric: "128,300",
-        metricLabel: "Organic Reddit Views",
-        image: "/images/case-studies/kiwi/hero.png",
-        href: "/our-work/kiwi",
-      },
-      {
-        title: "Dhoomimal Art Gallery (DMG)",
-        description:
-          "Unified exhibition storytelling and feed aesthetics for a 90-year-old art institution.",
-        metric: "979K+",
-        metricLabel: "Total Instagram Impressions",
-        image: "/images/case-studies/dhoomimal-art-gallery/hero.png",
-        href: "/our-work/dhoomimal-art-gallery",
       },
     ],
   },

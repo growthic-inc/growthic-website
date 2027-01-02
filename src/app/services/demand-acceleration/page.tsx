@@ -16,7 +16,6 @@ const ROUTE_DEFAULTS = {
     "For businesses that need pipeline now, not eventually. We convert attention into measurable demand through performance campaigns, OTT/TV placements, and outdoor advertising backed by creative built to perform.",
   deliverables: demandAccelerationData.deliverables.cards,
   steps: demandAccelerationData.workflow.steps,
-  fallbackCaseStudies: demandAccelerationData.caseStudies.items,
 };
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,17 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function DemandAccelerationPage() {
-  const { caseStudies, aeoSummary, faqs, jsonLd } =
+  const { aeoSummary, faqs, jsonLd } =
     await resolveServiceRouteData(ROUTE_DEFAULTS);
 
   return (
     <>
       <StructuredData data={jsonLd} />
-      <DemandAccelerationPageClient
-        caseStudies={caseStudies}
-        aeoSummary={aeoSummary}
-        faqs={faqs}
-      />
+      <DemandAccelerationPageClient aeoSummary={aeoSummary} faqs={faqs} />
     </>
   );
 }

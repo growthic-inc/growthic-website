@@ -24,15 +24,6 @@ export interface WorkflowStep {
   image?: string;
 }
 
-export interface FeaturedCaseStudy {
-  title: string;
-  description: string;
-  metric: string;
-  metricLabel: string;
-  image: string;
-  href: string;
-}
-
 export interface EmployerBrandingData {
   slug: string;
   badge: string;
@@ -80,12 +71,6 @@ export interface EmployerBrandingData {
     headingPart2: string;
     subtitle: string;
     steps: WorkflowStep[];
-  };
-  caseStudies: {
-    heading: string;
-    ctaText: string;
-    ctaHref: string;
-    items: FeaturedCaseStudy[];
   };
 }
 
@@ -262,31 +247,6 @@ export const employerBrandingData: EmployerBrandingData = {
         title: "Tracking & Insights",
         description:
           "We monitor published coverage, analyze reach and sentiment, and share actionable insights for strengthening future PR efforts.",
-      },
-    ],
-  },
-  caseStudies: {
-    heading: "View Our Work",
-    ctaText: "See all work",
-    ctaHref: "/our-work",
-    items: [
-      {
-        title: "Crystal Crop Protection",
-        description:
-          "Grew Crystal's corporate LinkedIn page into a people-first channel generating daily applications.",
-        metric: "150K+",
-        metricLabel: "Followers (3x Job Applications)",
-        image: "/images/case-studies/crystal-crop-protection/hero.jpg",
-        href: "/our-work/crystal-crop-protection",
-      },
-      {
-        title: "Ankur Aggarwal (Crystal Crop MD)",
-        description:
-          "Positioned senior leadership publicly on LinkedIn to strengthen Crystal's talent pull.",
-        metric: "2.31M",
-        metricLabel: "Executive Impressions",
-        image: "/images/case-studies/ankur-aggarwal/hero.png",
-        href: "/our-work/ankur-aggarwal",
       },
     ],
   },

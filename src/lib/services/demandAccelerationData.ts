@@ -23,15 +23,6 @@ export interface WorkflowStep {
   description: string;
 }
 
-export interface FeaturedCaseStudy {
-  title: string;
-  description: string;
-  metric: string;
-  metricLabel: string;
-  image: string;
-  href: string;
-}
-
 export interface FloatingBadge {
   id: string;
   label: string;
@@ -83,12 +74,6 @@ export interface DemandAccelerationData {
     headingPart2: string;
     subtitle: string;
     steps: WorkflowStep[];
-  };
-  caseStudies: {
-    heading: string;
-    ctaText: string;
-    ctaHref: string;
-    items: FeaturedCaseStudy[];
   };
   cta: {
     badge: string;
@@ -293,31 +278,6 @@ export const demandAccelerationData: DemandAccelerationData = {
         title: "Scale & Report",
         description:
           "Increase budgets strategically, expand winning campaigns, and share transparent, actionable reports.",
-      },
-    ],
-  },
-  caseStudies: {
-    heading: "View Our Work",
-    ctaText: "See all work",
-    ctaHref: "/our-work",
-    items: [
-      {
-        title: "Sasha Tan",
-        description:
-          "Overhauled LinkedIn positioning and CTA-led posts to convert reader attention into consulting inquiries.",
-        metric: "370",
-        metricLabel: "Inbound Lead Responses",
-        image: "/images/case-studies/sasha-tan/hero.jpg",
-        href: "/our-work/sasha-tan",
-      },
-      {
-        title: "YUBHA (Sovit Manjani)",
-        description:
-          "Paired CEO thought leadership with company-page proof to drive organic CMT inquiries.",
-        metric: "200+",
-        metricLabel: "Qualified Inbound Inquiries",
-        image: "/images/case-studies/yubha/hero.png",
-        href: "/our-work/yubha",
       },
     ],
   },
