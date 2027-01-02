@@ -15,11 +15,8 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
         <SectionHeading
           variant="compact"
           eyebrow={cs.postProofEyebrow || "Execution in Action"}
-          title={cs.postProofTitle || "Defined Content Buckets & Post Performance"}
-          subtitle={
-            cs.postProofSubtitle ||
-            "High-converting content pillars engineered to balance industry depth, personal storytelling, and viral reach."
-          }
+          title={cs.postProofTitle || "Content Buckets & Performance"}
+          subtitle={cs.postProofSubtitle}
           className="max-w-2xl mb-12 sm:mb-16"
         />
 
@@ -45,26 +42,28 @@ export default function CaseStudyContentBuckets({ cs }: { cs: CaseStudyItem }) {
               </div>
 
               {/* Post Visual Card / Screenshot */}
-              <div
-                className={`relative overflow-hidden ${
-                  post.fit === "contain"
-                    ? "min-h-[240px] max-h-[420px] bg-surface-tint flex items-center justify-center p-4"
-                    : "aspect-[16/10] bg-neutral-100"
-                }`}
-              >
-                <Image
-                  src={post.image}
-                  alt={post.title}
-                  width={900}
-                  height={600}
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  className={
+              {post.image && (
+                <div
+                  className={`relative overflow-hidden ${
                     post.fit === "contain"
-                      ? "max-w-full max-h-[380px] w-auto h-auto object-contain rounded-lg shadow-xs border border-neutral-200/60 transition-transform duration-500 group-hover:scale-[1.02]"
-                      : "w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
-                  }
-                />
-              </div>
+                      ? "min-h-[240px] max-h-[420px] bg-surface-tint flex items-center justify-center p-4"
+                      : "aspect-[16/10] bg-neutral-100"
+                  }`}
+                >
+                  <Image
+                    src={post.image}
+                    alt={post.title}
+                    width={900}
+                    height={600}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className={
+                      post.fit === "contain"
+                        ? "max-w-full max-h-[380px] w-auto h-auto object-contain rounded-lg shadow-xs border border-neutral-200/60 transition-transform duration-500 group-hover:scale-[1.02]"
+                        : "w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
+                    }
+                  />
+                </div>
+              )}
 
               {/* Footer Engagement Metrics Bar */}
               <div className="p-5 flex items-center justify-between text-xs text-neutral-500 bg-neutral-50/50 mt-auto">

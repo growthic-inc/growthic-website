@@ -474,40 +474,85 @@ function resolveImageUrl(val: any, mediaMap?: Map<number, string>): string {
   return "";
 }
 
-function parseChartData(raw: any): ChartDataPoint[] {
-  if (!raw) return [];
-  if (Array.isArray(raw)) return raw;
+function decodeStr(val: unknown): string {
+  if (val === null || val === undefined) return "";
+  return decodeHtmlEntities(String(val).trim());
+}
+
+function decodeOpt(val: unknown): string | undefined {
+  const s = decodeStr(val);
+  return s.length > 0 ? s : undefined;
+}
+
+function parseStringList(val: unknown): string[] {
+  if (Array.isArray(val)) {
+    return val.map((item) => decodeStr(item)).filter(Boolean);
+  }
+  if (typeof val === "string") {
+    return val
+      .split(/[\n,]+/)
+      .map((item) => decodeStr(item))
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function parseChartData(raw: any, numberedSource?: Record<string, any>): ChartDataPoint[] {
+  const points: ChartDataPoint[] = [];
+
+  if (Array.isArray(raw)) {
+    for (const row of raw) {
+      if (!row || typeof row !== "object") continue;
+      const month = decodeStr(row.month);
+      const num = typeof row.value === "number" ? row.value : parseFloat(String(row.value || "").replace(/,/g, ""));
+      if (month && Number.isFinite(num)) {
+        const label = decodeOpt(row.label);
+        points.push(label ? { month, value: num, label } : { month, value: num });
+      }
+    }
+    if (points.length > 0) return points;
+  }
+
   if (typeof raw === "string") {
     const trimmed = raw.trim();
     if (trimmed.startsWith("[") && trimmed.endsWith("]")) {
       try {
         const parsed = JSON.parse(trimmed);
-        if (Array.isArray(parsed)) return parsed;
+        if (Array.isArray(parsed)) return parseChartData(parsed);
       } catch {}
     }
-    const lines = trimmed.split("\n");
-    const points: ChartDataPoint[] = [];
-    for (const line of lines) {
+    for (const line of trimmed.split("\n")) {
       const match = line.match(/^([^:,]+)[:,\t]+([0-9.,]+)(?:\s*\(([^)]+)\))?/);
       if (match) {
-        const month = match[1].trim();
+        const month = decodeStr(match[1]);
         const value = parseFloat(match[2].replace(/,/g, ""));
-        const label = match[3]?.trim();
-        if (!isNaN(value)) {
-          points.push({ month, value, label });
+        const label = decodeOpt(match[3]);
+        if (month && Number.isFinite(value)) {
+          points.push(label ? { month, value, label } : { month, value });
         }
       }
     }
-    return points;
+    if (points.length > 0) return points;
   }
-  return [];
+
+  if (numberedSource && typeof numberedSource === "object") {
+    for (let i = 1; i <= 12; i++) {
+      const month = decodeStr(numberedSource[`chart_point_${i}_month`]);
+      const rawVal = numberedSource[`chart_point_${i}_value`];
+      const num = typeof rawVal === "number" ? rawVal : parseFloat(String(rawVal || "").replace(/,/g, ""));
+      if (month && Number.isFinite(num)) {
+        const label = decodeOpt(numberedSource[`chart_point_${i}_label`]);
+        points.push(label ? { month, value: num, label } : { month, value: num });
+      }
+    }
+  }
+
+  return points;
 }
 
 function cleanCaseStudyContent(rawHtml: string): string {
   if (!rawHtml) return "";
-  // Strip out redundant WordPress Post Title blocks (e.g. <h2 class="wp-block-post-title">...</h2>)
   let cleaned = rawHtml.replace(/<h[1-6][^>]*class="[^"]*wp-block-post-title[^"]*"[^>]*>.*?<\/h[1-6]>/gi, "");
-  // Strip out empty Gutenberg paragraph blocks
   cleaned = cleaned.replace(/<p[^>]*class="[^"]*wp-block-paragraph[^"]*"[^>]*>\s*<\/p>/gi, "");
   cleaned = cleaned.replace(/<p>\s*<\/p>/gi, "");
   return cleaned.trim();
@@ -520,7 +565,7 @@ function extractServiceLines(item: any): ServiceLineRef[] {
       .map((t: any) => ({
         id: Number(t.id) || 0,
         slug: String(t.slug),
-        name: String(t.name || t.slug),
+        name: decodeStr(t.name || t.slug),
       }));
   }
 
@@ -535,7 +580,7 @@ function extractServiceLines(item: any): ServiceLineRef[] {
         matched.push({
           id: Number(term.id) || 0,
           slug: String(term.slug),
-          name: String(term.name || term.slug),
+          name: decodeStr(term.name || term.slug),
         });
       }
     }
@@ -544,85 +589,285 @@ function extractServiceLines(item: any): ServiceLineRef[] {
 }
 
 function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseStudyItem {
-  const acf = item.acf || {};
+  const customData =
+    item.case_study_data && typeof item.case_study_data === "object"
+      ? item.case_study_data
+      : {};
+  const rawAcf = item.acf && typeof item.acf === "object" ? item.acf : {};
+  // Plugin native metaboxes write to case_study_data and expose clean REST values;
+  // allow explicit non-empty ACF Pro values to override cleanly while ignoring blank ACF placeholders.
+  const acf: Record<string, any> = { ...customData };
+  for (const [k, v] of Object.entries(rawAcf)) {
+    if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && v.length === 0)) {
+      acf[k] = v;
+    }
+  }
 
   // 1. Legacy Stats (up to 3)
   const legacyStats: StatItem[] = [];
   for (let i = 1; i <= 3; i++) {
-    const val = acf[`legacy_stat_${i}_val`];
-    const lbl = acf[`legacy_stat_${i}_lbl`];
+    const val = decodeStr(acf[`legacy_stat_${i}_val`]);
+    const lbl = decodeStr(acf[`legacy_stat_${i}_lbl`]);
     if (val && lbl) legacyStats.push({ value: val, label: lbl });
   }
 
   // 2. Challenge Baseline Stats (up to 3)
   const challengeStats: StatItem[] = [];
   for (let i = 1; i <= 3; i++) {
-    const val = acf[`challenge_stat_${i}_val`];
-    const lbl = acf[`challenge_stat_${i}_lbl`];
+    const val = decodeStr(acf[`challenge_stat_${i}_val`]);
+    const lbl = decodeStr(acf[`challenge_stat_${i}_lbl`]);
     if (val && lbl) challengeStats.push({ value: val, label: lbl });
   }
 
-  // 3. Objective Bullets
-  const objectiveBullets: string[] = [];
-  for (let i = 1; i <= 5; i++) {
-    const b = acf[`objective_bullet_${i}`];
-    if (b) objectiveBullets.push(b);
+  // 3. Objective Bullets (array or numbered)
+  const objectiveBullets: string[] = Array.isArray(acf.objective_bullets)
+    ? parseStringList(acf.objective_bullets)
+    : [];
+  if (objectiveBullets.length === 0) {
+    for (let i = 1; i <= 6; i++) {
+      const b = decodeStr(acf[`objective_bullet_${i}`]);
+      if (b) objectiveBullets.push(b);
+    }
   }
 
-  // 4. Strategic Pillars (Dynamic 1 to 6)
+  // 4. Strategic Pillars (array or numbered 1..6)
   const approachPillars: ApproachPillar[] = [];
-  for (let i = 1; i <= 6; i++) {
-    const title = acf[`pillar_${i}_title`];
-    const desc = acf[`pillar_${i}_desc`];
-    if (title) {
+  if (Array.isArray(acf.approach_pillars)) {
+    for (let i = 0; i < acf.approach_pillars.length; i++) {
+      const row = acf.approach_pillars[i];
+      if (!row || typeof row !== "object") continue;
+      const title = decodeStr(row.title);
+      if (!title) continue;
+      const points = parseStringList(row.points);
       approachPillars.push({
-        number: String(i).padStart(2, "0"),
+        number: decodeStr(row.number) || String(i + 1).padStart(2, "0"),
         title,
-        description: desc || "",
+        description: decodeStr(row.description),
+        ...(points.length > 0 ? { points } : {}),
       });
+    }
+  } else {
+    for (let i = 1; i <= 6; i++) {
+      const title = decodeStr(acf[`pillar_${i}_title`]);
+      const desc = decodeStr(acf[`pillar_${i}_desc`]);
+      if (title) {
+        approachPillars.push({
+          number: String(i).padStart(2, "0"),
+          title,
+          description: desc,
+        });
+      }
     }
   }
 
-  // 5. Post Proof Screenshots (1 to 4)
+  // 5. Post Proof Screenshots (array or numbered 1..6)
   const postScreenshots: PostScreenshotItem[] = [];
-  for (let i = 1; i <= 4; i++) {
-    const img = resolveImageUrl(acf[`post_${i}_image`], mediaMap);
-    const title = acf[`post_${i}_title`];
-    if (img || title) {
+  if (Array.isArray(acf.post_screenshots)) {
+    for (const row of acf.post_screenshots) {
+      if (!row || typeof row !== "object") continue;
+      const img = resolveImageUrl(row.image, mediaMap);
+      const title = decodeStr(row.title);
+      const bucket = decodeOpt(row.bucket);
+      if (!img && !title && !bucket) continue;
+      const fitVal = decodeStr(row.fit);
       postScreenshots.push({
-        title: title || `Post Proof ${i}`,
-        bucket: acf[`post_${i}_bucket`] || "Execution Proof",
-        image: img || "/images/case-studies/post-proof-fallback.jpg",
-        impressions: acf[`post_${i}_impressions`],
-        comments: acf[`post_${i}_comments`],
-        reposts: acf[`post_${i}_reposts`],
+        title: title || bucket || "",
+        bucket,
+        image: img,
+        metric: decodeOpt(row.metric),
+        impressions: decodeOpt(row.impressions),
+        comments: decodeOpt(row.comments),
+        reposts: decodeOpt(row.reposts),
+        fit: fitVal === "cover" || fitVal === "contain" ? fitVal : undefined,
       });
     }
-  }
-
-  // 6. Results Bento KPI Stats (up to 6)
-  const resultsStats: StatItem[] = [];
-  for (let i = 1; i <= 6; i++) {
-    const val = acf[`result_stat_${i}_val`];
-    const lbl = acf[`result_stat_${i}_lbl`];
-    const sub = acf[`result_stat_${i}_sub`];
-    if (val && lbl) {
-      resultsStats.push({ value: val, label: lbl, subtext: sub || "" });
+  } else {
+    for (let i = 1; i <= 6; i++) {
+      const img = resolveImageUrl(acf[`post_${i}_image`], mediaMap);
+      const title = decodeStr(acf[`post_${i}_title`]);
+      const bucket = decodeOpt(acf[`post_${i}_bucket`]);
+      if (img || title || bucket) {
+        const fitVal = decodeStr(acf[`post_${i}_fit`]);
+        postScreenshots.push({
+          title: title || bucket || "",
+          bucket,
+          image: img,
+          metric: decodeOpt(acf[`post_${i}_metric`]),
+          impressions: decodeOpt(acf[`post_${i}_impressions`]),
+          comments: decodeOpt(acf[`post_${i}_comments`]),
+          reposts: decodeOpt(acf[`post_${i}_reposts`]),
+          fit: fitVal === "cover" || fitVal === "contain" ? fitVal : undefined,
+        });
+      }
     }
   }
 
-  // 7. Chart / Analytics Image Screenshot & Placement Media Images
+  // 6. Results Bento KPI Stats (array or numbered 1..6)
+  const resultsStats: StatItem[] = [];
+  if (Array.isArray(acf.results_stats)) {
+    for (const row of acf.results_stats) {
+      if (!row || typeof row !== "object") continue;
+      const val = decodeStr(row.value);
+      const lbl = decodeStr(row.label);
+      if (val && lbl) {
+        const sub = decodeOpt(row.subtext);
+        resultsStats.push(sub ? { value: val, label: lbl, subtext: sub } : { value: val, label: lbl });
+      }
+    }
+  } else {
+    for (let i = 1; i <= 6; i++) {
+      const val = decodeStr(acf[`result_stat_${i}_val`]);
+      const lbl = decodeStr(acf[`result_stat_${i}_lbl`]);
+      const sub = decodeOpt(acf[`result_stat_${i}_sub`]);
+      if (val && lbl) {
+        resultsStats.push(sub ? { value: val, label: lbl, subtext: sub } : { value: val, label: lbl });
+      }
+    }
+  }
+
+  // 7. Before vs After rows, Transformation Steps, Speaking Photos, Podcasts & Social Comments
+  const beforeAfter: CaseStudyItem["beforeAfter"] = [];
+  if (Array.isArray(acf.before_after)) {
+    for (const row of acf.before_after) {
+      if (!row || typeof row !== "object") continue;
+      const metric = decodeStr(row.metric);
+      const before = decodeStr(row.before);
+      const after = decodeStr(row.after);
+      if (metric || before || after) {
+        beforeAfter.push({ metric, before, after });
+      }
+    }
+  } else {
+    for (let i = 1; i <= 10; i++) {
+      const metric = decodeStr(acf[`before_after_${i}_metric`]);
+      const before = decodeStr(acf[`before_after_${i}_before`]);
+      const after = decodeStr(acf[`before_after_${i}_after`]);
+      if (metric || before || after) {
+        beforeAfter.push({ metric, before, after });
+      }
+    }
+  }
+
+  const transformationSteps: CaseStudyItem["transformationSteps"] = [];
+  if (Array.isArray(acf.transformation_steps)) {
+    for (const row of acf.transformation_steps) {
+      if (!row || typeof row !== "object") continue;
+      const title = decodeStr(row.title);
+      const description = decodeStr(row.description);
+      if (title || description) {
+        transformationSteps.push({
+          step: decodeOpt(row.step),
+          title,
+          description,
+        });
+      }
+    }
+  } else {
+    for (let i = 1; i <= 8; i++) {
+      const title = decodeStr(acf[`transformation_${i}_title`]);
+      const description = decodeStr(acf[`transformation_${i}_description`]);
+      if (title || description) {
+        transformationSteps.push({
+          step: decodeOpt(acf[`transformation_${i}_step`]),
+          title,
+          description,
+        });
+      }
+    }
+  }
+
+  const speakingPhotos: string[] = Array.isArray(acf.speaking_photos)
+    ? acf.speaking_photos
+        .map((photo: any) => resolveImageUrl(photo, mediaMap))
+        .filter(Boolean)
+    : [];
+  if (speakingPhotos.length === 0) {
+    for (let i = 1; i <= 8; i++) {
+      const photo = resolveImageUrl(acf[`speaking_photo_${i}`], mediaMap);
+      if (photo) speakingPhotos.push(photo);
+    }
+  }
+
+  const podcastCovers: CaseStudyItem["podcastCovers"] = [];
+  if (Array.isArray(acf.podcast_covers)) {
+    for (const row of acf.podcast_covers) {
+      if (!row || typeof row !== "object") continue;
+      const title = decodeStr(row.title);
+      const image = resolveImageUrl(row.image, mediaMap);
+      if (title || image) {
+        podcastCovers.push({
+          episode: decodeOpt(row.episode),
+          title,
+          image,
+          guest: decodeOpt(row.guest),
+        });
+      }
+    }
+  } else {
+    for (let i = 1; i <= 6; i++) {
+      const title = decodeStr(acf[`podcast_${i}_title`]);
+      const image = resolveImageUrl(acf[`podcast_${i}_image`], mediaMap);
+      if (title || image) {
+        podcastCovers.push({
+          episode: decodeOpt(acf[`podcast_${i}_episode`]),
+          title,
+          image,
+          guest: decodeOpt(acf[`podcast_${i}_guest`]),
+        });
+      }
+    }
+  }
+
+  const socialComments: CaseStudyItem["socialComments"] = [];
+  if (Array.isArray(acf.social_comments)) {
+    for (const row of acf.social_comments) {
+      if (!row || typeof row !== "object") continue;
+      const author = decodeStr(row.author);
+      const comment = decodeStr(row.comment);
+      if (author || comment) {
+        const avatar = resolveImageUrl(row.avatar, mediaMap) || undefined;
+        socialComments.push({
+          author,
+          role: decodeStr(row.role),
+          comment,
+          ...(avatar ? { avatar } : {}),
+          ...(decodeOpt(row.likes) ? { likes: decodeOpt(row.likes) } : {}),
+        });
+      }
+    }
+  } else {
+    for (let i = 1; i <= 10; i++) {
+      const author = decodeStr(acf[`social_comment_${i}_author`]);
+      const comment = decodeStr(acf[`social_comment_${i}_comment`]);
+      if (author || comment) {
+        const avatar = resolveImageUrl(acf[`social_comment_${i}_avatar`], mediaMap) || undefined;
+        socialComments.push({
+          author,
+          role: decodeStr(acf[`social_comment_${i}_role`]),
+          comment,
+          ...(avatar ? { avatar } : {}),
+          ...(decodeOpt(acf[`social_comment_${i}_likes`])
+            ? { likes: decodeOpt(acf[`social_comment_${i}_likes`]) }
+            : {}),
+        });
+      }
+    }
+  }
+
+  // 8. Chart / Analytics & Placement Media Images
   const placement = item.placement || {};
   const analyticsScreenshot = resolveImageUrl(acf.analytics_screenshot, mediaMap);
   const clientAvatar = resolveImageUrl(acf.client_avatar, mediaMap);
+  const companyLogo = resolveImageUrl(acf.company_logo, mediaMap);
   const heroImageAcf = resolveImageUrl(acf.hero_image, mediaMap);
+  const beforeAfterImage = resolveImageUrl(acf.before_after_image, mediaMap);
   const ourWorkImage =
     resolveImageUrl(placement.our_work_image, mediaMap) ||
     resolveImageUrl(acf.our_work_image, mediaMap);
   const homepageImage =
     resolveImageUrl(placement.homepage_image, mediaMap) ||
     resolveImageUrl(acf.homepage_image, mediaMap);
-  const featuredMediaUrl = item._embedded?.["wp:featuredmedia"]?.[0]?.source_url;
+  const featuredMediaUrl = item._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "";
 
   const rawShowOnHomepage =
     placement.has_config !== undefined && placement.has_config
@@ -645,27 +890,39 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
       ? parsedHomepageOrder
       : undefined;
 
-  // 8. Chart Data Points
-  const chartData = parseChartData(acf.chart_data_json);
+  const rawUseWpFullSource =
+    placement.use_wp_full_source !== undefined
+      ? placement.use_wp_full_source
+      : acf.use_wp_full_source;
+  const useWordPressSource = Boolean(
+    rawUseWpFullSource === true ||
+      rawUseWpFullSource === 1 ||
+      rawUseWpFullSource === "1" ||
+      rawUseWpFullSource === "true"
+  );
 
-  // Clean fallback for untitled posts (e.g. if post title was left blank in WP)
-  const rawTitle = item.title?.rendered?.trim();
+  // 9. Chart Data Points
+  const chartData = parseChartData(acf.chart_points ?? acf.chart_data_json, acf);
+
+  // 10. Clean decoded titles, categories, and aliases
+  const rawTitle = decodeStr(item.title?.rendered);
+  const clientName = decodeStr(acf.client_name);
   const displayTitle =
     rawTitle && rawTitle !== "(no title)" && rawTitle !== "Auto Draft"
       ? rawTitle
-      : acf.client_name
-      ? acf.client_name
-      : acf.headline || "Case Study";
+      : clientName || decodeStr(acf.headline) || "Case Study";
 
-  const headline = acf.headline || (displayTitle !== "Case Study" ? displayTitle : "Selected Work");
+  const headline = decodeOpt(acf.headline) || (displayTitle !== "Case Study" ? displayTitle : undefined);
 
-  // Determine primary showcase graphic:
-  // 1. Explicit hero_image ACF field (if set)
-  // 2. WP Featured Media (if set)
-  // 3. Placement images (ourWorkImage / homepageImage) if only those were uploaded
-  // 4. Client Avatar / Uploaded brand graphic
-  // 5. Analytics screenshot
-  // 6. Default Framer high-res image
+  const hasExplicitAliases = acf.aliases !== undefined || item.aliases !== undefined;
+  const aliases = hasExplicitAliases
+    ? parseStringList(acf.aliases ?? item.aliases)
+    : undefined;
+
+  const categories = parseStringList(acf.categories);
+  const category = decodeStr(acf.category) || categories[0] || "";
+
+  // Primary visual image (empty string when genuinely unconfigured — never substitute stock placeholders)
   const showcaseImage =
     heroImageAcf ||
     featuredMediaUrl ||
@@ -673,57 +930,74 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
     homepageImage ||
     clientAvatar ||
     analyticsScreenshot ||
-    "/images/brand/og-default.jpg";
+    "";
 
   return {
     id: String(item.id),
     slug: item.slug || String(item.id),
+    ...(aliases !== undefined ? { aliases } : {}),
     title: displayTitle,
     headline,
-    subtitle: acf.subtitle || acf.category || acf.client_name || "Growth Story",
-    category: acf.category || "Client Success",
+    subtitle: decodeOpt(acf.subtitle),
+    category,
+    ...(categories.length > 0 ? { categories } : {}),
     serviceLines: extractServiceLines(item),
-    year: acf.year || "2026",
+    year: decodeOpt(acf.year),
     image: showcaseImage,
     ourWorkImage: ourWorkImage || undefined,
     homepageImage: homepageImage || undefined,
     showOnHomepage,
     homepageOrder,
     isWordPressSource: true,
-    metrics: acf.hero_metric || "+150% Growth",
-    heroMetricLabel: acf.hero_metric_label || "Primary Business Impact",
-    clientName: acf.client_name || "",
-    clientRole: acf.client_role || "",
-    clientCompany: acf.client_company || "",
+    useWordPressSource,
+    metrics: decodeStr(acf.hero_metric),
+    heroMetricLabel: decodeOpt(acf.hero_metric_label),
+    clientName,
+    clientRole: decodeOpt(acf.client_role),
+    clientCompany: decodeOpt(acf.client_company),
     clientAvatar: clientAvatar || undefined,
-    quote: acf.quote || "",
+    companyLogo: companyLogo || undefined,
+    quote: decodeOpt(acf.quote),
     legacyStats: legacyStats.length > 0 ? legacyStats : undefined,
-    challengeTitle: acf.challenge_title || "The Challenge",
-    challenge: acf.challenge || "",
+    challengeTitle: decodeOpt(acf.challenge_title),
+    challenge: decodeOpt(acf.challenge),
     challengeStats: challengeStats.length > 0 ? challengeStats : undefined,
-    objectiveTitle: acf.objective_title || "The Objective",
-    objectiveText: acf.solution || acf.objective || "",
+    objectiveTitle: decodeOpt(acf.objective_title),
+    objectiveText: decodeOpt(acf.objective) || decodeOpt(acf.solution),
     objectiveBullets: objectiveBullets.length > 0 ? objectiveBullets : undefined,
-    approachTitle: acf.approach_title || "Growthic's Strategic Approach",
+    approachTitle: decodeOpt(acf.approach_title),
+    approachDescription: decodeOpt(acf.approach_description),
     approachPillars: approachPillars.length > 0 ? approachPillars : undefined,
-    postProofEyebrow: acf.post_proof_eyebrow || "Execution in Action",
-    postProofTitle: acf.post_proof_title || "Defined Content Buckets & Post Performance",
-    postProofSubtitle:
-      acf.post_proof_subtitle ||
-      "High-converting content pillars engineered to balance industry depth, personal storytelling, and viral reach.",
+    postProofEyebrow: decodeOpt(acf.post_proof_eyebrow),
+    postProofTitle: decodeOpt(acf.post_proof_title),
+    postProofSubtitle: decodeOpt(acf.post_proof_subtitle),
     postScreenshots: postScreenshots.length > 0 ? postScreenshots : undefined,
     resultsStats: resultsStats.length > 0 ? resultsStats : undefined,
     analyticsScreenshot: analyticsScreenshot || undefined,
     chartData: chartData.length > 1 ? chartData : undefined,
-    chartTitle: acf.chart_title || "Performance Trajectory",
-    testimonialQuote: acf.testimonial_quote || "",
-    testimonialAuthor: acf.testimonial_author || "",
-    seoTitle: acf.seo_title || undefined,
-    seoDescription: acf.seo_description || undefined,
+    chartTitle: decodeOpt(acf.chart_title),
+    chartSubtitle: decodeOpt(acf.chart_subtitle),
+    beforeAfter: beforeAfter.length > 0 ? beforeAfter : undefined,
+    beforeAfterImage: beforeAfterImage || undefined,
+    beforeAfterCaption: decodeOpt(acf.before_after_caption),
+    transformationSteps: transformationSteps.length > 0 ? transformationSteps : undefined,
+    speakingPhotos: speakingPhotos.length > 0 ? speakingPhotos : undefined,
+    speakingTitle: decodeOpt(acf.speaking_title),
+    speakingDescription: decodeOpt(acf.speaking_description),
+    podcastCovers: podcastCovers.length > 0 ? podcastCovers : undefined,
+    podcastTitle: decodeOpt(acf.podcast_title),
+    podcastDescription: decodeOpt(acf.podcast_description),
+    socialComments: socialComments.length > 0 ? socialComments : undefined,
+    socialCommentsTitle: decodeOpt(acf.social_comments_title),
+    socialCommentsDescription: decodeOpt(acf.social_comments_description),
+    testimonialQuote: decodeOpt(acf.testimonial_quote),
+    testimonialAuthor: decodeOpt(acf.testimonial_author),
+    seoTitle: decodeOpt(acf.seo_title),
+    seoDescription: decodeOpt(acf.seo_description),
     seoImage: resolveImageUrl(acf.seo_image, mediaMap) || undefined,
     noindex: !!acf.seo_noindex,
     content: cleanCaseStudyContent(item.content?.rendered || ""),
-    bgColor: acf.card_bg_color || "#0c287a",
+    bgColor: decodeOpt(acf.card_bg_color),
     link: `/our-work/${item.slug || item.id}`,
   };
 }
@@ -763,6 +1037,7 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
 
   const extraWp: CaseStudyItem[] = [];
   for (const rawItem of items) {
+    if (rawItem?.status && rawItem.status !== "publish") continue;
     const wpCs = mapWordPressCaseStudy(rawItem, mediaMap);
     if (legacyTestIds.has(wpCs.id)) continue;
 
@@ -775,29 +1050,40 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
       (clientKey ? curatedIndexByToken.get(clientKey) : undefined);
 
     if (matchedIdx !== undefined) {
-      // Merge WordPress placement & artwork controls cleanly onto the curated record
       const base = curated[matchedIdx];
-      const hasWpHeroImage =
-        Boolean(rawItem?.acf?.hero_image) ||
-        Boolean(rawItem?._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
-      curated[matchedIdx] = {
-        ...base,
-        image: hasWpHeroImage ? wpCs.image : base.image,
-        ourWorkImage: wpCs.ourWorkImage || base.ourWorkImage,
-        homepageImage: wpCs.homepageImage || base.homepageImage,
-        showOnHomepage:
-          wpCs.showOnHomepage !== undefined ? wpCs.showOnHomepage : base.showOnHomepage,
-        homepageOrder: wpCs.homepageOrder ?? base.homepageOrder,
-        serviceLines:
-          wpCs.serviceLines && wpCs.serviceLines.length > 0
-            ? wpCs.serviceLines
-            : base.serviceLines,
-        seoTitle: wpCs.seoTitle || base.seoTitle,
-        seoDescription: wpCs.seoDescription || base.seoDescription,
-        seoImage: wpCs.seoImage || base.seoImage,
-        noindex: rawItem?.acf?.seo_noindex !== undefined ? wpCs.noindex : base.noindex,
-        isWordPressSource: true,
-      };
+      if (wpCs.useWordPressSource) {
+        // Real WordPress source switch ON: render full published WordPress record while keeping aliases active
+        curated[matchedIdx] = {
+          ...wpCs,
+          aliases: wpCs.aliases !== undefined ? wpCs.aliases : base.aliases,
+        };
+      } else {
+        // Merge WordPress placement & artwork controls cleanly onto the curated record (flag OFF)
+        const hasWpHeroImage =
+          Boolean(rawItem?.acf?.hero_image) ||
+          Boolean(rawItem?.case_study_data?.hero_image) ||
+          Boolean(rawItem?._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
+        curated[matchedIdx] = {
+          ...base,
+          ...(wpCs.aliases !== undefined ? { aliases: wpCs.aliases } : {}),
+          image: hasWpHeroImage ? wpCs.image : base.image,
+          ourWorkImage: wpCs.ourWorkImage || base.ourWorkImage,
+          homepageImage: wpCs.homepageImage || base.homepageImage,
+          showOnHomepage:
+            wpCs.showOnHomepage !== undefined ? wpCs.showOnHomepage : base.showOnHomepage,
+          homepageOrder: wpCs.homepageOrder ?? base.homepageOrder,
+          serviceLines:
+            wpCs.serviceLines && wpCs.serviceLines.length > 0
+              ? wpCs.serviceLines
+              : base.serviceLines,
+          seoTitle: wpCs.seoTitle || base.seoTitle,
+          seoDescription: wpCs.seoDescription || base.seoDescription,
+          seoImage: wpCs.seoImage || base.seoImage,
+          noindex: rawItem?.acf?.seo_noindex !== undefined ? wpCs.noindex : base.noindex,
+          isWordPressSource: true,
+          useWordPressSource: false,
+        };
+      }
     } else {
       extraWp.push(wpCs);
     }
@@ -926,7 +1212,8 @@ export async function getCaseStudyBySlug(
       ),
       getMediaMap(),
     ]);
-    if (Array.isArray(data) && data.length > 0) {
+    const legacyTestIds = new Set(["51", "61", "65"]);
+    if (Array.isArray(data) && data.length > 0 && !legacyTestIds.has(String(data[0].id))) {
       return mapWordPressCaseStudy(data[0], mediaMap);
     }
   }

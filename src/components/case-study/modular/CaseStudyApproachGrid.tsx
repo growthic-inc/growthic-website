@@ -21,11 +21,8 @@ export default function CaseStudyApproachGrid({ cs }: { cs: CaseStudyItem }) {
         <SectionHeading
           variant="compact"
           eyebrow="What We Did"
-          title={cs.approachTitle || "Growthic's Strategic Approach"}
-          subtitle={
-            cs.approachDescription ||
-            "We built structured IPs, crafted consistent storytelling, and amplified leadership voices to create a systematic content engine."
-          }
+          title={cs.approachTitle || "Strategic Approach"}
+          subtitle={cs.approachDescription}
           className="max-w-2xl mb-12 sm:mb-16"
         />
 

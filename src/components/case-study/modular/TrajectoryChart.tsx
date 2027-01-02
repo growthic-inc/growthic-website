@@ -7,7 +7,7 @@ import { ChartDataPoint } from "@/lib/types";
 export default function TrajectoryChart({
   data,
   title = "Performance Trajectory",
-  subtitle = "Month-on-Month Growth Curve",
+  subtitle,
 }: {
   data: ChartDataPoint[];
   title?: string;
@@ -56,12 +56,14 @@ export default function TrajectoryChart({
           <h4 className="text-lg sm:text-xl font-bold text-neutral-900 tracking-tight">
             {title}
           </h4>
-          <p className="text-xs sm:text-sm text-neutral-500">{subtitle}</p>
+          {subtitle && (
+            <p className="text-xs sm:text-sm text-neutral-500">{subtitle}</p>
+          )}
         </div>
         <div className="flex items-center gap-2">
           <span className="w-3 h-3 rounded-full bg-brand animate-pulse" />
           <span className="text-xs font-semibold text-neutral-700 uppercase tracking-wider">
-            Verified Trajectory Data
+            Trajectory Data
           </span>
         </div>
       </div>

@@ -23,16 +23,18 @@ export default async function OurWorkPage() {
         ? `${cs.clientName} (${cs.clientCompany})`
         : cs.clientCompany || cs.clientName || cs.title,
     slug: cs.slug,
-    tagline: cs.headline || cs.subtitle || "Growth Case Study",
+    tagline: cs.headline || cs.subtitle || "",
     category: (cs.category as any) || "Personal Branding",
     categories: (cs.categories && cs.categories.length > 0
       ? cs.categories
-      : [cs.category || "Personal Branding", "All projects"]) as any,
+      : cs.category
+      ? [cs.category, "All projects"]
+      : ["All projects"]) as any,
     image: cs.ourWorkImage || cs.image,
     link: `/our-work/${cs.slug}`,
     client: cs.clientCompany || cs.clientName || cs.title,
-    year: cs.year || "2026",
-    highlight: cs.metrics || "Verified Result",
+    year: cs.year || "",
+    highlight: cs.metrics || "",
     description: cs.subtitle || cs.headline,
   }));
 

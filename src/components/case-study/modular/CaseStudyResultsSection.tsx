@@ -93,7 +93,7 @@ export default function CaseStudyResultsSection({ cs }: { cs: CaseStudyItem }) {
             <TrajectoryChart
               data={cs.chartData!}
               title={cs.chartTitle || "Performance Trajectory"}
-              subtitle={cs.chartSubtitle || "Month-on-Month Reaction & Reach Acceleration"}
+              subtitle={cs.chartSubtitle}
             />
           </div>
         )}

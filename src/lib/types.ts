@@ -110,6 +110,7 @@ export interface CaseStudyItem {
   showOnHomepage?: boolean;
   homepageOrder?: number;
   isWordPressSource?: boolean;
+  useWordPressSource?: boolean;
   metrics: string;
   heroMetricLabel?: string;
   headline?: string;

@@ -8,13 +8,14 @@ import { CaseStudyItem } from "@/lib/types";
 export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
   const hasPodcasts = cs.podcastCovers && cs.podcastCovers.length > 0;
   const hasComments = cs.socialComments && cs.socialComments.length > 0;
+  const hasSpeaking = cs.speakingPhotos && cs.speakingPhotos.length > 0;
 
-  if (!hasPodcasts && !hasComments) return null;
+  if (!hasPodcasts && !hasComments && !hasSpeaking) return null;
 
   return (
     <section className="py-16 sm:py-24 bg-surface-tint/60 border-t border-neutral-200/60">
       <div className="w-full max-w-[1280px] mx-auto px-5 sm:px-10 space-y-16 sm:space-y-24">
-        {/* 1. Podcast Feature Section (if present) */}
+        {/* 1. Podcast / Media Feature Section (if present) */}
         {hasPodcasts && (
           <div className="space-y-10">
             <div className="max-w-2xl">
@@ -25,12 +26,13 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                 </span>
               </div>
               <h3 className="text-3xl font-bold tracking-tight text-neutral-900">
-                {cs.podcastTitle || "The Podcast That Grew With His Brand"}
+                {cs.podcastTitle || "Featured Appearances & Media"}
               </h3>
-              <p className="text-sm text-neutral-500 mt-2">
-                {cs.podcastDescription ||
-                  "A consistent LinkedIn presence opened doors to podcast invitations, founder roundtables, and nationwide panels."}
-              </p>
+              {cs.podcastDescription && (
+                <p className="text-sm text-neutral-500 mt-2">
+                  {cs.podcastDescription}
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
@@ -39,15 +41,17 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                   key={idx}
                   className="rounded-2xl overflow-hidden bg-white border border-neutral-200 shadow-sm hover:shadow-lg transition-all duration-300 flex flex-col group"
                 >
-                  <div className="relative aspect-[4/3] overflow-hidden bg-surface-tint flex items-center justify-center p-2">
-                    <Image
-                      src={pod.image}
-                      alt={pod.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500 rounded-lg"
-                    />
-                  </div>
+                  {pod.image && (
+                    <div className="relative aspect-[4/3] overflow-hidden bg-surface-tint flex items-center justify-center p-2">
+                      <Image
+                        src={pod.image}
+                        alt={pod.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-contain p-2 group-hover:scale-[1.03] transition-transform duration-500 rounded-lg"
+                      />
+                    </div>
+                  )}
                   <div className="p-5 flex flex-col justify-between flex-1">
                     <div>
                       {pod.episode && (
@@ -71,6 +75,38 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
           </div>
         )}
 
+        {/* 1b. Speaking & Event Photos (if present) */}
+        {hasSpeaking && (
+          <div className="space-y-8">
+            <div className="max-w-2xl">
+              <h3 className="text-3xl font-bold tracking-tight text-neutral-900">
+                {cs.speakingTitle || "Speaking & Panels"}
+              </h3>
+              {cs.speakingDescription && (
+                <p className="text-sm text-neutral-500 mt-2">
+                  {cs.speakingDescription}
+                </p>
+              )}
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {cs.speakingPhotos!.map((photo, idx) => (
+                <div
+                  key={idx}
+                  className="relative aspect-[4/3] rounded-2xl overflow-hidden bg-white border border-neutral-200 shadow-sm"
+                >
+                  <Image
+                    src={photo}
+                    alt={`${cs.speakingTitle || cs.title} photo ${idx + 1}`}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className="object-cover"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* 2. LinkedIn Peer & Executive Comment Wall */}
         {hasComments && (
           <div className="space-y-10">
@@ -82,12 +118,13 @@ export default function CaseStudySocialProof({ cs }: { cs: CaseStudyItem }) {
                 </span>
               </div>
               <h3 className="text-3xl font-bold tracking-tight text-neutral-900">
-                {cs.socialCommentsTitle || "Corporate Visibility & Peer Recognition"}
+                {cs.socialCommentsTitle || "Audience & Peer Recognition"}
               </h3>
-              <p className="text-sm text-neutral-500 mt-2">
-                {cs.socialCommentsDescription ||
-                  "As presence grew, industry leaders, partners, and team members began engaging, reposting, and validating authority."}
-              </p>
+              {cs.socialCommentsDescription && (
+                <p className="text-sm text-neutral-500 mt-2">
+                  {cs.socialCommentsDescription}
+                </p>
+              )}
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

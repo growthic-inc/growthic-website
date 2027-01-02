@@ -17,14 +17,16 @@ export default function CaseStudyLegacyBar({ cs }: { cs: CaseStudyItem }) {
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             {/* Left: Background & Quote */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="space-y-2">
-                <p className="text-xs font-semibold uppercase tracking-wider text-brand-soft">
-                  Client Background
-                </p>
-                <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                  {cs.clientName || cs.clientCompany || "Enterprise Credibility"}
-                </h3>
-              </div>
+              {(cs.clientName || cs.clientCompany || cs.title) && (
+                <div className="space-y-2">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-brand-soft">
+                    Client Background
+                  </p>
+                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
+                    {cs.clientName || cs.clientCompany || cs.title}
+                  </h3>
+                </div>
+              )}
 
               {cs.quote && (
                 <div className="relative pl-6 border-l-2 border-brand">
