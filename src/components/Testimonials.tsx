@@ -36,13 +36,15 @@ function ScrollGreyToBlackText({
 }) {
   const words = text.split(" ");
   const totalChars = text.length;
-  let cursor = 0;
+  const wordStarts = words.reduce<number[]>((acc, _word, idx) => {
+    acc.push(idx === 0 ? 0 : acc[idx - 1] + words[idx - 1].length + 1);
+    return acc;
+  }, []);
 
   return (
     <>
       {words.map((word, wIdx) => {
-        const wordStart = cursor;
-        cursor += word.length + 1;
+        const wordStart = wordStarts[wIdx];
         return (
           <React.Fragment key={wIdx}>
             <span className="inline-block whitespace-nowrap">

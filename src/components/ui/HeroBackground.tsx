@@ -51,7 +51,9 @@ export default function HeroBackground({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const { isActive } = useAnimationActive(containerRef);
   const isActiveRef = useRef(isActive);
-  isActiveRef.current = isActive;
+  useEffect(() => {
+    isActiveRef.current = isActive;
+  }, [isActive]);
 
   useEffect(() => {
     if (!interactive) return;

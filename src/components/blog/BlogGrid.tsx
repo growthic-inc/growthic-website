@@ -23,6 +23,7 @@ export default function BlogGrid({
   const [visibleCount, setVisibleCount] = useState(POSTS_PER_PAGE);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- reset visible pagination slice when active filters change
     setVisibleCount(POSTS_PER_PAGE);
   }, [selectedCategory, searchQuery, posts]);
 

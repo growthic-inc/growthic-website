@@ -138,6 +138,7 @@ export default function AboutAwards() {
         {/* Giant Frosted Watermark Text - Centered */}
         <div className="relative flex justify-center items-center pointer-events-none -mt-4 sm:-mt-8 md:-mt-12">
           <span
+            // eslint-disable-next-line growthic/no-raw-hex, growthic/no-arbitrary-px-text -- documented decorative Awards watermark artwork
             className="text-[76px] sm:text-[130px] md:text-[180px] lg:text-[230px] font-bold tracking-tight leading-none bg-gradient-to-b from-[#bfe0fb] via-[#d6ebfd]/70 to-transparent bg-clip-text text-transparent opacity-90 select-none"
             style={{
               fontFamily: "var(--font-geist-sans), sans-serif",

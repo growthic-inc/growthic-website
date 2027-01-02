@@ -84,6 +84,7 @@ export default function Navbar() {
 
   // Close menus on route change
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- close open navigation drawer/dropdown when route changes
     setOpenDropdown(null);
     setMobileMenuOpen(false);
   }, [pathname]);

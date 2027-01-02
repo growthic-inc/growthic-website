@@ -28,6 +28,7 @@ export default function CtaBanner({
           {/* Documented WaveShaderCanvas WebGL/Canvas2D artwork backdrop */}
           <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden bg-brand-dark">
             {/* CSS base gradient matching obsidian-to-cobalt shader for instant render */}
+            {/* eslint-disable-next-line growthic/no-raw-hex -- documented WaveShaderCanvas gradient stop match */}
             <div className="absolute inset-0 bg-gradient-to-b from-[#010513] via-[#03123b] to-[#08309e]" />
 
             {/* High-Performance Continuous Animated Directional Fluid Canvas */}

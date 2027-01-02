@@ -39,6 +39,7 @@ uniform float u_speed;`;
     ? `fragColor = vec4(color, 1.0);`
     : `gl_FragColor = vec4(color, 1.0);`;
 
+  // eslint-disable-next-line growthic/no-raw-hex -- GLSL shader palette comments only
   return `${header}
 
 void main() {
@@ -178,7 +179,9 @@ export default function WaveShaderCanvas({
   const lastFrameRef = useRef(0);
   const drawFrameRef = useRef<((elapsed: number) => void) | null>(null);
   const isActiveRef = useRef(isActive);
-  isActiveRef.current = isActive;
+  useEffect(() => {
+    isActiveRef.current = isActive;
+  }, [isActive]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -235,8 +238,11 @@ export default function WaveShaderCanvas({
         ));
 
         const bgGrad = ctx.createLinearGradient(0, 0, 0, h);
+        // eslint-disable-next-line growthic/no-raw-hex -- Canvas2D fallback gradient matching WebGL shader palette
         bgGrad.addColorStop(0, "#010513");
+        // eslint-disable-next-line growthic/no-raw-hex -- Canvas2D fallback gradient matching WebGL shader palette
         bgGrad.addColorStop(0.55, "#03123b");
+        // eslint-disable-next-line growthic/no-raw-hex -- Canvas2D fallback gradient matching WebGL shader palette
         bgGrad.addColorStop(1, "#072c93");
         ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, w, h);

@@ -28,7 +28,9 @@ export default function Hero() {
   const router = useRouter();
   const { isActive, reducedMotion } = useAnimationActive(containerRef);
   const isActiveRef = useRef(isActive);
-  isActiveRef.current = isActive;
+  useEffect(() => {
+    isActiveRef.current = isActive;
+  }, [isActive]);
   const isDraggingRef = useRef(false);
   const inertiaRafRef = useRef<number | null>(null);
 

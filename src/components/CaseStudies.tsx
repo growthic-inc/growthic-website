@@ -124,6 +124,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
 
           {/* Giant Frosted Watermark Headline "Case Study" (documented gradient sky artwork) */}
           <h2
+            // eslint-disable-next-line growthic/no-raw-hex, growthic/no-arbitrary-px-text -- documented decorative sky gradient watermark artwork
             className="text-6xl sm:text-8xl lg:text-[180px] font-bold tracking-tight leading-[0.88] sm:leading-[0.88] text-center bg-gradient-to-b from-[#bfe0fb] via-[#d6ebfd]/70 to-transparent bg-clip-text text-transparent opacity-90 select-none font-sans"
           >
             Case Study
@@ -144,6 +145,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
             }}
             className="absolute inset-0 z-10"
           >
+            {/* eslint-disable-next-line growthic/no-raw-hex -- per-case-study card backdrop fallback color */}
             <CaseStudyStackCard card={card1} defaultBg="#0c287a" />
           </motion.div>
 
@@ -165,6 +167,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
                 }}
                 className="w-full h-full"
               >
+                {/* eslint-disable-next-line growthic/no-raw-hex -- per-case-study card backdrop fallback color */}
                 <CaseStudyStackCard card={card2} defaultBg="#244712" />
               </motion.div>
             </motion.div>
@@ -180,6 +183,7 @@ export default function CaseStudies({ items }: { items?: CaseStudyItem[] }) {
               }}
               className="absolute inset-0 z-30"
             >
+              {/* eslint-disable-next-line growthic/no-raw-hex -- per-case-study card backdrop fallback color */}
               <CaseStudyStackCard card={card3} defaultBg="#381e12" />
             </motion.div>
           )}

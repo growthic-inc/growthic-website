@@ -14,7 +14,6 @@ import {
 } from "./types";
 import {
   blogPostsData,
-  caseStudiesData,
   testimonialsData,
   faqsData,
   mockJobPostings,
@@ -289,7 +288,7 @@ function mapWordPressBlogPost(post: any): BlogPost {
   };
 }
 
-async function fetchWordPressDraftPreview(
+export async function fetchWordPressDraftPreview(
   type: "post" | "case-studies",
   identifier: { slug?: string; id?: string }
 ): Promise<any | null> {

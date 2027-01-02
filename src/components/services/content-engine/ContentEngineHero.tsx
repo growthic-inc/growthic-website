@@ -16,7 +16,6 @@ export default function ContentEngineHero() {
     tickerVideos,
     mockupVideo,
     mockupPoster,
-    hookHeading,
     hookParagraph1,
     hookParagraph2,
     categoryPills,

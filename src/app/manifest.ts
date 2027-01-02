@@ -8,7 +8,9 @@ export default function manifest(): MetadataRoute.Manifest {
       "Growthic is a growth and brand architecture partner for high-growth tech founders, executives, and scaling enterprises.",
     start_url: "/",
     display: "standalone",
+    // eslint-disable-next-line growthic/no-raw-hex -- Web App Manifest JSON requires literal hex colors
     background_color: "#ffffff",
+    // eslint-disable-next-line growthic/no-raw-hex -- Web App Manifest JSON requires literal hex theme color
     theme_color: "#2E5EF0",
     icons: [
       {

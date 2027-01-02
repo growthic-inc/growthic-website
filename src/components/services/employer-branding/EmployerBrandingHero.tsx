@@ -17,7 +17,6 @@ export default function EmployerBrandingHero() {
     heroVideos,
     floatingBadges,
     heroTicker,
-    hookHeading,
     hookParagraph1,
     hookParagraph2,
     categoryPills,
@@ -81,8 +80,10 @@ export default function EmployerBrandingHero() {
                 className="relative w-full h-[550px]"
                 style={{
                   maskImage:
+                    // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
                     "linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.45) 72%, transparent 92%)",
                   WebkitMaskImage:
+                    // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
                     "linear-gradient(to bottom, #000 0%, #000 50%, rgba(0,0,0,0.45) 72%, transparent 92%)",
                 }}
               >
@@ -99,6 +100,7 @@ export default function EmployerBrandingHero() {
                     transformOrigin: "65% 90%",
                     zIndex: 10,
                   }}
+                  // eslint-disable-next-line growthic/no-raw-hex -- hardware device phone bezel frame
                   className="w-[265px] h-[510px] rounded-[52px] bg-[#18181b] p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.16)] select-none"
                 >
                   <div className="w-full h-full rounded-[42px] overflow-hidden bg-black relative">
@@ -125,6 +127,7 @@ export default function EmployerBrandingHero() {
                     transformOrigin: "35% 90%",
                     zIndex: 10,
                   }}
+                  // eslint-disable-next-line growthic/no-raw-hex -- hardware device phone bezel frame
                   className="w-[265px] h-[510px] rounded-[52px] bg-[#18181b] p-2.5 shadow-[0_16px_40px_rgba(0,0,0,0.16)] select-none"
                 >
                   <div className="w-full h-full rounded-[42px] overflow-hidden bg-black relative">
@@ -150,9 +153,11 @@ export default function EmployerBrandingHero() {
                     x: "-50%",
                     zIndex: 20,
                   }}
+                  // eslint-disable-next-line growthic/no-raw-hex -- hardware device phone bezel frame
                   className="w-[265px] h-[510px] rounded-[52px] bg-[#18181b] p-2.5 shadow-[0_24px_60px_rgba(0,0,0,0.22)] select-none"
                 >
                   {/* Dynamic Island Notch */}
+                  {/* eslint-disable-next-line growthic/no-raw-hex -- hardware device Dynamic Island bezel */}
                   <div className="w-[78px] h-[22px] bg-[#18181b] rounded-full absolute top-[18px] left-1/2 -translate-x-1/2 z-30" />
 
                   <div className="w-full h-full rounded-[42px] overflow-hidden bg-black relative">
@@ -193,6 +198,7 @@ export default function EmployerBrandingHero() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/5 shadow-[0_12px_28px_rgba(0,0,0,0.12)] select-none"
               >
                 <div className="w-5 h-5 flex items-center justify-center">
+                  {/* eslint-disable-next-line growthic/no-raw-hex -- floating heart sticker artwork colors */}
                   <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="#FF5353" stroke="#E63946" strokeWidth="1.2">
                     <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                   </svg>
@@ -217,6 +223,7 @@ export default function EmployerBrandingHero() {
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-black/5 shadow-[0_12px_28px_rgba(0,0,0,0.12)] select-none"
               >
                 <div className="w-5 h-5 flex items-center justify-center">
+                  {/* eslint-disable-next-line growthic/no-raw-hex -- floating globe sticker artwork tint */}
                   <svg className="w-4 h-4 shrink-0 text-[#29B6F6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75">
                     <circle cx="12" cy="12" r="10" />
                     <line x1="2" y1="12" x2="22" y2="12" />
@@ -236,8 +243,10 @@ export default function EmployerBrandingHero() {
             className="w-full max-w-[1100px] mt-4 sm:mt-6 overflow-hidden relative select-none growthic-marquee-edge-mask"
             style={{
               maskImage:
+                // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
                 "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)",
               WebkitMaskImage:
+                // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
                 "linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%)",
             }}
           >

@@ -14,7 +14,6 @@ export default function DigitalPresenceHero() {
     title,
     subtitle,
     galleryCards,
-    hookHeading,
     hookParagraph,
     categoryPills,
   } = digitalPresenceData;

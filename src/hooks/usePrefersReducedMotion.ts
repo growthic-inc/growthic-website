@@ -34,6 +34,7 @@ export function usePrefersReducedMotion(): boolean {
   );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- deliberate SSR hydration match before reading media query
     setMounted(true);
   }, []);
 

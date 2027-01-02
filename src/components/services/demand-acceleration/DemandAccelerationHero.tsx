@@ -16,7 +16,6 @@ export default function DemandAccelerationHero() {
     subtitle,
     heroVideo,
     heroTickerPills,
-    hookHeading,
     hookParagraph,
     categoryPills,
   } = demandAccelerationData;
@@ -98,8 +97,10 @@ export default function DemandAccelerationHero() {
                 zIndex: 2,
                 y: phoneParallaxY,
                 WebkitMaskImage:
+                  // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
                   "linear-gradient(1deg, rgba(0,0,0,0) 33%, #000 76%)",
                 maskImage:
+                  // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
                   "linear-gradient(1deg, rgba(0,0,0,0) 33%, #000 76%)",
               }}
               className="will-change-transform"
@@ -146,8 +147,10 @@ export default function DemandAccelerationHero() {
                 zIndex: 2,
                 y: phoneParallaxY,
                 WebkitMaskImage:
+                  // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
                   "linear-gradient(1deg, rgba(0,0,0,0) 33%, #000 76%)",
                 maskImage:
+                  // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
                   "linear-gradient(1deg, rgba(0,0,0,0) 33%, #000 76%)",
               }}
               className="will-change-transform"
@@ -233,6 +236,7 @@ export default function DemandAccelerationHero() {
                     borderRadius: "50px",
                     overflow: "clip",
                     position: "relative",
+                    // eslint-disable-next-line growthic/no-raw-hex -- video letterbox screen backdrop
                     backgroundColor: "#000",
                   }}
                 >

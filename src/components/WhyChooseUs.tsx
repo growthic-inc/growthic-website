@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import { useAnimationActive } from "@/hooks/useAnimationActive";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
@@ -82,6 +81,7 @@ export default function WhyChooseUs() {
           {/* Card 1: Authority Engine (documented dark artwork card) */}
           <motion.div
             style={{ x: card1X }}
+            // eslint-disable-next-line growthic/no-raw-hex -- documented dark silk artwork card backdrop
             className="relative min-h-[530px] rounded-[14px] overflow-hidden flex flex-col justify-end p-8 bg-[#0b0c26] text-white shadow-tok-sm border border-neutral-800/60 group"
           >
             {/* Background silk gradient image with subtle breathing scale effect */}

@@ -131,6 +131,7 @@ export default function AboutTimeline() {
   const terminalDotBg = useTransform(
     scrollYProgress,
     [0, 0.97, 1],
+    // eslint-disable-next-line growthic/no-raw-hex -- Framer Motion interpolated SVG color stops
     ["#dbeafe", "#dbeafe", "#2E5EF0"]
   );
 
@@ -380,6 +381,7 @@ export default function AboutTimeline() {
                   <path
                     d={solidBeforeGapD}
                     fill="none"
+                    // eslint-disable-next-line growthic/no-raw-hex -- SVG path stroke artwork
                     stroke="#dbeafe"
                     strokeWidth="3"
                     strokeLinecap="round"
@@ -388,6 +390,7 @@ export default function AboutTimeline() {
                   <motion.path
                     d={solidBeforeGapD}
                     fill="none"
+                    // eslint-disable-next-line growthic/no-raw-hex -- SVG animated path stroke
                     stroke="#2E5EF0"
                     strokeWidth="3"
                     strokeLinecap="round"
@@ -413,6 +416,7 @@ export default function AboutTimeline() {
                   <path
                     d={dashedBridgeD}
                     fill="none"
+                    // eslint-disable-next-line growthic/no-raw-hex -- SVG path stroke artwork
                     stroke="#dbeafe"
                     strokeWidth="3"
                     strokeDasharray="7 9"
@@ -421,6 +425,7 @@ export default function AboutTimeline() {
                   <path
                     d={dashedBridgeD}
                     fill="none"
+                    // eslint-disable-next-line growthic/no-raw-hex -- SVG animated path stroke
                     stroke="#2E5EF0"
                     strokeWidth="3"
                     strokeDasharray="7 9"
@@ -436,6 +441,7 @@ export default function AboutTimeline() {
                   <path
                     d={solidAfterGapD}
                     fill="none"
+                    // eslint-disable-next-line growthic/no-raw-hex -- SVG path stroke artwork
                     stroke="#dbeafe"
                     strokeWidth="3"
                     strokeLinecap="round"
@@ -443,6 +449,7 @@ export default function AboutTimeline() {
                   <motion.path
                     d={solidAfterGapD}
                     fill="none"
+                    // eslint-disable-next-line growthic/no-raw-hex -- SVG animated path stroke
                     stroke="#2E5EF0"
                     strokeWidth="3"
                     strokeLinecap="round"

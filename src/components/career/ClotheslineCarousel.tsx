@@ -75,16 +75,19 @@ function PegIcon({ color = "rgb(208, 114, 79)", metal = "rgb(228, 207, 166)" }) 
       />
       <path
         d="M4 0 H6 V50 H5 A3 3 0 0 1 2 47 V2 A2 2 0 0 1 4 0 Z"
+        // eslint-disable-next-line growthic/no-raw-hex -- clothespin SVG highlight artwork
         fill="#fff"
         opacity="0.22"
       />
       <path
         d="M13 0 H14 A2 2 0 0 1 16 2 V47 A3 3 0 0 1 13 50 Z"
+        // eslint-disable-next-line growthic/no-raw-hex -- clothespin SVG shadow artwork
         fill="#000"
         opacity="0.12"
       />
       <path
         d="M9 30 V49.5"
+        // eslint-disable-next-line growthic/no-raw-hex -- clothespin SVG spring line artwork
         stroke="#000"
         strokeOpacity="0.22"
         strokeWidth="0.9"
@@ -92,10 +95,12 @@ function PegIcon({ color = "rgb(208, 114, 79)", metal = "rgb(228, 207, 166)" }) 
       <rect x="0.5" y="19" width="17" height="6" rx="2" fill={metal} />
       <path
         d="M4 19.6 V24.4 M7 19.6 V24.4 M10 19.6 V24.4 M13 19.6 V24.4"
+        // eslint-disable-next-line growthic/no-raw-hex -- clothespin SVG metal ridges artwork
         stroke="#000"
         strokeOpacity="0.2"
         strokeWidth="0.7"
       />
+      {/* eslint-disable-next-line growthic/no-raw-hex -- clothespin SVG metal shine artwork */}
       <rect x="1" y="19.3" width="16" height="1.3" rx="0.65" fill="#fff" opacity="0.55" />
     </svg>
   );
@@ -330,8 +335,10 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
       style={{
         touchAction: "pan-y",
         WebkitMaskImage:
+          // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
           "linear-gradient(90deg, transparent 0px, #000 72px, #000 calc(100% - 72px), transparent 100%)",
         maskImage:
+          // eslint-disable-next-line growthic/no-raw-hex -- CSS alpha gradient mask
           "linear-gradient(90deg, transparent 0px, #000 72px, #000 calc(100% - 72px), transparent 100%)",
       }}
     >
@@ -389,6 +396,7 @@ export default function ClotheslineCarousel({ cards = defaultCards }: { cards?: 
           >
             {/* The Photo Card Body */}
             <div
+              // eslint-disable-next-line growthic/no-raw-hex -- Polaroid physical paper mat frame tint
               className="relative rounded-[20px] overflow-hidden bg-[#ECE7E0] transition-shadow duration-500 ease-out group-hover:shadow-2xl"
               style={{
                 aspectRatio: "0.8",
