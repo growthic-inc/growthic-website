@@ -73,11 +73,18 @@ class Growthic_Testimonials {
     public function render_metabox($post) {
         wp_nonce_field('growthic_save_testimonial_meta', 'growthic_testimonial_meta_nonce');
 
+        $has_native  = self::has_native_data($post->ID);
         $quote       = (string) get_post_meta($post->ID, 'quote', true);
         $author_name = (string) get_post_meta($post->ID, 'author_name', true);
         $author_role = (string) get_post_meta($post->ID, 'author_role', true);
         $company     = (string) get_post_meta($post->ID, 'company', true);
         $avatar_raw  = get_post_meta($post->ID, 'avatar', true);
+        if (!$has_native && ($avatar_raw === '' || $avatar_raw === false)) {
+            $thumb_id = (int) get_post_thumbnail_id($post->ID);
+            if ($thumb_id > 0) {
+                $avatar_raw = $thumb_id;
+            }
+        }
         $avatar_url  = $this->resolve_avatar_url($post->ID, $avatar_raw);
         ?>
         <div style="display:grid; gap:14px; padding:6px 0; max-width:780px;">

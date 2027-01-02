@@ -1,4 +1,4 @@
-# Growthic Headless WordPress Setup Kit (v1.7.1)
+# Growthic Headless WordPress Setup Kit (v1.7.2)
 
 This directory contains the WordPress plugin (`growthic-headless-core.zip`) that powers the headless Growthic backend. No paid ACF Pro license or `acf-export.json` import is required for Case Studies or Testimonials — native WordPress editors, media pickers, repeaters, and a draft-only seed importer are built directly into the plugin.
 
@@ -8,7 +8,7 @@ This directory contains the WordPress plugin (`growthic-headless-core.zip`) that
 
 | File | Purpose |
 | :--- | :--- |
-| **`growthic-headless-core.zip`** | Ready-to-upload WordPress plugin (`v1.7.1`). Registers Custom Post Types (`services`, `case-studies`, `testimonials`, `faqs`, `inquiries`), native Case Study & Testimonial editors, Bundled Draft Content Importer (with 56 seed images), per-entry Full-WP source switch, HireZoot private CV storage, signed form endpoints, CORS, and Next.js ISR webhook revalidation. |
+| **`growthic-headless-core.zip`** | Ready-to-upload WordPress plugin (`v1.7.2`). Registers Custom Post Types (`services`, `case-studies`, `testimonials`, `faqs`, `inquiries`), native Case Study & Testimonial editors, Bundled Draft Content Importer (with 56 seed images), per-entry Full-WP source switch, HireZoot private CV storage, signed form endpoints, CORS, and Next.js ISR webhook revalidation. |
 | **`growthic-headless-core/`** | Unpacked PHP source directory + bundled `assets/seed-data.json` & `assets/seed-media/`. |
 | **`acf-export.json`** | Legacy ACF JSON export kept only for older Sites / Services / FAQs schemas. **Do not import for Case Studies or Testimonials.** |
 
@@ -18,7 +18,7 @@ This directory contains the WordPress plugin (`growthic-headless-core.zip`) that
 
 ### Step 1: Install & Activate the Plugin
 1. In WordPress Admin (`/wp-admin`), go to **Plugins → Add New → Upload Plugin**.
-2. Upload **`growthic-headless-core.zip`** (`v1.7.1`), click **Install Now**, and **Activate Plugin**.
+2. Upload **`growthic-headless-core.zip`** (`v1.7.2`), click **Install Now**, and **Activate Plugin**.
 3. If ACF is also active on the site with previously imported groups for Case Studies or Testimonials, the plugin automatically hides those duplicate ACF boxes on the post edit screen while leaving stored ACF data and Custom Fields definitions intact.
 
 ---
@@ -37,7 +37,7 @@ This directory contains the WordPress plugin (`growthic-headless-core.zip`) that
      - **Use WordPress as full source for this Case Study** (**OFF** by default):
        - **OFF**: WordPress only merges placement (`Show on Homepage`, `Homepage Order`), artwork overrides (`Homepage Featured Card Image`, `Our Work Page Thumbnail`, `hero_image`), `service_lines`, `seo_title` / `seo_description` / `seo_image`, and `Hide from Google Search (noindex)` onto the curated entry in code. Leaving image fields empty falls back to curated images in code.
        - **ON**: Once published, the website renders 100% of that Case Study's text, metrics, charts, and media directly from WordPress. Once native data (`_growthic_cs_data`) is saved, native values (including blank fields, unchecked `noindex`, or removed images) win over legacy ACF.
-     - Clicking **Remove** on an image clears it on the post (and Featured Image) without deleting the file from the WordPress Media Library.
+     - Clicking **Remove** on an image clears it on the post (and Featured Image) without deleting the file from the WordPress Media Library. The separate WordPress **Featured image** sidebar panel is hidden on Case Studies and Testimonials edit screens so `Detail Hero Cover Image` / `Author Avatar Photo` is the single image control (legacy entries prefill automatically from their existing Featured Image).
   2. **Case Study Structured Content Editor (All Website Sections)** — 9 labelled tabs (`Hero & Client`, `Legacy & Quote`, `Challenge & Objective`, `Strategic Pillars`, `Post Proof & Buckets`, `Results & Chart`, `Before/After & Flywheel`, `Media & Social Proof`, `SEO & Card`) with Media Library pickers and add/remove rows.
 - When editing a Testimonial, scroll to **Meta Boxes → Client Testimonial Details** (`Quote`, `Author Name`, `Author Role`, `Company`, and `Author Avatar Photo`). Clearing `Author Avatar Photo` keeps it removed on the website (rendering the author's initials instead) without deleting the file from Media Library.
 

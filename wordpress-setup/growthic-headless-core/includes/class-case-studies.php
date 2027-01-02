@@ -25,6 +25,8 @@ class Growthic_Case_Studies {
         add_filter('acf/location/match_field_group', [$this, 'hide_duplicate_acf_groups_on_edit_screen'], 20, 3);
         add_action('add_meta_boxes', [$this, 'add_placement_metabox']);
         add_action('add_meta_boxes', [$this, 'remove_duplicate_acf_metaboxes'], 999, 2);
+        add_action('enqueue_block_editor_assets', [$this, 'hide_block_editor_featured_image_panel']);
+        add_action('admin_head', [$this, 'hide_featured_image_panel_css']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
         add_action('save_post_case-studies', [$this, 'save_placement_metabox'], 15, 2);
         add_action('save_post_case-studies', [$this, 'save_content_metabox'], 16, 2);
@@ -120,12 +122,19 @@ class Growthic_Case_Studies {
     }
 
     /**
-     * Safety net on add_meta_boxes(999) to strip any ACF metabox registered directly on Case Studies / Testimonials edit screens.
+     * Safety net on add_meta_boxes(999) to strip duplicate ACF boxes and the WordPress
+     * Featured image panel on Case Studies & Testimonials edit screens (keeping CPT thumbnail support & REST intact).
      */
     public function remove_duplicate_acf_metaboxes($post_type, $post) {
         if (!in_array($post_type, ['case-studies', 'testimonials'], true)) {
             return;
         }
+
+        // Hide Classic Editor Featured Image metabox so Hero Image / Avatar stays the sole control
+        remove_meta_box('postimagediv', $post_type, 'side');
+        remove_meta_box('postimagediv', $post_type, 'normal');
+        remove_meta_box('postimagediv', $post_type, 'advanced');
+
         global $wp_meta_boxes;
         if (empty($wp_meta_boxes[$post_type]) || !is_array($wp_meta_boxes[$post_type])) {
             return;
@@ -148,6 +157,29 @@ class Growthic_Case_Studies {
                 }
             }
         }
+    }
+
+    /**
+     * Hides the Block Editor (Gutenberg) Featured Image sidebar panel on Case Studies & Testimonials edit screens.
+     */
+    public function hide_block_editor_featured_image_panel() {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || !in_array($screen->post_type, ['case-studies', 'testimonials'], true)) {
+            return;
+        }
+
+        $js = "if (window.wp && wp.domReady) { wp.domReady(function() { if (wp.data && wp.data.dispatch) { ['core/editor', 'core/edit-post'].forEach(function(store) { var d = wp.data.dispatch(store); if (d && typeof d.removeEditorPanel === 'function') { d.removeEditorPanel('featured-image'); } }); } }); }";
+        wp_register_script('growthic-hide-featured-image', false, ['wp-dom-ready', 'wp-data', 'wp-edit-post', 'wp-editor'], GROWTHIC_CORE_VERSION, true);
+        wp_enqueue_script('growthic-hide-featured-image');
+        wp_add_inline_script('growthic-hide-featured-image', $js);
+    }
+
+    public function hide_featured_image_panel_css() {
+        $screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if (!$screen || $screen->base !== 'post' || !in_array($screen->post_type, ['case-studies', 'testimonials'], true)) {
+            return;
+        }
+        echo '<style>#postimagediv, .editor-post-featured-image { display: none !important; }</style>';
     }
 
     public function enqueue_admin_assets($hook_suffix) {
@@ -269,6 +301,7 @@ class Growthic_Case_Studies {
         }
 
         // Single image fields
+        $has_native = self::has_native_data($post_id);
         $single_images = [
             'hero_image',
             'client_avatar',
@@ -279,6 +312,12 @@ class Growthic_Case_Studies {
         ];
         foreach ($single_images as $img_key) {
             $val = self::get_scalar_or_meta($post_id, $stored, $img_key, '');
+            if ($img_key === 'hero_image' && !$has_native && ($val === '' || $val === false || $val === 0)) {
+                $thumb_id = (int) get_post_thumbnail_id($post_id);
+                if ($thumb_id > 0) {
+                    $val = $thumb_id;
+                }
+            }
             $out[$img_key] = $resolve_media ? self::resolve_attachment_or_url($val) : $val;
         }
 

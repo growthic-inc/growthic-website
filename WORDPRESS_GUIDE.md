@@ -50,7 +50,7 @@ WORDPRESS_SUBMISSION_SECRET=replace-with-separate-32-plus-char-secret
 
 Remote CMS image hostnames are derived from environment configuration in `next.config.mjs`.
 
-### Rollout Checklist (Plugin 1.6.2+ & Signed Submissions)
+### Rollout Checklist (Plugin 1.7.2+ & Signed Submissions)
 
 Follow these steps strictly in order when deploying signing and private CV storage:
 
@@ -87,7 +87,7 @@ Follow these steps strictly in order when deploying signing and private CV stora
   - When `use_wp_full_source` is **ON** and the entry is published, the frontend renders 100% of Case Study content from WordPress.
   - Once native data (`_growthic_cs_data`, exposed in REST as `has_native_data: true`) exists, native values win completely over legacy ACF (including intentionally blank fields, empty repeaters, unchecked `seo_noindex`, and removed images). Legacy entries without `_growthic_cs_data` (`has_native_data: false`) continue reading ACF values.
 - **Removing / Replacing Images & `noindex`**:
-  - Clicking **Remove** on `hero_image` or Testimonial `avatar` clears both the native field and WordPress Featured Image association without deleting files from the Media Library; removed images stay removed on the website (when Full WP Source is ON for Case Studies, or on Testimonials). Replacing an image updates both the field and Featured Image.
+  - Clicking **Remove** on `hero_image` or Testimonial `avatar` clears both the native field and WordPress Featured Image association without deleting files from the Media Library; removed images stay removed on the website (when Full WP Source is ON for Case Studies, or on Testimonials). Replacing an image updates both the field and Featured Image. WordPress's sidebar Featured Image panel is hidden on `case-studies` and `testimonials` edit screens (keeping CPT `thumbnail` support and REST output intact) so editors have a single image control; legacy entries without native data automatically prefill `hero_image` / `avatar` from their existing Featured Image.
   - Setting **Hide from Google Search (`seo_noindex`)** adds `noindex, nofollow` to the page's `<meta name="robots">` tag and excludes the entry from `sitemap.xml`, `/our-work`, Homepage featured cards, and `/llms.txt` in both source modes.
 
 ### D. Testimonials (`testimonials`)
