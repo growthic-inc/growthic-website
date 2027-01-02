@@ -77,10 +77,22 @@ Follow these steps strictly in order when deploying signing and private CV stora
 
 ### C. Case Studies (`case-studies`)
 - **REST Route**: `/wp-json/wp/v2/case-studies?_embed&per_page=100`
-- **Curated Bridge**: Until Phase 5B completes WordPress migration, `getCaseStudies()` merges WordPress records onto `realCaseStudiesData` (`src/lib/caseStudiesRealData.ts`), skipping legacy placeholder test IDs (`51`, `61`, `65`) and respecting WordPress `our_work_image`, `homepage_image`, `show_on_homepage`, `homepage_order`, and `seo_noindex` placement controls.
+- **Where Fields Live in WP Admin**: All custom Case Study fields are in the **Meta Boxes** panel at the bottom of the Gutenberg editor inside two native meta boxes (no ACF Pro required):
+  1. **Source Switch, Homepage Placement & Separate Featured Images** (`growthic_use_wp_full_source`, homepage toggle/order, Homepage `1264 × 680 px` card image, Our Work `1050 × 800 px` thumbnail).
+  2. **Case Study Structured Content Editor (All Website Sections)** (9 tabs covering Hero, Legacy/Quote, Diagnosis, Strategic Pillars, Post Proof & Buckets, Results/Chart, Before/After & Flywheel, Social Proof, and SEO/`noindex`).
+- **Duplicate ACF Box Handling**: Any PHP-registered or `acf-export.json`-imported ACF metaboxes for `case-studies` and `testimonials` are automatically hidden on the post edit screen only; stored ACF data and REST compatibility for legacy posts remain intact.
+- **Bundled Draft Importer**: **Case Studies → Content Importer** creates the 7 curated Case Studies and 7 Testimonials as WordPress **Drafts** using bundled `seed-data.json` and 56 `seed-media` files. Re-running never overwrites edited entries and retries only previously failed image slots.
+- **Full-WP Source Switch & Single Source of Truth**:
+  - `use_wp_full_source` defaults to **OFF**: WordPress merges placement controls, image overrides (`homepage_image`, `our_work_image`, `hero_image`), `service_lines`, SEO metadata, and `seo_noindex` onto `realCaseStudiesData` (`src/lib/caseStudiesRealData.ts`), falling back to curated images when image fields are left empty. Legacy placeholder test IDs (`51`, `61`, `65`) are ignored.
+  - When `use_wp_full_source` is **ON** and the entry is published, the frontend renders 100% of Case Study content from WordPress.
+  - Once native data (`_growthic_cs_data`, exposed in REST as `has_native_data: true`) exists, native values win completely over legacy ACF (including intentionally blank fields, empty repeaters, unchecked `seo_noindex`, and removed images). Legacy entries without `_growthic_cs_data` (`has_native_data: false`) continue reading ACF values.
+- **Removing / Replacing Images & `noindex`**:
+  - Clicking **Remove** on `hero_image` or Testimonial `avatar` clears both the native field and WordPress Featured Image association without deleting files from the Media Library; removed images stay removed on the website (when Full WP Source is ON for Case Studies, or on Testimonials). Replacing an image updates both the field and Featured Image.
+  - Setting **Hide from Google Search (`seo_noindex`)** adds `noindex, nofollow` to the page's `<meta name="robots">` tag and excludes the entry from `sitemap.xml`, `/our-work`, Homepage featured cards, and `/llms.txt` in both source modes.
 
 ### D. Testimonials (`testimonials`)
 - **REST Route**: `/wp-json/wp/v2/testimonials?_embed&per_page=50`
+- **Native Editor**: Managed in WordPress Admin via **Meta Boxes → Client Testimonial Details** (`quote`, `author_name`, `author_role`, `company`, `avatar`), synced with the post's Featured Image on save. When native metadata (`has_native_data: true`) is present, a cleared `avatar` (`acf.avatar: null`) stays empty and does not fall back to a stale featured image.
 - **Curated Bridge**: Merged with the 7 curated `testimonialsData` items (deduplicated by author name). Entries without an avatar render an initials badge rather than substituting another client's photo.
 
 ### E. Job Openings & Applications (`awsm_job_openings` & `growthic/v1/apply`)

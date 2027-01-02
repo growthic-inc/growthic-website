@@ -9,6 +9,8 @@ if (!defined('ABSPATH')) {
 
 class Growthic_Testimonials {
 
+    const META_NATIVE_SAVED = '_growthic_testimonial_native';
+
     public function __construct() {
         add_action('add_meta_boxes', [$this, 'add_metabox']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_assets']);
@@ -16,6 +18,13 @@ class Growthic_Testimonials {
         add_filter('rest_prepare_testimonials', [$this, 'prepare_rest_response'], 20, 3);
         add_filter('manage_testimonials_posts_columns', [$this, 'add_columns']);
         add_action('manage_testimonials_posts_custom_column', [$this, 'render_columns'], 10, 2);
+    }
+
+    public static function has_native_data($post_id) {
+        if (get_post_meta($post_id, self::META_NATIVE_SAVED, true) === '1') {
+            return true;
+        }
+        return metadata_exists('post', $post_id, 'avatar') && metadata_exists('post', $post_id, 'quote');
     }
 
     public function enqueue_assets($hook_suffix) {
@@ -42,8 +51,12 @@ class Growthic_Testimonials {
         if (is_string($raw) && trim($raw) !== '') {
             return trim($raw);
         }
-        $thumb = get_the_post_thumbnail_url($post_id, 'full');
-        return $thumb ? (string) $thumb : '';
+        // Only fall back to featured thumbnail for legacy entries with no native save
+        if (!self::has_native_data($post_id)) {
+            $thumb = get_the_post_thumbnail_url($post_id, 'full');
+            return $thumb ? (string) $thumb : '';
+        }
+        return '';
     }
 
     public function add_metabox() {
@@ -109,9 +122,12 @@ class Growthic_Testimonials {
                             <span style="font-size:11px; color:#94a3b8;"><?php _e('No photo', 'growthic'); ?></span>
                         <?php endif; ?>
                     </div>
-                    <div style="display:flex; gap:8px;">
-                        <button type="button" class="button growthic-t-upload-avatar"><?php _e('Choose Avatar', 'growthic'); ?></button>
-                        <button type="button" class="button-link growthic-t-clear-avatar" style="color:#b32d2e;"><?php _e('Remove', 'growthic'); ?></button>
+                    <div style="display:flex; flex-direction:column; gap:6px;">
+                        <div style="display:flex; gap:8px;">
+                            <button type="button" class="button growthic-t-upload-avatar"><?php _e('Choose Avatar', 'growthic'); ?></button>
+                            <button type="button" class="button-link growthic-t-clear-avatar" style="color:#b32d2e;"><?php _e('Remove', 'growthic'); ?></button>
+                        </div>
+                        <span style="font-size:11.5px; color:#64748b;"><?php _e('Removing clears the avatar on the website without deleting the image file from Media Library.', 'growthic'); ?></span>
                     </div>
                 </div>
             </div>
@@ -157,34 +173,49 @@ class Growthic_Testimonials {
         update_post_meta($post_id, 'author_role', wp_slash($author_role));
         update_post_meta($post_id, 'company', wp_slash($company));
         update_post_meta($post_id, 'avatar', wp_slash($avatar_val));
+        update_post_meta($post_id, self::META_NATIVE_SAVED, '1');
+
+        if (is_numeric($avatar_val) && (int) $avatar_val > 0) {
+            set_post_thumbnail($post_id, (int) $avatar_val);
+        } elseif ($avatar_val === '') {
+            delete_post_thumbnail($post_id);
+        }
     }
 
     public function prepare_rest_response($response, $post, $request) {
-        $data = $response->get_data();
-        $acf  = isset($data['acf']) && is_array($data['acf']) ? $data['acf'] : [];
+        $data       = $response->get_data();
+        $acf        = isset($data['acf']) && is_array($data['acf']) ? $data['acf'] : [];
+        $has_native = self::has_native_data($post->ID);
 
-        $quote       = !empty($acf['quote']) ? $acf['quote'] : get_post_meta($post->ID, 'quote', true);
-        $author_name = !empty($acf['author_name']) ? $acf['author_name'] : get_post_meta($post->ID, 'author_name', true);
-        $author_role = !empty($acf['author_role']) ? $acf['author_role'] : get_post_meta($post->ID, 'author_role', true);
-        $company     = !empty($acf['company']) ? $acf['company'] : get_post_meta($post->ID, 'company', true);
+        if ($has_native) {
+            $quote       = get_post_meta($post->ID, 'quote', true);
+            $author_name = get_post_meta($post->ID, 'author_name', true);
+            $author_role = get_post_meta($post->ID, 'author_role', true);
+            $company     = get_post_meta($post->ID, 'company', true);
+            $avatar_url  = $this->resolve_avatar_url($post->ID, get_post_meta($post->ID, 'avatar', true));
+        } else {
+            $quote       = !empty($acf['quote']) ? $acf['quote'] : get_post_meta($post->ID, 'quote', true);
+            $author_name = !empty($acf['author_name']) ? $acf['author_name'] : get_post_meta($post->ID, 'author_name', true);
+            $author_role = !empty($acf['author_role']) ? $acf['author_role'] : get_post_meta($post->ID, 'author_role', true);
+            $company     = !empty($acf['company']) ? $acf['company'] : get_post_meta($post->ID, 'company', true);
 
-        $avatar_url = '';
-        if (!empty($acf['avatar'])) {
-            $avatar_url = $this->resolve_avatar_url($post->ID, $acf['avatar']);
-        }
-        if (empty($avatar_url)) {
-            $avatar_url = $this->resolve_avatar_url($post->ID);
+            $avatar_url = '';
+            if (!empty($acf['avatar'])) {
+                $avatar_url = $this->resolve_avatar_url($post->ID, $acf['avatar']);
+            }
+            if (empty($avatar_url)) {
+                $avatar_url = $this->resolve_avatar_url($post->ID);
+            }
         }
 
         $acf['quote']       = (string) $quote;
         $acf['author_name'] = (string) $author_name;
         $acf['author_role'] = (string) $author_role;
         $acf['company']     = (string) $company;
-        if (!empty($avatar_url)) {
-            $acf['avatar'] = ['url' => $avatar_url];
-        }
+        $acf['avatar']      = !empty($avatar_url) ? ['url' => $avatar_url] : null;
 
-        $data['acf'] = $acf;
+        $data['has_native_data'] = $has_native;
+        $data['acf']             = $acf;
         $response->set_data($data);
         return $response;
     }

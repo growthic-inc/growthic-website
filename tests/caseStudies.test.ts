@@ -1,6 +1,29 @@
 import http from "node:http";
 import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
-import { getCaseStudies, getCaseStudyBySlug, getTestimonials } from "@/lib/wordpress";
+
+vi.mock("next/headers", () => ({
+  draftMode: async () => ({ isEnabled: false }),
+  cookies: async () => ({ get: () => undefined }),
+}));
+
+vi.mock("next/navigation", () => ({
+  notFound: () => {
+    throw new Error("NEXT_NOT_FOUND");
+  },
+  permanentRedirect: (target: string) => {
+    throw new Error(`NEXT_REDIRECT:${target}`);
+  },
+}));
+
+import {
+  getCaseStudies,
+  getCaseStudyBySlug,
+  getHomepageCaseStudies,
+  getTestimonials,
+} from "@/lib/wordpress";
+import sitemap from "@/app/sitemap";
+import OurWorkPage from "@/app/our-work/page";
+import { generateMetadata as generateOurWorkMetadata } from "@/app/our-work/[slug]/page";
 
 type RouteHandler = (
   req: http.IncomingMessage,
@@ -62,6 +85,16 @@ function installWpCaseStudyStub(caseStudiesPayload: unknown[], draftItem?: unkno
       } else {
         res.end(JSON.stringify(caseStudiesPayload));
       }
+      return;
+    }
+    if (url.pathname === "/wp-json/wp/v2/posts") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end("[]");
+      return;
+    }
+    if (url.pathname === "/wp-json/wp/v2/awsm_job_openings") {
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end("[]");
       return;
     }
     if (url.pathname === "/wp-json/wp/v2/media") {
@@ -291,5 +324,298 @@ describe("case studies WordPress source switch, aliases, field coverage, and dra
     expect(items).toHaveLength(8);
     expect(items[0].author).toBe("Priya 'Nair'");
     expect(items[0].quote).toBe("Great results & speed.");
+  });
+
+  it("enforces native seo_noindex in both source modes, with and without ACF defaults, and filters robots/sitemap/our-work", async () => {
+    process.env.WORDPRESS_API_URL = baseUrl;
+
+    // 1. Flag ON + ACF active (ACF outputs seo_noindex: false, blank strings, null images)
+    installWpCaseStudyStub([
+      {
+        id: 210,
+        slug: "ankur-aggarwal",
+        status: "publish",
+        has_native_data: true,
+        title: { rendered: "Ankur Aggarwal" },
+        placement: {
+          has_config: true,
+          use_wp_full_source: true,
+          show_on_homepage: true,
+          homepage_order: 1,
+        },
+        case_study_data: {
+          use_wp_full_source: true,
+          seo_noindex: true,
+          headline: "Hidden Study",
+          hero_metric: "30x",
+          client_name: "Ankur Aggarwal",
+        },
+        acf: {
+          headline: "",
+          hero_image: null,
+          seo_noindex: false,
+        },
+      },
+      // 2. Flag OFF + NO ACF output: native seo_noindex must still apply
+      {
+        id: 211,
+        slug: "arjun-vaidya",
+        status: "publish",
+        has_native_data: true,
+        title: { rendered: "Arjun Vaidya" },
+        placement: {
+          has_config: true,
+          use_wp_full_source: false,
+          show_on_homepage: true,
+          homepage_order: 2,
+        },
+        case_study_data: {
+          seo_noindex: true,
+        },
+      },
+      // 3. Flag OFF + ACF active (ACF says seo_noindex: false, native says true; plus inverse check)
+      {
+        id: 212,
+        slug: "sasha-tan",
+        status: "publish",
+        has_native_data: true,
+        title: { rendered: "Sasha Tan" },
+        placement: {
+          has_config: true,
+          use_wp_full_source: false,
+          show_on_homepage: true,
+          homepage_order: 3,
+        },
+        case_study_data: {
+          seo_noindex: true,
+        },
+        acf: {
+          seo_noindex: false,
+        },
+      },
+      // 4. Native unticked (false) must override stale ACF true when has_native_data is true
+      {
+        id: 213,
+        slug: "yubha",
+        status: "publish",
+        has_native_data: true,
+        title: { rendered: "Yubha" },
+        placement: {
+          has_config: true,
+          use_wp_full_source: false,
+          show_on_homepage: true,
+          homepage_order: 4,
+        },
+        case_study_data: {
+          seo_noindex: false,
+        },
+        acf: {
+          seo_noindex: true,
+        },
+      },
+    ]);
+
+    const studies = await getCaseStudies();
+    expect(studies.find((s) => s.slug === "ankur-aggarwal")?.noindex).toBe(true);
+    expect(studies.find((s) => s.slug === "arjun-vaidya")?.noindex).toBe(true);
+    expect(studies.find((s) => s.slug === "sasha-tan")?.noindex).toBe(true);
+    expect(studies.find((s) => s.slug === "yubha")?.noindex).toBe(false);
+
+    // Page robots metadata
+    const hiddenMeta = await generateOurWorkMetadata({
+      params: Promise.resolve({ slug: "ankur-aggarwal" }),
+    });
+    expect(hiddenMeta.robots).toMatchObject({ index: false, follow: false });
+
+    const visibleMeta = await generateOurWorkMetadata({
+      params: Promise.resolve({ slug: "yubha" }),
+    });
+    expect(visibleMeta.robots).toMatchObject({ index: true, follow: true });
+
+    // Sitemap excludes all three noindex studies, keeps visible study
+    const mapEntries = await sitemap();
+    const mapUrls = mapEntries.map((e) => e.url);
+    expect(mapUrls.some((u) => u.endsWith("/our-work/ankur-aggarwal"))).toBe(false);
+    expect(mapUrls.some((u) => u.endsWith("/our-work/arjun-vaidya"))).toBe(false);
+    expect(mapUrls.some((u) => u.endsWith("/our-work/sasha-tan"))).toBe(false);
+    expect(mapUrls.some((u) => u.endsWith("/our-work/yubha"))).toBe(true);
+
+    // Homepage excludes noindex studies
+    const homepageList = await getHomepageCaseStudies(3);
+    expect(homepageList.some((s) => s.slug === "ankur-aggarwal")).toBe(false);
+    expect(homepageList.some((s) => s.slug === "arjun-vaidya")).toBe(false);
+    expect(homepageList.some((s) => s.slug === "yubha")).toBe(true);
+
+    // /our-work page initialProjects excludes noindex studies
+    const ourWorkEl = await OurWorkPage();
+    const children = (
+      ourWorkEl.props as {
+        children: Array<{ props?: { initialProjects?: Array<{ slug: string }> } }>;
+      }
+    ).children;
+    const clientChild = children.find((child) => Boolean(child?.props?.initialProjects));
+    const listedSlugs = (clientChild?.props?.initialProjects || []).map((p) => p.slug);
+    expect(listedSlugs).not.toContain("ankur-aggarwal");
+    expect(listedSlugs).not.toContain("arjun-vaidya");
+    expect(listedSlugs).not.toContain("sasha-tan");
+    expect(listedSlugs).toContain("yubha");
+  });
+
+  it("uses native _growthic_cs_data as single source of truth over ACF while preserving ACF-only legacy fallback", async () => {
+    process.env.WORDPRESS_API_URL = baseUrl;
+    installWpCaseStudyStub([
+      {
+        id: 220,
+        slug: "native-blanks-win",
+        status: "publish",
+        has_native_data: true,
+        title: { rendered: "Native Wins" },
+        placement: {
+          has_config: true,
+          use_wp_full_source: true,
+        },
+        case_study_data: {
+          headline: "Native Headline",
+          subtitle: "",
+          hero_metric: "",
+          year: "",
+          hero_image: "",
+          seo_noindex: false,
+        },
+        acf: {
+          headline: "Stale ACF Headline",
+          subtitle: "Stale ACF Subtitle Must Be Ignored",
+          hero_metric: "999x",
+          year: "2024",
+          hero_image: "https://cms.example/stale-acf-hero.jpg",
+          seo_noindex: true,
+        },
+      },
+      {
+        id: 221,
+        slug: "legacy-acf-only",
+        status: "publish",
+        has_native_data: false,
+        title: { rendered: "Legacy ACF Entry" },
+        placement: {
+          has_config: false,
+          use_wp_full_source: true,
+        },
+        case_study_data: {
+          headline: "",
+          subtitle: "",
+          seo_noindex: false,
+        },
+        acf: {
+          headline: "Legacy Headline From ACF",
+          subtitle: "Legacy Subtitle From ACF",
+          hero_metric: "42%",
+          seo_noindex: true,
+        },
+      },
+    ]);
+
+    const nativeStudy = await getCaseStudyBySlug("native-blanks-win");
+    expect(nativeStudy?.headline).toBe("Native Headline");
+    expect(nativeStudy?.subtitle).toBeUndefined();
+    expect(nativeStudy?.metrics).toBe("");
+    expect(nativeStudy?.year).toBeUndefined();
+    expect(nativeStudy?.image).toBe("");
+    expect(nativeStudy?.noindex).toBe(false);
+
+    const legacyStudy = await getCaseStudyBySlug("legacy-acf-only");
+    expect(legacyStudy?.headline).toBe("Legacy Headline From ACF");
+    expect(legacyStudy?.subtitle).toBe("Legacy Subtitle From ACF");
+    expect(legacyStudy?.metrics).toBe("42%");
+    expect(legacyStudy?.noindex).toBe(true);
+  });
+
+  it("keeps cleared case study & testimonial images removed, and preserves curated fallback when source flag is OFF", async () => {
+    process.env.WORDPRESS_API_URL = baseUrl;
+    installWpCaseStudyStub([
+      {
+        id: 230,
+        slug: "ankur-aggarwal",
+        status: "publish",
+        has_native_data: true,
+        title: { rendered: "Ankur Cleared When ON" },
+        placement: {
+          has_config: true,
+          use_wp_full_source: true,
+          our_work_image: "https://cms.example/ankur-ow.png",
+          homepage_image: "https://cms.example/ankur-hp.png",
+        },
+        case_study_data: {
+          hero_image: "",
+          client_avatar: "https://cms.example/ankur-avatar.png",
+          analytics_screenshot: "https://cms.example/ankur-analytics.png",
+        },
+        _embedded: {
+          "wp:featuredmedia": [{ source_url: "https://cms.example/old-featured.png" }],
+        },
+      },
+      {
+        id: 231,
+        slug: "arjun-vaidya",
+        status: "publish",
+        has_native_data: true,
+        title: { rendered: "Arjun Cleared When OFF" },
+        placement: {
+          has_config: true,
+          use_wp_full_source: false,
+          our_work_image: "",
+          homepage_image: "",
+        },
+        case_study_data: {
+          hero_image: "",
+        },
+        _embedded: {
+          "wp:featuredmedia": [{ source_url: "https://cms.example/old-featured-arjun.png" }],
+        },
+      },
+    ]);
+
+    const studies = await getCaseStudies();
+    const ankur = studies.find((s) => s.slug === "ankur-aggarwal");
+    const arjun = studies.find((s) => s.slug === "arjun-vaidya");
+    // When ON, cleared hero_image stays removed ("") despite featuredmedia / placement / avatar
+    expect(ankur?.image).toBe("");
+    // When OFF, cleared hero_image falls back to curated base.image, and cleared placement fields stay undefined so UI falls back cleanly to base.image
+    expect(arjun?.image).toBe("/images/case-studies/arjun-vaidya/hero.png");
+    expect(arjun?.ourWorkImage).toBeUndefined();
+    expect(arjun?.ourWorkImage || arjun?.image).toBe("/images/case-studies/arjun-vaidya/hero.png");
+
+    // Testimonials: cleared native avatar (null) must NOT fall back to _embedded featuredmedia
+    activeHandler = (_req, res, url) => {
+      if (url.pathname === "/wp-json/wp/v2/testimonials") {
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(
+          JSON.stringify([
+            {
+              id: 701,
+              has_native_data: true,
+              acf: {
+                quote: "Removed photo stays removed.",
+                author_name: "Custom Client One",
+                author_role: "Founder",
+                company: "Acme",
+                avatar: null,
+              },
+              _embedded: {
+                "wp:featuredmedia": [{ source_url: "https://cms.example/stale-featured-avatar.jpg" }],
+              },
+            },
+          ])
+        );
+        return;
+      }
+      res.writeHead(200, { "Content-Type": "application/json" });
+      res.end("[]");
+    };
+
+    const testimonials = await getTestimonials();
+    const custom = testimonials.find((t) => t.author === "Custom Client One");
+    expect(custom).toBeDefined();
+    expect(custom?.avatar).toBeUndefined();
   });
 });

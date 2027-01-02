@@ -22,12 +22,132 @@ class Growthic_Case_Studies {
         add_filter('acf/rest_api/field_settings/show_in_rest', '__return_true');
         add_filter('rest_prepare_case-studies', [$this, 'resolve_media_and_terms'], 20, 3);
         add_action('acf/init', [$this, 'register_case_study_acf_fields']);
+        add_filter('acf/location/match_field_group', [$this, 'hide_duplicate_acf_groups_on_edit_screen'], 20, 3);
         add_action('add_meta_boxes', [$this, 'add_placement_metabox']);
+        add_action('add_meta_boxes', [$this, 'remove_duplicate_acf_metaboxes'], 999, 2);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);
         add_action('save_post_case-studies', [$this, 'save_placement_metabox'], 15, 2);
         add_action('save_post_case-studies', [$this, 'save_content_metabox'], 16, 2);
         add_filter('manage_case-studies_posts_columns', [$this, 'add_admin_columns']);
         add_action('manage_case-studies_posts_custom_column', [$this, 'render_admin_columns'], 10, 2);
+    }
+
+    /**
+     * Checks whether a Case Study already has native structured data saved in _growthic_cs_data.
+     */
+    public static function has_native_data($post_id) {
+        $raw = get_post_meta($post_id, self::META_CASE_STUDY_DATA, true);
+        if (is_array($raw)) {
+            return true;
+        }
+        if (is_string($raw) && trim($raw) !== '') {
+            $decoded = json_decode($raw, true);
+            return is_array($decoded);
+        }
+        return false;
+    }
+
+    private function is_post_edit_screen_for_native_cpt($screen_context = null) {
+        if (!is_admin() || wp_doing_ajax() || (defined('REST_REQUEST') && REST_REQUEST)) {
+            return '';
+        }
+
+        $target_types = ['case-studies', 'testimonials'];
+        if (is_array($screen_context) && !empty($screen_context['post_type'])) {
+            $pt = (string) $screen_context['post_type'];
+            if (in_array($pt, $target_types, true) && empty($screen_context['rest'])) {
+                global $pagenow;
+                if (in_array($pagenow ?? '', ['post.php', 'post-new.php'], true)) {
+                    return $pt;
+                }
+            }
+        }
+
+        $wp_screen = function_exists('get_current_screen') ? get_current_screen() : null;
+        if ($wp_screen && $wp_screen->base === 'post' && in_array($wp_screen->post_type, $target_types, true)) {
+            return (string) $wp_screen->post_type;
+        }
+
+        return '';
+    }
+
+    private function is_managed_duplicate_acf_group($field_group, $post_type) {
+        if (!is_array($field_group)) {
+            return false;
+        }
+        $key = (string) ($field_group['key'] ?? '');
+        if ($post_type === 'case-studies' && $key === 'group_growthic_case_studies') {
+            return true;
+        }
+        if ($post_type === 'testimonials' && $key === 'group_growthic_testimonials') {
+            return true;
+        }
+
+        $native_field_names = $post_type === 'case-studies'
+            ? ['headline', 'client_name', 'hero_metric', 'seo_noindex', 'challenge', 'solution', 'objective', 'hero_image']
+            : ['quote', 'author_name', 'author_role', 'company', 'avatar'];
+
+        if (function_exists('acf_get_fields')) {
+            $fields = acf_get_fields($field_group);
+            if (is_array($fields)) {
+                foreach ($fields as $f) {
+                    if (!empty($f['name']) && in_array((string) $f['name'], $native_field_names, true)) {
+                        return true;
+                    }
+                }
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Hides duplicate Case Study & Testimonial ACF metaboxes on edit screens only,
+     * preserving stored ACF data, field groups in Custom Fields admin, and REST output.
+     */
+    public function hide_duplicate_acf_groups_on_edit_screen($match, $field_group, $screen) {
+        if (!$match) {
+            return $match;
+        }
+        $post_type = $this->is_post_edit_screen_for_native_cpt(is_array($screen) ? $screen : null);
+        if ($post_type === '') {
+            return $match;
+        }
+        if ($this->is_managed_duplicate_acf_group($field_group, $post_type)) {
+            return false;
+        }
+        return $match;
+    }
+
+    /**
+     * Safety net on add_meta_boxes(999) to strip any ACF metabox registered directly on Case Studies / Testimonials edit screens.
+     */
+    public function remove_duplicate_acf_metaboxes($post_type, $post) {
+        if (!in_array($post_type, ['case-studies', 'testimonials'], true)) {
+            return;
+        }
+        global $wp_meta_boxes;
+        if (empty($wp_meta_boxes[$post_type]) || !is_array($wp_meta_boxes[$post_type])) {
+            return;
+        }
+
+        foreach ($wp_meta_boxes[$post_type] as $context => $priorities) {
+            if (!is_array($priorities)) continue;
+            foreach ($priorities as $priority => $boxes) {
+                if (!is_array($boxes)) continue;
+                foreach ($boxes as $box_id => $box) {
+                    if (!is_string($box_id) || strpos($box_id, 'acf-') !== 0) {
+                        continue;
+                    }
+                    $fg = isset($box['args']['field_group']) && is_array($box['args']['field_group'])
+                        ? $box['args']['field_group']
+                        : ['key' => substr($box_id, 4)];
+                    if ($this->is_managed_duplicate_acf_group($fg, $post_type)) {
+                        remove_meta_box($box_id, $post_type, $context);
+                    }
+                }
+            }
+        }
     }
 
     public function enqueue_admin_assets($hook_suffix) {
@@ -118,7 +238,7 @@ class Growthic_Case_Studies {
         foreach ($scalar_keys as $k) {
             $out[$k] = (string) self::get_scalar_or_meta($post_id, $stored, $k, '');
         }
-        if ($out['objective'] === '' && $out['solution'] !== '') {
+        if ($out['objective'] === '' && $out['solution'] !== '' && !array_key_exists('objective', $stored)) {
             $out['objective'] = $out['solution'];
         }
 
@@ -127,17 +247,20 @@ class Growthic_Case_Studies {
         $out['seo_noindex'] = in_array($raw_noindex, [true, 1, '1', 'true'], true);
 
         // Aliases & categories string arrays
-        $aliases = isset($stored['aliases']) && is_array($stored['aliases']) ? $stored['aliases'] : [];
-        if (empty($aliases)) {
+        if (array_key_exists('aliases', $stored)) {
+            $aliases = is_array($stored['aliases']) ? $stored['aliases'] : [];
+            $out['aliases'] = array_values(array_map('strval', $aliases));
+        } else {
+            $aliases = [];
             $alias_meta = get_post_meta($post_id, 'aliases', true);
             if (is_array($alias_meta)) {
                 $aliases = $alias_meta;
             } elseif (is_string($alias_meta) && trim($alias_meta) !== '') {
                 $aliases = array_values(array_filter(array_map('trim', preg_split('/[\r\n,]+/', $alias_meta))));
             }
-        }
-        if (array_key_exists('aliases', $stored) || !empty($aliases)) {
-            $out['aliases'] = array_values(array_map('strval', $aliases));
+            if (!empty($aliases)) {
+                $out['aliases'] = array_values(array_map('strval', $aliases));
+            }
         }
 
         $categories = isset($stored['categories']) && is_array($stored['categories']) ? $stored['categories'] : [];
@@ -237,8 +360,10 @@ class Growthic_Case_Studies {
         }
 
         // Post Proof Screenshots
-        $raw_posts = isset($stored['post_screenshots']) && is_array($stored['post_screenshots']) ? $stored['post_screenshots'] : [];
-        if (empty($raw_posts)) {
+        if (array_key_exists('post_screenshots', $stored)) {
+            $raw_posts = is_array($stored['post_screenshots']) ? $stored['post_screenshots'] : [];
+        } else {
+            $raw_posts = [];
             for ($i = 1; $i <= 6; $i++) {
                 $t = (string) get_post_meta($post_id, "post_{$i}_title", true);
                 $img = get_post_meta($post_id, "post_{$i}_image", true);
@@ -477,6 +602,9 @@ class Growthic_Case_Studies {
                         <button type="button" class="button growthic-upload-media" data-target-input="#growthic_homepage_image_val" data-target-preview="#growthic_homepage_image_preview"><?php _e('Choose Homepage Image', 'growthic'); ?></button>
                         <button type="button" class="button-link growthic-clear-media" data-target-input="#growthic_homepage_image_val" data-target-preview="#growthic_homepage_image_preview" style="color:#b32d2e;"><?php _e('Remove', 'growthic'); ?></button>
                     </div>
+                    <p style="font-size:11.5px; color:#64748b; margin:8px 0 0; line-height:1.4;">
+                        <?php _e('With Full WP Source OFF, leaving this empty uses the curated Homepage card image in code. Clicking Remove clears the link without deleting the file from Media Library.', 'growthic'); ?>
+                    </p>
                 </div>
 
                 <div style="border:1px solid #dcdcde; border-radius:8px; padding:14px; background:#fff;">
@@ -497,13 +625,16 @@ class Growthic_Case_Studies {
                         <button type="button" class="button growthic-upload-media" data-target-input="#growthic_our_work_image_val" data-target-preview="#growthic_our_work_image_preview"><?php _e('Choose Our Work Thumbnail', 'growthic'); ?></button>
                         <button type="button" class="button-link growthic-clear-media" data-target-input="#growthic_our_work_image_val" data-target-preview="#growthic_our_work_image_preview" style="color:#b32d2e;"><?php _e('Remove', 'growthic'); ?></button>
                     </div>
+                    <p style="font-size:11.5px; color:#64748b; margin:8px 0 0; line-height:1.4;">
+                        <?php _e('With Full WP Source OFF, leaving this empty uses the curated Our Work thumbnail in code. Clicking Remove clears the link without deleting the file from Media Library.', 'growthic'); ?>
+                    </p>
                 </div>
             </div>
         </div>
         <?php
     }
 
-    private function render_media_picker_field($name, $label, $raw_val, $preview_shape = 'landscape') {
+    private function render_media_picker_field($name, $label, $raw_val, $preview_shape = 'landscape', $note = '') {
         $url = self::resolve_attachment_or_url($raw_val);
         $val_attr = is_numeric($raw_val) && (int) $raw_val > 0 ? (int) $raw_val : $url;
         $uid = 'growthic_mp_' . preg_replace('/[^a-zA-Z0-9_]/', '_', $name) . '_' . wp_rand(100, 999);
@@ -524,6 +655,9 @@ class Growthic_Case_Studies {
                 <div style="font-size:12px; font-weight:600; color:#334155; margin-bottom:6px;"><?php echo esc_html($label); ?></div>
                 <button type="button" class="button growthic-upload-media" data-target-input="#<?php echo esc_attr($uid); ?>_val" data-target-preview="#<?php echo esc_attr($uid); ?>_preview"><?php esc_html_e('Choose Image', 'growthic'); ?></button>
                 <button type="button" class="button-link growthic-clear-media" data-target-input="#<?php echo esc_attr($uid); ?>_val" data-target-preview="#<?php echo esc_attr($uid); ?>_preview" style="color:#b32d2e; margin-left:6px;"><?php esc_html_e('Remove', 'growthic'); ?></button>
+                <?php if ($note !== ''): ?>
+                    <p style="font-size:11.5px; color:#64748b; margin:6px 0 0; line-height:1.35;"><?php echo esc_html($note); ?></p>
+                <?php endif; ?>
             </div>
         </div>
         <?php
@@ -609,7 +743,7 @@ class Growthic_Case_Studies {
                 <textarea name="gcs[subtitle]" rows="2"><?php echo esc_textarea($d['subtitle']); ?></textarea>
             </div>
             <div class="growthic-cs-grid">
-                <?php $this->render_media_picker_field('gcs[hero_image]', 'Detail Hero Cover Image', $d['hero_image']); ?>
+                <?php $this->render_media_picker_field('gcs[hero_image]', 'Detail Hero Cover Image', $d['hero_image'], 'landscape', __('With Full WP Source OFF, leaving this empty uses the curated hero image in code. With Full WP Source ON, Remove hides the hero image (does not delete from Media Library).', 'growthic')); ?>
                 <?php $this->render_media_picker_field('gcs[client_avatar]', 'Client Avatar / Badge Photo', $d['client_avatar'], 'square'); ?>
                 <?php $this->render_media_picker_field('gcs[company_logo]', 'Company Logo (Optional)', $d['company_logo'], 'square'); ?>
             </div>
@@ -1299,6 +1433,14 @@ class Growthic_Case_Studies {
         $payload['social_comments'] = $comments;
 
         self::persist_case_study_payload($post_id, $payload);
+
+        // Keep Featured Image in sync with hero_image (clearing without deleting Media Library file)
+        $hero_ref = $payload['hero_image'] ?? '';
+        if (is_numeric($hero_ref) && (int) $hero_ref > 0) {
+            set_post_thumbnail($post_id, (int) $hero_ref);
+        } elseif ($hero_ref === '') {
+            delete_post_thumbnail($post_id);
+        }
     }
 
     /**
@@ -1357,9 +1499,10 @@ class Growthic_Case_Studies {
     }
 
     public function resolve_media_and_terms($response, $post, $request) {
+        $has_native_data  = self::has_native_data($post->ID);
         $resolved_cs_data = self::get_case_study_data($post->ID, true);
 
-        if (!empty($response->data['acf']) && is_array($response->data['acf'])) {
+        if (!$has_native_data && !empty($response->data['acf']) && is_array($response->data['acf'])) {
             $image_fields = [
                 'hero_image', 'homepage_image', 'our_work_image', 'client_avatar', 'company_logo',
                 'analytics_screenshot', 'before_after_image', 'post_1_image', 'post_2_image',
@@ -1376,6 +1519,7 @@ class Growthic_Case_Studies {
         }
 
         $placement = $this->get_placement_values($post->ID);
+        $response->data['has_native_data'] = $has_native_data;
         $response->data['placement'] = [
             'use_wp_full_source' => $placement['use_wp_full_source'],
             'has_config'         => $placement['has_config'],

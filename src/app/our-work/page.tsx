@@ -14,9 +14,10 @@ export const metadata = buildPageMetadata({
 
 export default async function OurWorkPage() {
   const wpCaseStudies = await getCaseStudies();
+  const publicCaseStudies = wpCaseStudies.filter((cs) => !cs.noindex);
 
-  // Map resolved case studies to CaseStudyProject format
-  const mappedProjects: CaseStudyProject[] = wpCaseStudies.map((cs) => ({
+  // Map resolved case studies to CaseStudyProject format (excluding noindex entries)
+  const mappedProjects: CaseStudyProject[] = publicCaseStudies.map((cs) => ({
     id: cs.id,
     title:
       cs.clientCompany && cs.clientName && cs.clientCompany !== cs.clientName
@@ -38,9 +39,7 @@ export default async function OurWorkPage() {
     description: cs.subtitle || cs.headline,
   }));
 
-  const schemaItems = wpCaseStudies
-    .filter((cs) => !cs.noindex)
-    .map((cs) => ({
+  const schemaItems = publicCaseStudies.map((cs) => ({
       name: cs.clientCompany || cs.clientName || cs.title,
       description: cs.subtitle || cs.metrics || cs.headline,
       path: `/our-work/${cs.slug}`,

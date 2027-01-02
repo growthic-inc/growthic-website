@@ -535,6 +535,7 @@ class Growthic_Content_Importer {
             $post_id = (int) $post_id;
 
             update_post_meta($post_id, self::META_SOURCE_KEY, wp_slash($source_key));
+            update_post_meta($post_id, Growthic_Testimonials::META_NATIVE_SAVED, '1');
             update_post_meta($post_id, 'quote', wp_slash((string) ($entry['quote'] ?? '')));
             update_post_meta($post_id, 'author_name', wp_slash((string) ($entry['author_name'] ?? '')));
             update_post_meta($post_id, 'author_role', wp_slash((string) ($entry['author_role'] ?? '')));

@@ -594,12 +594,32 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
       ? item.case_study_data
       : {};
   const rawAcf = item.acf && typeof item.acf === "object" ? item.acf : {};
-  // Plugin native metaboxes write to case_study_data and expose clean REST values;
-  // allow explicit non-empty ACF Pro values to override cleanly while ignoring blank ACF placeholders.
-  const acf: Record<string, any> = { ...customData };
-  for (const [k, v] of Object.entries(rawAcf)) {
-    if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && v.length === 0)) {
-      acf[k] = v;
+
+  // Single source of truth: once native _growthic_cs_data exists (has_native_data === true),
+  // native fields (including blank strings, empty arrays, false, and cleared images) win over ACF.
+  // Fall back to ACF only for legacy entries without native data.
+  let acf: Record<string, any>;
+  if (item.has_native_data === true) {
+    acf = { ...customData };
+  } else if (item.has_native_data === false) {
+    acf = { ...customData };
+    for (const [k, v] of Object.entries(rawAcf)) {
+      if (v !== undefined && v !== null && v !== "" && !(Array.isArray(v) && v.length === 0)) {
+        acf[k] = v;
+      }
+    }
+  } else {
+    acf = { ...customData };
+    for (const [k, v] of Object.entries(rawAcf)) {
+      if (
+        !(k in customData) &&
+        v !== undefined &&
+        v !== null &&
+        v !== "" &&
+        !(Array.isArray(v) && v.length === 0)
+      ) {
+        acf[k] = v;
+      }
     }
   }
 
@@ -861,12 +881,14 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
   const companyLogo = resolveImageUrl(acf.company_logo, mediaMap);
   const heroImageAcf = resolveImageUrl(acf.hero_image, mediaMap);
   const beforeAfterImage = resolveImageUrl(acf.before_after_image, mediaMap);
-  const ourWorkImage =
-    resolveImageUrl(placement.our_work_image, mediaMap) ||
-    resolveImageUrl(acf.our_work_image, mediaMap);
-  const homepageImage =
-    resolveImageUrl(placement.homepage_image, mediaMap) ||
-    resolveImageUrl(acf.homepage_image, mediaMap);
+  const ourWorkImage = placement.has_config
+    ? resolveImageUrl(placement.our_work_image, mediaMap)
+    : resolveImageUrl(placement.our_work_image, mediaMap) ||
+      resolveImageUrl(acf.our_work_image, mediaMap);
+  const homepageImage = placement.has_config
+    ? resolveImageUrl(placement.homepage_image, mediaMap)
+    : resolveImageUrl(placement.homepage_image, mediaMap) ||
+      resolveImageUrl(acf.homepage_image, mediaMap);
   const featuredMediaUrl = item._embedded?.["wp:featuredmedia"]?.[0]?.source_url || "";
 
   const rawShowOnHomepage =
@@ -922,15 +944,19 @@ function mapWordPressCaseStudy(item: any, mediaMap?: Map<number, string>): CaseS
   const categories = parseStringList(acf.categories);
   const category = decodeStr(acf.category) || categories[0] || "";
 
-  // Primary visual image (empty string when genuinely unconfigured — never substitute stock placeholders)
-  const showcaseImage =
-    heroImageAcf ||
-    featuredMediaUrl ||
-    ourWorkImage ||
-    homepageImage ||
-    clientAvatar ||
-    analyticsScreenshot ||
-    "";
+  // When native data defines hero_image (including empty after Remove), never fall back to
+  // featured media or placement/avatar thumbnails; only legacy entries without native hero_image do.
+  const hasExplicitNativeHeroImage =
+    item.has_native_data === true || "hero_image" in customData;
+  const showcaseImage = hasExplicitNativeHeroImage
+    ? heroImageAcf
+    : heroImageAcf ||
+      featuredMediaUrl ||
+      ourWorkImage ||
+      homepageImage ||
+      clientAvatar ||
+      analyticsScreenshot ||
+      "";
 
   return {
     id: String(item.id),
@@ -1059,14 +1085,14 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
         };
       } else {
         // Merge WordPress placement & artwork controls cleanly onto the curated record (flag OFF)
-        const hasWpHeroImage =
-          Boolean(rawItem?.acf?.hero_image) ||
-          Boolean(rawItem?.case_study_data?.hero_image) ||
-          Boolean(rawItem?._embedded?.["wp:featuredmedia"]?.[0]?.source_url);
+        const hasWpNoindex =
+          rawItem?.has_native_data === true ||
+          rawItem?.case_study_data?.seo_noindex !== undefined ||
+          rawItem?.acf?.seo_noindex !== undefined;
         curated[matchedIdx] = {
           ...base,
           ...(wpCs.aliases !== undefined ? { aliases: wpCs.aliases } : {}),
-          image: hasWpHeroImage ? wpCs.image : base.image,
+          image: wpCs.image ? wpCs.image : base.image,
           ourWorkImage: wpCs.ourWorkImage || base.ourWorkImage,
           homepageImage: wpCs.homepageImage || base.homepageImage,
           showOnHomepage:
@@ -1079,7 +1105,7 @@ export async function getCaseStudies(): Promise<CaseStudyItem[]> {
           seoTitle: wpCs.seoTitle || base.seoTitle,
           seoDescription: wpCs.seoDescription || base.seoDescription,
           seoImage: wpCs.seoImage || base.seoImage,
-          noindex: rawItem?.acf?.seo_noindex !== undefined ? wpCs.noindex : base.noindex,
+          noindex: hasWpNoindex ? wpCs.noindex : base.noindex,
           isWordPressSource: true,
           useWordPressSource: false,
         };
@@ -1242,16 +1268,25 @@ export async function getTestimonials(): Promise<TestimonialItem[]> {
           );
           const author = decodeHtmlEntities(String(item.acf?.author_name || "").trim());
           if (!quote || !author) return null;
+          const hasExplicitAvatar =
+            Boolean(item?.has_native_data) ||
+            Object.prototype.hasOwnProperty.call(item?.acf || {}, "avatar");
+          const acfAvatarUrl =
+            typeof item?.acf?.avatar === "string"
+              ? item.acf.avatar.trim()
+              : String(item?.acf?.avatar?.url || "").trim();
+          const avatar = hasExplicitAvatar
+            ? acfAvatarUrl || undefined
+            : acfAvatarUrl ||
+              item._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
+              undefined;
           return {
             id: String(item.id),
             quote,
             author,
             role: decodeHtmlEntities(String(item.acf?.author_role || "").trim()),
             company: decodeHtmlEntities(String(item.acf?.company || "").trim()),
-            avatar:
-              item.acf?.avatar?.url ||
-              item._embedded?.["wp:featuredmedia"]?.[0]?.source_url ||
-              undefined,
+            avatar,
           };
         })
         .filter((x: TestimonialItem | null): x is TestimonialItem => x !== null)
